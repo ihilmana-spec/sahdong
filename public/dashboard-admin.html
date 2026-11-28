@@ -34,7 +34,7 @@ a{color:inherit;text-decoration:none}button{cursor:pointer;font:inherit}
 <button class="nav-link active" data-tab="overview">⌂ Overview</button>
 <button class="nav-link" data-tab="revisi">✉ Permintaan Revisi <span id="navRevisiBadge" class="status" style="margin-left:auto">0</span></button>
 <button class="nav-link" data-tab="pelanggan">▤ Pelanggan</button>
-<button class="nav-link" data-tab="bypass">✦ Bypass Order Offline</button>
+<button class="nav-link" data-tab="bypass">✦ Bypass — Buat Akun</button>
 <button class="nav-link" data-tab="reset">🔑 Reset Password</button>
 <a class="nav-link" href="/">⌂ Kembali ke Website</a>
 </nav>
@@ -69,16 +69,12 @@ a{color:inherit;text-decoration:none}button{cursor:pointer;font:inherit}
 
 <div>
 <!-- BYPASS OFFLINE -->
-<section class="panel" id="tab-bypass"><div class="panel-head"><h3>Bypass — Bikin Undangan (Order Offline)</h3></div>
+<section class="panel" id="tab-bypass"><div class="panel-head"><h3>Bypass — Buat Akun Pelanggan</h3></div>
 <p class="desc" style="margin-bottom:12px">Buat order + undangan langsung tanpa pembayaran online. Buat jaga-jaga kalau ada orderan WA / offline. Status otomatis <b>Lunas (Offline)</b>.</p>
-<label>Nama Pelanggan</label><input id="bpNama" class="field" placeholder="Contoh: Sinta Asmi">
-<label>Email Pelanggan (kalau belum punya akun, akan dibuatkan)</label><input id="bpEmail" class="field" placeholder="nama@email.com">
-<label>Template</label><select id="bpTemplate" class="field"><option value="BSC-01">BSC-01 — Ivory Love (Basic)</option><option value="BSC-02">BSC-02 — Classic Bloom</option><option value="PRM-01">PRM-01 — Premium</option><option value="EXC-01">EXC-01 — Exclusive</option></select>
-<label>Nama Mempelai Pria</label><input id="bpGroom" class="field" placeholder="Junedi Iskandar">
-<label>Nama Mempelai Wanita</label><input id="bpBride" class="field" placeholder="Sinta Asmi">
-<label>Tanggal Acara</label><input id="bpTanggal" type="date" class="field">
-<label>Nominal Dibayar Offline (Rp)</label><input id="bpNominal" type="number" class="field" placeholder="25000">
-<button class="btn-gold" id="btnBypass" style="width:100%">Buat Undangan Offline</button>
+<p class="desc" style="margin-bottom:14px">Cukup isi email + password. Pelanggan nanti login dan isi sendiri nama mempelai, tanggal, template, dll.</p>
+<label>Email Pelanggan</label><input id="bpEmail" class="field" placeholder="nama@email.com" type="email">
+<label>Password Pelanggan</label><input id="bpPassword" class="field" placeholder="Buatin password buat pelanggan" type="text">
+<button class="btn-gold" id="btnBypass" style="width:100%">Buat Akun Pelanggan</button>
 <p class="desc" style="margin-top:10px">Setelah dibuat, pelanggan bisa login & edit undangannya sendiri di dashboard pelanggan.</p>
 </section>
 
@@ -148,7 +144,7 @@ $("btnReset").onclick=async()=>{
   showOk("Password "+email+" berhasil direset. Kasih password barunya ke pelanggan."); $("rpPass").value="";
 };
 $("btnBypass").onclick=async()=>{
-  const payload={nama:$("bpNama").value.trim(),email:$("bpEmail").value.trim(),template:$("bpTemplate").value,groom:$("bpGroom").value.trim(),bride:$("bpBride").value.trim(),tanggal:$("bpTanggal").value,nominal:Number($("bpNominal").value||0),source:"offline",payment_status:"paid"};
+  const payload={email:$("bpEmail").value.trim(),password:$("bpPassword").value,source:"offline"};
   if(!payload.nama||!payload.email||!payload.groom||!payload.bride||!payload.tanggal){showErr("Isi nama, email, mempelai & tanggal dulu.");return;}
   if(!confirm("Buat undangan offline untuk "+payload.nama+" ("+payload.template+") ?"))return;
   const btn=$("btnBypass"); btn.disabled=true; btn.textContent="Membuat...";
