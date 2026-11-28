@@ -71,10 +71,11 @@ a{color:inherit;text-decoration:none}button{cursor:pointer;font:inherit}
 <!-- BYPASS OFFLINE -->
 <section class="panel" id="tab-bypass"><div class="panel-head"><h3>Bypass — Buat Akun Pelanggan</h3></div>
 <p class="desc" style="margin-bottom:12px">Buat order + undangan langsung tanpa pembayaran online. Buat jaga-jaga kalau ada orderan WA / offline. Status otomatis <b>Lunas (Offline)</b>.</p>
-<p class="desc" style="margin-bottom:14px">Cukup isi email + password. Pelanggan nanti login dan isi sendiri nama mempelai, tanggal, template, dll.</p>
+<p class="desc" style="margin-bottom:14px">Isi 3 ini aja. Pelanggan login langsung ada Kelola Undangan, tinggal isi nama mempelai & tanggal sendiri.</p>
 <label>Email Pelanggan</label><input id="bpEmail" class="field" placeholder="nama@email.com" type="email">
 <label>Password Pelanggan</label><input id="bpPassword" class="field" placeholder="Buatin password buat pelanggan" type="text">
-<button class="btn-gold" id="btnBypass" style="width:100%">Buat Akun Pelanggan</button>
+<label>Pilih Template</label><select id="bpTemplate" class="field"><option value="BSC-01">BSC-01 — Ivory Love</option><option value="BSC-02">BSC-02 — Classic Bloom</option><option value="PRM-01">PRM-01 — Premium</option><option value="EXC-01">EXC-01 — Exclusive</option></select>
+<button class="btn-gold" id="btnBypass" style="width:100%">Buat Akun + Undangan</button>
 <p class="desc" style="margin-top:10px">Setelah dibuat, pelanggan bisa login & edit undangannya sendiri di dashboard pelanggan.</p>
 </section>
 
@@ -144,9 +145,9 @@ $("btnReset").onclick=async()=>{
   showOk("Password "+email+" berhasil direset. Kasih password barunya ke pelanggan."); $("rpPass").value="";
 };
 $("btnBypass").onclick=async()=>{
-  const payload={email:$("bpEmail").value.trim(),password:$("bpPassword").value,source:"offline"};
-  if(!payload.nama||!payload.email||!payload.groom||!payload.bride||!payload.tanggal){showErr("Isi nama, email, mempelai & tanggal dulu.");return;}
-  if(!confirm("Buat undangan offline untuk "+payload.nama+" ("+payload.template+") ?"))return;
+  const payload={email:$("bpEmail").value.trim(),password:$("bpPassword").value,template:$("bpTemplate").value,source:"offline",payment_status:"paid"};
+  if(!payload.email||!payload.password||!payload.template){showErr("Isi email, password & pilih template dulu.");return;}
+  if(!confirm("Buat akun + undangan ("+payload.template+") untuk "+payload.email+" ?"))return;
   const btn=$("btnBypass"); btn.disabled=true; btn.textContent="Membuat...";
   const r=await api("/api/admin/bypass-create-invitation",{method:"POST",body:JSON.stringify(payload)});
   btn.disabled=false; btn.textContent="Buat Undangan Offline";
