@@ -1,10 +1,12 @@
-// functions/u/[slug].js — FIX: pakai env.ASSETS, jangan fetch(URL)
-// Versi lama pakai fetch(new URL("/templates/...")) -> kena SPA fallback -> balik homepage.
-// Versi ini ambil file template langsung dari asset Pages, jadi tidak kena redirect.
+// functions/u/[slug].js — ROUTER SERVER-SIDE, gantiin _redirects untuk /u/*
+// Kenapa pakai ini? Di Cloudflare Pages, Functions menang lawan _redirects.
+// Jadi kalau masih ada functions/u/ lama, file ini yang akan jalan, bukan _redirects.
+// Tugasnya sama kayak u/index.html: baca template_code dari DB, layani file template yang benar.
 
 const TEMPLATE_MAP = {
   "BSC-01": "/templates/BSC-01.html",
   "BSC-02": "/templates/BSC-02.html",
+  // Nanti: "PRM-01": "/templates/PRM-01.html",
 };
 const FALLBACK = "/templates/BSC-01.html";
 
@@ -14,7 +16,8 @@ export async function onRequestGet({ request, env, params }) {
     const slug = decodeURIComponent(params?.slug || "").trim();
     if (!slug) return Response.redirect(new URL("/", url), 302);
 
-    // 1. Baca template_code dari DB
+    // 1. Tanya template_code — pakai query yang sama kayak api/public-invitation
+    //    Tapi di sini kita cuma butuh template_code, tidak perlu validasi full.
     let code = "BSC-01";
     if (env.DB) {
       try {
@@ -25,35 +28,22 @@ export async function onRequestGet({ request, env, params }) {
       } catch (e) { console.error("ROUTER DB ERROR:", e); }
     }
 
-    // 2. Ambil file template dari ASSETS (bukan fetch URL)
-    const loadTemplate = async (path) => {
-      // env.ASSETS ada di Pages Functions — ini cara benar ambil file statis
-      if (env.ASSETS) {
-        const assetReq = new Request(new URL(path, url), { headers: { "Cache-Control": "no-store" } });
-        return await env.ASSETS.fetch(assetReq);
-      }
-      // Fallback kalau ASSETS tidak ada (misal di local wrangler)
-      return await fetch(new URL(path, url));
-    };
-
+    // 2. Ambil file template-nya dari static asset yang sama
     const templatePath = TEMPLATE_MAP[code] || FALLBACK;
-    let tplRes = await loadTemplate(templatePath);
+    let tplRes = await fetch(new URL(templatePath, url), { headers: { "Cache-Control": "no-store" } });
 
+    // Kalau file BSC-02 belum ke-upload, jatuh ke BSC-01 biar tidak blank
     if (!tplRes.ok && templatePath !== FALLBACK) {
-      tplRes = await loadTemplate(FALLBACK);
+      tplRes = await fetch(new URL(FALLBACK, url));
     }
     if (!tplRes.ok) {
-      return new Response("File template " + code + " belum tersedia. Status: " + tplRes.status, {
-        status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" }
-      });
+      return new Response("File template " + code + " belum tersedia.", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
     }
 
     const html = await tplRes.text();
-    return new Response(html, {
-      headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }
-    });
+    return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
   } catch (e) {
     console.error("ROUTER /u/ ERROR:", e);
-    return new Response("Terjadi kesalahan saat memuat undangan: " + String(e?.message || e), { status: 500 });
+    return new Response("Terjadi kesalahan saat memuat undangan.", { status: 500 });
   }
 }
