@@ -1,32 +1,61 @@
-// functions/u/[slug].js
-// Melayani link pendek /u/<slug> dengan template BSC-01.
-// URL di browser tamu TETAP /u/<slug>, tidak berubah jadi /demo/...
-// Template baca slug-nya dari pathname (/u/<slug>), jadi jangan redirect,
-// tapi sajikan isi /demo/BSC-01/index.html apa adanya.
+// ======================================
+// SAHDONG - /u/<slug>  (FIX)
+// File: functions/u/[slug].js
+// ======================================
+// Masalah lama: file ini ngelayanin template demo tanpa ngoper ?slug=
+// Akibatnya template baca slug = "" -> jatuh ke demo Rizky & Aulia
+// padahal datanya ada di D1.
+//
+// Fix: ambil slug dari path /u/<slug>, terus fetch template-nya
+// dengan ?slug=<slug>&to=<nama> ditempel, biar template-nya
+// langsung fetch /api/public-invitation?slug=... yang bener.
 
-export async function onRequestGet({ request, env }) {
-  const demoUrl = new URL("/demo/BSC-01/index.html", request.url);
+export async function onRequest(context) {
+  const { request, params, env } = context;
+  const url = new URL(request.url);
 
-  // Ambil file statis template dari origin yang sama.
-  // Pakai env.ASSETS kalau tersedia (Pages Functions), fallback ke fetch.
-  let response;
+  const slug = String(params.slug || "").trim();
+  const to = url.searchParams.get("to") || "";
+
+  if (!slug) {
+    return Response.redirect("/demo/BSC-01/", 302);
+  }
+
+  // Template yang dipakai. Saat ini baru BSC-01.
+  // Kalau nanti ada template lain, baca template_code dari API dulu
+  // di sini juga bisa, tapi untuk sekarang BSC-01 aja biar simpel.
+  const templatePath = "/demo/BSC-01/index.html";
+
+  // Bangun URL template + tempel slug & to
+  const templateUrl = new URL(templatePath, url.origin);
+  templateUrl.searchParams.set("slug", slug);
+  if (to) templateUrl.searchParams.set("to", to);
+
+  // Ambil file statis template lewat ASSETS (cara resmi Pages Functions)
+  // Jangan fetch ke origin lagi (bisa looping).
+  let res;
   try {
-    if (env && env.ASSETS) {
-      response = await env.ASSETS.fetch(demoUrl);
+    if (env.ASSETS) {
+      res = await env.ASSETS.fetch(new Request(templateUrl.toString(), {
+        method: "GET",
+        headers: { "Accept": "text/html" }
+      }));
     } else {
-      response = await fetch(demoUrl, { headers: { "Accept": "text/html" } });
+      // Fallback: lewatin ke static file dengan URL yang udah ditempel slug
+      return context.next(templateUrl.pathname + templateUrl.search);
     }
   } catch (e) {
     return new Response("Undangan tidak dapat dimuat.", { status: 500 });
   }
 
-  if (!response || !response.ok) {
+  if (!res || res.status !== 200) {
     return new Response("Undangan tidak ditemukan.", { status: 404 });
   }
 
-  const headers = new Headers(response.headers);
+  // Balikin HTML-nya apa adanya, tapi pastiin content-type html
+  const headers = new Headers(res.headers);
   headers.set("Content-Type", "text/html; charset=utf-8");
   headers.set("Cache-Control", "no-store");
 
-  return new Response(response.body, { status: 200, headers });
+  return new Response(await res.text(), { status: 200, headers });
 }
