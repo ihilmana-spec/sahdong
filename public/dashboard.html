@@ -207,11 +207,19 @@
     $("guestLinkOutput").value = "https://sahdong.my.id/u/" + currentSlug + "?to=" + encodeURIComponent(name);
     $("guestLinkHint").textContent = name ? "Link untuk " + name + " siap dibagikan." : "Ketik nama tamu di atas, link otomatis terisi.";
   }
+  function getInvitationLabel(inv) {
+    const d = inv.invitation_data || inv.data || inv.content || {};
+    const bride = inv.bride_first || inv.bride_name || d.bride_first || d.bride_name || d.bride || d.mempelai_wanita || d.brideName || "";
+    const groom = inv.groom_first || inv.groom_name || d.groom_first || d.groom_name || d.groom || d.mempelai_pria || d.groomName || "";
+    if (bride && groom) return bride + " & " + groom;
+    if (bride || groom) return bride || groom;
+    return inv.invitation_title || inv.title || inv.package_name || inv.slug || "Undangan";
+  }
   function fillInvitationSelect(invitations) {
     const sel = $("rsvpInvitationSelect");
-    customerInvitations = invitations || [];
+    customerInvitations = (invitations || []).filter(inv => inv && (inv.slug || inv.id));
     if (!customerInvitations.length) { sel.innerHTML = `<option value="">Belum ada undangan</option>`; return; }
-    sel.innerHTML = customerInvitations.map(inv => `<option value="${escapeHTML(inv.slug || "")}">${escapeHTML((inv.invitation_data?.bride || "") + " & " + (inv.invitation_data?.groom || "") || inv.title || inv.slug)}</option>`).join("");
+    sel.innerHTML = customerInvitations.map(inv => `<option value="${escapeHTML(inv.slug || "")}">${escapeHTML(getInvitationLabel(inv))}</option>`).join("");
     currentSlug = customerInvitations[0].slug || "";
     updateGuestLink();
     loadCustomerRsvp(currentSlug);
