@@ -140,20 +140,9 @@ footer span{color:#ffdcc8}
 /* ENVELOPE - bulat lembut, bukan kotak tajam */
 .envelope-screen{position:fixed;z-index:100;inset:0;display:grid;place-items:center;padding:20px;overflow-y:auto;background:linear-gradient(160deg,#ffeef0,#f0e3f5,#ffdcc8);transition:opacity .8s,visibility .8s}
 .envelope-screen.dismiss{opacity:0;visibility:hidden;pointer-events:none}
-.envelope-content{width:min(100%,480px);text-align:center;background:#ffffffee;backdrop-filter:blur(12px);border-radius:28px;padding:30px 22px;box-shadow:0 24px 50px #c96a7d22}
-.envelope-overline{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:#c96a7d;margin-bottom:20px}
-.envelope{position:relative;width:min(86vw,360px);height:265px;margin:0 auto 34px;perspective:1200px;transform-style:preserve-3d;filter:drop-shadow(0 22px 22px rgba(0,0,0,.16))}
-.env-back{position:absolute;inset:0;background:#eadfc2;border:1px solid #d4b878;border-radius:12px;z-index:1}
-.env-letter{position:absolute;left:7%;right:7%;bottom:10px;height:86%;background:#fffdfb;border:1px solid var(--gold-light,#ffe0e3);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;padding:12px 10px;text-align:center;overflow:visible;box-shadow:0 8px 20px rgba(0,0,0,.08);transition:transform 1s cubic-bezier(.22,1,.36,1) .45s,box-shadow 1s ease .45s;will-change:transform}
-.env-letter .mini{font-size:8px;letter-spacing:3px;color:#c96a7d}
-.env-letter strong{font:32px var(--script);color:#1f1f1f;margin:10px 0;line-height:1.25;text-align:center;padding:0 6px;white-space:normal;word-break:break-word;max-width:100%}
-.env-letter span{font:13px var(--body);font-style:italic;color:#7c7c7c}
-.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#fff,#eadfc2);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:0 0 12px 12px;z-index:3;pointer-events:none}
-.env-flap{position:absolute;inset:0;background:linear-gradient(145deg,#fff,#eadfc2);clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top center;transform:rotateX(0deg);transition:transform .8s cubic-bezier(.4,.1,.2,1),z-index 0s .4s;z-index:4;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px 12px 0 0;box-shadow:0 2px 6px rgba(0,0,0,.06)}
-.seal{position:absolute;z-index:5;left:50%;top:56%;transform:translate(-50%,-50%) scale(1);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f0a8b5,#c96a7d);color:#fff;font:22px var(--script);box-shadow:0 4px 10px rgba(0,0,0,.22);border:2px solid #fff;transition:opacity .35s ease,transform .35s cubic-bezier(.34,1.56,.64,1)}
-.envelope.open .seal{opacity:0;transform:translate(-50%,-50%) scale(1.4);pointer-events:none}
-.envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
-.envelope.open .env-letter{transform:translateY(-158px) scale(1.04);z-index:6;box-shadow:0 18px 32px rgba(0,0,0,.16)}
+
+
+
 .open-btn{min-width:210px}
 .recipient{font:italic 16px var(--body);color:#8a7a7e;margin:0 0 18px}
 .toast{position:fixed;z-index:120;bottom:22px;left:50%;transform:translate(-50%,20px);padding:13px 18px;background:#3a2a2e;color:#fff;border-radius:100px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 30px);text-align:center}
@@ -203,11 +192,50 @@ footer span{color:#ffdcc8}
 /* Background tetep gerak TAPI super pelan & halus aja */
 .blob{animation-duration:18s!important;opacity:.38!important}
 .hearts span{opacity:.22!important}
-.envelope-screen.opening .envelope{transform:translateY(-6px);transition:transform .8s cubic-bezier(.22,1,.36,1)} .envelope-screen.opening .open-btn{opacity:.6} @media(max-width:520px){.envelope{height:240px}.envelope.open .env-letter{transform:translateY(-135px) scale(1.04);z-index:6}} .env-letter strong{overflow-wrap:break-word} .envelope.open .env-letter{box-shadow:0 22px 40px rgba(0,0,0,.20)} </style></head>
+  
+/* === TIRAI BSC-04 - Soft Romance, pink pastel === */
+.envelope-screen.curtain-screen{position:fixed;z-index:100;inset:0;overflow:hidden;background:#fff8f8;display:grid;place-items:center;transition:opacity .6s ease,visibility .6s}
+.envelope-screen.curtain-screen.dismiss{opacity:0;visibility:hidden;pointer-events:none}
+.curtain-panel{position:absolute;top:0;bottom:0;width:50.5%;z-index:3;background:repeating-linear-gradient(90deg,#f0a8b5 0px,#f0a8b5 18px,#ffc7d1 18px,#ffc7d1 36px,#e89aa8 36px,#e89aa8 54px);box-shadow:inset -30px 0 60px rgba(201,106,125,.25),inset 30px 0 60px rgba(255,255,255,.35);transition:transform 1.5s cubic-bezier(.7,0,.2,1)}
+.curtain-panel.curtain-left{left:0;border-right:1px solid #fff}
+.curtain-panel.curtain-right{right:0;border-left:1px solid #fff;background:repeating-linear-gradient(90deg,#e89aa8 0px,#e89aa8 18px,#ffc7d1 18px,#ffc7d1 36px,#f0a8b5 36px,#f0a8b5 54px)}
+.curtain-glow{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 40%,#fff 0%,#ffeef0 45%,#ffdcc8 100%)}
+.curtain-center{position:relative;z-index:2;text-align:center;padding:28px 22px;max-width:520px;width:calc(100% - 32px);transition:opacity .6s ease,transform .6s ease,filter .6s ease}
+.curtain-overline{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:#c96a7d}
+.curtain-orn{font-size:36px;color:#c96a7d;margin:12px 0 6px}
+.curtain-mini{font-size:9px;letter-spacing:4px;color:#8a7a7e}
+.curtain-names{font:clamp(48px,9vw,68px)/1.05 var(--script);font-weight:400;color:#c96a7d;margin:14px 0 8px;white-space:normal;word-break:break-word}
+.curtain-date{font:italic 16px var(--body);color:#8a7a7e}
+.curtain-line{width:72px;height:1px;background:#e89aa8;margin:20px auto}
+.curtain-center .recipient{font:italic 17px var(--body);color:#8a7a7e;margin:0 0 22px;line-height:1.7}
+.curtain-center .recipient strong{color:#3a2a2e;font-size:19px}
+.curtain-foot{font-size:10px;color:#b8a8ab;margin-top:16px}
+.curtain-handle{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#f0a8b5,#c96a7d);color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 8px 20px rgba(201,106,125,.4);border:2px solid #fff;transition:opacity .4s ease,transform .4s ease;pointer-events:none}
+.envelope-screen.opening .curtain-panel.curtain-left{transform:translateX(-102%)}
+.envelope-screen.opening .curtain-panel.curtain-right{transform:translateX(102%)}
+.envelope-screen.opening .curtain-center{opacity:0;transform:scale(.96);filter:blur(4px);pointer-events:none}
+.envelope-screen.opening .curtain-handle{opacity:0;transform:translate(-50%,-50%) scale(1.4)}
+</style></head>
 <body class="lock">
 <div class="blobs"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
 <div class="hearts" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span></div>
-<div class="envelope-screen" id="envelopeScreen"><div class="envelope-content"><div class="envelope-overline">♥ &nbsp; You Are Cordially Invited &nbsp; ♥</div><div class="envelope" id="envelope"><div class="env-back"></div><div class="env-letter"><span class="mini">THE WEDDING OF</span><strong id="envelopeNames">Memuat undangan...</strong><span id="envelopeDate"></span></div><div class="env-front"></div><div class="env-flap"></div><div class="seal">♥</div></div><p class="recipient">Kepada Yth. <strong id="guestRecipient">Bapak/Ibu/Saudara/i</strong></p><button class="btn filled open-btn" id="openInvitation">♥ &nbsp; Buka Undangan</button><p style="font-size:10px;color:#b8a8ab;margin-top:14px">Mohon maaf apabila terdapat kesalahan penulisan nama dan gelar</p></div></div>
+<div class="envelope-screen curtain-screen" id="envelopeScreen">
+  <div class="curtain-panel curtain-left"></div>
+  <div class="curtain-panel curtain-right"></div>
+  <div class="curtain-glow"></div>
+  <div class="curtain-center" id="envelope">
+    <div class="curtain-overline">♥ &nbsp; You Are Cordially Invited &nbsp; ♥</div>
+    <div class="curtain-orn">♥</div>
+    <div class="curtain-mini">THE WEDDING OF</div>
+    <h2 class="curtain-names" id="envelopeNames">Memuat undangan...</h2>
+    <div class="curtain-date" id="envelopeDate"></div>
+    <div class="curtain-line"></div>
+    <p class="recipient">Kepada Yth.<br><strong id="guestRecipient">Bapak/Ibu/Saudara/i</strong></p>
+    <button class="btn filled open-btn" id="openInvitation">♥ &nbsp; Buka Tirai Undangan</button>
+    <p class="curtain-foot">Mohon maaf apabila terdapat kesalahan penulisan nama dan gelar</p>
+  </div>
+  <div class="curtain-handle">♥</div>
+</div>
 <header class="topbar" id="topbar"><a href="#home" class="brand">SAHDONG<span> ♥</span></a><nav class="nav"><a href="#mempelai">Mempelai</a><a href="#galeriDemo">Galeri</a><a href="#acara">Acara</a><a href="#hadiah">Hadiah</a><a href="#rsvp">RSVP</a></nav><div class="nav-tools"><button class="icon-btn" id="musicToggle" aria-label="Musik">♫</button><button class="icon-btn" id="shareButton" aria-label="Bagikan">↗</button></div></header>
 <main id="invitationContent" hidden>
 <section class="hero" id="home"><div class="hero-card reveal"><div class="kicker">♥ &nbsp; Soft Romance — BSC-04 &nbsp; ♥</div><div class="hero-photo-wrap" style="margin-top:22px"><div class="ring-text"></div><div class="hero-arch-fallback" id="heroArchFallback">♥</div><div class="hero-arch" id="heroArch"></div></div><h1 id="heroNames"></h1><div class="hero-date" id="heroDate"></div><p class="hero-copy">“Di antara miliaran manusia, hatiku memilihmu — hari ini, besok, dan selamanya.”</p><div class="hero-badges"><span class="hero-badge">♥ Save The Date</span><span class="hero-badge">✦ Soft Romance</span></div><a href="#salam" class="scroll-cue">Scroll untuk melihat undangan</a></div></section>
@@ -261,7 +289,7 @@ footer span{color:#ffdcc8}
  function showUnavailable(message) { $("envelopeScreen").innerHTML = ""; const content = document.createElement("div"); content.className = "envelope-content"; const heading = document.createElement("h2"); heading.textContent = "Undangan Belum Tersedia"; heading.style.cssText = "font:40px var(--serif);color:#786252"; const paragraph = document.createElement("p"); paragraph.textContent = message; paragraph.style.cssText = "font:16px/1.7 var(--serif);color:#8c7867;margin:20px 0"; content.append(heading, paragraph); $("envelopeScreen").append(content); $("invitationContent").hidden = true; $("pageFooter").hidden = true; }
  const audio = $("audioPlayer");
  function updateMusicButton() { $("musicToggle").textContent = audio.paused ? "♫" : "Ⅱ"; }
- $("openInvitation").addEventListener("click", () => { $("envelope").classList.add("open"); $("envelopeScreen").classList.add("opening"); $("openInvitation").disabled = true; $("openInvitation").textContent = "Membuka undangan…"; if (audio.getAttribute("src")) { audio.play().catch(() => { toast("Musik belum dapat diputar. Gunakan tombol musik untuk mencoba lagi."); }); } setTimeout(() => { $("envelopeScreen").classList.add("dismiss"); document.body.classList.remove("lock"); $("topbar").classList.add("visible"); if (!slug && !previewMode) { $("floatingOrder").classList.add("visible"); } }, 2100); });
+ $("openInvitation").addEventListener("click", () => { $("envelope").classList.add("open"); $("envelopeScreen").classList.add("opening"); $("openInvitation").disabled = true; $("openInvitation").textContent = "Membuka tirai…"; if (audio.getAttribute("src")) { audio.play().catch(() => { toast("Musik belum dapat diputar. Gunakan tombol musik untuk mencoba lagi."); }); } setTimeout(() => { $("envelopeScreen").classList.add("dismiss"); document.body.classList.remove("lock"); $("topbar").classList.add("visible"); if (!slug && !previewMode) { $("floatingOrder").classList.add("visible"); } }, 2100); });
  $("musicToggle").addEventListener("click", () => { if (!audio.getAttribute("src")) return; if (audio.paused) { audio.play().then(() => { updateMusicButton(); toast("Musik diputar."); }).catch(() => toast("Musik tidak dapat diputar.")); } else { audio.pause(); updateMusicButton(); toast("Musik dijeda."); } });
  audio.addEventListener("play", updateMusicButton); audio.addEventListener("pause", updateMusicButton); audio.addEventListener("error", () => { updateMusicButton(); toast("File musik tidak dapat dimuat."); });
  $("copyAccount").addEventListener("click", async () => { const number = invitationData?.accountNumber; if (!number) { toast("Informasi rekening belum tersedia."); return; } try { await navigator.clipboard.writeText(number); toast("Nomor rekening berhasil disalin."); } catch { toast("Tidak dapat menyalin nomor rekening."); } });
