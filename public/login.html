@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -370,7 +369,6 @@
     </div>
   </main>
 
-  
 <script>
   const form = document.getElementById("loginForm");
   const message = document.getElementById("message");
@@ -378,25 +376,65 @@
   const passwordInput = document.getElementById("password");
   const togglePassword = document.getElementById("togglePassword");
 
-  // Menentukan halaman tujuan setelah login.
-  function getRedirectUrl() {
+  function getSafeRedirect() {
     const params = new URLSearchParams(window.location.search);
     const redirect = params.get("redirect");
-
-    if (!redirect || !redirect.startsWith("/") || redirect.startsWith("//")) {
-      return "/dashboard.html";
-    }
-
+    if (!redirect || !redirect.startsWith("/") || redirect.startsWith("//")) return null;
     try {
       const target = new URL(redirect, window.location.origin);
-
-      if (target.origin !== window.location.origin) {
-        return "/dashboard.html";
-      }
-
+      if (target.origin !== window.location.origin) return null;
       return target.pathname + target.search + target.hash;
     } catch {
-      return "/dashboard.html";
+      return null;
+    }
+  }
+
+  function isAdminPath(p) {
+    return p === "/dashboard-admin.html" || p.startsWith("/admin") || p === "/dashboard-admin";
+  }
+
+  function isCustomerPath(p) {
+    return p === "/dashboard.html" || p === "/dashboard";
+  }
+
+  function getRedirectUrl(role) {
+    const redirect = getSafeRedirect();
+    const isAdmin = String(role || "").toLowerCase() === "admin";
+    if (redirect) {
+      // Jangan biarkan admin nyangkut di dashboard pelanggan, dan sebaliknya
+      if (isAdmin && isCustomerPath(redirect)) return "/dashboard-admin.html";
+      if (!isAdmin && isAdminPath(redirect)) return "/dashboard.html";
+      // Kalau redirect-nya halaman umum (katalog / checkout dll), pakai itu
+      if (!isAdminPath(redirect) && !isCustomerPath(redirect)) return redirect;
+      return redirect;
+    }
+    return isAdmin ? "/dashboard-admin.html" : "/dashboard.html";
+  }
+
+  async function getRoleFromMe(loginResult) {
+    // 1. Coba dari hasil /api/login dulu (kalau API-nya ngirim role)
+    const fromLogin =
+      loginResult?.data?.user?.role ||
+      loginResult?.user?.role ||
+      loginResult?.data?.role ||
+      loginResult?.role ||
+      "";
+    if (fromLogin) return String(fromLogin).toLowerCase();
+
+    // 2. Kalau nggak ada, tanya ke /api/me (ini yang paling akurat, pakai cookie session)
+    try {
+      const r = await fetch("/api/me", { credentials: "same-origin" });
+      if (!r.ok) return "";
+      const me = await r.json();
+      const role =
+        me?.data?.user?.role ||
+        me?.user?.role ||
+        me?.data?.role ||
+        me?.role ||
+        "";
+      return String(role || "").toLowerCase();
+    } catch {
+      return "";
     }
   }
 
@@ -443,7 +481,8 @@
       message.className = "success";
       message.textContent = "Login berhasil. Mengalihkan...";
 
-      window.location.href = getRedirectUrl();
+      const role = await getRoleFromMe(result);
+      window.location.href = getRedirectUrl(role);
 
     } catch (error) {
       message.className = "error";
