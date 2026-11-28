@@ -41,7 +41,7 @@ a{color:inherit;text-decoration:none}button{cursor:pointer;font:inherit}
 <div class="sidebar-bottom"><button class="nav-link" id="logoutBtn">↪ Keluar Admin</button></div>
 </aside>
 <main class="main">
-<header class="topbar"><div><strong>Dashboard Admin</strong> <span style="color:var(--muted);font-size:12px">— Kelola SAHDONG, bukan RSVP pelanggan</span></div><div id="adminName" style="font-size:13px;font-weight:700">Admin</div></header>
+<header class="topbar"><div><strong>Dashboard Admin</strong></div><div id="adminName" style="font-size:13px;font-weight:700">Admin</div></header>
 <div class="content">
 <div id="errorBox" class="error"></div><div id="okBox" class="ok"></div>
 <section class="welcome"><div class="welcome-caption">ADMIN DASHBOARD</div><h1>Halo, Admin.</h1><p>Revisi, pelanggan, pendapatan & order offline — semua dari sini. RSVP tetap urusan pelanggan di dashboard mereka.</p></section>
@@ -78,7 +78,6 @@ a{color:inherit;text-decoration:none}button{cursor:pointer;font:inherit}
 <label>Nama Mempelai Wanita</label><input id="bpBride" class="field" placeholder="Sinta Asmi">
 <label>Tanggal Acara</label><input id="bpTanggal" type="date" class="field">
 <label>Nominal Dibayar Offline (Rp)</label><input id="bpNominal" type="number" class="field" placeholder="25000">
-<label>Catatan Admin (opsional)</label><input id="bpCatatan" class="field" placeholder="Bayar cash / TF manual, dll">
 <button class="btn-gold" id="btnBypass" style="width:100%">Buat Undangan Offline</button>
 <p class="desc" style="margin-top:10px">Setelah dibuat, pelanggan bisa login & edit undangannya sendiri di dashboard pelanggan.</p>
 </section>
@@ -91,7 +90,6 @@ a{color:inherit;text-decoration:none}button{cursor:pointer;font:inherit}
 <button class="btn-gold" id="btnReset" style="width:100%">Reset Password</button>
 </section>
 
-<div class="panel"><h3>Catatan Pembagian Tugas</h3><p class="desc" style="margin-top:8px"><b>Admin:</b> revisi, pelanggan, pendapatan, reset password, bypass offline.<br><b>Pelanggan:</b> RSVP, ucapan, link tamu, edit undangan.<br>Jadi admin nggak ngintip / ngelola RSVP orang.</p></div>
 </div>
 </div>
 <footer style="text-align:center;color:var(--muted);font-size:11px;padding:20px 0">© 2026 Hilmana Design — SAHDONG Admin</footer>
@@ -150,7 +148,7 @@ $("btnReset").onclick=async()=>{
   showOk("Password "+email+" berhasil direset. Kasih password barunya ke pelanggan."); $("rpPass").value="";
 };
 $("btnBypass").onclick=async()=>{
-  const payload={nama:$("bpNama").value.trim(),email:$("bpEmail").value.trim(),template:$("bpTemplate").value,groom:$("bpGroom").value.trim(),bride:$("bpBride").value.trim(),tanggal:$("bpTanggal").value,nominal:Number($("bpNominal").value||0),catatan:$("bpCatatan").value.trim(),source:"offline",payment_status:"paid"};
+  const payload={nama:$("bpNama").value.trim(),email:$("bpEmail").value.trim(),template:$("bpTemplate").value,groom:$("bpGroom").value.trim(),bride:$("bpBride").value.trim(),tanggal:$("bpTanggal").value,nominal:Number($("bpNominal").value||0),source:"offline",payment_status:"paid"};
   if(!payload.nama||!payload.email||!payload.groom||!payload.bride||!payload.tanggal){showErr("Isi nama, email, mempelai & tanggal dulu.");return;}
   if(!confirm("Buat undangan offline untuk "+payload.nama+" ("+payload.template+") ?"))return;
   const btn=$("btnBypass"); btn.disabled=true; btn.textContent="Membuat...";
