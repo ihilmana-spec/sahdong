@@ -1,168 +1,101 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard Admin | SAHDONG</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#26362f;--deep:#1d2d27;--gold:#b89a68;--gold-light:#d9c49c;--paper:#f7f3eb;--white:#fffdf9;--muted:#85877f;--line:#e3dccf;--success:#387b57;--warning:#a77a35;--danger:#b34e49;--shadow:0 10px 35px rgba(38,54,47,.06)}
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh}
-a{color:inherit;text-decoration:none}button{cursor:pointer;font:inherit}
-.sidebar{width:260px;background:var(--deep);color:#fff;position:fixed;inset:0 auto 0 0;z-index:100;padding:28px 20px;display:flex;flex-direction:column}
-.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 32px}.brand-mark{width:40px;height:40px;border:1px solid var(--gold);color:var(--gold-light);display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:24px}.brand-name{font-family:'Playfair Display',serif;font-size:25px;letter-spacing:2px}.brand-caption{color:var(--gold-light);font-size:9px;letter-spacing:2px;margin-top:3px}
-.nav-label{color:#9fa69f;font-size:10px;font-weight:700;letter-spacing:1.5px;padding:12px}.side-nav{display:flex;flex-direction:column;gap:7px}.nav-link{display:flex;align-items:center;gap:13px;padding:13px 14px;border-radius:8px;color:#d5d9d4;font-size:13px;background:none;border:0;text-align:left;width:100%}.nav-link:hover,.nav-link.active{background:rgba(217,196,156,.13);color:var(--gold-light)}
-.sidebar-bottom{margin-top:auto;border-top:1px solid rgba(255,255,255,.12);padding-top:18px}
-.main{margin-left:260px;min-height:100vh}.topbar{height:76px;background:var(--white);border-bottom:1px solid var(--line);padding:0 38px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
-.content{max-width:1400px;margin:0 auto;padding:38px}
-.welcome{background:var(--deep);color:#fff;border-radius:13px;padding:35px 38px;margin-bottom:30px}.welcome h1{font-family:'Playfair Display',serif;font-size:clamp(25px,3vw,36px);font-weight:500;margin-bottom:9px}.welcome p{color:#d4d9d3;font-size:13px;line-height:1.7}.welcome-caption{color:var(--gold-light);font-size:10px;letter-spacing:2px;font-weight:700;margin-bottom:12px}
-.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-bottom:32px}.stat-card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:21px;box-shadow:var(--shadow)}.stat-icon{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;background:var(--paper);color:var(--gold);font-size:18px;margin-bottom:15px}.stat-number{font-family:'Playfair Display',serif;font-size:30px;font-weight:600}.stat-label{color:var(--muted);font-size:12px;margin-top:4px}.stat-sub{font-size:11px;color:var(--muted);margin-top:4px}
-.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,1fr);gap:20px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:23px;box-shadow:var(--shadow);min-width:0;margin-bottom:20px}.panel h3{font-family:'Playfair Display',serif;font-size:18px;font-weight:600}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel p.desc{color:var(--muted);font-size:12px;line-height:1.7}
-.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:6px;font-size:13px;background:#fff;margin:6px 0 10px}.field:focus{outline:2px solid var(--gold)}label{font-size:12px;font-weight:700}
-.btn-gold{background:var(--gold);color:#fff;border:1px solid var(--gold);border-radius:6px;padding:12px 18px;font-size:12px;font-weight:700}.btn-outline{border:1px solid var(--gold);color:var(--ink);background:transparent;padding:10px 14px;border-radius:5px;font-size:11px;font-weight:700}.btn-danger{border:1px solid var(--danger);color:var(--danger);background:transparent;padding:8px 12px;border-radius:5px;font-size:11px;font-weight:700}
-.status{display:inline-block;padding:5px 9px;border-radius:30px;background:var(--paper);color:var(--warning);font-size:10px;font-weight:700}.status.success{color:var(--success);background:#eaf3ed}.status.danger{color:var(--danger);background:#f8ecea}
-.row{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.row:last-child{border-bottom:0}
-.empty{padding:27px 12px;text-align:center;border:1px dashed var(--line);border-radius:8px;color:var(--muted);font-size:12px;line-height:1.7}
-.error{color:var(--danger);font-size:12px;padding:12px;background:#f8ecea;border-radius:7px;margin-bottom:15px;display:none}.ok{color:var(--success);font-size:12px;padding:12px;background:#eaf3ed;border-radius:7px;margin-bottom:15px;display:none}
-@media(max-width:1100px){.stats-grid{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
-@media(max-width:760px){.sidebar{transform:translateX(-100%);width:275px}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.content{padding:23px 17px}.topbar{padding:0 18px}}
-</style></head>
-<body>
-<aside class="sidebar" id="sidebar">
-<a href="/" class="brand"><div class="brand-mark">S</div><div><div class="brand-name">SAHDONG</div><div class="brand-caption">ADMIN</div></div></a>
-<div class="nav-label">MENU ADMIN</div>
-<nav class="side-nav">
-<button class="nav-link active" data-tab="overview">⌂ Overview</button>
-<button class="nav-link" data-tab="revisi">✉ Permintaan Revisi <span id="navRevisiBadge" class="status" style="margin-left:auto">0</span></button>
-<button class="nav-link" data-tab="pelanggan">▤ Pelanggan</button>
-<button class="nav-link" data-tab="bypass">✦ Bypass — Buat Akun</button>
-<button class="nav-link" data-tab="reset">🔑 Reset Password</button>
-<a class="nav-link" href="/">⌂ Kembali ke Website</a>
-</nav>
-<div class="sidebar-bottom"><button class="nav-link" id="logoutBtn">↪ Keluar Admin</button></div>
-</aside>
-<main class="main">
-<header class="topbar"><div><strong>Dashboard Admin</strong></div><div id="adminName" style="font-size:13px;font-weight:700">Admin</div></header>
-<div class="content">
-<div id="errorBox" class="error"></div><div id="okBox" class="ok"></div>
-<section class="welcome"><div class="welcome-caption">ADMIN DASHBOARD</div><h1>Halo, Admin.</h1><p>Revisi, pelanggan, pendapatan & order offline — semua dari sini. RSVP tetap urusan pelanggan di dashboard mereka.</p></section>
+// functions/api/admin/bypass-create-invitation.js
+// POST /api/admin/bypass-create-invitation - FIX "Gagal bikin akun"
+// Coba semua variasi kolom users, dan kasih pesan error ASLI dari D1 biar ketauan yang mana yang salah.
 
-<!-- STATS -->
-<section class="stats-grid">
-<div class="stat-card"><div class="stat-icon">▤</div><div class="stat-number" id="statPelanggan">—</div><div class="stat-label">Jumlah Pelanggan</div><div class="stat-sub" id="statPelangganSub">Total akun terdaftar</div></div>
-<div class="stat-card"><div class="stat-icon">♡</div><div class="stat-number" id="statAktif">—</div><div class="stat-label">Jumlah Undangan Aktif</div><div class="stat-sub" id="statAktifSub">Sedang tayang / aktif</div></div>
-<div class="stat-card"><div class="stat-icon">✉</div><div class="stat-number" id="statRevisi">—</div><div class="stat-label">Permintaan Revisi</div><div class="stat-sub">Menunggu diproses</div></div>
-<div class="stat-card"><div class="stat-icon">◉</div><div class="stat-number" id="statPendapatan">—</div><div class="stat-label">Estimasi Pendapatan</div><div class="stat-sub" id="statPendapatanSub">Dari pesanan lunas + offline</div></div>
-</section>
-
-<div class="grid2">
-<div>
-<!-- REVISI -->
-<section class="panel" id="tab-revisi"><div class="panel-head"><div><h3>Permintaan Revisi</h3><p class="desc">Pelanggan ajukan revisi dari dashboard mereka. Admin cek & tandai selesai.</p></div><button class="btn-outline" id="refreshRevisi">Muat Ulang</button></div>
-<div style="display:flex;gap:8px;margin-bottom:12px"><select id="filterRevisi" class="field" style="margin:0"><option value="all">Semua status</option><option value="pending">Menunggu</option><option value="proses">Diproses</option><option value="selesai">Selesai</option></select></div>
-<div id="revisiList"><div class="empty">Memuat permintaan revisi...</div></div></section>
-
-<!-- PELANGGAN -->
-<section class="panel" id="tab-pelanggan"><div class="panel-head"><h3>Daftar Pelanggan</h3><button class="btn-outline" id="refreshPelanggan">Muat Ulang</button></div>
-<input id="searchPelanggan" class="field" placeholder="Cari nama / email pelanggan...">
-<div id="pelangganList"><div class="empty">Memuat pelanggan...</div></div></section>
-</div>
-
-<div>
-<!-- BYPASS OFFLINE -->
-<section class="panel" id="tab-bypass"><div class="panel-head"><h3>Bypass — Buat Akun Pelanggan</h3></div>
-<p class="desc" style="margin-bottom:12px">Buat order + undangan langsung tanpa pembayaran online. Buat jaga-jaga kalau ada orderan WA / offline. Status otomatis <b>Lunas (Offline)</b>.</p>
-<p class="desc" style="margin-bottom:14px">Isi 3 ini aja. Pelanggan login langsung ada Kelola Undangan, tinggal isi nama mempelai & tanggal sendiri.</p>
-<label>Email Pelanggan</label><input id="bpEmail" class="field" placeholder="nama@email.com" type="email">
-<label>Password Pelanggan</label><input id="bpPassword" class="field" placeholder="Buatin password buat pelanggan" type="text">
-<label>Pilih Template</label><select id="bpTemplate" class="field"><option value="BSC-01">BSC-01 — Ivory Love</option><option value="BSC-02">BSC-02 — Classic Bloom</option><option value="PRM-01">PRM-01 — Premium</option><option value="EXC-01">EXC-01 — Exclusive</option></select>
-<button class="btn-gold" id="btnBypass" style="width:100%">Buat Akun + Undangan</button>
-<p class="desc" style="margin-top:10px">Setelah dibuat, pelanggan bisa login & edit undangannya sendiri di dashboard pelanggan.</p>
-</section>
-
-<!-- RESET PASSWORD -->
-<section class="panel" id="tab-reset"><div class="panel-head"><h3>Reset Password Pelanggan</h3></div>
-<p class="desc" style="margin-bottom:12px">Kalau pelanggan lupa password / nggak bisa login. Password baru langsung aktif. Kasih password barunya ke pelanggan via WA.</p>
-<label>Email Pelanggan</label><input id="rpEmail" class="field" placeholder="nama@email.com">
-<label>Password Baru (min 8 karakter)</label><input id="rpPass" type="text" class="field" placeholder="Contoh: Sahdong2026!">
-<button class="btn-gold" id="btnReset" style="width:100%">Reset Password</button>
-</section>
-
-</div>
-</div>
-<footer style="text-align:center;color:var(--muted);font-size:11px;padding:20px 0">© 2026 Hilmana Design — SAHDONG Admin</footer>
-</div></main>
-<script>
-const $=id=>document.getElementById(id);
-function showErr(m){const e=$("errorBox");e.textContent=m;e.style.display="block";$("okBox").style.display="none";}
-function showOk(m){const e=$("okBox");e.textContent=m;e.style.display="block";$("errorBox").style.display="none";}
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));}
-function rupiah(n){const x=Number(n);return Number.isFinite(x)?new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(x):"—";}
-async function api(url,opt={}){const r=await fetch(url,{credentials:"same-origin",...opt,headers:{"Accept":"application/json","Content-Type":"application/json",...(opt.headers||{})}});let d={};try{d=await r.json();}catch{}return{ok:r.ok,status:r.status,data:d};}
-let allRevisi=[], allPelanggan=[];
-function renderStats(s){
-  $("statPelanggan").textContent=(s.jumlah_pelanggan??s.total_customers??allPelanggan.length??0).toLocaleString("id-ID");
-  $("statAktif").textContent=(s.undangan_aktif??s.active_invitations??0).toLocaleString("id-ID");
-  const rev=allRevisi.filter(x=>["pending","menunggu","baru"].includes(String(x.status||"pending").toLowerCase())).length;
-  $("statRevisi").textContent=rev; $("navRevisiBadge").textContent=rev+" menunggu";
-  $("statPendapatan").textContent=rupiah(s.estimasi_pendapatan??s.estimated_revenue??s.total_revenue??0);
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } });
 }
-function renderRevisi(){
-  const f=$("filterRevisi").value; const list=f==="all"?allRevisi:allRevisi.filter(x=>{const st=String(x.status||"pending").toLowerCase(); if(f==="pending")return ["pending","menunggu","baru"].includes(st); if(f==="proses")return ["proses","diproses","process"].includes(st); return ["selesai","done","completed"].includes(st);});
-  if(!list.length){$("revisiList").innerHTML=`<div class="empty">Belum ada permintaan revisi.</div>`;return;}
-  $("revisiList").innerHTML=list.map(x=>`<div class="row"><div style="min-width:0"><strong style="font-size:13px">${esc(x.customer_name||x.nama||x.email||"Pelanggan")}</strong> <span class="status ${x.status==="selesai"?"success":""}">${esc(x.status||"pending")}</span><div style="font-size:12px;color:var(--muted);line-height:1.6;margin-top:4px">${esc(x.judul||x.title||"Revisi undangan")} — ${esc(x.pesan||x.message||x.deskripsi||"")}</div><div style="font-size:11px;color:var(--muted)">${esc(x.invitation_slug||x.slug||"")} ${x.created_at?" · "+esc(new Date(x.created_at).toLocaleDateString("id-ID")):""}</div></div><div style="display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap">${x.status!=="selesai"?`<button class="btn-outline" onclick="setRevisi('${esc(x.id)}','proses')">Proses</button><button class="btn-outline" onclick="setRevisi('${esc(x.id)}','selesai')">Selesai ✓</button>`:""}</div></div>`).join("");
+function getDB(env) { return env.DB || env.D1 || env.sahdong_db || null; }
+async function sha256(s) {
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(h)).map(b => b.toString(16).padStart(2, "0")).join("");
 }
-async function setRevisi(id,status){
-  const r=await api("/api/admin/revisi/"+encodeURIComponent(id),{method:"PATCH",body:JSON.stringify({status})});
-  if(!r.ok){showErr("Gagal update revisi.");return;} showOk("Revisi ditandai: "+status); loadAll();
+function getCookie(request) {
+  const c = request.headers.get("Cookie") || "";
+  for (const n of ["sahdong_session", "session", "sahdong_token", "token"]) {
+    const m = c.match(new RegExp("(?:^|;\\s*)" + n + "=([^;]+)"));
+    if (m) return decodeURIComponent(m[1]);
+  }
+  return null;
 }
-function renderPelanggan(){
-  const q=($("searchPelanggan").value||"").toLowerCase();
-  const list=allPelanggan.filter(p=>(p.full_name||p.name||"").toLowerCase().includes(q)||(p.email||"").toLowerCase().includes(q));
-  if(!list.length){$("pelangganList").innerHTML=`<div class="empty">Belum ada pelanggan / tidak ketemu.</div>`;return;}
-  $("pelangganList").innerHTML=list.slice(0,30).map(p=>`<div class="row"><div style="min-width:0"><strong style="font-size:13px">${esc(p.full_name||p.name||"Pelanggan")}</strong><div style="font-size:12px;color:var(--muted)">${esc(p.email||"")}</div><div style="font-size:11px;color:var(--muted)">${esc(p.total_invitations??0)} undangan · ${esc(p.status||"aktif")}</div></div><button class="btn-outline" onclick="fillReset('${esc(p.email||"")}')">Reset Password</button></div>`).join("");
+async function safeFirst(db, sql, binds = []) {
+  try { let q = db.prepare(sql); if (binds.length) q = q.bind(...binds); return await q.first(); } catch { return null; }
 }
-function fillReset(email){$("rpEmail").value=email;document.getElementById("tab-reset").scrollIntoView({behavior:"smooth"});showOk("Email sudah diisi ke form Reset Password: "+email);}
-async function loadAll(){
-  const d=await api("/api/admin/dashboard");
-  if(d.status===401||d.status===403){window.location.replace("/login.html");return;}
-  if(!d.ok){showErr("Dashboard admin belum bisa dimuat.");return;}
-  const p=d.data?.data??d.data??{};
-  const s=p.summary||p.stats||p||{};
-  allRevisi=Array.isArray(p.revisi)?p.revisi:(Array.isArray(p.revision_requests)?p.revision_requests:[]);
-  allPelanggan=Array.isArray(p.customers)?p.customers:(Array.isArray(p.pelanggan)?p.pelanggan:[]);
-  if(p.user) $("adminName").textContent=p.user.full_name||p.user.name||p.user.email||"Admin";
-  renderStats(s); renderRevisi(); renderPelanggan();
+async function tryRun(db, sql, binds = []) {
+  try {
+    let q = db.prepare(sql);
+    if (binds.length) q = q.bind(...binds);
+    await q.run();
+    return { ok: true };
+  } catch (e) { return { ok: false, error: String(e?.message || e) }; }
 }
-$("refreshRevisi").onclick=loadAll; $("refreshPelanggan").onclick=loadAll;
-$("filterRevisi").onchange=renderRevisi; $("searchPelanggan").oninput=renderPelanggan;
-$("btnReset").onclick=async()=>{
-  const email=$("rpEmail").value.trim(), pass=$("rpPass").value.trim();
-  if(!email||!pass){showErr("Isi email & password baru dulu.");return;}
-  if(pass.length<8){showErr("Password baru minimal 8 karakter.");return;}
-  if(!confirm("Reset password untuk "+email+" ?"))return;
-  const r=await api("/api/admin/reset-password",{method:"POST",body:JSON.stringify({email,password:pass})});
-  if(!r.ok){showErr(r.data?.message||"Gagal reset password.");return;}
-  showOk("Password "+email+" berhasil direset. Kasih password barunya ke pelanggan."); $("rpPass").value="";
-};
-$("btnBypass").onclick=async()=>{
-  const payload={email:$("bpEmail").value.trim(),password:$("bpPassword").value,template:$("bpTemplate").value,source:"offline",payment_status:"paid"};
-  if(!payload.email||!payload.password||!payload.template){showErr("Isi email, password & pilih template dulu.");return;}
-  if(!confirm("Buat akun + undangan ("+payload.template+") untuk "+payload.email+" ?"))return;
-  const btn=$("btnBypass"); btn.disabled=true; btn.textContent="Membuat...";
-  const r=await api("/api/admin/bypass-create-invitation",{method:"POST",body:JSON.stringify(payload)});
-  btn.disabled=false; btn.textContent="Buat Undangan Offline";
-  if(!r.ok){showErr(r.data?.message||"Gagal bikin undangan offline.");return;}
-  showOk("Undangan offline berhasil dibuat! Slug: "+(r.data?.slug||r.data?.data?.slug||"-")+" — pelanggan bisa langsung login & edit.");
-  loadAll();
-};
-$("logoutBtn").onclick=async()=>{await api("/api/logout",{method:"POST"});window.location.replace("/login.html");};
-document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{
-  document.querySelectorAll("[data-tab]").forEach(x=>x.classList.remove("active")); b.classList.add("active");
-  const t=b.dataset.tab; const map={revisi:"tab-revisi",pelanggan:"tab-pelanggan",bypass:"tab-bypass",reset:"tab-reset"};
-  if(t==="overview"){document.querySelectorAll("section.panel").forEach(s=>s.style.display="");window.scrollTo({top:0,behavior:"smooth"});}
-  else{document.querySelectorAll("section.panel").forEach(s=>s.style.display="none"); const el=document.getElementById(map[t]); if(el){el.style.display=""; el.scrollIntoView({behavior:"smooth"});}}
-}));
-loadAll();
-</script>
-</body>
-</html>
+
+export async function onRequestPost(context) {
+  try {
+    const { request, env } = context;
+    const db = getDB(env);
+    if (!db) return json({ success: false, message: "DB tidak ditemukan" }, 500);
+
+    const token = getCookie(request);
+    if (!token) return json({ success: false, message: "Unauthorized - admin only" }, 401);
+    const hash = await sha256(token);
+    let sess = await safeFirst(db, "SELECT user_id FROM sessions WHERE token_hash = ? LIMIT 1", [hash]);
+    if (!sess) sess = await safeFirst(db, "SELECT user_id FROM sessions WHERE token = ? LIMIT 1", [token]);
+    if (!sess?.user_id) return json({ success: false, message: "Unauthorized - admin only" }, 401);
+    const admin = await safeFirst(db, "SELECT id, role FROM users WHERE id = ? LIMIT 1", [sess.user_id]);
+    if (!admin || String(admin.role || "").toLowerCase() !== "admin") return json({ success: false, message: "Unauthorized - admin only" }, 401);
+
+    let b = {};
+    try { b = await request.json(); } catch {}
+    const email = String(b.email || "").trim().toLowerCase();
+    const password = String(b.password || "");
+    const template = String(b.template || "").trim().toUpperCase();
+    if (!email || !email.includes("@")) return json({ success: false, message: "Isi email dulu." }, 400);
+    if (!password || password.length < 6) return json({ success: false, message: "Password minimal 6 karakter." }, 400);
+    if (!template) return json({ success: false, message: "Pilih template dulu." }, 400);
+
+    // Cek sudah ada belum
+    let user = await safeFirst(db, "SELECT id, email FROM users WHERE email = ? LIMIT 1", [email]);
+    const pwHash = await sha256(password);
+    const nama = email.split("@")[0];
+    const now = new Date().toISOString();
+
+    if (user) {
+      // Sudah ada: update password (coba 2 nama kolom)
+      await tryRun(db, "UPDATE users SET password_hash = ? WHERE id = ?", [pwHash, user.id]);
+      await tryRun(db, "UPDATE users SET password = ? WHERE id = ?", [pwHash, user.id]);
+    } else {
+      // Belum ada: coba 5 variasi INSERT, yang berhasil dipakai, yang gagal dicatat
+      const uid = crypto.randomUUID();
+      const attempts = [];
+      attempts.push(await tryRun(db, "INSERT INTO users (id, email, password_hash, full_name, name, role, created_at) VALUES (?,?,?,?,?,?,?)", [uid, email, pwHash, nama, nama, "customer", now]));
+      if (!attempts[0].ok) attempts.push(await tryRun(db, "INSERT INTO users (id, email, password, full_name, role, created_at) VALUES (?,?,?,?,?,?)", [uid, email, pwHash, nama, "customer", now]));
+      if (!attempts[attempts.length - 1].ok) attempts.push(await tryRun(db, "INSERT INTO users (id, email, password_hash, role) VALUES (?,?,?,?)", [uid, email, pwHash, "customer"]));
+      if (!attempts[attempts.length - 1].ok) attempts.push(await tryRun(db, "INSERT INTO users (id, email, password, role) VALUES (?,?,?,?)", [uid, email, pwHash, "customer"]));
+      if (!attempts[attempts.length - 1].ok) attempts.push(await tryRun(db, "INSERT INTO users (email, password_hash, full_name, role) VALUES (?,?,?,?)", [email, pwHash, nama, "customer"]));
+      if (!attempts[attempts.length - 1].ok) attempts.push(await tryRun(db, "INSERT INTO users (email, password, full_name, role) VALUES (?,?,?,?)", [email, pwHash, nama, "customer"]));
+
+      const success = attempts.some(a => a.ok);
+      if (!success) {
+        // Kasih error ASLI-nya biar nggak nebak lagi
+        return json({ success: false, message: "Gagal bikin akun. Error D1: " + (attempts[0]?.error || "unknown") + " | Cek PRAGMA table_info(users) di D1 Console.", debug: attempts.map(a => a.error) }, 500);
+      }
+      // Ambil lagi user-nya (id-nya bisa auto-increment, bukan UUID)
+      user = await safeFirst(db, "SELECT id, email FROM users WHERE email = ? LIMIT 1", [email]);
+      if (!user) return json({ success: false, message: "Akun terbuat tapi tidak ketemu lagi." }, 500);
+    }
+
+    // Undangan draft
+    const slug = "undangan-" + template.toLowerCase() + "-" + Math.random().toString(36).slice(2, 8);
+    const invId = crypto.randomUUID();
+    let invOk = (await tryRun(db, "INSERT INTO invitations (id, user_id, slug, template, template_code, groom_name, bride_name, groom, bride, status, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", [invId, user.id, slug, template, template, "Mempelai Pria", "Mempelai Wanita", "Mempelai Pria", "Mempelai Wanita", "draft", now, now])).ok;
+    if (!invOk) invOk = (await tryRun(db, "INSERT INTO invitations (id, user_id, slug, template, status, created_at) VALUES (?,?,?,?,?,?)", [invId, user.id, slug, template, "draft", now])).ok;
+    if (!invOk) return json({ success: false, message: "Akun berhasil dibuat, tapi undangan gagal dibuat - cek tabel invitations." }, 500);
+
+    await tryRun(db, "INSERT INTO orders (id, user_id, invitation_id, status, payment_status, source, created_at) VALUES (?,?,?,?,?,?,?)", [crypto.randomUUID(), user.id, invId, "paid", "paid", "offline", now]);
+
+    return json({ success: true, message: "Berhasil! Akun + undangan draft sudah dibuat (langsung lunas).", data: { user_id: user.id, email, template, invitation_id: invId, slug, link: "/u/" + slug } });
+  } catch (e) {
+    return json({ success: false, message: "Bypass error: " + (e?.message || "unknown") }, 500);
+  }
+}
