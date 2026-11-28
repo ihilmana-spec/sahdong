@@ -138,7 +138,7 @@
       const title=document.createElement("h3"); title.textContent=name;
       const desc=document.createElement("p"); desc.textContent="Wedding Invitation Digital";
       const demo=document.createElement("a"); demo.className="catalog-demo"; demo.setAttribute("aria-label","Demo "+name);
-      if(code==="BSC-01"){ demo.href="/demo/BSC-01/"; demo.textContent="Lihat Demo"; }
+      if(code==="BSC-01" || code==="BSC-02"){ demo.href="/templates/"+code+".html"; demo.textContent="Lihat Demo"; demo.target="_blank"; demo.rel="noopener"; }
       else { demo.href="#"; demo.classList.add("coming-soon"); demo.textContent="Segera Hadir"; demo.addEventListener("click",function(e){ e.preventDefault(); alert("Demo "+code+" - "+name+" sedang dalam proses pembuatan. Nantikan segera di SAHDONG!"); }); }
       const order=document.createElement("a"); order.className="catalog-order"; order.href="/pesan.html?template="+encodeURIComponent(code); order.textContent="Pesan Undangan Ini"; order.setAttribute("aria-label","Pesan desain "+name+" ("+code+")");
       // GATE LOGIN: cegat klik, cek /api/me dulu
