@@ -156,20 +156,9 @@ footer span{color:#eadfc2}
 /* ENVELOPE - split foto + teks */
 .envelope-screen{position:fixed;z-index:100;inset:0;display:grid;place-items:center;padding:20px;overflow-y:auto;background:linear-gradient(135deg,#fbf9f5,#eadfc2);transition:opacity .8s,visibility .8s}
 .envelope-screen.dismiss{opacity:0;visibility:hidden;pointer-events:none}
-.envelope-content{width:min(100%,520px);text-align:center;background:#fff;border-radius:20px;padding:28px 22px;box-shadow:0 24px 50px #1f1f1f1e}
-.envelope-overline{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:#a9853f;margin-bottom:20px}
-.envelope{position:relative;width:min(86vw,360px);height:265px;margin:0 auto 34px;perspective:1200px;transform-style:preserve-3d;filter:drop-shadow(0 22px 22px rgba(0,0,0,.16))}
-.env-back{position:absolute;inset:0;background:#eadfc2;border:1px solid #d4b878;border-radius:12px;z-index:1}
-.env-letter{position:absolute;left:7%;right:7%;bottom:10px;height:86%;background:#fffdfb;border:1px solid var(--gold-light,#ffe0e3);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;padding:12px 10px;text-align:center;overflow:visible;box-shadow:0 8px 20px rgba(0,0,0,.08);transition:transform 1s cubic-bezier(.22,1,.36,1) .45s,box-shadow 1s ease .45s;will-change:transform}
-.env-letter .mini{font-size:8px;letter-spacing:3px;color:#a9853f}
-.env-letter strong{font:32px var(--script);color:#1f1f1f;margin:10px 0;line-height:1.25;text-align:center;padding:0 6px;white-space:normal;word-break:break-word;max-width:100%}
-.env-letter span{font:13px var(--body);font-style:italic;color:#7c7c7c}
-.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#fff,#eadfc2);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:0 0 12px 12px;z-index:3;pointer-events:none}
-.env-flap{position:absolute;inset:0;background:linear-gradient(145deg,#fff,#eadfc2);clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top center;transform:rotateX(0deg);transition:transform .8s cubic-bezier(.4,.1,.2,1),z-index 0s .4s;z-index:4;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px 12px 0 0;box-shadow:0 2px 6px rgba(0,0,0,.06)}
-.seal{position:absolute;z-index:5;left:50%;top:56%;transform:translate(-50%,-50%) scale(1);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#eadfc2,#a9853f);color:#fff;font:22px var(--script);box-shadow:0 4px 10px rgba(0,0,0,.22);border:2px solid #fff;transition:opacity .35s ease,transform .35s cubic-bezier(.34,1.56,.64,1)}
-.envelope.open .seal{opacity:0;transform:translate(-50%,-50%) scale(1.4);pointer-events:none}
-.envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
-.envelope.open .env-letter{transform:translateY(-158px) scale(1.04);z-index:6;box-shadow:0 18px 32px rgba(0,0,0,.16)}
+
+
+
 .open-btn{min-width:210px}
 .recipient{font:italic 16px var(--body);color:#7c7c7c;margin:0 0 18px}
 .toast{position:fixed;z-index:120;bottom:92px;left:50%;transform:translate(-50%,20px);padding:13px 18px;background:#1f1f1f;color:#fff;border-radius:100px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 30px);text-align:center}
@@ -181,9 +170,48 @@ footer span{color:#eadfc2}
 #previewToolbar{position:fixed;z-index:95;left:50%;bottom:88px;transform:translateX(-50%);width:calc(100% - 28px);max-width:520px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--gold-light);border-radius:14px;box-shadow:0 5px 25px rgba(0,0,0,.14);color:#1f1f1f;font-size:13px}
 #previewToolbar[hidden]{display:none!important}
 #previewToolbar a{display:inline-block;padding:9px 14px;border-radius:8px;background:#1f1f1f;color:#fff;text-decoration:none;white-space:nowrap;font-size:12px}
-.envelope-screen.opening .envelope{transform:translateY(-6px);transition:transform .8s cubic-bezier(.22,1,.36,1)} .envelope-screen.opening .open-btn{opacity:.6} @media(max-width:520px){.envelope{height:240px}.envelope.open .env-letter{transform:translateY(-135px) scale(1.04);z-index:6}} .env-letter strong{overflow-wrap:break-word} .envelope.open .env-letter{box-shadow:0 22px 40px rgba(0,0,0,.20)} </style></head>
+  
+/* === TIRAI BSC-03 - Editorial, hitam + gold, elegan === */
+.envelope-screen.curtain-screen{position:fixed;z-index:100;inset:0;overflow:hidden;background:#1f1f1f;display:grid;place-items:center;transition:opacity .6s ease,visibility .6s}
+.envelope-screen.curtain-screen.dismiss{opacity:0;visibility:hidden;pointer-events:none}
+.curtain-panel{position:absolute;top:0;bottom:0;width:50.5%;z-index:3;background:repeating-linear-gradient(90deg,#2b2b2b 0px,#2b2b2b 18px,#3a3a3a 18px,#3a3a3a 36px,#1f1f1f 36px,#1f1f1f 54px);box-shadow:inset -30px 0 60px rgba(0,0,0,.45),inset 30px 0 60px rgba(0,0,0,.25);transition:transform 1.5s cubic-bezier(.7,0,.2,1)}
+.curtain-panel.curtain-left{left:0;border-right:1px solid #a9853f}
+.curtain-panel.curtain-right{right:0;border-left:1px solid #a9853f;background:repeating-linear-gradient(90deg,#1f1f1f 0px,#1f1f1f 18px,#3a3a3a 18px,#3a3a3a 36px,#2b2b2b 36px,#2b2b2b 54px)}
+.curtain-glow{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 40%,#fff8e8 0%,#f3ece1 45%,#1f1f1f 100%);opacity:.95}
+.curtain-center{position:relative;z-index:2;text-align:center;padding:28px 22px;max-width:520px;width:calc(100% - 32px);transition:opacity .6s ease,transform .6s ease,filter .6s ease}
+.curtain-overline{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:#a9853f}
+.curtain-orn{font:44px Georgia;color:#a9853f;margin:14px 0 6px}
+.curtain-mini{font-size:9px;letter-spacing:4px;color:#7a7a7a}
+.curtain-names{font:clamp(44px,9vw,64px)/1.05 var(--script);font-weight:400;color:#1f1f1f;margin:14px 0 8px;white-space:normal;word-break:break-word}
+.curtain-date{font:italic 16px var(--body);color:#7a7a7a}
+.curtain-line{width:72px;height:1px;background:#c2a05e;margin:20px auto}
+.curtain-center .recipient{font:italic 17px var(--body);color:#7a7a7a;margin:0 0 22px;line-height:1.7}
+.curtain-center .recipient strong{color:#1f1f1f;font-size:19px}
+.curtain-foot{font-size:10px;color:#a8a8a8;margin-top:16px}
+.curtain-handle{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eadfc2,#a9853f);color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 8px 20px rgba(0,0,0,.35);border:2px solid #fff;transition:opacity .4s ease,transform .4s ease;pointer-events:none}
+.envelope-screen.opening .curtain-panel.curtain-left{transform:translateX(-102%)}
+.envelope-screen.opening .curtain-panel.curtain-right{transform:translateX(102%)}
+.envelope-screen.opening .curtain-center{opacity:0;transform:scale(.96);filter:blur(4px);pointer-events:none}
+.envelope-screen.opening .curtain-handle{opacity:0;transform:translate(-50%,-50%) scale(1.4)}
+</style></head>
 <body class="lock">
-<div class="envelope-screen" id="envelopeScreen"><div class="envelope-content"><div class="envelope-overline">You are cordially invited to</div><div class="envelope" id="envelope"><div class="env-back"></div><div class="env-letter"><span class="mini">THE WEDDING OF</span><strong id="envelopeNames">Memuat undangan...</strong><span id="envelopeDate"></span></div><div class="env-front"></div><div class="env-flap"></div><div class="seal">✦</div></div><p class="recipient">Kepada Yth. <strong id="guestRecipient">Bapak/Ibu/Saudara/i</strong></p><button class="btn gold open-btn" id="openInvitation">✦ &nbsp; Buka Undangan</button><p style="font-size:10px;color:#a8a8a8;margin-top:14px">Mohon maaf apabila terdapat kesalahan penulisan nama dan gelar</p></div></div>
+<div class="envelope-screen curtain-screen" id="envelopeScreen">
+  <div class="curtain-panel curtain-left"></div>
+  <div class="curtain-panel curtain-right"></div>
+  <div class="curtain-glow"></div>
+  <div class="curtain-center" id="envelope">
+    <div class="curtain-overline">✦ &nbsp; You Are Cordially Invited &nbsp; ✦</div>
+    <div class="curtain-orn">❧</div>
+    <div class="curtain-mini">THE WEDDING OF</div>
+    <h2 class="curtain-names" id="envelopeNames">Memuat undangan...</h2>
+    <div class="curtain-date" id="envelopeDate"></div>
+    <div class="curtain-line"></div>
+    <p class="recipient">Kepada Yth.<br><strong id="guestRecipient">Bapak/Ibu/Saudara/i</strong></p>
+    <button class="btn gold open-btn" id="openInvitation">✦ &nbsp; Buka Tirai Undangan</button>
+    <p class="curtain-foot">Mohon maaf apabila terdapat kesalahan penulisan nama dan gelar</p>
+  </div>
+  <div class="curtain-handle">✦</div>
+</div>
 <header class="topbar" id="topbar"><a href="#home" class="brand">SAHDONG</a><nav class="nav"><a href="#mempelai">Mempelai</a><a href="#acara">Acara</a><a href="#galeriDemo">Galeri</a><a href="#hadiah">Hadiah</a><a href="#rsvp">RSVP</a></nav><div class="nav-tools"><button class="icon-btn" id="musicToggle" aria-label="Musik">♫</button><button class="icon-btn" id="shareButton" aria-label="Bagikan">↗</button></div></header>
 <main id="invitationContent" hidden>
 <section class="hero" id="home"><div class="hero-bg-text">✦</div><div class="hero-wrap"><div class="hero-left reveal"><div class="kicker">✦ BSC-03</div><h1 id="heroNames"></h1><div class="hero-date" id="heroDate"></div><div class="hero-rule"></div><p class="hero-copy">“Keindahan yang tidak perlu berteriak — cukup hadir dengan tenang, dan semua mata tertuju padanya.”</p><div class="hero-badges"><span class="hero-badge">✦ Save The Date</span><span class="hero-badge">♡ The Wedding</span></div><a href="#salam" class="scroll-cue">Scroll untuk melihat undangan</a></div><div class="hero-right reveal"><div class="hero-arch-fallback" id="heroArchFallback">✦</div><div class="hero-arch" id="heroArch"></div><div class="hero-stamp"><small>Save The Date</small><b id="heroStampDate">—</b></div></div></div></section>
@@ -242,7 +270,7 @@ footer span{color:#eadfc2}
  function showUnavailable(message) { $("envelopeScreen").innerHTML = ""; const content = document.createElement("div"); content.className = "envelope-content"; const heading = document.createElement("h2"); heading.textContent = "Undangan Belum Tersedia"; heading.style.cssText = "font:40px var(--serif);color:#786252"; const paragraph = document.createElement("p"); paragraph.textContent = message; paragraph.style.cssText = "font:16px/1.7 var(--serif);color:#8c7867;margin:20px 0"; content.append(heading, paragraph); $("envelopeScreen").append(content); $("invitationContent").hidden = true; $("pageFooter").hidden = true; }
  const audio = $("audioPlayer");
  function updateMusicButton() { $("musicToggle").textContent = audio.paused ? "♫" : "Ⅱ"; }
- $("openInvitation").addEventListener("click", () => { $("envelope").classList.add("open"); $("envelopeScreen").classList.add("opening"); $("openInvitation").disabled = true; $("openInvitation").textContent = "Membuka undangan…"; if (audio.getAttribute("src")) { audio.play().catch(() => { toast("Musik belum dapat diputar. Gunakan tombol musik untuk mencoba lagi."); }); } setTimeout(() => { $("envelopeScreen").classList.add("dismiss"); document.body.classList.remove("lock"); $("topbar").classList.add("visible"); if (!slug && !previewMode) { $("floatingOrder").classList.add("visible"); } }, 2100); });
+ $("openInvitation").addEventListener("click", () => { $("envelope").classList.add("open"); $("envelopeScreen").classList.add("opening"); $("openInvitation").disabled = true; $("openInvitation").textContent = "Membuka tirai…"; if (audio.getAttribute("src")) { audio.play().catch(() => { toast("Musik belum dapat diputar. Gunakan tombol musik untuk mencoba lagi."); }); } setTimeout(() => { $("envelopeScreen").classList.add("dismiss"); document.body.classList.remove("lock"); $("topbar").classList.add("visible"); if (!slug && !previewMode) { $("floatingOrder").classList.add("visible"); } }, 2100); });
  $("musicToggle").addEventListener("click", () => { if (!audio.getAttribute("src")) return; if (audio.paused) { audio.play().then(() => { updateMusicButton(); toast("Musik diputar."); }).catch(() => toast("Musik tidak dapat diputar.")); } else { audio.pause(); updateMusicButton(); toast("Musik dijeda."); } });
  audio.addEventListener("play", updateMusicButton); audio.addEventListener("pause", updateMusicButton); audio.addEventListener("error", () => { updateMusicButton(); toast("File musik tidak dapat dimuat."); });
  $("copyAccount").addEventListener("click", async () => { const number = invitationData?.accountNumber; if (!number) { toast("Informasi rekening belum tersedia."); return; } try { await navigator.clipboard.writeText(number); toast("Nomor rekening berhasil disalin."); } catch { toast("Tidak dapat menyalin nomor rekening."); } });
