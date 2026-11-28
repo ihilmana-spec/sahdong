@@ -28,14 +28,15 @@
         <a href="#harga">Harga</a>
         <a href="#cara-kerja">Cara Kerja</a>
         <a href="#faq">FAQ</a>
-        <div class="nav-actions">
-          <a class="nav-login" href="/login.html">Login</a>
-          <a class="nav-register" href="/register.html">Buat Akun</a>
+        <div class="nav-actions" id="navActions">
+          <a class="nav-login" id="navLogin" href="/login.html">Login</a>
+          <a class="nav-register" id="navRegister" href="/register.html">Buat Akun</a>
+          <a class="nav-login" id="navDashboard" href="/dashboard.html" style="display:none">Dashboard</a>
+          <button type="button" class="nav-register" id="navLogout" style="display:none;background:none;cursor:pointer">Keluar</button>
         </div>
       </nav>
     </div>
   </header>
-
   <main>
     <section class="hero" id="beranda">
       <div class="hero-shade"></div>
@@ -55,7 +56,6 @@
       </div>
       <div class="hero-bottom"><span>UNDANGAN DIGITAL UNTUK MOMEN TERISTIMEWA</span><span>01 — 06</span></div>
     </section>
-
     <section class="intro section-space" id="keunggulan">
       <div class="container intro-grid">
         <div class="intro-heading">
@@ -74,7 +74,6 @@
         <article class="feature-card"><span class="feature-number">04</span><span class="feature-symbol">⌘</span><h3>Praktis Diakses</h3><p>Tamu dapat membuka undangan melalui ponsel maupun komputer.</p></article>
       </div>
     </section>
-
     <section class="catalog-section section-space" id="katalog">
       <div class="container">
         <div class="section-heading">
@@ -110,10 +109,9 @@
         <p class="pricing-note">Masa aktif paket dihitung mulai dari tanggal aktivasi yang Anda tentukan.</p>
       </div>
     </section>
-
     <section class="process-section section-space" id="cara-kerja">
       <div class="container process-grid">
-        <div class="process-heading"><span class="eyebrow eyebrow-light">A SIMPLE JOURNEY</span><h2>Dari sebuah ide,<br><em>menjadi hari istimewa.</em></h2><p>Semua proses dirancang agar Anda dapat menyiapkan undangan sendiri dengan mudah dan nyaman.</p><a href="/register.html" class="btn btn-gold">Mulai Buat Undangan <span>↗</span></a></div>
+        <div class="process-heading"><span class="eyebrow eyebrow-light">A SIMPLE JOURNEY</span><h2>Dari sebuah ide,<br><em>menjadi hari istimewa.</em></h2><p>Semua proses dirancang agar Anda dapat menyiapkan undangan sendiri dengan mudah dan nyaman.</p><a href="/register.html" class="btn btn-gold" id="ctaMulai">Mulai Buat Undangan <span>↗</span></a></div>
         <div class="steps">
           <article class="step"><span>01</span><div><h3>Pilih desain dan paket</h3><p>Temukan template dan paket yang paling sesuai dengan kebutuhan acara.</p></div></article>
           <article class="step"><span>02</span><div><h3>Lengkapi undangan Anda</h3><p>Isi data mempelai, detail acara, foto, dan materi undangan sendiri.</p></div></article>
@@ -123,9 +121,7 @@
         </div>
       </div>
     </section>
-
     <section class="quote-section"><div class="container quote-content"><span class="eyebrow eyebrow-light">YOUR MOMENT, YOUR STORY</span><h2>Satu tautan sederhana.<br><em>Kenangan sepanjang masa.</em></h2><p>Bagikan kabar bahagia dengan cara yang lebih personal.</p><a href="/template/index.html" class="btn btn-gold">Temukan Undangan Anda <span>↗</span></a></div></section>
-
     <section class="faq-section section-space" id="faq">
       <div class="container faq-grid">
         <div class="faq-intro"><span class="eyebrow">A FEW GOOD ANSWERS</span><h2>Hal yang ingin<br><em>Anda ketahui.</em></h2><p>Temukan jawaban singkat sebelum memulai undangan digital Anda bersama SAHDONG.</p></div>
@@ -141,8 +137,44 @@
       </div>
     </section>
   </main>
-
-  <footer class="site-footer"><div class="container footer-main"><div class="footer-brand"><a class="brand brand-light" href="#beranda"><span class="brand-mark">S</span><span class="brand-name">SAHDONG<small>UNDANGAN DIGITAL</small></span></a><p>Merangkai momen istimewa menjadi cerita yang selalu dikenang.</p></div><div class="footer-links"><h4>JELAJAHI</h4><a href="#beranda">Beranda</a><a href="/template/index.html">Katalog desain</a><a href="#harga">Paket harga</a><a href="#faq">FAQ</a></div><div class="footer-links"><h4>AKUN ANDA</h4><a href="/login.html">Login</a><a href="/register.html">Buat akun</a><a href="#cara-kerja">Cara pemesanan</a></div></div><div class="container footer-bottom"><span>© <span data-year>2026</span> Hilmana Design</span><span>Made with care by SAHDONG</span></div></footer>
+  <footer class="site-footer"><div class="container footer-main"><div class="footer-brand"><a class="brand brand-light" href="#beranda"><span class="brand-mark">S</span><span class="brand-name">SAHDONG<small>UNDANGAN DIGITAL</small></span></a><p>Merangkai momen istimewa menjadi cerita yang selalu dikenang.</p></div><div class="footer-links"><h4>JELAJAHI</h4><a href="#beranda">Beranda</a><a href="/template/index.html">Katalog desain</a><a href="#harga">Paket harga</a><a href="#faq">FAQ</a></div><div class="footer-links"><h4>AKUN ANDA</h4><a href="/login.html" id="footerLogin">Login</a><a href="/register.html" id="footerRegister">Buat akun</a><a href="/dashboard.html" id="footerDashboard" style="display:none">Dashboard</a><a href="#cara-kerja">Cara pemesanan</a></div></div><div class="container footer-bottom"><span>© <span data-year>2026</span> Hilmana Design</span><span>Made with care by SAHDONG</span></div></footer>
   <script src="/assets/js/app.js" defer></script>
+  <script>
+  // SAHDONG homepage — auth-aware nav (FIX: login -> dashboard, bukan login lagi)
+  // Flow yang bener: belum login = Login/Buat Akun | sudah login = Dashboard/Keluar
+  // Ini cuma ngubah tampilan nav, TIDAK ngubah desain / konten lain.
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    function setLoggedIn(isLoggedIn) {
+      if ($("navLogin")) $("navLogin").style.display = isLoggedIn ? "none" : "";
+      if ($("navRegister")) $("navRegister").style.display = isLoggedIn ? "none" : "";
+      if ($("navDashboard")) $("navDashboard").style.display = isLoggedIn ? "" : "none";
+      if ($("navLogout")) $("navLogout").style.display = isLoggedIn ? "" : "none";
+      if ($("footerLogin")) $("footerLogin").style.display = isLoggedIn ? "none" : "";
+      if ($("footerRegister")) $("footerRegister").style.display = isLoggedIn ? "none" : "";
+      if ($("footerDashboard")) $("footerDashboard").style.display = isLoggedIn ? "" : "none";
+      // CTA utama: belum login -> Register, sudah login -> langsung Katalog
+      var cta = $("ctaMulai");
+      if (cta) {
+        if (isLoggedIn) { cta.href = "/template/index.html"; cta.innerHTML = "Lanjut ke Katalog <span>↗</span>"; }
+        else { cta.href = "/register.html"; cta.innerHTML = "Mulai Buat Undangan <span>↗</span>"; }
+      }
+    }
+    // Default: anggap belum login sampai /api/me bilang sebaliknya (biar gak kedip ke Dashboard dulu)
+    setLoggedIn(false);
+    fetch("/api/me", { credentials: "same-origin", headers: { "Accept": "application/json" } })
+      .then(function (r) { return { ok: r.ok, status: r.status }; })
+      .then(function (s) { if (s.ok) setLoggedIn(true); })
+      .catch(function () { /* tetap tampil Login/Buat Akun */ });
+    var logoutBtn = $("navLogout");
+    if (logoutBtn) logoutBtn.addEventListener("click", function () {
+      fetch("/api/logout", { method: "POST", credentials: "same-origin" })
+        .catch(function () {})
+        .finally(function () { window.location.reload(); });
+    });
+    // Tahun footer otomatis
+    document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  })();
+  </script>
 </body>
 </html>
