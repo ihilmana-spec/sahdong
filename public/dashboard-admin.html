@@ -73,6 +73,7 @@ a{color:inherit;text-decoration:none}button{cursor:pointer;font:inherit}
 <p class="desc" style="margin-bottom:12px">Buat order + undangan langsung tanpa pembayaran online. Buat jaga-jaga kalau ada orderan WA / offline. Status otomatis <b>Lunas (Offline)</b>.</p>
 <label>Nama Pelanggan</label><input id="bpNama" class="field" placeholder="Contoh: Sinta Asmi">
 <label>Email Pelanggan (kalau belum punya akun, akan dibuatkan)</label><input id="bpEmail" class="field" placeholder="nama@email.com">
+<label>Password Pelanggan (kasih password ini ke pelanggan buat login)</label><input id="bpPassword" class="field" placeholder="Minimal 6 karakter, contoh: Sahdong2026" type="text">
 <label>Template</label><select id="bpTemplate" class="field"><optgroup label="Basic — Rp 25.000"><option value="BSC-01">BSC-01 — Ivory Love</option><option value="BSC-02">BSC-02 — Classic Bloom</option><option value="BSC-03">BSC-03</option><option value="BSC-04">BSC-04</option><option value="BSC-05">BSC-05</option><option value="BSC-06">BSC-06 — Simple Grace</option><option value="BSC-07">BSC-07 — Floral Dream</option><option value="BSC-08">BSC-08 — Segera Hadir</option><option value="BSC-09">BSC-09 — Segera Hadir</option><option value="BSC-10">BSC-10 — Segera Hadir</option></optgroup><optgroup label="Premium — Rp 45.000"><option value="PRM-01">PRM-01 — Segera Hadir</option><option value="PRM-02">PRM-02 — Segera Hadir</option><option value="PRM-03">PRM-03 — Segera Hadir</option><option value="PRM-04">PRM-04 — Segera Hadir</option><option value="PRM-05">PRM-05 — Segera Hadir</option><option value="PRM-06">PRM-06 — Segera Hadir</option><option value="PRM-07">PRM-07 — Segera Hadir</option><option value="PRM-08">PRM-08 — Segera Hadir</option><option value="PRM-09">PRM-09 — Segera Hadir</option><option value="PRM-10">PRM-10 — Segera Hadir</option></optgroup><optgroup label="Exclusive — Rp 92.000"><option value="EXC-01">EXC-01 — Segera Hadir</option><option value="EXC-02">EXC-02 — Segera Hadir</option><option value="EXC-03">EXC-03 — Segera Hadir</option><option value="EXC-04">EXC-04 — Segera Hadir</option><option value="EXC-05">EXC-05 — Segera Hadir</option><option value="EXC-06">EXC-06 — Segera Hadir</option><option value="EXC-07">EXC-07 — Segera Hadir</option><option value="EXC-08">EXC-08 — Segera Hadir</option><option value="EXC-09">EXC-09 — Segera Hadir</option><option value="EXC-10">EXC-10 — Segera Hadir</option></optgroup></select>
 <label>Nama Mempelai Pria</label><input id="bpGroom" class="field" placeholder="Junedi Iskandar">
 <label>Nama Mempelai Wanita</label><input id="bpBride" class="field" placeholder="Sinta Asmi">
@@ -86,7 +87,7 @@ document.getElementById("bpTemplate").addEventListener("change", function(){
   var el = document.getElementById("bpNominal"); if (el) el.value = harga;
 });
 </script>
-<p class="desc" style="margin-top:10px">Setelah dibuat, pelanggan bisa login & edit undangannya sendiri di dashboard pelanggan.</p>
+<p class="desc" style="margin-top:10px">Setelah dibuat, pelanggan login pakai email + password di atas, lalu edit undangannya sendiri di dashboard pelanggan.</p>
 </section>
 
 <!-- RESET PASSWORD -->
@@ -155,14 +156,15 @@ $("btnReset").onclick=async()=>{
   showOk("Password "+email+" berhasil direset. Kasih password barunya ke pelanggan."); $("rpPass").value="";
 };
 $("btnBypass").onclick=async()=>{
-  const payload={nama:$("bpNama").value.trim(),email:$("bpEmail").value.trim(),template:$("bpTemplate").value,groom:$("bpGroom").value.trim(),bride:$("bpBride").value.trim(),tanggal:$("bpTanggal").value,nominal:Number($("bpNominal").value||0),source:"offline",payment_status:"paid"};
+  const payload={nama:$("bpNama").value.trim(),email:$("bpEmail").value.trim(),password:$("bpPassword").value,template:$("bpTemplate").value,groom:$("bpGroom").value.trim(),bride:$("bpBride").value.trim(),tanggal:$("bpTanggal").value,nominal:Number($("bpNominal").value||0),source:"offline",payment_status:"paid"};
   if(!payload.nama||!payload.email||!payload.groom||!payload.bride||!payload.tanggal){showErr("Isi nama, email, mempelai & tanggal dulu.");return;}
+  if(!payload.password||payload.password.length<6){showErr("Isi password pelanggan, minimal 6 karakter.");return;}
   if(!confirm("Buat undangan offline untuk "+payload.nama+" ("+payload.template+") ?"))return;
   const btn=$("btnBypass"); btn.disabled=true; btn.textContent="Membuat...";
   const r=await api("/api/admin/bypass-create-invitation",{method:"POST",body:JSON.stringify(payload)});
   btn.disabled=false; btn.textContent="Buat Undangan Offline";
   if(!r.ok){showErr(r.data?.message||"Gagal bikin undangan offline.");return;}
-  showOk("Undangan offline berhasil dibuat! Slug: "+(r.data?.slug||r.data?.data?.slug||"-")+" — pelanggan bisa langsung login & edit.");
+  showOk("Undangan offline berhasil dibuat! Slug: "+(r.data?.slug||r.data?.data?.slug||"-")+" — pelanggan login pakai email + password di atas, terus kasih passwordnya ke pelanggan via WA.");
   loadAll();
 };
 $("logoutBtn").onclick=async()=>{await api("/api/logout",{method:"POST"});window.location.replace("/login.html");};
