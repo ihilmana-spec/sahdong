@@ -134,6 +134,17 @@ export async function onRequestPost(context) {
       return json({ success: false, message: "Akun dengan id " + userId + " tidak ketemu lagi di tabel users." }, 500);
     }
 
+    // --- SINKRON PASSWORD: isi KEDUA kolom password biar login ketemu ---
+    // Penyebab "username atau password salah" dari kemaren: varian INSERT
+    // yang lolos cuma ngisi SATU kolom (password_hash ATAU password).
+    // Kalau API login bacanya kolom yang satunya, password dianggap salah
+    // walau password yang diketik sudah benar. Jadi habis akun ke-resolve,
+    // samakan kedua kolom dengan hash yang sama. tryRun: kalau kolomnya
+    // tidak ada, gagalnya diabaikan, yang ada tetap keisi.
+    await tryRun(db, "UPDATE users SET password_hash = ?, password = ? WHERE id = ?", [pwHash, pwHash, userId]);
+    await tryRun(db, "UPDATE users SET password_hash = ? WHERE id = ?", [pwHash, userId]);
+    await tryRun(db, "UPDATE users SET password = ? WHERE id = ?", [pwHash, userId]);
+
     // --- 2. Undangan draft — KOLOM ASLI ---
     const slug = "undangan-" + template.toLowerCase() + "-" + Math.random().toString(36).slice(2, 8);
     const invId = crypto.randomUUID();
