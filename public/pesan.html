@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -50,6 +49,24 @@
       line-height: 1.6;
     }
 
+    .steps {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 22px;
+    }
+
+    .step {
+      flex: 1;
+      text-align: center;
+      font-size: 12px;
+      font-weight: bold;
+      color: #9b7653;
+      background: #faf8f5;
+      border: 1px solid #eee5db;
+      border-radius: 8px;
+      padding: 9px 4px;
+    }
+
     .section {
       padding: 20px;
       background: #faf8f5;
@@ -87,6 +104,41 @@
       margin-top: 5px;
       color: #777;
       font-size: 14px;
+    }
+
+    .field {
+      margin-top: 20px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      color: #444;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ddd2c4;
+      border-radius: 9px;
+      font: inherit;
+      font-size: 15px;
+      background: #fff;
+    }
+
+    .field input:focus {
+      outline: 2px solid #e6d4b5;
+      border-color: #9b7653;
+    }
+
+    .field small {
+      display: block;
+      margin-top: 7px;
+      color: #888;
+      font-size: 12px;
+      line-height: 1.6;
     }
 
     .notice {
@@ -144,6 +196,47 @@
       font-weight: bold;
     }
 
+    .pay-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border: 1px solid #cfe3d2;
+      border-radius: 12px;
+      background: #edf8f0;
+      text-align: center;
+    }
+
+    .pay-panel h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: #216e39;
+    }
+
+    .pay-panel p {
+      margin: 0 0 14px;
+      color: #3c5c47;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .pay-panel .pay-total {
+      font-size: 24px;
+      font-weight: bold;
+      color: #1c1c1c;
+    }
+
+    .btn-pay {
+      display: block;
+      margin-top: 14px;
+      padding: 15px;
+      border-radius: 9px;
+      background: #287a45;
+      color: #fff !important;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
     .back {
       display: block;
       margin-top: 22px;
@@ -172,6 +265,12 @@
       Periksa template dan paket undangan sebelum melanjutkan pemesanan.
     </p>
 
+    <div class="steps">
+      <div class="step">1. Judul Undangan</div>
+      <div class="step">2. Buat Pesanan</div>
+      <div class="step">3. Bayar</div>
+    </div>
+
     <div class="section">
       <span class="label">Template yang dipilih</span>
       <div class="template-code" id="templateCode">Memuat...</div>
@@ -179,6 +278,21 @@
       <div class="package-name" id="packageName">-</div>
       <div class="price" id="packagePrice">-</div>
       <div class="duration" id="packageDuration">-</div>
+    </div>
+
+    <div class="field">
+      <label for="invitationTitle">Judul Undangan</label>
+      <input
+        id="invitationTitle"
+        type="text"
+        maxlength="150"
+        placeholder="Contoh: Pernikahan Andi &amp; Sinta"
+        autocomplete="off"
+      >
+      <small>
+        Judul ini tampil di editor dan jadi nama undangan kamu.
+        Nanti tetap bisa diubah di editor sebelum diterbitkan.
+      </small>
     </div>
 
     <div class="notice">
@@ -191,6 +305,18 @@
     <button id="orderButton" disabled>
       Memeriksa akun...
     </button>
+
+    <div id="payPanel" class="pay-panel">
+      <h2>Pesanan Berhasil Dibuat</h2>
+      <p>
+        Nomor pesanan: <strong id="payOrderNumber">-</strong><br>
+        Total pembayaran: <span class="pay-total" id="payOrderAmount">-</span><br>
+        Selesaikan pembayaran untuk membuka editor undangan.
+      </p>
+      <a id="payButton" class="btn-pay" href="#">
+        Bayar Sekarang →
+      </a>
+    </div>
 
     <div id="message" class="message"></div>
 
@@ -209,6 +335,11 @@
     const packageDurationElement = document.getElementById("packageDuration");
     const orderButton = document.getElementById("orderButton");
     const messageElement = document.getElementById("message");
+    const titleInput = document.getElementById("invitationTitle");
+    const payPanel = document.getElementById("payPanel");
+    const payOrderNumber = document.getElementById("payOrderNumber");
+    const payOrderAmount = document.getElementById("payOrderAmount");
+    const payButton = document.getElementById("payButton");
 
     const PACKAGES = {
       BSC: {
@@ -230,6 +361,8 @@
 
     let selectedPackage = null;
     let savedInvitationId = null;
+    let savedOrder = null;
+    let paymentUrl = "";
     let isSubmitting = false;
 
     function showMessage(message, type) {
@@ -243,6 +376,10 @@
         currency: "IDR",
         maximumFractionDigits: 0
       }).format(amount);
+    }
+
+    function getInvitationTitle() {
+      return (titleInput.value || "").trim();
     }
 
     function validateTemplate() {
@@ -320,8 +457,43 @@
       }
     }
 
+    function showPayment(order) {
+      savedOrder = order;
+      paymentUrl = "/detail-pesanan.html?id=" + encodeURIComponent(order.id);
+
+      payOrderNumber.textContent = order.order_number || "-";
+      payOrderAmount.textContent = formatRupiah(order.amount);
+      payButton.href = paymentUrl;
+      payPanel.style.display = "block";
+
+      // Tombol utama berubah jadi tombol pembayaran — pelanggan
+      // tidak perlu bingung cari link di teks kecil lagi.
+      orderButton.disabled = false;
+      orderButton.textContent = "Lanjut ke Pembayaran →";
+      orderButton.style.background = "#287a45";
+
+      payPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
     async function createOrder() {
+      // Kalau pesanan sudah dibuat, tombol ini = tombol bayar.
+      if (paymentUrl) {
+        window.location.href = paymentUrl;
+        return;
+      }
+
       if (isSubmitting) return;
+
+      // Judul undangan wajib — tanpa ini editor kebuka dengan judul kosong.
+      const invitationTitle = getInvitationTitle();
+      if (!invitationTitle) {
+        showMessage(
+          "Isi dulu Judul Undangan, contoh: Pernikahan Andi & Sinta.",
+          "error"
+        );
+        titleInput.focus();
+        return;
+      }
 
       isSubmitting = true;
       orderButton.disabled = true;
@@ -341,7 +513,8 @@
                 "Content-Type": "application/json"
               },
               body: JSON.stringify({
-                template_code: templateCode
+                template_code: templateCode,
+                title: invitationTitle
               })
             }
           );
@@ -387,20 +560,16 @@
           );
         }
 
-        const order = orderData.order;
+        const order = orderData.order || orderData.existing_order;
+
+        if (!order || !order.id) {
+          throw new Error("Data pesanan tidak ditemukan dari server.");
+        }
 
         messageElement.className = "message success";
-        messageElement.innerHTML = `
-          Pesanan berhasil dibuat.<br>
-          Nomor pesanan: <strong>${order.order_number}</strong><br>
-          Total pembayaran: <strong>${formatRupiah(order.amount)}</strong><br>
-          <a href="/detail-pesanan.html?id=${encodeURIComponent(order.id)}">
-            Lihat Detail Pesanan dan Lanjutkan Pembayaran →
-          </a>
-        `;
-
-        orderButton.textContent = "Pesanan Berhasil";
-        orderButton.disabled = true;
+        messageElement.textContent =
+          "Pesanan berhasil dibuat. Silakan lanjut ke pembayaran.";
+        showPayment(order);
 
       } catch (error) {
         showMessage(
@@ -422,7 +591,7 @@
       if (!loggedIn) return;
 
       orderButton.disabled = false;
-      orderButton.textContent = "Buat Pesanan";
+      orderButton.textContent = "Buat Pesanan & Lanjut ke Pembayaran";
 
       orderButton.addEventListener("click", createOrder);
     }
