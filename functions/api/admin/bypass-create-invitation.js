@@ -180,9 +180,19 @@ export async function onRequestPost(context) {
       });
     }
 
+    // --- 4. Baris payments (Lunas) — WAJIB, JANGAN DIHAPUS ---
+    // API invitations ngecek: orders.status = 'paid' AND payments.status = 'paid'
+    // sebelum ngizinin simpan di editor. Bypass lama cuma bikin baris orders,
+    // jadi SEMUA undangan bypass kena "Pembayaran belum lunas" di editor
+    // (yang dialamin Solehudin & Raisa). Baris ini yang ngebuka kunci simpan.
+    const payment = await tryRun(db,
+      "INSERT INTO payments (id, order_id, payment_gateway, gateway_reference, amount, status) VALUES (?,?,?,?,?, 'paid')",
+      [crypto.randomUUID(), orderId, "offline", "bypass-admin", nominal]
+    );
+    const paymentWarning = payment.ok ? "" : " PERINGATAN: baris payments gagal dibuat (" + payment.error + ") — undangan ini belum bisa disimpan di editor.";
     return json({
       success: true,
-      message: "Berhasil! Akun + undangan draft sudah dibuat (langsung lunas).",
+      message: "Berhasil! Akun + undangan draft sudah dibuat (langsung lunas)." + paymentWarning,
       data: { user_id: user.id, email, template, invitation_id: invId, slug, link: "/u/" + slug, order_id: orderId, order_number: orderNumber }
     });
   } catch (e) {
