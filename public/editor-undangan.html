@@ -807,7 +807,15 @@ function showPublished(invitation) {
     "Tanggal aktivasi: " + activation +
     ". Masa aktif sampai: " + expiry + ".";
 
-  const link = invitation.public_url || invitation.publicUrl || invitation.url || invitation.link || "";
+  // API ngembaliin `slug` (misal undangan-bsc-01-22667b37), BUKAN public_url.
+  // Jadi link publik dirakit dari slug. Ini yang bikin "Link belum tersedia" kemarin.
+  const fallbackUrl = (invitation.slug || invitation.invitation_slug)
+    ? (window.location.origin + "/u/" + encodeURIComponent(invitation.slug || invitation.invitation_slug))
+    : "";
+  if (invitation.slug || invitation.invitation_slug) {
+    window.__sahdongSlug = invitation.slug || invitation.invitation_slug;
+  }
+  const link = invitation.public_url || invitation.publicUrl || invitation.url || invitation.link || fallbackUrl;
 
   if (link) {
     const publicUrl = new URL(link,window.location.origin);
@@ -862,7 +870,10 @@ function parseBulkGuests(text) {
   return out;
 }
 function guestInviteLink(name) {
-  const base = shortPublicUrl(window.__sahdongPublicUrl || "");
+  const fromSlug = window.__sahdongSlug
+    ? (window.location.origin + "/u/" + encodeURIComponent(window.__sahdongSlug))
+    : "";
+  const base = shortPublicUrl(window.__sahdongPublicUrl || fromSlug || "");
   // Kalau public_url belum kepegang, base jatuhnya homepage ("/").
   // Mending gagal terang-terangan daripada ngirim link nyasar ke homepage.
   if (!base) return "";
@@ -1860,6 +1871,11 @@ async function loadInvitation() {
     );
 
     const invitation = result.invitation;
+
+    // Simpan slug sejak awal — link tamu nggak boleh ngandelin public_url doang.
+    if (invitation.slug || invitation.invitation_slug) {
+      window.__sahdongSlug = invitation.slug || invitation.invitation_slug;
+    }
 
     $("title").value = invitation.title || "";
 
