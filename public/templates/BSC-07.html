@@ -39,7 +39,7 @@ section{padding:52px 0}section + section{border-top:1px solid var(--line)}
 .env-flap{position:absolute;left:0;right:0;top:0;height:118px;background:linear-gradient(180deg,#f3c3c0,#f7dcd8);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s ease,opacity .5s .5s;border-radius:10px 10px 0 0}
 .env-front{position:absolute;left:0;right:0;bottom:0;height:130px;background:#fbe7e4;border-top:1px solid #eec9c4;clip-path:polygon(0 100%,50% 18%,100% 100%);border-radius:0 0 10px 10px}
 .envelope-screen.open .env-flap{transform:rotateX(180deg);opacity:0}
-.envelope-screen.open .env-letter{transform:translateY(-108px)}
+/* Kertas DIAM di dalam amplop — yang bergerak cuma flap + segel */
 .seal{width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8a0ab,#b76e79);color:#fffdf8;display:grid;place-items:center;font-size:34px;line-height:1;box-shadow:0 6px 16px rgba(183,110,121,.4);border:2px solid #fbeef0;position:relative;z-index:3;transition:transform .35s ease,opacity .35s ease}
 .seal:hover{transform:scale(1.06) rotate(-6deg)}.envelope-screen.open .seal{transform:scale(1.6) rotate(20deg);opacity:0}
 .seal::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(183,110,121,.45);animation:sealpulse 2s ease-out infinite}
@@ -331,7 +331,7 @@ footer{padding:26px 0 120px;text-align:center;font-family:var(--sans);font-size:
    c.append(h,p); $("envelopeScreen").append(c);
  }
 
- /* ---------- AMPLOP : SEGEL -> FLAP -> SURAT NAIK -> BUKA ---------- */
+ /* ---------- AMPLOP : SEGEL -> FLAP KEBUKA (kertas diam) -> BUKA ---------- */
  function openEnvelope(){
    const screen = $("envelopeScreen"); if(screen.classList.contains("open")) return;
    screen.classList.add("open");
