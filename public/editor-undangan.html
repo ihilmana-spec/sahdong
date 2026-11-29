@@ -721,9 +721,13 @@ function getFormData() {
   fields.forEach(field => {
     if (field !== "title") data[field] = $(field).value.trim();
   });
-  // akadLocation / receptionLocation tetap diisi gabungan, biar template lama tetap jalan.
-  data.akadLocation = [data.akadVenue, data.akadAddress].filter(Boolean).join("\n");
-  data.receptionLocation = [data.receptionVenue, data.receptionAddress].filter(Boolean).join("\n");
+  // PERBAIKAN: akadLocation / receptionLocation = NAMA TEMPAT saja.
+  // BSC-02 membaca field ini mentah-mentah untuk baris info acara, sementara
+  // alamatnya juga ditampilkan lagi di akadAddress. Kalau di sini digabung
+  // venue + alamat, alamat muncul 2 kali di BSC-02. Template lain tidak
+  // kena efeknya karena mereka mengutamakan akadVenue / receptionVenue.
+  data.akadLocation = data.akadVenue;
+  data.receptionLocation = data.receptionVenue;
   return data;
 }
 
@@ -1172,9 +1176,6 @@ async function uploadPortrait(role) {
     formData.append("portrait",role);
     formData.append("photo",compressedFile);
 
-    // DIAGNOSA SEMENTARA — hapus setelah ketemu penyebabnya.
-    alert("DIAGNOSA FOTO MEMPELAI\nFile dipilih: " + file.name + " (" + file.type + ", " + file.size + " byte)\nFile dikirim: " + compressedFile.name + " (" + compressedFile.type + ", " + compressedFile.size + " byte)\nField FormData: " + [...formData.keys()].join(", "));
-
     button.textContent = "Mengunggah foto...";
 
     const result = await apiJson(galleryApiUrl(),{
@@ -1438,9 +1439,6 @@ async function uploadPhoto() {
     compressedFiles.forEach(file => {
       formData.append("photos",file);
     });
-
-    // DIAGNOSA SEMENTARA — hapus setelah ketemu penyebabnya.
-    alert("DIAGNOSA GALERI\nFile dipilih: " + files.length + "\nFile siap kirim: " + compressedFiles.length + "\nNama file kirim: " + compressedFiles.map(f => f.name + " (" + f.type + ", " + f.size + " byte)").join(" | ") + "\nField FormData: " + [...formData.keys()].join(", "));
 
     button.textContent = "Mengunggah foto...";
 
@@ -1877,6 +1875,13 @@ async function loadInvitation() {
       window.__sahdongSlug = invitation.slug || invitation.invitation_slug;
     }
 
+    // PERBAIKAN: simpan kode template pesanan — preview harus membuka
+    // desain yang dipesan (BSC-02..BSC-07), bukan selalu BSC-01.
+    // API harus mengembalikan salah satu field ini di objek invitation.
+    window.__sahdongTemplate =
+      invitation.template_code || invitation.template || invitation.templateCode ||
+      invitation.design_code || invitation.design || "BSC-01";
+
     $("title").value = invitation.title || "";
 
     const data = invitation.invitation_data || {};
@@ -1989,8 +1994,10 @@ async function previewInvitation() {
       return;
     }
 
+    // PERBAIKAN: buka demo sesuai template pesanan, jangan hardcode BSC-01.
+    const previewTemplate = window.__sahdongTemplate || "BSC-01";
     previewTab.location.href =
-      "/demo/BSC-01/?preview=" + encodeURIComponent(invitationId);
+      "/demo/" + encodeURIComponent(previewTemplate) + "/?preview=" + encodeURIComponent(invitationId);
 
   } catch (error) {
     previewTab.close();
@@ -2081,7 +2088,7 @@ async function publishInvitation() {
 
   } finally {
     $("publishButton").disabled = false;
-    $("publishButton").textContent = "Tinjau & Terbitkan Undangan";
+    $("publishButton").textContent = "Terbitkan Undangan";
   }
 }
 
