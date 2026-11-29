@@ -105,7 +105,6 @@ input:focus,textarea:focus,select:focus {
 .preview-card { position:sticky; top:90px; }
 .guest-bulk { margin-top:18px; border-top:1px solid #e7dbce; padding-top:16px; }
 .guest-bulk h4 { margin:0 0 8px; font-size:15px; color:#286b35; }
-.guest-bulk .guest-help { font-size:12px; color:#5e695e; line-height:1.6; margin:0 0 10px; }
 .guest-bulk textarea { min-height:130px; }
 .guest-count { font-size:12px; color:#5e695e; margin:8px 0 0; }
 .guest-actions { display:flex; flex-direction:column; gap:8px; margin-top:10px; }
@@ -647,14 +646,13 @@ input:focus,textarea:focus,select:focus {
         <p id="publishedInfo"></p>
         <a id="publicInvitationLink" href="#" target="_blank" rel="noopener">Buka Undangan</a>
         <div class="guest-bulk" id="guestLinkBox">
-          <h4>Daftar Tamu &amp; Link WhatsApp</h4>
-          <p class="guest-help">Ketik banyak nama sekaligus, 1 nama per baris. Boleh tambah nomor WA di belakang nama, contoh:<br><b>Bapak Andi &amp; Istri - 081234567890</b><br>atau <b>Bapak Andi &amp; Istri, 6281234567890</b><br>Kalau tanpa nomor, tetap dibuatkan link undangannya, tombol WA-nya nonaktif.</p>
+          <h4>Daftar Tamu &amp; Pesan WhatsApp</h4>
           <label for="bulkGuestNames" style="display:block;font-size:13px;font-weight:bold;margin-bottom:7px">Nama Tamu (Sekaligus Banyak)</label>
           <textarea id="bulkGuestNames" placeholder="Bapak Andi & Istri - 081234567890&#10;Ibu Sinta - 6281234567891&#10;Keluarga Bapak Budi"></textarea>
           <p class="guest-count" id="bulkGuestCount"></p>
           <div class="guest-actions">
             <button type="button" class="btn-publish" id="bulkGuestButton" onclick="makeBulkGuestLinks()">Buat Daftar Link Tamu</button>
-            <button type="button" class="btn-copy" id="copyAllWaButton" onclick="copyAllWaLinks()" style="display:none">Salin Semua Link WhatsApp</button>
+            <button type="button" class="btn-copy" id="copyAllWaButton" onclick="copyAllWaLinks()" style="display:none">Salin Semua Pesan WA (Siap Tempel)</button>
             <button type="button" class="btn-copy" id="copyAllInviteButton" onclick="copyAllInviteLinks()" style="display:none">Salin Semua Link Undangan</button>
           </div>
           <p id="guestLinkNote" style="font-size:12px;color:#5e695e;margin:8px 0 0"></p>
@@ -808,6 +806,7 @@ function showPublished(invitation) {
 
   if (link) {
     const publicUrl = new URL(link,window.location.origin);
+    window.__sahdongPublicUrl = publicUrl.href;
     $("publicInvitationLink").href = publicUrl.href;
     $("publicInvitationLink").style.display = "inline-block";
   } else {
@@ -863,8 +862,8 @@ function guestInviteLink(name) {
   url.searchParams.set("to", name);
   return url.href;
 }
-function guestWaLink(guest) {
-  if (!guest.phone) return "";
+// guestWaMessage() merangkai teks siap kirim.
+function guestWaMessage(guest) {
   const groom = ($("groom").value || "").trim();
   const bride = ($("bride").value || "").trim();
   const couple = (groom && bride) ? (groom + " & " + bride) : (($("title").value || "").trim() || "kami");
@@ -875,7 +874,7 @@ function guestWaLink(guest) {
     (akad ? "\nTanggal akad: " + akad + "." : "") + "\n\n" +
     "Silakan buka undangan lengkapnya di sini:\n" + guestInviteLink(guest.name) + "\n\n" +
     "Terima kasih, kami tunggu kehadiran " + guest.name + ".";
-  return "https://wa.me/" + guest.phone + "?text=" + encodeURIComponent(msg);
+  return msg;
 }
 function renderBulkGuests(guests) {
   const list = $("bulkGuestList");
@@ -888,20 +887,19 @@ function renderBulkGuests(guests) {
     item.className = "guest-item";
     const nameEl = document.createElement("strong");
     nameEl.textContent = (idx + 1) + ". " + guest.name;
-    const waUrl = guestWaLink(guest);
+    const waMsg = guestWaMessage(guest);
     const inviteUrl = guestInviteLink(guest.name);
     const info = document.createElement("small");
-    info.textContent = guest.phone ? ("WA: +" + guest.phone + "  •  Link undangan sudah dibuat") : "Tanpa nomor WA — link undangan tetap bisa disalin";
+    info.textContent = guest.phone ? ("WA: +" + guest.phone) : "Tanpa nomor WA";
     const btns = document.createElement("div");
     btns.className = "guest-row-btns";
     const waBtn = document.createElement("button");
-    waBtn.type = "button"; waBtn.className = "btn-wa"; waBtn.textContent = "Buka WhatsApp";
-    waBtn.disabled = !waUrl;
-    waBtn.addEventListener("click", () => { if (waUrl) window.open(waUrl, "_blank", "noopener"); });
+    waBtn.type = "button"; waBtn.className = "btn-wa"; waBtn.textContent = "Bagikan ke WA";
+    waBtn.title = "Bagikan ke WhatsApp";
+    waBtn.addEventListener("click", () => { window.open("https://wa.me/?text=" + encodeURIComponent(waMsg), "_blank", "noopener"); $("guestLinkNote").textContent = "WhatsApp dibuka."; });
     const copyWaBtn = document.createElement("button");
-    copyWaBtn.type = "button"; copyWaBtn.className = "btn-copy"; copyWaBtn.textContent = "Salin Link WA";
-    copyWaBtn.disabled = !waUrl;
-    copyWaBtn.addEventListener("click", async () => { if (waUrl) { await copyText(waUrl); $("guestLinkNote").textContent = "Link WA untuk " + guest.name + " disalin."; } });
+    copyWaBtn.type = "button"; copyWaBtn.className = "btn-copy"; copyWaBtn.textContent = "Salin Pesan WA";
+    copyWaBtn.addEventListener("click", async () => { await copyText(waMsg); $("guestLinkNote").textContent = "Pesan WA untuk " + guest.name + " disalin."; });
     const copyInviteBtn = document.createElement("button");
     copyInviteBtn.type = "button"; copyInviteBtn.className = "btn-copy"; copyInviteBtn.textContent = "Salin Link Undangan";
     copyInviteBtn.addEventListener("click", async () => { await copyText(inviteUrl); $("guestLinkNote").textContent = "Link undangan untuk " + guest.name + " disalin."; });
@@ -925,15 +923,15 @@ function makeBulkGuestLinks() {
   if (!guests.length) { $("guestLinkNote").textContent = "Isi dulu minimal 1 nama tamu, 1 nama per baris."; $("bulkGuestNames").focus(); return; }
   renderBulkGuests(guests);
   const withWa = guests.filter(g => g.phone).length;
-  $("guestLinkNote").textContent = guests.length + " tamu dibuat. " + withWa + " ada nomor WA, " + (guests.length - withWa) + " tanpa nomor (link undangan tetap jalan).";
+  $("guestLinkNote").textContent = guests.length + " tamu dibuat.";
   $("bulkGuestCount").textContent = guests.length + " nama tamu • " + withWa + " punya nomor WA";
 }
 async function copyAllWaLinks() {
   const guests = window.__sahdongBulkGuests || [];
-  const lines = guests.filter(g => g.phone).map(g => g.name + " — " + guestWaLink(g));
-  if (!lines.length) { $("guestLinkNote").textContent = "Belum ada tamu dengan nomor WA."; return; }
-  await copyText(lines.join("\n"));
-  $("guestLinkNote").textContent = lines.length + " link WhatsApp disalin semua.";
+  if (!guests.length) { $("guestLinkNote").textContent = "Buat daftar tamu dulu."; return; }
+  const blocks = guests.map(g => guestWaMessage(g));
+  await copyText(blocks.join("\n\n——————————————————————\n\n"));
+  $("guestLinkNote").textContent = guests.length + " pesan WA disalin semua.";
 }
 async function copyAllInviteLinks() {
   const guests = window.__sahdongBulkGuests || [];
