@@ -34,7 +34,7 @@ a{color:inherit;text-decoration:none}button{cursor:pointer;font:inherit}
 <button class="nav-link active" data-tab="overview">⌂ Overview</button>
 <button class="nav-link" data-tab="revisi">✉ Permintaan Revisi <span id="navRevisiBadge" class="status" style="margin-left:auto">0</span></button>
 <button class="nav-link" data-tab="pelanggan">▤ Pelanggan</button>
-<button class="nav-link" data-tab="bypass">✦ Bypass — Buat Akun</button>
+<button class="nav-link" data-tab="bypass">✦ Bypass Order Offline</button>
 <button class="nav-link" data-tab="reset">🔑 Reset Password</button>
 <a class="nav-link" href="/">⌂ Kembali ke Website</a>
 </nav>
@@ -69,13 +69,23 @@ a{color:inherit;text-decoration:none}button{cursor:pointer;font:inherit}
 
 <div>
 <!-- BYPASS OFFLINE -->
-<section class="panel" id="tab-bypass"><div class="panel-head"><h3>Bypass — Buat Akun Pelanggan</h3></div>
+<section class="panel" id="tab-bypass"><div class="panel-head"><h3>Bypass — Bikin Undangan (Order Offline)</h3></div>
 <p class="desc" style="margin-bottom:12px">Buat order + undangan langsung tanpa pembayaran online. Buat jaga-jaga kalau ada orderan WA / offline. Status otomatis <b>Lunas (Offline)</b>.</p>
-<p class="desc" style="margin-bottom:14px">Isi 3 ini aja. Pelanggan login langsung ada Kelola Undangan, tinggal isi nama mempelai & tanggal sendiri.</p>
-<label>Email Pelanggan</label><input id="bpEmail" class="field" placeholder="nama@email.com" type="email">
-<label>Password Pelanggan</label><input id="bpPassword" class="field" placeholder="Buatin password buat pelanggan" type="text">
-<label>Pilih Template</label><select id="bpTemplate" class="field"><option value="BSC-01">BSC-01 — Ivory Love</option><option value="BSC-02">BSC-02 — Classic Bloom</option><option value="PRM-01">PRM-01 — Premium</option><option value="EXC-01">EXC-01 — Exclusive</option></select>
-<button class="btn-gold" id="btnBypass" style="width:100%">Buat Akun + Undangan</button>
+<label>Nama Pelanggan</label><input id="bpNama" class="field" placeholder="Contoh: Sinta Asmi">
+<label>Email Pelanggan (kalau belum punya akun, akan dibuatkan)</label><input id="bpEmail" class="field" placeholder="nama@email.com">
+<label>Template</label><select id="bpTemplate" class="field"><optgroup label="Basic — Rp 25.000"><option value="BSC-01">BSC-01 — Ivory Love</option><option value="BSC-02">BSC-02 — Classic Bloom</option><option value="BSC-03">BSC-03</option><option value="BSC-04">BSC-04</option><option value="BSC-05">BSC-05</option><option value="BSC-06">BSC-06 — Simple Grace</option><option value="BSC-07">BSC-07 — Floral Dream</option><option value="BSC-08">BSC-08 — Segera Hadir</option><option value="BSC-09">BSC-09 — Segera Hadir</option><option value="BSC-10">BSC-10 — Segera Hadir</option></optgroup><optgroup label="Premium — Rp 45.000"><option value="PRM-01">PRM-01 — Segera Hadir</option><option value="PRM-02">PRM-02 — Segera Hadir</option><option value="PRM-03">PRM-03 — Segera Hadir</option><option value="PRM-04">PRM-04 — Segera Hadir</option><option value="PRM-05">PRM-05 — Segera Hadir</option><option value="PRM-06">PRM-06 — Segera Hadir</option><option value="PRM-07">PRM-07 — Segera Hadir</option><option value="PRM-08">PRM-08 — Segera Hadir</option><option value="PRM-09">PRM-09 — Segera Hadir</option><option value="PRM-10">PRM-10 — Segera Hadir</option></optgroup><optgroup label="Exclusive — Rp 92.000"><option value="EXC-01">EXC-01 — Segera Hadir</option><option value="EXC-02">EXC-02 — Segera Hadir</option><option value="EXC-03">EXC-03 — Segera Hadir</option><option value="EXC-04">EXC-04 — Segera Hadir</option><option value="EXC-05">EXC-05 — Segera Hadir</option><option value="EXC-06">EXC-06 — Segera Hadir</option><option value="EXC-07">EXC-07 — Segera Hadir</option><option value="EXC-08">EXC-08 — Segera Hadir</option><option value="EXC-09">EXC-09 — Segera Hadir</option><option value="EXC-10">EXC-10 — Segera Hadir</option></optgroup></select>
+<label>Nama Mempelai Pria</label><input id="bpGroom" class="field" placeholder="Junedi Iskandar">
+<label>Nama Mempelai Wanita</label><input id="bpBride" class="field" placeholder="Sinta Asmi">
+<label>Tanggal Acara</label><input id="bpTanggal" type="date" class="field">
+<label>Nominal Dibayar Offline (Rp)</label><input id="bpNominal" type="number" class="field" placeholder="25000">
+<button class="btn-gold" id="btnBypass" style="width:100%">Buat Undangan Offline</button>
+<script>
+document.getElementById("bpTemplate").addEventListener("change", function(){
+  var v = this.value || "";
+  var harga = v.indexOf("PRM") === 0 ? 45000 : v.indexOf("EXC") === 0 ? 92000 : 25000;
+  var el = document.getElementById("bpNominal"); if (el) el.value = harga;
+});
+</script>
 <p class="desc" style="margin-top:10px">Setelah dibuat, pelanggan bisa login & edit undangannya sendiri di dashboard pelanggan.</p>
 </section>
 
@@ -93,19 +103,19 @@ a{color:inherit;text-decoration:none}button{cursor:pointer;font:inherit}
 </div></main>
 <script>
 const $=id=>document.getElementById(id);
-function showErr(m){try{const e=$("errorBox");if(e){e.textContent=m;e.style.display="block";}const o=$("okBox");if(o)o.style.display="none";}catch(_){}}
-function showOk(m){try{const e=$("okBox");if(e){e.textContent=m;e.style.display="block";}const o=$("errorBox");if(o)o.style.display="none";}catch(_){}}
+function showErr(m){const e=$("errorBox");e.textContent=m;e.style.display="block";$("okBox").style.display="none";}
+function showOk(m){const e=$("okBox");e.textContent=m;e.style.display="block";$("errorBox").style.display="none";}
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));}
 function rupiah(n){const x=Number(n);return Number.isFinite(x)?new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(x):"—";}
 async function api(url,opt={}){const r=await fetch(url,{credentials:"same-origin",...opt,headers:{"Accept":"application/json","Content-Type":"application/json",...(opt.headers||{})}});let d={};try{d=await r.json();}catch{}return{ok:r.ok,status:r.status,data:d};}
 let allRevisi=[], allPelanggan=[];
-function renderStats(s){try{s=s||{};
+function renderStats(s){
   $("statPelanggan").textContent=(s.jumlah_pelanggan??s.total_customers??allPelanggan.length??0).toLocaleString("id-ID");
   $("statAktif").textContent=(s.undangan_aktif??s.active_invitations??0).toLocaleString("id-ID");
   const rev=allRevisi.filter(x=>["pending","menunggu","baru"].includes(String(x.status||"pending").toLowerCase())).length;
   $("statRevisi").textContent=rev; $("navRevisiBadge").textContent=rev+" menunggu";
-  const elP=$("statPendapatan"); if(elP) elP.textContent=rupiah(s.estimasi_pendapatan??s.estimated_revenue??s.total_revenue??0);
-}catch(_){}}
+  $("statPendapatan").textContent=rupiah(s.estimasi_pendapatan??s.estimated_revenue??s.total_revenue??0);
+}
 function renderRevisi(){
   const f=$("filterRevisi").value; const list=f==="all"?allRevisi:allRevisi.filter(x=>{const st=String(x.status||"pending").toLowerCase(); if(f==="pending")return ["pending","menunggu","baru"].includes(st); if(f==="proses")return ["proses","diproses","process"].includes(st); return ["selesai","done","completed"].includes(st);});
   if(!list.length){$("revisiList").innerHTML=`<div class="empty">Belum ada permintaan revisi.</div>`;return;}
@@ -145,9 +155,9 @@ $("btnReset").onclick=async()=>{
   showOk("Password "+email+" berhasil direset. Kasih password barunya ke pelanggan."); $("rpPass").value="";
 };
 $("btnBypass").onclick=async()=>{
-  const payload={email:$("bpEmail").value.trim(),password:$("bpPassword").value,template:$("bpTemplate").value,source:"offline",payment_status:"paid"};
-  if(!payload.email||!payload.password||!payload.template){showErr("Isi email, password & pilih template dulu.");return;}
-  if(!confirm("Buat akun + undangan ("+payload.template+") untuk "+payload.email+" ?"))return;
+  const payload={nama:$("bpNama").value.trim(),email:$("bpEmail").value.trim(),template:$("bpTemplate").value,groom:$("bpGroom").value.trim(),bride:$("bpBride").value.trim(),tanggal:$("bpTanggal").value,nominal:Number($("bpNominal").value||0),source:"offline",payment_status:"paid"};
+  if(!payload.nama||!payload.email||!payload.groom||!payload.bride||!payload.tanggal){showErr("Isi nama, email, mempelai & tanggal dulu.");return;}
+  if(!confirm("Buat undangan offline untuk "+payload.nama+" ("+payload.template+") ?"))return;
   const btn=$("btnBypass"); btn.disabled=true; btn.textContent="Membuat...";
   const r=await api("/api/admin/bypass-create-invitation",{method:"POST",body:JSON.stringify(payload)});
   btn.disabled=false; btn.textContent="Buat Undangan Offline";
