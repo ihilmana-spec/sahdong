@@ -658,7 +658,6 @@ input:focus,textarea:focus,select:focus {
           <textarea id="bulkGuestNames" placeholder="Nama tamu, 1 per baris"></textarea>
           <div class="guest-actions">
             <button type="button" class="btn-publish" id="bulkGuestButton" onclick="makeBulkGuestLinks()">Buat Daftar Tamu</button>
-            <button type="button" class="btn-copy" id="copyAllWaButton" onclick="copyAllWaLinks()" style="display:none">Salin Semua Pesan WA</button>
             <button type="button" class="btn-copy" id="copyAllInviteButton" onclick="copyAllInviteLinks()" style="display:none">Salin Semua Link Undangan</button>
           </div>
           <p id="guestLinkNote" style="font-size:12px;color:#5e695e;margin:8px 0 0"></p>
@@ -808,7 +807,7 @@ function showPublished(invitation) {
     "Tanggal aktivasi: " + activation +
     ". Masa aktif sampai: " + expiry + ".";
 
-  const link = invitation.public_url || "";
+  const link = invitation.public_url || invitation.publicUrl || invitation.url || invitation.link || "";
 
   if (link) {
     const publicUrl = new URL(link,window.location.origin);
@@ -864,6 +863,13 @@ function parseBulkGuests(text) {
 }
 function guestInviteLink(name) {
   const base = shortPublicUrl(window.__sahdongPublicUrl || "");
+  // Kalau public_url belum kepegang, base jatuhnya homepage ("/").
+  // Mending gagal terang-terangan daripada ngirim link nyasar ke homepage.
+  if (!base) return "";
+  try {
+    const test = new URL(base, window.location.origin);
+    if (test.pathname === "/" || test.pathname === "") return "";
+  } catch { return ""; }
   const url = new URL(base, window.location.origin);
   url.searchParams.set("to", name);
   return url.href;
@@ -885,7 +891,6 @@ function guestWaMessage(guest) {
 function renderBulkGuests(guests) {
   const list = $("bulkGuestList");
   list.innerHTML = "";
-  $("copyAllWaButton").style.display = guests.length ? "" : "none";
   $("copyAllInviteButton").style.display = guests.length ? "" : "none";
   if (!guests.length) return;
   guests.forEach((guest, idx) => {
@@ -901,13 +906,10 @@ function renderBulkGuests(guests) {
     waBtn.href = "https://wa.me/?text=" + encodeURIComponent(waMsg);
     waBtn.target = "_blank"; waBtn.rel = "noopener noreferrer";
     waBtn.className = "wa-link"; waBtn.textContent = "Bagikan ke WhatsApp";
-    const copyWaBtn = document.createElement("button");
-    copyWaBtn.type = "button"; copyWaBtn.className = "btn-copy"; copyWaBtn.textContent = "Salin Pesan";
-    copyWaBtn.addEventListener("click", async () => { await copyText(waMsg); $("guestLinkNote").textContent = "Pesan disalin."; });
     const copyInviteBtn = document.createElement("button");
     copyInviteBtn.type = "button"; copyInviteBtn.className = "btn-copy"; copyInviteBtn.textContent = "Salin Link";
     copyInviteBtn.addEventListener("click", async () => { await copyText(inviteUrl); $("guestLinkNote").textContent = "Link disalin."; });
-    btns.append(waBtn, copyWaBtn, copyInviteBtn);
+    btns.append(waBtn, copyInviteBtn);
     item.append(nameEl, btns);
     list.appendChild(item);
   });
@@ -921,8 +923,12 @@ async function copyText(text) {
   }
 }
 function makeBulkGuestLinks() {
-  const base = shortPublicUrl(window.__sahdongPublicUrl || "");
-  if (!base) { $("guestLinkNote").textContent = "Link belum tersedia."; return; }
+  // Link tamu butuh public_url. Kalau belum ada (misal habis terbit tapi
+  // belum muat ulang), jangan bikin daftar — linknya bakal nyasar ke homepage.
+  if (!guestInviteLink("tes")) {
+    $("guestLinkNote").textContent = "Link belum tersedia, muat ulang halaman dulu.";
+    return;
+  }
   const guests = parseBulkGuests($("bulkGuestNames").value);
   if (!guests.length) { $("guestLinkNote").textContent = "Isi dulu 1 nama tamu."; $("bulkGuestNames").focus(); return; }
   renderBulkGuests(guests);
@@ -2033,7 +2039,16 @@ async function publishInvitation() {
       }
     );
 
-    showPublished(result.invitation);
+    // Ambil ulang data undangan: sebagian respons publish tidak membawa
+    // public_url, padahal link tamu butuh itu. Tanpa ini, link tamu yang
+    // dibikin habis terbit langsung nyasar ke homepage.
+    try {
+      const fresh = await apiJson("/api/invitations?id=" + encodeURIComponent(invitationId));
+      if (fresh && fresh.invitation) showPublished(fresh.invitation);
+      else showPublished(result.invitation);
+    } catch {
+      showPublished(result.invitation);
+    }
 
     showStatus(
       result.message || "Selamat! Undangan berhasil diterbitkan.",
