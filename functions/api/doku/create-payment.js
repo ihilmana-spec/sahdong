@@ -1,4 +1,3 @@
-
 function jsonResponse(data, status = 200) {
   return Response.json(data, { status });
 }
@@ -294,9 +293,13 @@ export async function onRequestPost({ request, env }) {
       secretKey
     );
 
-    // 7. Kirim request ke DOKU Sandbox
+    // 7. Kirim request ke DOKU (production / sandbox ikut DOKU_ENV)
+    const dokuBaseUrl = env.DOKU_ENV === "sandbox"
+      ? "https://api-sandbox.doku.com"
+      : "https://api.doku.com";
+
     const dokuResponse = await fetch(
-      "https://api-sandbox.doku.com/checkout/v1/payment",
+      `${dokuBaseUrl}/checkout/v1/payment`,
       {
         method: "POST",
         headers: {
