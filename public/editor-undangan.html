@@ -2011,30 +2011,30 @@ async function previewInvitation() {
   button.disabled = true;
   button.textContent = "Menyimpan...";
 
-  const previewTab = window.open("about:blank","_blank");
-
-  if (!previewTab) {
-    showStatus("Izinkan pop-up browser untuk membuka preview.","error");
-    button.disabled = false;
-    button.textContent = "Preview Undangan";
-    return;
-  }
-
   try {
     const saved = await saveInvitation();
 
     if (!saved) {
-      previewTab.close();
       return;
     }
 
-    // PERBAIKAN: buka demo sesuai template pesanan, jangan hardcode BSC-01.
+    // Buka demo sesuai template pesanan, jangan hardcode BSC-01.
     const previewTemplate = window.__sahdongTemplate || "BSC-01";
-    previewTab.location.href =
-      "/demo/" + encodeURIComponent(previewTemplate) + "/?preview=" + encodeURIComponent(invitationId);
+    const previewUrl =
+      "/demo/" + encodeURIComponent(previewTemplate) +
+      "/?preview=" + encodeURIComponent(invitationId);
+
+    // JANGAN window.open("about:blank") dulu — itu yang bikin tab stuck
+    // putih kosong di HP. Buka URL preview-nya langsung.
+    const previewTab = window.open(previewUrl,"_blank");
+
+    // Kalau pop-up diblokir (balikin null / tab langsung ketutup),
+    // pindah di tab yang sama — preview tetap kebuka, bukan blank.
+    if (!previewTab || previewTab.closed) {
+      window.location.href = previewUrl;
+    }
 
   } catch (error) {
-    previewTab.close();
     showStatus(error.message,"error");
 
   } finally {
@@ -2043,6 +2043,7 @@ async function previewInvitation() {
   }
 }
 
+  
 async function publishInvitation() {
   if (!invitationId || !invitationLoaded) {
     showStatus("Data undangan belum siap.","error");
