@@ -644,7 +644,7 @@ input:focus,textarea:focus,select:focus {
         </p>
         <div class="publish-actions">
           <button class="btn-publish" id="publishButton" onclick="publishInvitation()">
-            Tinjau & Terbitkan Undangan
+            Terbitkan Undangan
           </button>
         </div>
       </div>
@@ -721,9 +721,13 @@ function getFormData() {
   fields.forEach(field => {
     if (field !== "title") data[field] = $(field).value.trim();
   });
-  // akadLocation / receptionLocation tetap diisi gabungan, biar template lama tetap jalan.
-  data.akadLocation = [data.akadVenue, data.akadAddress].filter(Boolean).join("\n");
-  data.receptionLocation = [data.receptionVenue, data.receptionAddress].filter(Boolean).join("\n");
+  // PERBAIKAN: akadLocation / receptionLocation = NAMA TEMPAT saja.
+  // BSC-02 membaca field ini mentah-mentah untuk baris info acara, sementara
+  // alamatnya juga ditampilkan lagi di akadAddress. Kalau di sini digabung
+  // venue + alamat, alamat muncul 2 kali di BSC-02. Template lain tidak
+  // kena efeknya karena mereka mengutamakan akadVenue / receptionVenue.
+  data.akadLocation = data.akadVenue;
+  data.receptionLocation = data.receptionVenue;
   return data;
 }
 
@@ -869,64 +873,6 @@ function parseBulkGuests(text) {
   });
   return out;
 }
-// Cari slug / link publik di SELURUH isi respons API, tanpa peduli nama field-nya.
-function findSlugInResponse(obj) {
-  let text = "";
-  try { text = JSON.stringify(obj || {}); } catch { return ""; }
-  let m = text.match(/\/u\/([A-Za-z0-9][A-Za-z0-9_\-]{3,})/);
-  if (m) return m[1];
-  m = text.match(/"invitation_slug"\s*:\s*"([^"]+)"/);
-  if (m) return m[1];
-  m = text.match(/"slug"\s*:\s*"([^"]+)"/);
-  if (m) return m[1];
-  m = text.match(/"public_url"\s*:\s*"([^"]+)"/);
-  if (m) {
-    try {
-      const u = new URL(m[1], window.location.origin);
-      const parts = u.pathname.split("/").filter(Boolean);
-      if (parts.length) return decodeURIComponent(parts[parts.length - 1]);
-    } catch {}
-    return m[1];
-  }
-  return "";
-}
-
-// Ambil slug dari server kalau yang tersimpan masih kosong.
-async function resolvePublicBase() {
-  if (window.__sahdongPublicUrl) {
-    try {
-      const t = new URL(window.__sahdongPublicUrl, window.location.origin);
-      if (t.pathname !== "/" && t.pathname !== "") return window.__sahdongPublicUrl;
-    } catch {}
-  }
-  if (window.__sahdongSlug) {
-    return window.location.origin + "/u/" + encodeURIComponent(window.__sahdongSlug);
-  }
-  const tries = [
-    "/api/invitations?id=" + encodeURIComponent(invitationId),
-    "/api/invitations"
-  ];
-  for (const url of tries) {
-    try {
-      const res = await apiJson(url);
-      let target = res;
-      if (Array.isArray(res.invitations)) {
-        target = res.invitations.find(x => x && (x.id === invitationId || x.invitation_id === invitationId)) || res;
-      } else if (Array.isArray(res.data)) {
-        target = res.data.find(x => x && (x.id === invitationId || x.invitation_id === invitationId)) || res;
-      }
-      const slug = findSlugInResponse(target);
-      if (slug) {
-        if (slug.startsWith("http")) { window.__sahdongPublicUrl = slug; return slug; }
-        window.__sahdongSlug = slug;
-        window.__sahdongPublicUrl = window.location.origin + "/u/" + encodeURIComponent(slug);
-        return window.__sahdongPublicUrl;
-      }
-    } catch {}
-  }
-  return "";
-}
-
 function guestInviteLink(name) {
   const fromSlug = window.__sahdongSlug
     ? (window.location.origin + "/u/" + encodeURIComponent(window.__sahdongSlug))
@@ -991,11 +937,11 @@ async function copyText(text) {
     try { document.execCommand("copy"); } catch {} ta.remove(); return true;
   }
 }
-async function makeBulkGuestLinks() {
-  // Ambil slug dari server dulu — jangan nge-block cuma karena variabel load awal kosong.
-  const base = await resolvePublicBase();
-  if (!base || !guestInviteLink("tes")) {
-    $("guestLinkNote").textContent = "Slug undangan tidak ketemu di server. Coba muat ulang halaman sekali, kalau masih muncul ini kirim screenshot panel terbitnya.";
+function makeBulkGuestLinks() {
+  // Link tamu butuh public_url. Kalau belum ada (misal habis terbit tapi
+  // belum muat ulang), jangan bikin daftar — linknya bakal nyasar ke homepage.
+  if (!guestInviteLink("tes")) {
+    $("guestLinkNote").textContent = "Link belum tersedia, muat ulang halaman dulu.";
     return;
   }
   const guests = parseBulkGuests($("bulkGuestNames").value);
@@ -1229,9 +1175,6 @@ async function uploadPortrait(role) {
     formData.append("role","portrait");
     formData.append("portrait",role);
     formData.append("photo",compressedFile);
-
-    // DIAGNOSA SEMENTARA — hapus setelah ketemu penyebabnya.
-    alert("DIAGNOSA FOTO MEMPELAI\nFile dipilih: " + file.name + " (" + file.type + ", " + file.size + " byte)\nFile dikirim: " + compressedFile.name + " (" + compressedFile.type + ", " + compressedFile.size + " byte)\nField FormData: " + [...formData.keys()].join(", "));
 
     button.textContent = "Mengunggah foto...";
 
@@ -1496,9 +1439,6 @@ async function uploadPhoto() {
     compressedFiles.forEach(file => {
       formData.append("photos",file);
     });
-
-    // DIAGNOSA SEMENTARA — hapus setelah ketemu penyebabnya.
-    alert("DIAGNOSA GALERI\nFile dipilih: " + files.length + "\nFile siap kirim: " + compressedFiles.length + "\nNama file kirim: " + compressedFiles.map(f => f.name + " (" + f.type + ", " + f.size + " byte)").join(" | ") + "\nField FormData: " + [...formData.keys()].join(", "));
 
     button.textContent = "Mengunggah foto...";
 
@@ -1935,6 +1875,13 @@ async function loadInvitation() {
       window.__sahdongSlug = invitation.slug || invitation.invitation_slug;
     }
 
+    // PERBAIKAN: simpan kode template pesanan — preview harus membuka
+    // desain yang dipesan (BSC-02..BSC-07), bukan selalu BSC-01.
+    // API harus mengembalikan salah satu field ini di objek invitation.
+    window.__sahdongTemplate =
+      invitation.template_code || invitation.template || invitation.templateCode ||
+      invitation.design_code || invitation.design || "BSC-01";
+
     // PERBAIKAN JUDUL: judul otomatis "Undangan BSC-01" dari server
     // dianggap kosong, biar kolom Judul Undangan nggak keisi sendiri.
     // Judul beneran (misal "Pernikahan Andi & Sinta") tetap ditampilkan.
@@ -2064,8 +2011,10 @@ async function previewInvitation() {
       return;
     }
 
+    // PERBAIKAN: buka demo sesuai template pesanan, jangan hardcode BSC-01.
+    const previewTemplate = window.__sahdongTemplate || "BSC-01";
     previewTab.location.href =
-      "/demo/BSC-01/?preview=" + encodeURIComponent(invitationId);
+      "/demo/" + encodeURIComponent(previewTemplate) + "/?preview=" + encodeURIComponent(invitationId);
 
   } catch (error) {
     previewTab.close();
@@ -2156,7 +2105,7 @@ async function publishInvitation() {
 
   } finally {
     $("publishButton").disabled = false;
-    $("publishButton").textContent = "Tinjau & Terbitkan Undangan";
+    $("publishButton").textContent = "Terbitkan Undangan";
   }
 }
 
