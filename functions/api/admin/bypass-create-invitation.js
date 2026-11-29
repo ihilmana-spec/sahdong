@@ -134,6 +134,23 @@ export async function onRequestPost(context) {
       return json({ success: false, message: "Akun dengan id " + userId + " tidak ketemu lagi di tabel users." }, 500);
     }
 
+    // --- SINKRON LOGIN: isi kolom-kolom yang mungkin dicek API login ---
+    // FIX 3: akun bypass gagal login padahal password sudah benar.
+    // Kemungkinan penyebab yang belum ditangani:
+    //  a) API login nyari akun pakai kolom `username`, bukan `email`.
+    //     Bypass tidak pernah ngisi `username`, jadi akun tidak ketemu.
+    //     -> isi username = email (yang dikasih admin ke pelanggan).
+    //  b) API login nolak akun yang status-nya bukan aktif.
+    //     Akun bypass status-nya NULL.
+    //     -> coba aktifkan lewat kolom status / is_active / email_verified.
+    // Semua tryRun: kalau kolomnya tidak ada di tabel, gagalnya diabaikan.
+    await tryRun(db, "UPDATE users SET username = ? WHERE id = ?", [email, userId]);
+    await tryRun(db, "UPDATE users SET name = ? WHERE id = ? AND (name IS NULL OR name = '')", [nama, userId]);
+    await tryRun(db, "UPDATE users SET status = 'active' WHERE id = ?", [userId]);
+    await tryRun(db, "UPDATE users SET is_active = 1 WHERE id = ?", [userId]);
+    await tryRun(db, "UPDATE users SET email_verified = 1 WHERE id = ?", [userId]);
+    await tryRun(db, "UPDATE users SET verified = 1 WHERE id = ?", [userId]);
+
     // --- SINKRON PASSWORD: isi KEDUA kolom password biar login ketemu ---
     // Penyebab "username atau password salah" dari kemaren: varian INSERT
     // yang lolos cuma ngisi SATU kolom (password_hash ATAU password).
