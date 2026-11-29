@@ -103,6 +103,22 @@ input:focus,textarea:focus,select:focus {
   border-color:var(--gold);
 }
 .preview-card { position:sticky; top:90px; }
+.guest-bulk { margin-top:18px; border-top:1px solid #e7dbce; padding-top:16px; }
+.guest-bulk h4 { margin:0 0 8px; font-size:15px; color:#286b35; }
+.guest-bulk .guest-help { font-size:12px; color:#5e695e; line-height:1.6; margin:0 0 10px; }
+.guest-bulk textarea { min-height:130px; }
+.guest-count { font-size:12px; color:#5e695e; margin:8px 0 0; }
+.guest-actions { display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+.guest-actions button { width:100%; }
+.btn-wa { background:#25d366; color:#fff; }
+.btn-copy { background:#f4f0e8; color:#29251f; }
+.guest-list { margin-top:14px; display:flex; flex-direction:column; gap:10px; max-height:420px; overflow:auto; padding-right:2px; }
+.guest-item { border:1px solid #e7dbce; border-radius:10px; padding:10px; background:#fff; }
+.guest-item strong { display:block; font-size:13px; overflow-wrap:anywhere; }
+.guest-item small { font-size:11px; color:#81796e; overflow-wrap:anywhere; display:block; margin-top:3px; }
+.guest-item .guest-row-btns { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+.guest-item .guest-row-btns button { padding:8px 10px; font-size:12px; width:auto; flex:1; }
+.guest-item .guest-row-btns .btn-wa:disabled { opacity:.45; cursor:not-allowed; }
 .status {
   margin-top:15px;
   padding:12px;
@@ -434,9 +450,14 @@ input:focus,textarea:focus,select:focus {
           <input id="akadTime" type="time">
         </div>
         <div class="field">
-          <label for="akadLocation">Alamat Lengkap Akad</label>
-          <textarea id="akadLocation" placeholder="Nama gedung/tempat, jalan, kelurahan, kecamatan, kota/kabupaten"></textarea>
+          <label for="akadVenue">Nama Tempat Akad</label>
+          <input id="akadVenue" type="text" placeholder="Contoh: Masjid Agung Al-Ikhlas">
         </div>
+        <div class="field">
+          <label for="akadAddress">Alamat Lengkap Akad</label>
+          <textarea id="akadAddress" placeholder="Jalan, kelurahan, kecamatan, kota/kabupaten"></textarea>
+        </div>
+        <input id="akadLocation" type="hidden">
         <div class="field">
           <label for="akadMapsUrl">Link Google Maps Akad</label>
           <input id="akadMapsUrl" type="url" placeholder="https://maps.google.com/...">
@@ -454,9 +475,14 @@ input:focus,textarea:focus,select:focus {
           <input id="receptionTime" type="time">
         </div>
         <div class="field">
-          <label for="receptionLocation">Alamat Lengkap Resepsi</label>
-          <textarea id="receptionLocation" placeholder="Nama gedung/tempat, jalan, kelurahan, kecamatan, kota/kabupaten"></textarea>
+          <label for="receptionVenue">Nama Tempat Resepsi</label>
+          <input id="receptionVenue" type="text" placeholder="Contoh: Gedung Serbaguna Puspa Bangsa">
         </div>
+        <div class="field">
+          <label for="receptionAddress">Alamat Lengkap Resepsi</label>
+          <textarea id="receptionAddress" placeholder="Jalan, kelurahan, kecamatan, kota/kabupaten"></textarea>
+        </div>
+        <input id="receptionLocation" type="hidden">
         <div class="field">
           <label for="receptionMapsUrl">Link Google Maps Resepsi</label>
           <input id="receptionMapsUrl" type="url" placeholder="https://maps.google.com/...">
@@ -620,12 +646,19 @@ input:focus,textarea:focus,select:focus {
         <h3>Undangan Sudah Terbit!</h3>
         <p id="publishedInfo"></p>
         <a id="publicInvitationLink" href="#" target="_blank" rel="noopener">Buka Undangan</a>
-        <div id="guestLinkBox" style="margin-top:18px;border-top:1px solid #e7dbce;padding-top:16px">
-          <label for="guestNameInput" style="display:block;font-size:13px;margin-bottom:8px">Buat link untuk nama tamu:</label>
-          <input id="guestNameInput" type="text" maxlength="80" placeholder="Contoh: Bapak Andi & Istri" style="width:100%;padding:11px 12px;border:1px solid #e7dbce;border-radius:8px;margin-bottom:10px">
-          <button type="button" class="btn-publish" id="guestLinkButton" onclick="makeGuestLink()" style="width:100%">Buat & Salin Link Tamu</button>
-          <input id="guestLinkResult" type="text" readonly placeholder="Link tamu akan muncul di sini" style="width:100%;padding:11px 12px;border:1px solid #e7dbce;border-radius:8px;margin-top:10px;background:#faf6f0">
+        <div class="guest-bulk" id="guestLinkBox">
+          <h4>Daftar Tamu &amp; Link WhatsApp</h4>
+          <p class="guest-help">Ketik banyak nama sekaligus, 1 nama per baris. Boleh tambah nomor WA di belakang nama, contoh:<br><b>Bapak Andi &amp; Istri - 081234567890</b><br>atau <b>Bapak Andi &amp; Istri, 6281234567890</b><br>Kalau tanpa nomor, tetap dibuatkan link undangannya, tombol WA-nya nonaktif.</p>
+          <label for="bulkGuestNames" style="display:block;font-size:13px;font-weight:bold;margin-bottom:7px">Nama Tamu (Sekaligus Banyak)</label>
+          <textarea id="bulkGuestNames" placeholder="Bapak Andi & Istri - 081234567890&#10;Ibu Sinta - 6281234567891&#10;Keluarga Bapak Budi"></textarea>
+          <p class="guest-count" id="bulkGuestCount"></p>
+          <div class="guest-actions">
+            <button type="button" class="btn-publish" id="bulkGuestButton" onclick="makeBulkGuestLinks()">Buat Daftar Link Tamu</button>
+            <button type="button" class="btn-copy" id="copyAllWaButton" onclick="copyAllWaLinks()" style="display:none">Salin Semua Link WhatsApp</button>
+            <button type="button" class="btn-copy" id="copyAllInviteButton" onclick="copyAllInviteLinks()" style="display:none">Salin Semua Link Undangan</button>
+          </div>
           <p id="guestLinkNote" style="font-size:12px;color:#5e695e;margin:8px 0 0"></p>
+          <div class="guest-list" id="bulkGuestList"></div>
         </div>
       </div>
     </aside>
@@ -639,8 +672,8 @@ const invitationId = params.get("id");
 const fields = [
   "title","groom","bride","coupleOrder","groomFather","groomMother",
   "brideFather","brideMother","akadDate","akadTime",
-  "akadLocation","akadMapsUrl","receptionDate","receptionTime",
-  "receptionLocation","receptionMapsUrl","loveStoryMode",
+  "akadVenue","akadAddress","akadLocation","akadMapsUrl","receptionDate","receptionTime",
+  "receptionVenue","receptionAddress","receptionLocation","receptionMapsUrl","loveStoryMode",
   "loveStory","bankName","accountNumber","accountOwner","closing"
 ];
 
@@ -676,15 +709,30 @@ function showStatus(message,type="info") {
   element.className = "status " + type;
 }
 
+function splitCombinedLocation(value) {
+  const lines = String(value || "").split(/\n/).map(v => v.trim()).filter(Boolean);
+  return { venue: lines[0] || "", address: lines.slice(1).join("\n") };
+}
 function getFormData() {
   const data = {};
   fields.forEach(field => {
     if (field !== "title") data[field] = $(field).value.trim();
   });
+  // akadLocation / receptionLocation tetap diisi gabungan, biar template lama tetap jalan.
+  data.akadLocation = [data.akadVenue, data.akadAddress].filter(Boolean).join("\n");
+  data.receptionLocation = [data.receptionVenue, data.receptionAddress].filter(Boolean).join("\n");
   return data;
 }
 
 function fillForm(data) {
+  if (!data.akadVenue && data.akadLocation) {
+    const p = splitCombinedLocation(data.akadLocation);
+    data.akadVenue = p.venue; data.akadAddress = p.address;
+  }
+  if (!data.receptionVenue && data.receptionLocation) {
+    const p = splitCombinedLocation(data.receptionLocation);
+    data.receptionVenue = p.venue; data.receptionAddress = p.address;
+  }
   fields.forEach(field => {
     if (field === "loveStoryMode" || field === "title") return;
     $(field).value = data[field] || "";
@@ -756,19 +804,22 @@ function showPublished(invitation) {
     "Tanggal aktivasi: " + activation +
     ". Masa aktif sampai: " + expiry + ".";
 
-  const fallbackUrl = invitation.slug ? (window.location.origin + "/u/" + encodeURIComponent(invitation.slug)) : "";
-  window.__sahdongPublicUrl = invitation.public_url || fallbackUrl;
-  const link = invitation.public_url || fallbackUrl;
+  const link = invitation.public_url || "";
 
   if (link) {
     const publicUrl = new URL(link,window.location.origin);
-    $("publicInvitationLink").href = shortPublicUrl(publicUrl.href);
+    $("publicInvitationLink").href = publicUrl.href;
     $("publicInvitationLink").style.display = "inline-block";
   } else {
     $("publicInvitationLink").style.display = "none";
   }
 }
 
+
+// =============================================
+// LINK TAMU MASSAL + WHATSAPP
+// Format per baris: Nama Tamu - 0812...  /  Nama Tamu, 62812...  /  Nama Tamu saja
+// =============================================
 function shortPublicUrl(raw) {
   try {
     const u = new URL(raw, window.location.origin);
@@ -777,22 +828,121 @@ function shortPublicUrl(raw) {
     return u.href;
   } catch { return raw; }
 }
-
-function makeGuestLink() {
+function normalizeWaNumber(raw) {
+  if (!raw) return "";
+  let d = String(raw).replace(/[^\d+]/g, "");
+  if (!d) return "";
+  if (d.startsWith("+")) d = d.slice(1);
+  if (d.startsWith("0")) d = "62" + d.slice(1);
+  if (!d.startsWith("62")) return "";
+  return /^62\d{8,13}$/.test(d) ? d : "";
+}
+function parseBulkGuests(text) {
+  const seen = new Set(); const out = [];
+  String(text || "").split(/\r?\n/).forEach(line => {
+    let raw = line.trim().replace(/^[-•\d.)\s]+/, "").trim();
+    if (!raw) return;
+    // Pisah nama dan nomor: pemisah terakhir " - ", " | ", " , " atau spasi + nomor
+    let name = raw, phone = "";
+    const m = raw.match(/^(.*?)[\s]*[-|,;]\s*(\+?[\d\s()\-]{8,})$/);
+    if (m) { name = m[1].trim(); phone = normalizeWaNumber(m[2]); }
+    else {
+      const m2 = raw.match(/^(.*?)\s+(\+?62\d{8,13}|0\d{9,13})$/);
+      if (m2) { name = m2[1].trim(); phone = normalizeWaNumber(m2[2]); }
+    }
+    if (!name) return;
+    const key = name.toLowerCase();
+    if (seen.has(key)) return; seen.add(key);
+    out.push({ name, phone });
+  });
+  return out;
+}
+function guestInviteLink(name) {
   const base = shortPublicUrl(window.__sahdongPublicUrl || "");
-  const name = ($("guestNameInput").value || "").trim();
-  if (!base) { $("guestLinkNote").textContent = "Link undangan belum tersedia."; return; }
-  if (!name) { $("guestLinkNote").textContent = "Isi dulu nama tamunya."; $("guestNameInput").focus(); return; }
   const url = new URL(base, window.location.origin);
   url.searchParams.set("to", name);
-  $("guestLinkResult").value = url.href;
-  $("guestLinkNote").textContent = "Link untuk " + name + " siap dibagikan.";
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(url.href).then(() => {
-      $("guestLinkNote").textContent = "Link untuk " + name + " berhasil disalin.";
-    }).catch(() => {});
+  return url.href;
+}
+function guestWaLink(guest) {
+  if (!guest.phone) return "";
+  const groom = ($("groom").value || "").trim();
+  const bride = ($("bride").value || "").trim();
+  const couple = (groom && bride) ? (groom + " & " + bride) : (($("title").value || "").trim() || "kami");
+  const akad = formatDate($("akadDate").value || "");
+  const msg =
+    "Assalamu\u2019alaikum / Halo " + guest.name + ",\n\n" +
+    "Dengan hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di pernikahan " + couple + "." +
+    (akad ? "\nTanggal akad: " + akad + "." : "") + "\n\n" +
+    "Silakan buka undangan lengkapnya di sini:\n" + guestInviteLink(guest.name) + "\n\n" +
+    "Terima kasih, kami tunggu kehadiran " + guest.name + ".";
+  return "https://wa.me/" + guest.phone + "?text=" + encodeURIComponent(msg);
+}
+function renderBulkGuests(guests) {
+  const list = $("bulkGuestList");
+  list.innerHTML = "";
+  $("copyAllWaButton").style.display = guests.length ? "" : "none";
+  $("copyAllInviteButton").style.display = guests.length ? "" : "none";
+  if (!guests.length) return;
+  guests.forEach((guest, idx) => {
+    const item = document.createElement("div");
+    item.className = "guest-item";
+    const nameEl = document.createElement("strong");
+    nameEl.textContent = (idx + 1) + ". " + guest.name;
+    const waUrl = guestWaLink(guest);
+    const inviteUrl = guestInviteLink(guest.name);
+    const info = document.createElement("small");
+    info.textContent = guest.phone ? ("WA: +" + guest.phone + "  •  Link undangan sudah dibuat") : "Tanpa nomor WA — link undangan tetap bisa disalin";
+    const btns = document.createElement("div");
+    btns.className = "guest-row-btns";
+    const waBtn = document.createElement("button");
+    waBtn.type = "button"; waBtn.className = "btn-wa"; waBtn.textContent = "Buka WhatsApp";
+    waBtn.disabled = !waUrl;
+    waBtn.addEventListener("click", () => { if (waUrl) window.open(waUrl, "_blank", "noopener"); });
+    const copyWaBtn = document.createElement("button");
+    copyWaBtn.type = "button"; copyWaBtn.className = "btn-copy"; copyWaBtn.textContent = "Salin Link WA";
+    copyWaBtn.disabled = !waUrl;
+    copyWaBtn.addEventListener("click", async () => { if (waUrl) { await copyText(waUrl); $("guestLinkNote").textContent = "Link WA untuk " + guest.name + " disalin."; } });
+    const copyInviteBtn = document.createElement("button");
+    copyInviteBtn.type = "button"; copyInviteBtn.className = "btn-copy"; copyInviteBtn.textContent = "Salin Link Undangan";
+    copyInviteBtn.addEventListener("click", async () => { await copyText(inviteUrl); $("guestLinkNote").textContent = "Link undangan untuk " + guest.name + " disalin."; });
+    btns.append(waBtn, copyWaBtn, copyInviteBtn);
+    item.append(nameEl, info, btns);
+    list.appendChild(item);
+  });
+  window.__sahdongBulkGuests = guests;
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch {
+    const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch {} ta.remove(); return true;
   }
 }
+function makeBulkGuestLinks() {
+  const base = shortPublicUrl(window.__sahdongPublicUrl || "");
+  if (!base) { $("guestLinkNote").textContent = "Link undangan belum tersedia."; return; }
+  const guests = parseBulkGuests($("bulkGuestNames").value);
+  if (!guests.length) { $("guestLinkNote").textContent = "Isi dulu minimal 1 nama tamu, 1 nama per baris."; $("bulkGuestNames").focus(); return; }
+  renderBulkGuests(guests);
+  const withWa = guests.filter(g => g.phone).length;
+  $("guestLinkNote").textContent = guests.length + " tamu dibuat. " + withWa + " ada nomor WA, " + (guests.length - withWa) + " tanpa nomor (link undangan tetap jalan).";
+  $("bulkGuestCount").textContent = guests.length + " nama tamu • " + withWa + " punya nomor WA";
+}
+async function copyAllWaLinks() {
+  const guests = window.__sahdongBulkGuests || [];
+  const lines = guests.filter(g => g.phone).map(g => g.name + " — " + guestWaLink(g));
+  if (!lines.length) { $("guestLinkNote").textContent = "Belum ada tamu dengan nomor WA."; return; }
+  await copyText(lines.join("\n"));
+  $("guestLinkNote").textContent = lines.length + " link WhatsApp disalin semua.";
+}
+async function copyAllInviteLinks() {
+  const guests = window.__sahdongBulkGuests || [];
+  if (!guests.length) { $("guestLinkNote").textContent = "Buat daftar tamu dulu."; return; }
+  await copyText(guests.map(g => g.name + " — " + guestInviteLink(g.name)).join("\n"));
+  $("guestLinkNote").textContent = guests.length + " link undangan disalin semua.";
+}
+// Kompat: kalau ada kode lama yg manggil makeGuestLink(), arahkan ke bulk.
+function makeGuestLink() { makeBulkGuestLinks(); }
 
 async function apiJson(url,options={}) {
   const response = await fetch(url,{
@@ -1844,11 +1994,11 @@ async function publishInvitation() {
   const groom = $("groom").value.trim();
   const bride = $("bride").value.trim();
   const akadDate = $("akadDate").value;
-  const akadLocation = $("akadLocation").value.trim();
+  const akadLocation = $("akadVenue").value.trim();
 
   if (!title || !groom || !bride || !akadDate || !akadLocation) {
     showStatus(
-      "Lengkapi judul, nama kedua mempelai, tanggal akad, dan lokasi akad sebelum menerbitkan undangan.",
+      "Lengkapi judul, nama kedua mempelai, tanggal akad, dan nama tempat akad sebelum menerbitkan undangan.",
       "error"
     );
     return;
@@ -1908,6 +2058,12 @@ async function publishInvitation() {
 // =============================================
 
 $("loveStoryMode").addEventListener("change",updateLoveStoryMode);
+if ($("bulkGuestNames")) {
+  $("bulkGuestNames").addEventListener("input", () => {
+    const g = parseBulkGuests($("bulkGuestNames").value);
+    $("bulkGuestCount").textContent = g.length ? (g.length + " nama tamu terdeteksi • " + g.filter(x => x.phone).length + " punya nomor WA") : "";
+  });
+}
 
 window.addEventListener("beforeunload",() => {
   if (localMusicUrl) {
