@@ -57,6 +57,7 @@
     .catalog-order{margin-top:9px;border-color:var(--catalog-gold);background:var(--catalog-gold);color:#fff!important}
     .catalog-order:hover{border-color:var(--catalog-deep);background:var(--catalog-deep)}
     .catalog-order:disabled{opacity:.6;cursor:wait}
+    .catalog-order.coming-soon{background:#f7f5f0!important;border-color:var(--catalog-line);color:var(--catalog-muted)!important;cursor:default}
     .catalog-floating-order{position:fixed;right:20px;bottom:22px;z-index:150;display:flex;align-items:center;justify-content:center;min-height:48px;padding:13px 21px;border:1px solid #d9c49c;border-radius:50px;background:#a98b65;color:#fff!important;font-size:12px;font-weight:700;letter-spacing:.3px;box-shadow:0 5px 22px rgba(38,54,47,.22);transition:.25s ease}
     .catalog-floating-order:hover{background:var(--catalog-deep);border-color:var(--catalog-deep)}
     .catalog-footer{padding:43px 20px 27px;background:var(--catalog-deep);color:rgba(255,253,249,.78);text-align:center}
@@ -125,8 +126,11 @@
     ];
     function makeUnsplashUrl(id){ return "https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=700&q=80"; }
     function makeFallbackPlaceholder(name){ const d=document.createElement("div"); d.className="catalog-image-fallback"; d.textContent=name; d.setAttribute("role","img"); d.setAttribute("aria-label","Pratinjau "+name); return d; }
+    // Template yang SUDAH ADA dan bisa dipesan. Selain ini = Segera Hadir.
+    const AVAILABLE_TEMPLATES = new Set(["BSC-01","BSC-02","BSC-03","BSC-04","BSC-05"]);
     function createTemplateCard(collection,name,index){
       const code = collection.prefix+"-"+String(index+1).padStart(2,"0");
+      const isAvailable = AVAILABLE_TEMPLATES.has(code);
       const card=document.createElement("article"); card.className="catalog-card";
       const wrap=document.createElement("div"); wrap.className="catalog-image-wrap";
       const img=document.createElement("img"); img.className="catalog-image"; img.alt="Inspirasi desain undangan "+name; img.loading="lazy"; img.decoding="async";
@@ -138,11 +142,19 @@
       const title=document.createElement("h3"); title.textContent=name;
       const desc=document.createElement("p"); desc.textContent="Wedding Invitation Digital";
       const demo=document.createElement("a"); demo.className="catalog-demo"; demo.setAttribute("aria-label","Demo "+name);
-      if(["BSC-01","BSC-02","BSC-03","BSC-04","BSC-05"].includes(code)){ demo.href="/templates/"+code+".html"; demo.textContent="Lihat Demo"; demo.target="_blank"; demo.rel="noopener"; }
+      if(isAvailable){ demo.href="/templates/"+code+".html"; demo.textContent="Lihat Demo"; demo.target="_blank"; demo.rel="noopener"; }
       else { demo.href="#"; demo.classList.add("coming-soon"); demo.textContent="Segera Hadir"; demo.addEventListener("click",function(e){ e.preventDefault(); alert("Demo "+code+" - "+name+" sedang dalam proses pembuatan. Nantikan segera di SAHDONG!"); }); }
-      const order=document.createElement("a"); order.className="catalog-order"; order.href="/pesan.html?template="+encodeURIComponent(code); order.textContent="Pesan Undangan Ini"; order.setAttribute("aria-label","Pesan desain "+name+" ("+code+")");
-      // GATE LOGIN: cegat klik, cek /api/me dulu
-      order.addEventListener("click",function(e){ e.preventDefault(); goToPesan(code, order); });
+      const order=document.createElement("a"); order.className="catalog-order"; order.setAttribute("aria-label","Pesan desain "+name+" ("+code+")");
+      if(isAvailable){
+        order.href="/pesan.html?template="+encodeURIComponent(code);
+        order.textContent="Pesan Undangan Ini";
+        order.addEventListener("click",function(e){ e.preventDefault(); goToPesan(code, order); });
+      } else {
+        order.href="#";
+        order.classList.add("coming-soon");
+        order.textContent="Segera Hadir";
+        order.addEventListener("click",function(e){ e.preventDefault(); alert("Template "+code+" - "+name+" sedang dalam proses pembuatan. Nantikan segera di SAHDONG!"); });
+      }
       info.append(tc,title,desc,demo,order);
       card.append(wrap,info);
       return card;
