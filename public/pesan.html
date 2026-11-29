@@ -225,18 +225,6 @@
       color: #1c1c1c;
     }
 
-    .btn-pay {
-      display: block;
-      margin-top: 14px;
-      padding: 15px;
-      border-radius: 9px;
-      background: #287a45;
-      color: #fff !important;
-      font-size: 16px;
-      font-weight: bold;
-      text-decoration: none;
-    }
-
     .back {
       display: block;
       margin-top: 22px;
@@ -313,9 +301,9 @@
         Total pembayaran: <span class="pay-total" id="payOrderAmount">-</span><br>
         Selesaikan pembayaran untuk membuka editor undangan.
       </p>
-      <a id="payButton" class="btn-pay" href="#">
-        Bayar Sekarang →
-      </a>
+      <p style="margin: 0; color: #3c5c47; font-size: 13px;">
+        Klik tombol hijau di atas untuk lanjut ke pembayaran.
+      </p>
     </div>
 
     <div id="message" class="message"></div>
@@ -339,7 +327,6 @@
     const payPanel = document.getElementById("payPanel");
     const payOrderNumber = document.getElementById("payOrderNumber");
     const payOrderAmount = document.getElementById("payOrderAmount");
-    const payButton = document.getElementById("payButton");
 
     const PACKAGES = {
       BSC: {
@@ -458,12 +445,23 @@
     }
 
     function showPayment(order) {
+      // Cadangan judul asli: halaman detail baca ini kalau server
+      // ternyata nyimpen title = kode template.
+      try {
+        sessionStorage.setItem(
+          "sahdong_invitation_title",
+          getInvitationTitle()
+        );
+        sessionStorage.setItem("sahdong_template_code", templateCode);
+        sessionStorage.setItem("sahdong_order_id", String(order.id));
+      } catch (e) { /* abaikan kalau storage diblokir */ }
       savedOrder = order;
-      paymentUrl = "/detail-pesanan.html?id=" + encodeURIComponent(order.id);
+      paymentUrl =
+        "/detail-pesanan.html?id=" + encodeURIComponent(order.id) +
+        "&template=" + encodeURIComponent(templateCode);
 
       payOrderNumber.textContent = order.order_number || "-";
       payOrderAmount.textContent = formatRupiah(order.amount);
-      payButton.href = paymentUrl;
       payPanel.style.display = "block";
 
       // Tombol utama berubah jadi tombol pembayaran — pelanggan
@@ -531,6 +529,15 @@
           savedInvitationId =
             invitationData.invitation?.id ||
             invitationData.id;
+
+          // Simpan judul langsung setelah draft kebuat.
+          try {
+            sessionStorage.setItem(
+              "sahdong_invitation_title",
+              invitationTitle
+            );
+            sessionStorage.setItem("sahdong_template_code", templateCode);
+          } catch (e) { /* abaikan kalau storage diblokir */ }
 
           if (!savedInvitationId) {
             throw new Error(
