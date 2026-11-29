@@ -1,3 +1,16 @@
+// ================================================
+// FILE INI KHUSUS UNTUK:
+// functions/api/admin/bypass-create-invitation.js
+// JANGAN paste file ini ke dashboard-admin.html!
+// ================================================
+// FIX BYPASS: pakai kolom ASLI tabel invitations (dari API invitations
+// yang dipakai flow pesanan normal), bukan nebak-nebak kolom.
+//   invitations: id, user_id, title, slug, template_code,
+//                invitation_data, status, activation_date, review_status
+//   orders:      id, user_id, invitation_id, order_number,
+//                package_name, amount, status, created_at
+// Versi sebelumnya gagal karena INSERT pakai kolom template /
+// groom_name / bride_name / template_id yang tidak ada di tabel.
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } });
@@ -16,7 +29,11 @@ function getCookie(request) {
   return null;
 }
 async function safeFirst(db, sql, binds = []) {
-  try { let q = db.prepare(sql); if (binds.length) q = q.bind(...binds); return await q.first(); } catch { return null; }
+  try {
+    let q = db.prepare(sql);
+    if (binds.length) q = q.bind(...binds);
+    return await q.first();
+  } catch { return null; }
 }
 async function tryRun(db, sql, binds = []) {
   try {
@@ -24,7 +41,16 @@ async function tryRun(db, sql, binds = []) {
     if (binds.length) q = q.bind(...binds);
     await q.run();
     return { ok: true };
-  } catch (e) { return { ok: false, error: String(e?.message || e) }; }
+  } catch (e) {
+    return { ok: false, error: String(e?.message || e) };
+  }
+}
+// Template -> paket (buat kolom package_name di orders).
+function packageFor(template) {
+  const t = String(template || "").toUpperCase();
+  if (t.startsWith("PRM")) return "Premium";
+  if (t.startsWith("EXC")) return "Exclusive";
+  return "Basic";
 }
 
 export async function onRequestPost(context) {
@@ -33,6 +59,7 @@ export async function onRequestPost(context) {
     const db = getDB(env);
     if (!db) return json({ success: false, message: "DB tidak ditemukan" }, 500);
 
+    // --- Admin only (sama seperti versi sebelumnya, sudah terbukti jalan) ---
     const token = getCookie(request);
     if (!token) return json({ success: false, message: "Unauthorized - admin only" }, 401);
     const hash = await sha256(token);
@@ -40,58 +67,88 @@ export async function onRequestPost(context) {
     if (!sess) sess = await safeFirst(db, "SELECT user_id FROM sessions WHERE token = ? LIMIT 1", [token]);
     if (!sess?.user_id) return json({ success: false, message: "Unauthorized - admin only" }, 401);
     const admin = await safeFirst(db, "SELECT id, role FROM users WHERE id = ? LIMIT 1", [sess.user_id]);
-    if (!admin || String(admin.role || "").toLowerCase() !== "admin") return json({ success: false, message: "Unauthorized - admin only" }, 401);
+    if (!admin || String(admin.role || "").toLowerCase() !== "admin") {
+      return json({ success: false, message: "Unauthorized - admin only" }, 401);
+    }
 
     let b = {};
     try { b = await request.json(); } catch {}
     const email = String(b.email || "").trim().toLowerCase();
     const password = String(b.password || "");
     const template = String(b.template || "").trim().toUpperCase();
+    const nominal = Number(b.nominal || b.amount || 0) || 0;
     if (!email || !email.includes("@")) return json({ success: false, message: "Isi email dulu." }, 400);
     if (!password || password.length < 6) return json({ success: false, message: "Password minimal 6 karakter." }, 400);
     if (!template) return json({ success: false, message: "Pilih template dulu." }, 400);
 
-    // Cek sudah ada belum
+    // --- 1. Akun (sudah terbukti berhasil) ---
     let user = await safeFirst(db, "SELECT id, email FROM users WHERE email = ? LIMIT 1", [email]);
     const pwHash = await sha256(password);
     const nama = email.split("@")[0];
     const now = new Date().toISOString();
-
     if (user) {
-      // Sudah ada: update password (coba 2 nama kolom)
       await tryRun(db, "UPDATE users SET password_hash = ? WHERE id = ?", [pwHash, user.id]);
       await tryRun(db, "UPDATE users SET password = ? WHERE id = ?", [pwHash, user.id]);
     } else {
-      // Belum ada: coba 5 variasi INSERT, yang berhasil dipakai, yang gagal dicatat
       const uid = crypto.randomUUID();
-      const attempts = [];
-      attempts.push(await tryRun(db, "INSERT INTO users (id, email, password_hash, full_name, name, role, created_at) VALUES (?,?,?,?,?,?,?)", [uid, email, pwHash, nama, nama, "customer", now]));
-      if (!attempts[0].ok) attempts.push(await tryRun(db, "INSERT INTO users (id, email, password, full_name, role, created_at) VALUES (?,?,?,?,?,?)", [uid, email, pwHash, nama, "customer", now]));
-      if (!attempts[attempts.length - 1].ok) attempts.push(await tryRun(db, "INSERT INTO users (id, email, password_hash, role) VALUES (?,?,?,?)", [uid, email, pwHash, "customer"]));
-      if (!attempts[attempts.length - 1].ok) attempts.push(await tryRun(db, "INSERT INTO users (id, email, password, role) VALUES (?,?,?,?)", [uid, email, pwHash, "customer"]));
-      if (!attempts[attempts.length - 1].ok) attempts.push(await tryRun(db, "INSERT INTO users (email, password_hash, full_name, role) VALUES (?,?,?,?)", [email, pwHash, nama, "customer"]));
-      if (!attempts[attempts.length - 1].ok) attempts.push(await tryRun(db, "INSERT INTO users (email, password, full_name, role) VALUES (?,?,?,?)", [email, pwHash, nama, "customer"]));
-
-      const success = attempts.some(a => a.ok);
-      if (!success) {
-        // Kasih error ASLI-nya biar nggak nebak lagi
-        return json({ success: false, message: "Gagal bikin akun. Error D1: " + (attempts[0]?.error || "unknown") + " | Cek PRAGMA table_info(users) di D1 Console.", debug: attempts.map(a => a.error) }, 500);
-      }
-      // Ambil lagi user-nya (id-nya bisa auto-increment, bukan UUID)
+      let ok = (await tryRun(db, "INSERT INTO users (id, email, password_hash, full_name, name, role, created_at) VALUES (?,?,?,?,?,?,?)", [uid, email, pwHash, nama, nama, "customer", now])).ok;
+      if (!ok) ok = (await tryRun(db, "INSERT INTO users (id, email, password, full_name, role, created_at) VALUES (?,?,?,?,?,?)", [uid, email, pwHash, nama, "customer", now])).ok;
+      if (!ok) ok = (await tryRun(db, "INSERT INTO users (id, email, password_hash, role) VALUES (?,?,?,?)", [uid, email, pwHash, "customer"])).ok;
+      if (!ok) ok = (await tryRun(db, "INSERT INTO users (email, password_hash, full_name, role) VALUES (?,?,?,?)", [email, pwHash, nama, "customer"])).ok;
+      if (!ok) return json({ success: false, message: "Gagal bikin akun." }, 500);
       user = await safeFirst(db, "SELECT id, email FROM users WHERE email = ? LIMIT 1", [email]);
       if (!user) return json({ success: false, message: "Akun terbuat tapi tidak ketemu lagi." }, 500);
     }
 
-    // Undangan draft
+    // --- 2. Undangan draft — KOLOM ASLI, bukan tebakan ---
     const slug = "undangan-" + template.toLowerCase() + "-" + Math.random().toString(36).slice(2, 8);
     const invId = crypto.randomUUID();
-    let invOk = (await tryRun(db, "INSERT INTO invitations (id, user_id, slug, template, template_code, groom_name, bride_name, groom, bride, status, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", [invId, user.id, slug, template, template, "Mempelai Pria", "Mempelai Wanita", "Mempelai Pria", "Mempelai Wanita", "draft", now, now])).ok;
-    if (!invOk) invOk = (await tryRun(db, "INSERT INTO invitations (id, user_id, slug, template, status, created_at) VALUES (?,?,?,?,?,?)", [invId, user.id, slug, template, "draft", now])).ok;
-    if (!invOk) return json({ success: false, message: "Akun berhasil dibuat, tapi undangan gagal dibuat - cek tabel invitations." }, 500);
+    // title "Undangan BSC-01" sengaja: editor sudah dibikin menganggap
+    // judul otomatis itu kosong, jadi pelanggan isi judul beneran sendiri.
+    const title = "Undangan " + template;
+    const invitationData = JSON.stringify({});
 
-    await tryRun(db, "INSERT INTO orders (id, user_id, invitation_id, status, payment_status, source, created_at) VALUES (?,?,?,?,?,?,?)", [crypto.randomUUID(), user.id, invId, "paid", "paid", "offline", now]);
+    let inv = await tryRun(db,
+      "INSERT INTO invitations (id, user_id, title, slug, template_code, invitation_data, status, activation_date, review_status) VALUES (?,?,?,?,?,?, 'draft', NULL, 'draft')",
+      [invId, user.id, title, slug, template, invitationData]
+    );
+    // Cadangan: kalau tabel di live ternyata tanpa review_status / activation_date.
+    if (!inv.ok) inv = await tryRun(db,
+      "INSERT INTO invitations (id, user_id, title, slug, template_code, invitation_data, status) VALUES (?,?,?,?,?,?, 'draft')",
+      [invId, user.id, title, slug, template, invitationData]
+    );
+    if (!inv.ok) {
+      return json({
+        success: false,
+        message: "Akun berhasil dibuat, tapi undangan gagal dibuat. Error D1: " + inv.error,
+        debug: inv.error
+      }, 500);
+    }
 
-    return json({ success: true, message: "Berhasil! Akun + undangan draft sudah dibuat (langsung lunas).", data: { user_id: user.id, email, template, invitation_id: invId, slug, link: "/u/" + slug } });
+    // --- 3. Order offline (Lunas) — KOLOM ASLI orders ---
+    const orderId = crypto.randomUUID();
+    const orderNumber = "OFF-" + Date.now().toString().slice(-8);
+    const order = await tryRun(db,
+      "INSERT INTO orders (id, user_id, invitation_id, order_number, package_name, amount, status, created_at) VALUES (?,?,?,?,?,?, 'paid', ?)",
+      [orderId, user.id, invId, orderNumber, packageFor(template), nominal, now]
+    );
+    // Best-effort: kalau tabel orders punya payment_status, isi juga
+    // biar kehitung di estimasi pendapatan dashboard admin.
+    await tryRun(db, "UPDATE orders SET payment_status = 'paid' WHERE id = ?", [orderId]);
+    if (!order.ok) {
+      // Undangan sudah jadi — jangan gagalkan semuanya, kasih tahu aja.
+      return json({
+        success: true,
+        message: "Akun + undangan berhasil dibuat, tapi order gagal dicatat: " + order.error,
+        data: { user_id: user.id, email, template, invitation_id: invId, slug, link: "/u/" + slug, order_warning: order.error }
+      });
+    }
+
+    return json({
+      success: true,
+      message: "Berhasil! Akun + undangan draft sudah dibuat (langsung lunas).",
+      data: { user_id: user.id, email, template, invitation_id: invId, slug, link: "/u/" + slug, order_id: orderId, order_number: orderNumber }
+    });
   } catch (e) {
     return json({ success: false, message: "Bypass error: " + (e?.message || "unknown") }, 500);
   }
