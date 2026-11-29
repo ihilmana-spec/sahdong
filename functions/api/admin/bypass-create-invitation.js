@@ -71,6 +71,20 @@ function packageFor(template) {
   if (t.startsWith("EXC")) return "Exclusive";
   return "Basic";
 }
+// Semua kode template katalog SAHDONG (BSC/PRM/EXC 01-10).
+// API nerima semua kode ini, jadi admin bisa bypass template apa pun,
+// bukan cuma yang ada di dropdown lama.
+const ALL_TEMPLATES = [];
+for (const prefix of ["BSC", "PRM", "EXC"]) {
+  for (let i = 1; i <= 10; i++) ALL_TEMPLATES.push(prefix + "-" + String(i).padStart(2, "0"));
+}
+// Harga katalog, dipakai kalau nominal tidak dikirim dari dashboard.
+function priceFor(template) {
+  const t = String(template || "").toUpperCase();
+  if (t.startsWith("PRM")) return 45000;
+  if (t.startsWith("EXC")) return 92000;
+  return 25000;
+}
 
 export async function onRequestPost(context) {
   try {
@@ -95,7 +109,10 @@ export async function onRequestPost(context) {
     const email = String(b.email || "").trim().toLowerCase();
     const password = String(b.password || "");
     const template = String(b.template || "").trim().toUpperCase();
-    const nominal = Number(b.nominal || b.amount || 0) || 0;
+    // FIX: tolak kode template ngawur, tapi izinkan SEMUA 30 kode katalog.
+    if (!ALL_TEMPLATES.includes(template)) return json({ success: false, message: "Kode template tidak dikenal: " + template + ". Pakai BSC-01..10, PRM-01..10, atau EXC-01..10." }, 400);
+    // FIX: kalau dashboard tidak kirim nominal, pakai harga katalog template itu.
+    const nominal = Number(b.nominal || b.amount || 0) || priceFor(template);
     if (!email || !email.includes("@")) return json({ success: false, message: "Isi email dulu." }, 400);
     if (!password || password.length < 6) return json({ success: false, message: "Password minimal 6 karakter." }, 400);
     if (!template) return json({ success: false, message: "Pilih template dulu." }, 400);
