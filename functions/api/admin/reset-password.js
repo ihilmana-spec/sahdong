@@ -26,10 +26,13 @@ async function requireAdmin3(request, env) {
   return user;
 }
 async function hashPassword(password) {
-  // SAMAKAN dengan cara hash di register/login lu. Kalau project lu pakai bcrypt di backend lain,
-  // ganti fungsi ini. Default di file ini: SHA-256 (sama kayak hashToken di invitations.txt)
-  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(password));
-  return Array.from(new Uint8Array(h)).map(b => b.toString(16).padStart(2, "0")).join("");
+  // FIX: format PBKDF2, SAMA kayak yang dicek verifyPassword() di login.js.
+  // Versi lama pakai SHA-256 hex -> login selalu nolak ("Email atau password salah").
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+  const derived = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: 100000, hash: "SHA-256" }, key, 256));
+  let b64 = (bytes) => { let s = ""; for (const x of bytes) s += String.fromCharCode(x); return btoa(s); };
+  return "pbkdf2$100000$" + b64(salt) + "$" + b64(derived);
 }
 function json3(data, status = 200) { return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } }); }
 export async function onRequestPost(context) {
@@ -47,11 +50,15 @@ export async function onRequestPost(context) {
     if (!user) return json3({ success: false, message: "Pelanggan dengan email itu tidak ditemukan" }, 404);
     if (String(user.role || "").toLowerCase() === "admin") return json3({ success: false, message: "Tidak bisa reset password admin dari sini" }, 403);
     const passwordHash = await hashPassword(password);
-    // Coba kolom password_hash dulu, fallback ke password
+    // Update password_hash. Coba pakai updated_at dulu, kalau kolomnya
+    // tidak ada, coba tanpa updated_at. (Kolom password tidak ada di tabel.)
+    let updated = false;
     try {
       await env.DB.prepare("UPDATE users SET password_hash = ?, updated_at = datetime('now') WHERE id = ?").bind(passwordHash, user.id).run();
-    } catch {
-      await env.DB.prepare("UPDATE users SET password = ?, updated_at = datetime('now') WHERE id = ?").bind(passwordHash, user.id).run();
+      updated = true;
+    } catch {}
+    if (!updated) {
+      await env.DB.prepare("UPDATE users SET password_hash = ? WHERE id = ?").bind(passwordHash, user.id).run();
     }
     // Hapus semua session lama pelanggan biar dia wajib login ulang pakai password baru
     try { await env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(user.id).run(); } catch {}
