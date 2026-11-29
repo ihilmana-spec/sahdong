@@ -1412,56 +1412,70 @@ async function uploadPhoto() {
   renderGallery();
 
   const button = $("uploadPhotoButton");
-  button.textContent = "Mengompres foto...";
+  const failed = [];
+  let uploaded = 0;
 
   try {
-    const compressedFiles = [];
-
+    // Kirim SATU PER SATU secara otomatis — user pilih banyak foto sekali,
+    // editor yang ngirim satu-satu ke server sampai semua ke-upload.
     for (let index = 0; index < files.length; index++) {
+      const original = files[index];
+
       button.textContent =
         "Mengompres foto " + (index + 1) + "/" + files.length + "...";
 
-      const compressed = await compressImage(files[index]);
-
-      if (compressed.size > 5 * 1024 * 1024) {
-        throw new Error(
-          "Foto " + files[index].name +
-          " masih melebihi 5 MB setelah dikompres."
-        );
+      let compressed;
+      try {
+        compressed = await compressImage(original);
+      } catch {
+        failed.push(original.name + " (gagal dikompres)");
+        continue;
       }
 
-      compressedFiles.push(compressed);
+      if (compressed.size > 5 * 1024 * 1024) {
+        failed.push(original.name + " (melebihi 5 MB setelah dikompres)");
+        continue;
+      }
+
+      const formData = new FormData();
+      formData.append("role","gallery");
+      formData.append("photos",compressed);
+
+      button.textContent =
+        "Mengunggah foto " + (index + 1) + "/" + files.length + "...";
+
+      try {
+        const result = await apiJson(galleryApiUrl(),{
+          method:"POST",
+          body:formData
+        });
+
+        galleryItems = Array.isArray(result.gallery)
+          ? result.gallery
+          : galleryItems;
+
+        galleryLimit = Number(result.limit) || galleryLimit;
+        uploaded++;
+        renderGallery();
+      } catch (error) {
+        failed.push(original.name + " (" + (error.message || "gagal diunggah") + ")");
+      }
     }
-
-    const formData = new FormData();
-    formData.append("role","gallery");
-
-    compressedFiles.forEach(file => {
-      formData.append("photos",file);
-    });
-
-    button.textContent = "Mengunggah foto...";
-
-    const result = await apiJson(galleryApiUrl(),{
-      method:"POST",
-      body:formData
-    });
-
-    galleryItems = Array.isArray(result.gallery)
-      ? result.gallery
-      : galleryItems;
-
-    galleryLimit = Number(result.limit) || galleryLimit;
 
     $("galleryFile").value = "";
     $("gallerySelectionInfo").textContent = "Belum ada foto yang dipilih.";
 
     renderGallery();
 
-    showStatus(
-      result.message || "Foto berhasil diunggah.",
-      "success"
-    );
+    if (failed.length) {
+      showStatus(
+        uploaded + " foto berhasil diunggah. " + failed.length +
+        " gagal: " + failed.join("; "),
+        "error"
+      );
+    } else {
+      showStatus(uploaded + " foto berhasil diunggah.","success");
+    }
 
   } catch (error) {
     showStatus(error.message || "Gagal mengunggah foto.","error");
@@ -1472,6 +1486,9 @@ async function uploadPhoto() {
   }
 }
 
+    
+    
+ 
 async function deletePhoto(key) {
   if (!key || invitationPublished || galleryLoading) return;
 
