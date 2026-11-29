@@ -117,7 +117,15 @@ input:focus,textarea:focus,select:focus {
 .guest-item small { font-size:11px; color:#81796e; overflow-wrap:anywhere; display:block; margin-top:3px; }
 .guest-item .guest-row-btns { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
 .guest-item .guest-row-btns button { padding:8px 10px; font-size:12px; width:auto; flex:1; }
-.guest-item .guest-row-btns .btn-wa:disabled { opacity:.45; cursor:not-allowed; }
+ .guest-item .guest-row-btns .btn-wa:disabled { opacity:.45; cursor:not-allowed; }
+/* Tombol WA = <a href="https://wa.me">, dipercantik */
+.wa-link {
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  background:#25d366; color:#fff !important; text-decoration:none;
+  border-radius:8px; padding:11px 16px; font-weight:bold; font-size:14px;
+}
+.wa-link:active { transform:scale(.98); }
+.guest-item .guest-row-btns .wa-link { padding:8px 10px; font-size:12px; flex:1; }
 .status {
   margin-top:15px;
   padding:12px;
@@ -636,7 +644,7 @@ input:focus,textarea:focus,select:focus {
         </p>
         <div class="publish-actions">
           <button class="btn-publish" id="publishButton" onclick="publishInvitation()">
-            Tinjau & Terbitkan Undangan
+            Terbitkan Undangan
           </button>
         </div>
       </div>
@@ -646,13 +654,11 @@ input:focus,textarea:focus,select:focus {
         <p id="publishedInfo"></p>
         <a id="publicInvitationLink" href="#" target="_blank" rel="noopener">Buka Undangan</a>
         <div class="guest-bulk" id="guestLinkBox">
-          <h4>Daftar Tamu &amp; Pesan WhatsApp</h4>
-          <label for="bulkGuestNames" style="display:block;font-size:13px;font-weight:bold;margin-bottom:7px">Nama Tamu (Sekaligus Banyak)</label>
-          <textarea id="bulkGuestNames" placeholder="Bapak Andi & Istri - 081234567890&#10;Ibu Sinta - 6281234567891&#10;Keluarga Bapak Budi"></textarea>
-          <p class="guest-count" id="bulkGuestCount"></p>
+          <h4>Daftar Tamu</h4>
+          <textarea id="bulkGuestNames" placeholder="Nama tamu, 1 per baris"></textarea>
           <div class="guest-actions">
-            <button type="button" class="btn-publish" id="bulkGuestButton" onclick="makeBulkGuestLinks()">Buat Daftar Link Tamu</button>
-            <button type="button" class="btn-copy" id="copyAllWaButton" onclick="copyAllWaLinks()" style="display:none">Salin Semua Pesan WA (Siap Tempel)</button>
+            <button type="button" class="btn-publish" id="bulkGuestButton" onclick="makeBulkGuestLinks()">Buat Daftar Tamu</button>
+            <button type="button" class="btn-copy" id="copyAllWaButton" onclick="copyAllWaLinks()" style="display:none">Salin Semua Pesan WA</button>
             <button type="button" class="btn-copy" id="copyAllInviteButton" onclick="copyAllInviteLinks()" style="display:none">Salin Semua Link Undangan</button>
           </div>
           <p id="guestLinkNote" style="font-size:12px;color:#5e695e;margin:8px 0 0"></p>
@@ -889,22 +895,20 @@ function renderBulkGuests(guests) {
     nameEl.textContent = (idx + 1) + ". " + guest.name;
     const waMsg = guestWaMessage(guest);
     const inviteUrl = guestInviteLink(guest.name);
-    const info = document.createElement("small");
-    info.textContent = guest.phone ? ("WA: +" + guest.phone) : "Tanpa nomor WA";
     const btns = document.createElement("div");
     btns.className = "guest-row-btns";
-    const waBtn = document.createElement("button");
-    waBtn.type = "button"; waBtn.className = "btn-wa"; waBtn.textContent = "Bagikan ke WA";
-    waBtn.title = "Bagikan ke WhatsApp";
-    waBtn.addEventListener("click", () => { window.open("https://wa.me/?text=" + encodeURIComponent(waMsg), "_blank", "noopener"); $("guestLinkNote").textContent = "WhatsApp dibuka."; });
+    const waBtn = document.createElement("a");
+    waBtn.href = "https://wa.me/?text=" + encodeURIComponent(waMsg);
+    waBtn.target = "_blank"; waBtn.rel = "noopener noreferrer";
+    waBtn.className = "wa-link"; waBtn.textContent = "Bagikan ke WhatsApp";
     const copyWaBtn = document.createElement("button");
-    copyWaBtn.type = "button"; copyWaBtn.className = "btn-copy"; copyWaBtn.textContent = "Salin Pesan WA";
-    copyWaBtn.addEventListener("click", async () => { await copyText(waMsg); $("guestLinkNote").textContent = "Pesan WA untuk " + guest.name + " disalin."; });
+    copyWaBtn.type = "button"; copyWaBtn.className = "btn-copy"; copyWaBtn.textContent = "Salin Pesan";
+    copyWaBtn.addEventListener("click", async () => { await copyText(waMsg); $("guestLinkNote").textContent = "Pesan disalin."; });
     const copyInviteBtn = document.createElement("button");
-    copyInviteBtn.type = "button"; copyInviteBtn.className = "btn-copy"; copyInviteBtn.textContent = "Salin Link Undangan";
-    copyInviteBtn.addEventListener("click", async () => { await copyText(inviteUrl); $("guestLinkNote").textContent = "Link undangan untuk " + guest.name + " disalin."; });
+    copyInviteBtn.type = "button"; copyInviteBtn.className = "btn-copy"; copyInviteBtn.textContent = "Salin Link";
+    copyInviteBtn.addEventListener("click", async () => { await copyText(inviteUrl); $("guestLinkNote").textContent = "Link disalin."; });
     btns.append(waBtn, copyWaBtn, copyInviteBtn);
-    item.append(nameEl, info, btns);
+    item.append(nameEl, btns);
     list.appendChild(item);
   });
   window.__sahdongBulkGuests = guests;
@@ -918,26 +922,25 @@ async function copyText(text) {
 }
 function makeBulkGuestLinks() {
   const base = shortPublicUrl(window.__sahdongPublicUrl || "");
-  if (!base) { $("guestLinkNote").textContent = "Link undangan belum tersedia."; return; }
+  if (!base) { $("guestLinkNote").textContent = "Link belum tersedia."; return; }
   const guests = parseBulkGuests($("bulkGuestNames").value);
-  if (!guests.length) { $("guestLinkNote").textContent = "Isi dulu minimal 1 nama tamu, 1 nama per baris."; $("bulkGuestNames").focus(); return; }
+  if (!guests.length) { $("guestLinkNote").textContent = "Isi dulu 1 nama tamu."; $("bulkGuestNames").focus(); return; }
   renderBulkGuests(guests);
   const withWa = guests.filter(g => g.phone).length;
-  $("guestLinkNote").textContent = guests.length + " tamu dibuat.";
-  $("bulkGuestCount").textContent = guests.length + " nama tamu • " + withWa + " punya nomor WA";
+  $("guestLinkNote").textContent = guests.length + " tamu.";
 }
 async function copyAllWaLinks() {
   const guests = window.__sahdongBulkGuests || [];
   if (!guests.length) { $("guestLinkNote").textContent = "Buat daftar tamu dulu."; return; }
   const blocks = guests.map(g => guestWaMessage(g));
   await copyText(blocks.join("\n\n——————————————————————\n\n"));
-  $("guestLinkNote").textContent = guests.length + " pesan WA disalin semua.";
+  $("guestLinkNote").textContent = guests.length + " pesan disalin.";
 }
 async function copyAllInviteLinks() {
   const guests = window.__sahdongBulkGuests || [];
   if (!guests.length) { $("guestLinkNote").textContent = "Buat daftar tamu dulu."; return; }
   await copyText(guests.map(g => g.name + " — " + guestInviteLink(g.name)).join("\n"));
-  $("guestLinkNote").textContent = guests.length + " link undangan disalin semua.";
+  $("guestLinkNote").textContent = guests.length + " link disalin.";
 }
 // Kompat: kalau ada kode lama yg manggil makeGuestLink(), arahkan ke bulk.
 function makeGuestLink() { makeBulkGuestLinks(); }
@@ -2059,7 +2062,6 @@ $("loveStoryMode").addEventListener("change",updateLoveStoryMode);
 if ($("bulkGuestNames")) {
   $("bulkGuestNames").addEventListener("input", () => {
     const g = parseBulkGuests($("bulkGuestNames").value);
-    $("bulkGuestCount").textContent = g.length ? (g.length + " nama tamu terdeteksi • " + g.filter(x => x.phone).length + " punya nomor WA") : "";
   });
 }
 
