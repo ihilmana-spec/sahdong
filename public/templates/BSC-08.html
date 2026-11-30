@@ -94,7 +94,7 @@ section{padding:52px 0}section + section{border-top:1px solid var(--line)}
 .guestbook-empty{font-style:italic;color:var(--soft);text-align:center;padding:18px 0}
 /* ===== PENUTUP ===== */
 .closing{text-align:center}.closing .script{font-family:var(--script);font-size:54px;line-height:1}.closing p{font-size:19px;font-style:italic;color:var(--soft);max-width:420px;margin:14px auto}
-footer{padding:26px 0 120px;text-align:center;font-family:var(--sans);font-size:10px;letter-spacing:.3em;color:var(--soft)}footer b{color:var(--gold);font-weight:400}
+footer{padding:26px 16px 190px;text-align:center;font-family:var(--sans);font-size:10px;letter-spacing:.22em;line-height:2;color:var(--soft)}footer b{color:var(--gold);font-weight:400}
 .floating-order{position:fixed;right:14px;bottom:78px;z-index:90;display:none;align-items:center;justify-content:center;padding:12px 18px;border-radius:100px;background:var(--sage);color:#fff;font-size:11px;letter-spacing:1px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
  .floating-order.visible{display:flex}
  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:#fff8e6;padding:10px 18px;font-family:var(--sans);font-size:12px;letter-spacing:.06em;opacity:0;pointer-events:none;transition:.3s;z-index:90;border-radius:30px}.toast.show{opacity:1;transform:translate(-50%,0)}
@@ -234,7 +234,7 @@ footer{padding:26px 0 120px;text-align:center;font-family:var(--sans);font-size:
  function getGalleryUrl(it){ if(typeof it==="string") return it.trim(); if(!it || typeof it!=="object") return ""; return String(it.url || it.src || "").trim(); }
  function getPhotoUrl(ph){ const raw = getGalleryUrl(ph); if(!raw) return ""; return validPhotoUrl(raw) ? raw : ""; }
  function splitLocation(data, kind){ const venue = String(data[kind+"Venue"]||"").trim(); const address = String(data[kind+"Address"]||"").trim(); if(venue || address) return {venue, address}; const combined = String(data[kind+"Location"]||"").trim(); const lines = combined.split(/\n/).map(s=>s.trim()).filter(Boolean); return {venue: lines[0]||"", address: lines.slice(1).join("\n")}; }
- function parentsOf(data, who){ const f = String(data[who+"Father"]||"").trim(), m = String(data[who+"Mother"]||"").trim(); const kids = [f,m].filter(Boolean); if(!kids.length) return ""; return "Putra " + (who==="groom"?"dari":"dari") + " pasangan " + kids.join(" & "); }
+ function parentsOf(data, who){ const f = String(data[who+"Father"]||"").trim(), m = String(data[who+"Mother"]||"").trim(); const kids = [f,m].filter(Boolean); if(!kids.length) return ""; return (who==="groom" ? "Putra" : "Putri") + " dari pasangan " + kids.join(" & "); }
  function applyCoupleOrder(data){ const grid = document.querySelector(".couple-grid"); if(!grid) return; const g = grid.querySelector('[data-person="groom"]'), b = grid.querySelector('[data-person="bride"]'); if(!g || !b) return; const bf = data?.coupleOrder === "bride_first"; b.style.order = bf ? 1 : 2; g.style.order = bf ? 2 : 1; }
 
  /* ---------- GALERI : GOLDEN FAN + AUTO ---------- */
