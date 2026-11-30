@@ -26,24 +26,31 @@ section{padding:52px 0}section + section{border-top:1px solid var(--line)}
 .topbar{position:fixed;top:0;left:0;right:0;z-index:40;display:none;align-items:center;justify-content:space-between;padding:8px 14px;background:rgba(246,241,232,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .topbar.show{display:flex}.topbar .brand{font-family:var(--head);font-size:13px;letter-spacing:.34em}.topbar .brand b{color:var(--gold-deep);font-weight:400}
 .topbar .acts{display:flex;gap:6px}.iconbtn{width:32px;height:32px;border:1px solid var(--line);border-radius:50%;background:#fff;display:grid;place-items:center;font-size:14px;line-height:1}
-/* ===== GERBANG TIMELESS : amplop navy, segel lilin, surat klasik ===== */
-.envelope-screen{position:fixed;z-index:100;inset:0;background:radial-gradient(ellipse at 50% 0%,#24304d 0%,#10182e 55%,#0a0f1e 100%);display:grid;place-items:center;overflow:hidden;transition:opacity .7s ease,visibility .7s}
+/* ===== GERBANG TIMELESS : nama penerima DI LUAR amplop (selalu kelihatan), amplop ivory + flap navy + segel lilin ===== */
+.envelope-screen{position:fixed;z-index:100;inset:0;background:radial-gradient(ellipse at 50% 0%,#24304d 0%,#10182e 55%,#0a0f1e 100%);color:#f6f1e8;display:grid;place-items:center;overflow:hidden;transition:opacity .7s ease,visibility .7s;padding:20px 0}
 .envelope-screen.gone{opacity:0;visibility:hidden}
 .env-stage{width:min(88vw,360px);text-align:center;position:relative}
-.env-pocket{position:relative;height:230px;margin:0 auto 18px;perspective:700px}
+.env-eyebrow{font-family:var(--sans);font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:#c2a878;margin-bottom:14px}
+.env-recipient{border:1px solid rgba(194,168,120,.65);background:rgba(255,253,248,.06);padding:16px 14px 14px;margin-bottom:18px}
+.env-recipient .to{font-family:var(--sans);font-size:9px;letter-spacing:.4em;color:#cbbfa5;text-transform:uppercase}
+.env-recipient .guest{font-family:var(--script);font-size:48px;line-height:1.35;color:#fffdf8;margin:6px 0 2px;padding-bottom:2px;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.env-recipient .guest-note{font-style:italic;font-size:14px;color:#d8cdb8;margin:0}
+.env-pocket{position:relative;height:210px;margin:0 auto 18px;perspective:700px}
 .env-back{position:absolute;inset:0;background:linear-gradient(180deg,#fdf8ee,#efe7da);border:2px solid #c2a878;border-radius:10px}
-.env-letter{position:absolute;left:12px;right:12px;top:12px;bottom:46px;background:var(--paper);border:2px solid var(--gold);border-radius:50% 50% 6px 6px / 26px 26px 6px 6px;display:grid;place-items:center;align-content:center;gap:4px;box-shadow:0 10px 30px rgba(70,59,49,.12);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
-.env-letter .to{font-family:var(--sans);font-size:9px;letter-spacing:.4em;color:var(--soft)}.env-letter .guest{font-family:var(--script);font-size:38px;line-height:1;color:var(--ink)}
-.env-letter .couple{font-family:var(--head);font-size:13px;letter-spacing:.22em}
-.env-flap{position:absolute;left:0;right:0;top:0;height:100%;background:linear-gradient(180deg,#1a2236,#10182e);border:2px solid #c2a878;border-radius:10px;transform-origin:left center;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .5s .6s;box-shadow:inset 0 0 0 6px #f6f1e8,inset 0 0 0 8px #c2a878}
+.env-letter{position:absolute;left:12px;right:12px;top:12px;bottom:46px;background:#fffdf8;border:1px solid #c2a878;border-radius:6px;display:grid;place-items:center;align-content:center;gap:6px;padding:14px 10px;box-shadow:0 10px 30px rgba(16,24,46,.25);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.env-letter .to{font-family:var(--sans);font-size:9px;letter-spacing:.4em;color:#8a6d4b}
+.env-letter .guest{font-family:var(--script);font-size:30px;line-height:1.35;color:#1a2236}
+.env-letter .couple{font-family:var(--head);font-size:12px;letter-spacing:.18em;color:#1a2236}
+.envelope-screen.open .env-letter{transform:translateY(-42px)}
+.env-flap{position:absolute;left:0;right:0;top:0;height:100%;background:linear-gradient(180deg,#1a2236,#10182e);border:2px solid #c2a878;border-radius:10px;transform-origin:left center;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .5s .6s;box-shadow:inset 0 0 0 6px #f6f1e8,inset 0 0 0 8px #c2a878;display:grid;place-items:center}
+.env-flap::after{content:"✦ TIMELESS LOVE ✦";font-family:var(--sans);font-size:9px;letter-spacing:.32em;color:#c2a878;text-transform:uppercase}
 .env-front{display:none}
 .envelope-screen.open .env-flap{transform:perspective(700px) rotateY(-105deg);opacity:0}
-/* Surat DIAM — yang bergerak cuma amplop + segel lilin */
-.seal{width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8a09a,#a63a34 55%,#6e1f1a);color:#fdf3e6;display:grid;place-items:center;font-family:var(--script);font-size:26px;box-shadow:0 4px 14px rgba(0,0,0,.18);border:none;position:relative;z-index:3;transition:transform .35s ease,opacity .35s ease}
+.seal{width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8a09a,#a63a34 55%,#6e1f1a);color:#fdf3e6;display:grid;place-items:center;font-family:var(--script);font-size:28px;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.35);border:none;position:relative;z-index:3;transition:transform .35s ease,opacity .35s ease}
 .seal:hover{transform:scale(1.06)}.envelope-screen.open .seal{transform:scale(1.6);opacity:0}
-.env-hint{font-family:var(--sans);font-size:10px;letter-spacing:.3em;color:var(--soft);margin-top:14px;text-transform:uppercase}
-.open-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding:13px 28px;border:none;border-radius:100px;background:var(--sage);color:#fff;font-family:var(--sans);font-size:11px;letter-spacing:.22em;text-transform:uppercase;box-shadow:0 10px 24px rgba(16,24,46,.35);transition:transform .25s ease,box-shadow .25s ease}
-.open-btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(138,109,75,.5)}
+.env-hint{font-family:var(--sans);font-size:10px;letter-spacing:.3em;color:#d8cdb8;margin-top:14px;text-transform:uppercase}
+.open-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding:13px 28px;border:1px solid #c2a878;border-radius:100px;background:#c2a878;color:#10182e;font-family:var(--sans);font-size:11px;letter-spacing:.22em;text-transform:uppercase;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .25s ease,box-shadow .25s ease}
+.open-btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(194,168,120,.5)}
 .open-btn:active{transform:translateY(0) scale(.97)}
 .envelope-screen.open .open-btn{opacity:0;pointer-events:none}
 .env-stage{animation:envfloat 3.2s ease-in-out infinite}
@@ -52,7 +59,7 @@ section{padding:52px 0}section + section{border-top:1px solid var(--line)}
 .seal::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid rgba(194,168,120,.9);box-shadow:0 0 22px rgba(194,168,120,.8);animation:sealpulse 2s ease-out infinite}
 @keyframes sealpulse{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.25);opacity:0}}
 .envelope-screen.open .seal::after{display:none}
-.env-names{font-family:var(--script);font-size:34px;margin:6px 0 0}.env-date{font-style:italic;color:var(--soft);font-size:16px;margin:0}
+.env-names{font-family:var(--script);font-size:36px;line-height:1.35;color:#fffdf8;margin:6px 0 0;padding-bottom:2px}.env-date{font-style:italic;color:#d8cdb8;font-size:16px;margin:0}
 /* ===== HERO ===== */
 /* ===== COVER TIMELESS : bukan foto full-bleed — kartu foto berbingkai di atas ivory, nama di bawah foto ===== */
 .hero{position:relative;text-align:center;color:var(--ink);overflow:hidden;padding:34px 22px 40px;background:linear-gradient(180deg,#fffdf8,#f6f1e8)}
@@ -115,14 +122,20 @@ footer{padding:14px 0 20px;text-align:center;font-family:var(--sans);font-size:9
 <body class="lock">
 <div class="preview-toolbar" id="previewToolbar"><span>Mode Pratinjau</span><a id="backToEditor" href="#">Kembali ke Editor</a></div>
 
-<!-- AMPLOP -->
+<!-- AMPLOP : nama penerima di LUAR amplop, selalu kelihatan sebelum dibuka -->
 <div class="envelope-screen" id="envelopeScreen">
   <div class="env-stage" id="envelope">
+    <div class="env-eyebrow">✦ Undangan Pernikahan ✦</div>
+    <div class="env-recipient">
+      <div class="to">Kepada Yth &nbsp;·&nbsp; Bapak / Ibu / Saudara/i</div>
+      <div class="guest" id="guestRecipient">Tamu Undangan</div>
+      <p class="guest-note">Mohon maaf apabila ada kesalahan penulisan nama.</p>
+    </div>
     <div class="env-pocket">
       <div class="env-back"></div>
       <div class="env-letter">
-        <div class="to">KEPADA YTH</div>
-        <div class="guest" id="guestRecipient">Tamu Undangan</div>
+        <div class="to">DENGAN HORMAT</div>
+        <div class="guest">Timeless Love</div>
         <div class="rule"></div>
         <div class="couple" id="envelopeNames">Mempelai &amp; Mempelai</div>
       </div>
