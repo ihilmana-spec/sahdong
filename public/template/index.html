@@ -127,7 +127,7 @@
     function makeUnsplashUrl(id){ if(String(id).indexOf("http")===0) return id; return "https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=700&q=80"; }
     function makeFallbackPlaceholder(name){ const d=document.createElement("div"); d.className="catalog-image-fallback"; d.textContent=name; d.setAttribute("role","img"); d.setAttribute("aria-label","Pratinjau "+name); return d; }
     // Template yang SUDAH ADA dan bisa dipesan. Selain ini = Segera Hadir.
-    const AVAILABLE_TEMPLATES = new Set(["BSC-01","BSC-02","BSC-03","BSC-04","BSC-05","BSC-06","BSC-07"]);
+    const AVAILABLE_TEMPLATES = new Set(["BSC-01","BSC-02","BSC-03","BSC-04","BSC-05","BSC-06","BSC-07","BSC-08"]);
     function createTemplateCard(collection,name,index){
       const code = collection.prefix+"-"+String(index+1).padStart(2,"0");
       const isAvailable = AVAILABLE_TEMPLATES.has(code);
