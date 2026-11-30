@@ -1,28 +1,30 @@
 // functions/u/[slug].js — ROUTER LINK PUBLIK /u/<slug>
-// FIX: TEMPLATE_MAP sebelumnya cuma isi BSC-01 & BSC-02.
-// Pesanan BSC-03..BSC-07 tidak ketemu di map -> jatuh ke FALLBACK BSC-01,
-// makanya undangan BSC-06 yang sudah diterbitkan ke-render BSC-01.
-// Versi ini map-nya lengkap BSC-01..BSC-07.
+// VERSI OTOMATIS: TIDAK PERLU DIEDIT TIAP TAMBAH TEMPLATE.
+// Cara kerja baru:
+//   template_code dari DB (misal BSC-09, PRM-01, EXC-01)
+//   -> langsung jadi path /templates/<CODE>.html
+//   -> kalau file-nya ada, langsung ke-render. Kalau belum ada, fallback BSC-01.
+// Jadi nambah template = cukup upload file /templates/BSC-09.html saja.
+// Nggak usah buka file ini lagi.
 //
 // CARA PASANG:
-// 1. File ini jadi functions/u/[slug].js — TIMPA file lama yang isinya
-//    masih hardcode BSC-01 / map-nya cuma 2 template.
-// 2. Pastikan file template BSC-03..BSC-07 sudah ter-deploy di
-//    /templates/BSC-03.html s/d /templates/BSC-07.html.
-//    Kalau file template-nya belum ada di server, router tetap fallback
-//    ke BSC-01 biar undangan tidak 404 (cek log kalau itu kejadian).
-// 3. Deploy ulang, lalu buka lagi link /u/<slug> pesanan BSC-06.
+// 1. File ini jadi functions/u/[slug].js — TIMPA file lama.
+// 2. Pastikan file template sudah ter-deploy di /templates/<CODE>.html.
+// 3. Deploy ulang, selesai. BSC-09 / PRM-01 / EXC-01 dst langsung jalan
+//    tanpa edit router lagi.
 
-const TEMPLATE_MAP = {
-  "BSC-01": "/templates/BSC-01.html",
-  "BSC-02": "/templates/BSC-02.html",
-  "BSC-03": "/templates/BSC-03.html",
-  "BSC-04": "/templates/BSC-04.html",
-  "BSC-05": "/templates/BSC-05.html",
-  "BSC-06": "/templates/BSC-06.html",
-  "BSC-07": "/templates/BSC-07.html",
-};
 const FALLBACK = "/templates/BSC-01.html";
+
+// Template valid: BSC-01..BSC-10, PRM-01..PRM-10, EXC-01..EXC-10
+// Kalau kode di luar ini (misal iseng / data rusak), pakai FALLBACK biar aman.
+function isValidTemplateCode(code) {
+  return /^(BSC|PRM|EXC)-(0[1-9]|10)$/.test(code);
+}
+
+function templatePathFor(code) {
+  if (!isValidTemplateCode(code)) return FALLBACK;
+  return "/templates/" + code + ".html";
+}
 
 export async function onRequestGet({ request, env, params }) {
   try {
@@ -52,7 +54,7 @@ export async function onRequestGet({ request, env, params }) {
       return await fetch(new URL(path, url));
     };
 
-    const templatePath = TEMPLATE_MAP[code] || FALLBACK;
+    const templatePath = templatePathFor(code);
     let tplRes = await loadTemplate(templatePath);
 
     // File template pesanan belum ter-deploy -> fallback BSC-01 biar
