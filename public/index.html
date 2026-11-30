@@ -72,6 +72,30 @@
     .contact-card p { margin: 0; color: #6f6a61; font-size: 14.5px; line-height: 1.55; }
     .contact-card .contact-value { display: block; margin-top: 10px; font-weight: 700; color: #2f6a4a; font-size: 14.5px; word-break: break-all; }
     @media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }
+
+    /* ── FIX NAV HP: jangan ngandelin style.css ── */
+    .site-header { position: relative; z-index: 200; }
+    .menu-toggle { position: relative; z-index: 210; pointer-events: auto; cursor: pointer; }
+    .menu-toggle span { pointer-events: none; }
+    @media (max-width: 900px) {
+      .menu-toggle { display: flex !important; }
+      .main-nav {
+        display: none !important;
+        position: absolute !important;
+        top: 100% !important; left: 0 !important; right: 0 !important;
+        flex-direction: column !important;
+        background: #fffdf8 !important;
+        padding: 16px 20px 22px !important;
+        box-shadow: 0 18px 34px rgba(60,40,20,.16) !important;
+        border-top: 1px solid #ead9c2 !important;
+        z-index: 205 !important;
+        pointer-events: auto !important;
+      }
+      .main-nav.open, .main-nav.active, .main-nav.show, body.nav-open .main-nav { display: flex !important; }
+      .main-nav a, .main-nav button { pointer-events: auto !important; }
+      .main-nav .nav-actions { display: flex !important; flex-direction: column !important; gap: 10px !important; margin-top: 12px !important; }
+    }
+
     .wa-float {
       position: fixed; right: 18px; bottom: 18px; z-index: 90;
       width: 56px; height: 56px; border-radius: 50%;
@@ -166,8 +190,8 @@
             <div class="template-cta"><a href="/templates/BSC-07.html">Lihat Demo</a><a class="template-order" href="/pesan.html?template=BSC-07">Pesan · Rp25.000</a></div>
           </article>
           <article class="template-card">
-            <a class="template-image" href="/templates/BSC-02.html"><img src="https://media.sahdong.my.id/catalog/BSC-02.jpg" alt="BSC-02 — undangan pernikahan klasik" loading="lazy"><span class="template-tag">BSC-02</span><span class="image-arrow">↗</span></a>
-            <div class="template-info"><div><h3>BSC-02</h3><p>Klasik &amp; timeless</p></div><span>03</span></div>
+            <a class="template-image" href="/templates/BSC-02.html"><img src="https://media.sahdong.my.id/catalog/BSC-02.jpg" alt="BSC-02 Classic Bloom — undangan pernikahan klasik bunga" loading="lazy"><span class="template-tag">BSC-02 / CLASSIC BLOOM</span><span class="image-arrow">↗</span></a>
+            <div class="template-info"><div><h3>Classic Bloom</h3><p>Klasik &amp; berbunga · BSC-02</p></div><span>03</span></div>
             <div class="template-cta"><a href="/templates/BSC-02.html">Lihat Demo</a><a class="template-order" href="/pesan.html?template=BSC-02">Pesan · Rp25.000</a></div>
           </article>
         </div>
@@ -265,11 +289,24 @@
     });
     document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
     var toggle = $("menuToggle"), nav = $("mainNav");
-    if (toggle && nav) toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    function setNav(open) {
+      if (!nav) return;
+      nav.classList.toggle("open", open);
+      nav.classList.toggle("active", open);
+      nav.classList.toggle("show", open);
+      document.body.classList.toggle("nav-open", open);
+      if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    if (toggle && nav) toggle.addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var isOpen = nav.classList.contains("open") || nav.classList.contains("active");
+      setNav(!isOpen);
     });
-    if (nav) nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { nav.classList.remove("open"); if (toggle) toggle.setAttribute("aria-expanded", "false"); }); });
+    if (nav) nav.querySelectorAll("a, button").forEach(function (el) { el.addEventListener("click", function () { setNav(false); }); });
+    document.addEventListener("click", function (e) {
+      if (!nav || !toggle) return;
+      if (nav.classList.contains("open") && !nav.contains(e.target) && !toggle.contains(e.target)) setNav(false);
+    });
   })();
   </script>
   <a class="wa-float" href="https://wa.me/6285946647625?text=Halo%20SAHDONG%2C%20saya%20mau%20tanya%20soal%20undangan%20pernikahan." target="_blank" rel="noopener" aria-label="Chat WhatsApp SAHDONG">💬</a>
