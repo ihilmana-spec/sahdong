@@ -54,20 +54,25 @@ section{padding:52px 0}section + section{border-top:1px solid var(--line)}
 .envelope-screen.open .seal::after{display:none}
 .env-names{font-family:var(--script);font-size:34px;margin:6px 0 0}.env-date{font-style:italic;color:var(--soft);font-size:16px;margin:0}
 /* ===== HERO ===== */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;text-align:center;color:#fff;overflow:hidden}
-.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:timelesszoom 22s ease-in-out infinite alternate}
-@keyframes timelesszoom{from{transform:scale(1.02);filter:brightness(.96) saturate(.92)}to{transform:scale(1.1) translateY(-1%);filter:brightness(1.02) saturate(1)}}to{transform:scale(1.12) translateY(-1.5%);filter:brightness(1.12) saturate(1.15) sepia(.12)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,24,46,.42),transparent 38%,rgba(16,24,46,.82))}
-.hero-inner{position:relative;z-index:2;width:100%;padding:0 22px 56px}
-.hero .eyebrow{color:#e9dcc3}.hero h1{font-family:var(--script);font-weight:400;font-size:clamp(56px,15vw,84px);line-height:1;margin:14px 0 4px}
-.hero .amp{font-family:var(--head);font-size:14px;letter-spacing:.5em}.hero .date{font-style:italic;font-size:20px;margin:14px 0 0}.hero .scroll{font-family:var(--sans);font-size:9px;letter-spacing:.4em;margin-top:26px;opacity:.85}
+/* ===== COVER TIMELESS : bukan foto full-bleed — kartu foto berbingkai di atas ivory, nama di bawah foto ===== */
+.hero{position:relative;text-align:center;color:var(--ink);overflow:hidden;padding:34px 22px 40px;background:linear-gradient(180deg,#fffdf8,#f6f1e8)}
+.hero img.bg{position:relative;z-index:1;display:block;width:min(100%,360px);aspect-ratio:4/5;object-fit:cover;margin:18px auto 0;padding:10px;background:#fffdf8;border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:5px;box-shadow:0 18px 36px rgba(16,24,46,.18);animation:timelesszoom 22s ease-in-out infinite alternate}
+@keyframes timelesszoom{from{transform:scale(1);filter:brightness(.98) saturate(.95)}to{transform:scale(1.025);filter:brightness(1.02) saturate(1)}}
+.hero::before{content:"";position:absolute;inset:14px;border:1px solid var(--gold);pointer-events:none}
+.hero::after{display:none}
+.hero-inner{position:relative;z-index:2;width:100%;padding:0}
+.hero .eyebrow{color:var(--sage)}.hero h1{font-family:var(--script);font-weight:400;font-size:clamp(52px,15vw,78px);line-height:1;color:var(--navy);margin:22px 0 4px}
+.hero .amp{font-family:var(--head);font-size:14px;letter-spacing:.5em;color:var(--gold-deep)}.hero .date{font-style:italic;font-size:20px;margin:14px 0 0;color:var(--soft)}.hero .scroll{font-family:var(--sans);font-size:9px;letter-spacing:.4em;margin-top:26px;opacity:.85;color:var(--sage)}
 /* ===== COUNTDOWN : GARIS TIPIS, BUKAN KOTAK ===== */
 .count{display:flex;justify-content:center;gap:12px;margin:10px 0 0}.count>div{width:76px;height:86px;border:1px solid rgba(255,255,255,.0);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,253,248,.82);box-shadow:0 8px 20px rgba(16,24,46,.08)}
 .count b{display:block;font-family:var(--head);font-weight:600;font-size:26px;line-height:1;color:var(--ink)}.count span{font-family:var(--sans);font-size:8px;letter-spacing:.28em;color:var(--sage);text-transform:uppercase;margin-top:3px}
 /* ===== MEMPELAI ===== */
 .couple-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.couple-card{text-align:center}
-.portrait{aspect-ratio:3/4;overflow:hidden;border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:5px;border-radius:999px 999px 10px 10px;padding:7px;background:var(--paper);box-shadow:0 12px 26px rgba(16,24,46,.12)}.portrait img{width:100%;height:100%;object-fit:cover;display:block}
-.portrait .fallback{width:100%;height:100%;display:grid;place-items:center;background:var(--sage-soft);color:var(--sage);font-family:var(--sans);font-size:11px;letter-spacing:.2em;border-radius:999px 999px 6px 6px}
+.portrait{position:relative;aspect-ratio:3/4;overflow:visible;padding:10px;background:var(--paper);border:1px solid var(--gold);box-shadow:0 14px 28px rgba(16,24,46,.14)}
+.portrait::before{content:"";position:absolute;inset:5px;border:1px solid var(--line);pointer-events:none;z-index:2}
+.portrait::after{content:"◆";position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);font-size:11px;color:var(--gold);background:var(--bg);padding:0 8px;z-index:3}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block;clip-path:polygon(22px 0,calc(100% - 22px) 0,100% 22px,100% calc(100% - 22px),calc(100% - 22px) 100%,22px 100%,0 calc(100% - 22px),0 22px)}
+.portrait .fallback{width:100%;height:100%;display:grid;place-items:center;background:var(--sage-soft);color:var(--sage);font-family:var(--sans);font-size:11px;letter-spacing:.2em;clip-path:polygon(22px 0,calc(100% - 22px) 0,100% 22px,100% calc(100% - 22px),calc(100% - 22px) 100%,22px 100%,0 calc(100% - 22px),0 22px)}
 .couple-card h3{font-family:var(--script);font-weight:400;font-size:34px;margin:12px 0 2px}.couple-card .parents{font-style:italic;color:var(--soft);font-size:16px;margin:0}.couple-card .ig{font-family:var(--sans);font-size:10px;letter-spacing:.2em;color:var(--sage)}
 .amp-big{font-family:var(--script);font-size:52px;color:var(--gold);text-align:center;margin:2px 0}
 /* ===== ACARA ===== */
@@ -99,8 +104,8 @@ section{padding:52px 0}section + section{border-top:1px solid var(--line)}
 .guestbook-empty{font-style:italic;color:var(--soft);text-align:center;padding:18px 0}
 /* ===== PENUTUP ===== */
 .closing{text-align:center}.closing .script{font-family:var(--script);font-size:54px;line-height:1.35;margin-top:10px;padding-bottom:4px}.closing p{font-size:19px;font-style:italic;color:var(--soft);max-width:420px;margin:14px auto}
-footer{padding:26px 0 120px;text-align:center;font-family:var(--sans);font-size:10px;letter-spacing:.3em;color:var(--soft)}footer b{color:var(--gold);font-weight:400}
-.floating-order{position:fixed;right:14px;bottom:78px;z-index:90;display:none;align-items:center;justify-content:center;padding:12px 18px;border-radius:100px;background:var(--sage);color:#fff;font-size:11px;letter-spacing:1px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+footer{padding:14px 0 20px;text-align:center;font-family:var(--sans);font-size:9px;letter-spacing:.28em;color:var(--soft);border-top:1px solid var(--line);background:var(--paper)}footer b{color:var(--gold-deep);font-weight:400}
+.floating-order{position:fixed;right:14px;bottom:18px;z-index:90;display:none;align-items:center;justify-content:center;padding:12px 18px;border-radius:100px;background:var(--sage);color:#fff;font-size:11px;letter-spacing:1px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
  .floating-order.visible{display:flex}
  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--navy);color:#f6f1e8;padding:10px 18px;font-family:var(--sans);font-size:12px;letter-spacing:.06em;opacity:0;pointer-events:none;transition:.3s;z-index:90;border-radius:30px}.toast.show{opacity:1;transform:translate(-50%,0)}
 .preview-toolbar{display:none;gap:8px;justify-content:center;padding:10px;background:#10182e;color:#fff;font-family:var(--sans);font-size:12px}.preview-toolbar.show{display:flex}.preview-toolbar a{color:#e9dcc3;text-decoration:underline}
@@ -138,7 +143,7 @@ footer{padding:26px 0 120px;text-align:center;font-family:var(--sans);font-size:
 
 <main id="invitationContent" hidden>
   <!-- HERO -->
-  <div class="hero"><img class="bg" id="coverPhoto" alt=""><div class="hero-inner"><div class="eyebrow">Undangan Pernikahan</div><h1 id="heroNames"></h1><div class="amp">— &amp; —</div><p class="date" id="heroDate"></p><div class="scroll">GULIR KE BAWAH ↓</div></div></div>
+  <div class="hero"><div class="eyebrow">✦ &nbsp;Undangan Pernikahan&nbsp; ✦</div><img class="bg" id="coverPhoto" alt=""><div class="hero-inner"><h1 id="heroNames"></h1><div class="amp">— &amp; —</div><p class="date" id="heroDate"></p><div class="scroll">GULIR KE BAWAH ↓</div></div></div>
 
   <!-- PEMBUKA + COUNTDOWN -->
   <section><div class="wrap" style="text-align:center">
