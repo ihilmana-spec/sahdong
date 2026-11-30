@@ -1,28 +1,23 @@
 <!DOCTYPE html>
-<!-- ════════════════════════════════════════════════════════════════
-     CARA ISI KONTAK (WAJIB DIGANTI SEBELUM PUBLISH):
-     Cari 3 placeholder ini di file ini (Ctrl+F), ganti semuanya:
-       1. 6285946647625  -> nomor WA lu, format 62, tanpa + dan tanpa 0
-                          contoh: 6281234567890
-       2. sahdong_invitation -> username Instagram lu, tanpa @
-                          contoh: sahdong.my.id
-       3. cs@sahdong.my.id -> email CS lu
-                          contoh: halo@sahdong.my.id
-     Sampai 3 itu diganti, tombol WA / IG / Email JANGAN diklik
-     buat ngetes ke customer, karena masih nyasar ke placeholder.
-     ════════════════════════════════════════════════════════════════ -->
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7f3eb">
   <meta name="description" content="SAHDONG menyediakan undangan digital pernikahan yang elegan, personal, dan mudah dibagikan. Pilih desain Basic, Premium, atau Exclusive.">
+  <link rel="canonical" href="https://sahdong.my.id/">
   <meta property="og:title" content="SAHDONG — The Art of Invitation">
   <meta property="og:description" content="Undangan digital pernikahan yang elegan, personal, dan mudah dibagikan. Mulai Rp25.000.">
   <meta property="og:image" content="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?q=80&w=1200&auto=format&fit=crop">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pasangan pengantin di taman — SAHDONG">
   <meta property="og:url" content="https://sahdong.my.id/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SAHDONG — The Art of Invitation">
+  <meta name="twitter:description" content="Undangan digital pernikahan yang elegan, personal, dan mudah dibagikan. Mulai Rp25.000.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?q=80&w=1200&auto=format&fit=crop">
   <title>SAHDONG — The Art of Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,10 +26,6 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <style>
-    /* SAHDONG HOMEPAGE — hero + quote section + preview WA pakai Unsplash
-       (preview WA belum dibuat, jadi JANGAN pakai gambar BSC).
-       3 kartu katalog pakai media.sahdong.my.id, dipilih acak, satu kartu
-       satu gambar biar nggak ada yang kembar. */
     .hero {
       background-image: url("https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?q=80&w=1800&auto=format&fit=crop");
       background-size: cover;
@@ -49,8 +40,9 @@
     }
     .template-image { background: #e9e1d3; }
     .template-image img { background: #e9e1d3; }
-
-    /* ── Kontak / CS ── */
+    .template-cta { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .template-cta a { font-size: 13px; font-weight: 700; text-decoration: none; padding: 9px 14px; border-radius: 999px; border: 1px solid #2f2a24; color: #2f2a24; }
+    .template-cta a.template-order { background: #2f2a24; color: #f7f3eb; }
     .contact-section { text-align: center; }
     .contact-grid {
       display: grid;
@@ -80,8 +72,6 @@
     .contact-card p { margin: 0; color: #6f6a61; font-size: 14.5px; line-height: 1.55; }
     .contact-card .contact-value { display: block; margin-top: 10px; font-weight: 700; color: #2f6a4a; font-size: 14.5px; word-break: break-all; }
     @media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }
-
-    /* ── Tombol WA melayang ── */
     .wa-float {
       position: fixed; right: 18px; bottom: 18px; z-index: 90;
       width: 56px; height: 56px; border-radius: 50%;
@@ -138,7 +128,7 @@
         </div>
         <div class="hero-side-note">MOMENTS MADE<br>MEMORABLE <b>✳</b></div>
       </div>
-      <div class="hero-bottom"><span>UNDANGAN DIGITAL UNTUK MOMEN TERISTIMEWA</span><span>01 — 07</span></div>
+      <div class="hero-bottom"><span>UNDANGAN DIGITAL UNTUK MOMEN TERISTIMEWA</span><span>01 — 08</span></div>
     </section>
     <section class="intro section-space" id="keunggulan">
       <div class="container intro-grid">
@@ -166,16 +156,19 @@
         </div>
         <div class="catalog-grid">
           <article class="template-card">
-            <a class="template-image" href="/template/index.html#basic"><img src="https://media.sahdong.my.id/catalog/BSC-08.jpg" alt="Inspirasi undangan pernikahan klasik" loading="lazy"><span class="template-tag">01 / CLASSIC</span><span class="image-arrow">↗</span></a>
-            <div class="template-info"><div><h3>The Classic</h3><p>Timeless &amp; graceful</p></div><span>01</span></div>
+            <a class="template-image" href="/templates/BSC-08.html"><img src="https://media.sahdong.my.id/catalog/BSC-08.jpg" alt="BSC-08 Golden Day — undangan pernikahan nuansa emas" loading="lazy"><span class="template-tag">BSC-08 / GOLDEN DAY</span><span class="image-arrow">↗</span></a>
+            <div class="template-info"><div><h3>Golden Day</h3><p>Hangat &amp; elegan · BSC-08</p></div><span>01</span></div>
+            <div class="template-cta"><a href="/templates/BSC-08.html">Lihat Demo</a><a class="template-order" href="/pesan.html?template=BSC-08">Pesan · Rp25.000</a></div>
           </article>
           <article class="template-card template-card-raised">
-            <a class="template-image" href="/template/index.html#premium"><img src="https://media.sahdong.my.id/catalog/BSC-07.jpg" alt="Inspirasi undangan pernikahan modern" loading="lazy"><span class="template-tag">02 / MODERN</span><span class="image-arrow">↗</span></a>
-            <div class="template-info"><div><h3>The Modern</h3><p>Clean &amp; contemporary</p></div><span>02</span></div>
+            <a class="template-image" href="/templates/BSC-07.html"><img src="https://media.sahdong.my.id/catalog/BSC-07.jpg" alt="BSC-07 Floral Dream — undangan pernikahan bunga" loading="lazy"><span class="template-tag">BSC-07 / FLORAL DREAM</span><span class="image-arrow">↗</span></a>
+            <div class="template-info"><div><h3>Floral Dream</h3><p>Lembut &amp; romantis · BSC-07</p></div><span>02</span></div>
+            <div class="template-cta"><a href="/templates/BSC-07.html">Lihat Demo</a><a class="template-order" href="/pesan.html?template=BSC-07">Pesan · Rp25.000</a></div>
           </article>
           <article class="template-card">
-            <a class="template-image" href="/template/index.html#exclusive"><img src="https://media.sahdong.my.id/catalog/BSC-02.jpg" alt="Inspirasi undangan pernikahan romantis" loading="lazy"><span class="template-tag">03 / ROMANTIC</span><span class="image-arrow">↗</span></a>
-            <div class="template-info"><div><h3>The Romance</h3><p>Soft &amp; romantic</p></div><span>03</span></div>
+            <a class="template-image" href="/templates/BSC-02.html"><img src="https://media.sahdong.my.id/catalog/BSC-02.jpg" alt="BSC-02 — undangan pernikahan klasik" loading="lazy"><span class="template-tag">BSC-02</span><span class="image-arrow">↗</span></a>
+            <div class="template-info"><div><h3>BSC-02</h3><p>Klasik &amp; timeless</p></div><span>03</span></div>
+            <div class="template-cta"><a href="/templates/BSC-02.html">Lihat Demo</a><a class="template-order" href="/pesan.html?template=BSC-02">Pesan · Rp25.000</a></div>
           </article>
         </div>
         <div class="catalog-foot"><p>Masih banyak cerita dan desain untuk ditemukan.</p><a href="/template/index.html" class="btn btn-dark">Jelajahi Koleksi <span>↗</span></a></div>
@@ -219,31 +212,26 @@
         </div>
       </div>
     </section>
-  <!-- ══════════ KONTAK / CS ══════════ -->
   <section class="contact-section section-space" id="kontak">
     <h2 class="section-title">Perlu Bantuan? Hubungi Kami</h2>
-
     <div class="contact-grid">
       <a class="contact-card" href="https://wa.me/6285946647625?text=Halo%20SAHDONG%2C%20saya%20mau%20tanya%20soal%20undangan%20pernikahan." target="_blank" rel="noopener">
         <span class="contact-icon">💬</span>
         <h3>WhatsApp</h3>
         <span class="contact-value">Chat WhatsApp →</span>
       </a>
-
       <a class="contact-card" href="https://instagram.com/sahdong_invitation" target="_blank" rel="noopener">
         <span class="contact-icon">📸</span>
         <h3>Instagram</h3>
         <span class="contact-value">@sahdong_invitation →</span>
       </a>
-
       <a class="contact-card" href="mailto:cs@sahdong.my.id?subject=Tanya%20soal%20undangan%20SAHDONG">
-        <span class="contact-icon">✉️</span>
+        <span class="contact-icon">✉</span>
         <h3>Email</h3>
         <span class="contact-value">cs@sahdong.my.id →</span>
       </a>
     </div>
   </section>
-
   </main>
   <footer class="site-footer"><div class="container footer-main"><div class="footer-brand"><a class="brand brand-light" href="#beranda"><span class="brand-mark">S</span><span class="brand-name">SAHDONG<small>UNDANGAN DIGITAL</small></span></a><p>Merangkai momen istimewa menjadi cerita yang selalu dikenang.</p></div><div class="footer-links"><h4>JELAJAHI</h4><a href="#beranda">Beranda</a><a href="/template/index.html">Katalog desain</a><a href="https://wa.me/6285946647625?text=Halo%20SAHDONG%2C%20saya%20mau%20tanya%20soal%20undangan%20pernikahan." target="_blank" rel="noopener">WhatsApp</a><a href="https://instagram.com/sahdong_invitation" target="_blank" rel="noopener">Instagram</a><a href="mailto:cs@sahdong.my.id">Email</a><a href="#harga">Paket harga</a><a href="#faq">FAQ</a></div><div class="footer-links"><h4>AKUN ANDA</h4><a href="/login.html" id="footerLogin">Login</a><a href="/register.html" id="footerRegister">Buat akun</a><a href="/dashboard.html" id="footerDashboard" style="display:none">Dashboard</a><a href="#cara-kerja">Cara pemesanan</a></div><div class="footer-links"><h4>LEGAL</h4><a href="/legal/privasi.html">Kebijakan Privasi</a><a href="/legal/syarat-ketentuan.html">Syarat &amp; Ketentuan</a><a href="/legal/refund.html">Refund &amp; Pembatalan</a></div></div><div class="container footer-bottom"><span>© <span data-year>2026</span> Hilmana Design</span><span>Made with care by SAHDONG</span></div></footer>
   <script src="/assets/js/app.js" defer></script>
@@ -276,9 +264,14 @@
         .finally(function () { window.location.reload(); });
     });
     document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+    var toggle = $("menuToggle"), nav = $("mainNav");
+    if (toggle && nav) toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    if (nav) nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { nav.classList.remove("open"); if (toggle) toggle.setAttribute("aria-expanded", "false"); }); });
   })();
   </script>
-  <!-- Tombol WA melayang — GANTI 6285946647625 ke nomor WA lu -->
   <a class="wa-float" href="https://wa.me/6285946647625?text=Halo%20SAHDONG%2C%20saya%20mau%20tanya%20soal%20undangan%20pernikahan." target="_blank" rel="noopener" aria-label="Chat WhatsApp SAHDONG">💬</a>
 </body>
 </html>
