@@ -100,7 +100,7 @@ footer{padding:26px 0 120px;text-align:center;font-family:var(--sans);font-size:
  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:#fff8e6;padding:10px 18px;font-family:var(--sans);font-size:12px;letter-spacing:.06em;opacity:0;pointer-events:none;transition:.3s;z-index:90;border-radius:30px}.toast.show{opacity:1;transform:translate(-50%,0)}
 .preview-toolbar{display:none;gap:8px;justify-content:center;padding:10px;background:#3a2a10;color:#fff;font-family:var(--sans);font-size:12px}.preview-toolbar.show{display:flex}.preview-toolbar a{color:#f3e8cf;text-decoration:underline}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+.env-guest{margin-top:14px;text-align:center;font-family:var(--sans);font-size:10px;letter-spacing:.35em;color:var(--soft)}.env-guest strong{display:block;margin-top:6px;font-family:var(--script);font-size:32px;line-height:1.2;letter-spacing:0;color:var(--ink);font-weight:400;word-break:break-word}</style>
 </head>
 <body class="lock">
 <div class="preview-toolbar" id="previewToolbar"><span>Mode Pratinjau</span><a id="backToEditor" href="#">Kembali ke Editor</a></div>
@@ -123,6 +123,7 @@ footer{padding:26px 0 120px;text-align:center;font-family:var(--sans);font-size:
     <div class="env-hint">Sentuh matahari untuk membuka</div>
     <button class="open-btn" id="openEnvelopeBtn" type="button">✦ &nbsp;Buka Undangan</button>
     <div class="env-names" id="envelopeCouple">Mempelai &amp; Mempelai</div>
+    <div class="env-guest">KEPADA YTH<br><strong id="guestRecipientCover">Tamu Undangan</strong></div>
     <p class="env-date" id="envelopeDate"></p>
   </div>
 </div>
@@ -224,6 +225,9 @@ footer{padding:26px 0 120px;text-align:center;font-family:var(--sans);font-size:
  const slugFromPath = location.pathname.startsWith("/u/") ? decodeURIComponent(location.pathname.replace("/u/", "").split("/")[0] || "") : "";
  const slug = (params.get("slug") || slugFromPath || "").trim();
  const guest = params.get("to");
+function cleanGuest(v){ return String(v||"").replace(/[<>]/g,"").slice(0,80).trim(); }
+function setGuestName(){ const name = cleanGuest(guest) || "Tamu Undangan"; const a = document.getElementById("guestRecipient"); if(a) a.textContent = name; const b = document.getElementById("guestRecipientCover"); if(b) b.textContent = name; const c = document.getElementById("rsvpName"); if(c && cleanGuest(guest)) c.value = cleanGuest(guest); }
+setGuestName();
  let previewMode = false, toastTimer, filmPhotos = [], filmIndex = 0, filmTimer = null;
  function toast(m){ $("toast").textContent = m; $("toast").classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2800); }
  function text(id, v){ var el=$(id); if(el) el.textContent = String(v || "").trim(); }
@@ -283,7 +287,7 @@ footer{padding:26px 0 120px;text-align:center;font-family:var(--sans);font-size:
    const first = order==="bride_first" ? bride : groom, second = order==="bride_first" ? groom : bride;
    applyCoupleOrder(data);
    document.title = first + " & " + second + " — Undangan Pernikahan | SAHDONG";
-   if(guest) $("guestRecipient").textContent = guest.replace(/[<>]/g,"").slice(0,80);
+   setGuestName();
    text("envelopeNames", first + " & " + second); text("envelopeCouple", first + " & " + second);
    text("envelopeDate", formatDate(data.akadDate || data.receptionDate));
    text("heroNames", first + " & " + second); text("heroDate", formatDate(data.akadDate || data.receptionDate));
