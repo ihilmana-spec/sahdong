@@ -300,7 +300,7 @@ setGuestName();
    text("akadVenue", akad.venue); text("akadAddress", akad.address);
    text("receptionInfo", formatDate(data.receptionDate || data.akadDate)); text("receptionTime", formatTime(data.receptionTime || data.akadTime));
    text("receptionVenue", rec.venue); text("receptionAddress", rec.address);
-   [["akadMapsButton", data.akadMapsUrl],["receptionMapsButton", data.receptionMapsUrl]].forEach(([id,url])=>{ const el = $(id); if(el && validMapUrl(url)){ el.href = url; el.hidden = false; } });
+   [["akadMapsButton", data.akadMapsUrl, akad],["receptionMapsButton", data.receptionMapsUrl, rec]].forEach(([id,url,loc])=>{ const el = $(id); if(!el) return; const q = [loc && loc.venue, loc && loc.address].filter(Boolean).join(", "); const fallback = q ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q) : ""; const finalUrl = validMapUrl(url) ? url : fallback; if(finalUrl){ el.href = finalUrl; el.hidden = false; } });
    const story = data.loveStoryMode === "custom" ? (data.loveStory||"") : (data.loveStory || "Dari sebuah perkenalan yang sederhana, Tuhan menulis cerita yang indah. Hari ini, kami siap menulis bab berikutnya — bersama, selamanya.");
    text("loveStoryText", story); text("loveStorySign", first + " & " + second);
    text("bankName", data.bankName || "Informasi Rekening"); text("accountNumber", data.accountNumber || "Informasi rekening belum tersedia"); text("accountOwner", data.accountOwner ? (String(data.accountOwner).trim().toLowerCase().startsWith("a.n.") ? data.accountOwner : "a.n. " + data.accountOwner) : "");
