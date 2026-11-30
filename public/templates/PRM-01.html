@@ -113,9 +113,6 @@ section + section{border-top:1px solid var(--line)}
 .gallery-grid figure{margin:0;border:1px solid var(--line);padding:8px 8px 10px;background:var(--paper);border-radius:6px;box-shadow:0 8px 18px rgba(11,61,46,.06)}
 .gallery-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:3px;display:block}
 .gallery-grid figcaption{font-family:var(--script);font-size:24px;color:var(--emerald);text-align:center;margin-top:6px}
-.gallery-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:18px}
-.gallery-nav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);background:var(--paper);color:var(--gold-deep);font-size:18px}
-.gallery-nav b{font-family:var(--serif);font-size:18px;color:var(--emerald);letter-spacing:.1em}
 .film-empty{font-family:var(--script);font-size:30px;color:var(--soft);text-align:center;padding:18px 0}
 /* ===== FORM ===== */
 .field{margin-bottom:14px}.field label{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);margin-bottom:7px;font-weight:500}
@@ -134,6 +131,9 @@ footer{padding:16px 0 22px;text-align:center;font-size:10px;letter-spacing:.28em
 .lightbox{position:fixed;inset:0;z-index:120;background:rgba(6,35,26,.92);display:none;place-items:center;padding:20px}
 .lightbox.show{display:grid}.lightbox img{max-width:100%;max-height:82vh;object-fit:contain;border:3px solid var(--gold-soft);border-radius:6px}
 .lightbox button{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:#f4e8c3;font-size:20px}
+.lightbox-nav{position:absolute;left:0;right:0;bottom:22px;display:flex;align-items:center;justify-content:center;gap:16px}
+.lightbox-nav button{position:static;width:auto;height:auto;padding:10px 18px;border-radius:100px;border:1px solid var(--gold);background:rgba(6,35,26,.7);color:#f4e8c3;font-size:13px;letter-spacing:.06em}
+.lightbox-nav b{color:#f4e8c3;font-family:var(--serif);font-size:17px;letter-spacing:.1em}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -212,11 +212,11 @@ footer{padding:16px 0 22px;text-align:center;font-size:10px;letter-spacing:.28em
     <div class="story-sign" id="loveStorySign"></div>
   </div></section>
 
-  <!-- GALERI : GRID 12 FOTO (FITUR PREMIUM) -->
+  <!-- GALERI : GRID 20 FOTO (FITUR PREMIUM) -->
   <section><div class="wrap">
     <div style="text-align:center"><span class="eyebrow">Galeri</span><h2 class="sec">Momen Royal Kami<span class="dot">.</span></h2><p class="sec-sub">Sentuh foto untuk melihat lebih besar</p></div>
     <div class="gallery-grid" id="galleryGrid"></div>
-    <div class="gallery-nav"><button type="button" id="galleryPrev" aria-label="Foto sebelumnya">←</button><b id="galleryCount"></b><button type="button" id="galleryNext" aria-label="Foto berikutnya">→</button></div>
+    <p class="gallery-count" id="galleryCount" style="text-align:center;color:var(--soft);margin:16px 0 0;font-size:14px;letter-spacing:.14em"></p>
     <div class="film-empty" id="galleryEmpty" hidden>Belum ada foto galeri.</div>
   </div></section>
 
@@ -253,7 +253,7 @@ footer{padding:16px 0 22px;text-align:center;font-size:10px;letter-spacing:.28em
 <footer id="pageFooter" hidden>UNDANGAN DIGITAL OLEH <b>SAHDONG</b> · © HILMANA DESIGN</footer>
 <a href="/pesan.html?template=PRM-01" class="floating-order" id="floatingOrder">Pesan Undangan Ini</a>
 <div class="toast" id="toast"></div>
-<div class="lightbox" id="lightbox"><button type="button" id="lightboxClose" aria-label="Tutup">×</button><img id="lightboxImg" alt="Foto galeri"></div>
+<div class="lightbox" id="lightbox"><button type="button" id="lightboxClose" aria-label="Tutup">×</button><img id="lightboxImg" alt="Foto galeri"><div class="lightbox-nav"><button type="button" id="lightboxPrev" aria-label="Foto sebelumnya">← Sebelumnya</button><b id="lightboxCount"></b><button type="button" id="lightboxNext" aria-label="Foto berikutnya">Berikutnya →</button></div></div>
 
 <script>
 (() => {
@@ -277,22 +277,22 @@ function parentsOf(data, who){ const f = String(data[who+"Father"]||"").trim(), 
 function applyCoupleOrder(data){ const grid = document.querySelector(".couple-grid"); if(!grid) return; const g = grid.querySelector('[data-person="groom"]'), b = grid.querySelector('[data-person="bride"]'); if(!g || !b) return; const bf = data?.coupleOrder === "bride_first"; b.style.order = bf ? 1 : 2; g.style.order = bf ? 2 : 1; }
 
 /* ---------- GALERI PREMIUM : GRID 12 + LIGHTBOX ---------- */
-function updateGalleryCount(){ text("galleryCount", galleryPhotos.length ? (galleryIndex+1) + " / " + galleryPhotos.length : ""); }
+function updateGalleryCount(){ text("galleryCount", galleryPhotos.length ? galleryPhotos.length + " FOTO" : ""); text("lightboxCount", galleryPhotos.length ? (galleryIndex+1) + " / " + galleryPhotos.length : ""); }
 function renderGallery(gallery){
-   const urls = (Array.isArray(gallery)?gallery:[]).map(getPhotoUrl).filter(Boolean).slice(0,12);
+   const urls = (Array.isArray(gallery)?gallery:[]).map(getPhotoUrl).filter(Boolean).slice(0,20);
    galleryPhotos = urls; galleryIndex = 0;
    const grid = $("galleryGrid");
-   if(!urls.length){ grid.replaceChildren(); grid.hidden = true; $("galleryEmpty").hidden = false; document.querySelector(".gallery-nav").hidden = true; updateGalleryCount(); return; }
-   grid.hidden = false; $("galleryEmpty").hidden = true; document.querySelector(".gallery-nav").hidden = false;
+   if(!urls.length){ grid.replaceChildren(); grid.hidden = true; $("galleryEmpty").hidden = false; updateGalleryCount(); return; }
+   grid.hidden = false; $("galleryEmpty").hidden = true;
    grid.replaceChildren();
    urls.forEach((u,i)=>{ const f = document.createElement("figure"); const im = document.createElement("img"); im.src = u; im.alt = "Momen " + (i+1); im.loading = "lazy"; im.style.cursor = "zoom-in"; im.addEventListener("click", ()=> openLightbox(i)); const cap = document.createElement("figcaption"); cap.textContent = "momen " + (i+1); f.append(im, cap); grid.append(f); });
    updateGalleryCount();
 }
 function openLightbox(i){ galleryIndex = i; $("lightboxImg").src = galleryPhotos[i]; $("lightbox").classList.add("show"); updateGalleryCount(); }
 function closeLightbox(){ $("lightbox").classList.remove("show"); }
-function galleryStep(dir){ if(!galleryPhotos.length) return; galleryIndex = (galleryIndex + dir + galleryPhotos.length) % galleryPhotos.length; $("lightboxImg").src = galleryPhotos[galleryIndex]; updateGalleryCount(); if($("lightbox").classList.contains("show")) return; const grid = $("galleryGrid"); const card = grid.children[galleryIndex]; if(card) card.scrollIntoView({behavior:"smooth", block:"nearest"}); }
-$("galleryPrev").addEventListener("click", ()=> galleryStep(-1));
-$("galleryNext").addEventListener("click", ()=> galleryStep(1));
+function galleryStep(dir){ if(!galleryPhotos.length) return; galleryIndex = (galleryIndex + dir + galleryPhotos.length) % galleryPhotos.length; $("lightboxImg").src = galleryPhotos[galleryIndex]; updateGalleryCount(); }
+$("lightboxPrev").addEventListener("click", e=>{ e.stopPropagation(); galleryStep(-1); });
+$("lightboxNext").addEventListener("click", e=>{ e.stopPropagation(); galleryStep(1); });
 $("lightboxClose").addEventListener("click", closeLightbox);
 $("lightbox").addEventListener("click", e=>{ if(e.target === $("lightbox")) closeLightbox(); });
 
@@ -438,7 +438,7 @@ async function loadInvitation(){
    }
    if(!slug){
      const demoData = {music:{mode:"catalog",key:"catalog/01-cinta-terakhir.mp3"}, groom:"Rizky Pratama", bride:"Aulia Putri", coupleOrder:"groom_first", groomFather:"Bapak Ahmad", groomMother:"Ibu Siti", brideFather:"Bapak Hendra", brideMother:"Ibu Rina", akadDate:"2027-06-20", akadTime:"08:00", akadVenue:"Masjid Agung Al-Ikhlas", akadAddress:"Jl. Melati No. 12, Bandung", akadMapsUrl:"", receptionDate:"2027-06-20", receptionTime:"11:00", receptionVenue:"Gedung Sasono Utomo", receptionAddress:"Jl. Kenanga No. 8, Bandung", receptionMapsUrl:"", loveStory:"Dari sebuah perkenalan yang sederhana, Tuhan menulis cerita yang indah. Hari ini, kami siap menulis bab berikutnya — bersama, selamanya.", bankName:"Bank BCA", accountNumber:"123 456 7890", accountOwner:"a.n. Rizky Pratama"};
-     demoData.gallery = [{url:"https://media.sahdong.my.id/demo/gallery/foto-01.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-02.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-03.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-04.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-05.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-06.jpg"}];
+     demoData.gallery = [{url:"https://media.sahdong.my.id/demo/gallery/foto-01.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-02.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-03.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-04.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-05.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-06.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-07.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-08.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-09.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-10.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-11.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-12.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-13.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-14.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-15.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-16.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-17.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-18.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-19.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-20.jpg"}];
      demoData.portraits = {groom:{url:"https://media.sahdong.my.id/demo/mempelai/pria.jpg"}, bride:{url:"https://media.sahdong.my.id/demo/mempelai/wanita.jpg"}};
      renderInvitation(null, demoData, demoData.groom, demoData.bride, true); renderGuestbook(); return;
    }
