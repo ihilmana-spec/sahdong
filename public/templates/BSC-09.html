@@ -26,7 +26,7 @@ section{padding:52px 0}section + section{border-top:1px solid var(--line)}
 .topbar{position:fixed;top:0;left:0;right:0;z-index:40;display:none;align-items:center;justify-content:space-between;padding:8px 14px;background:rgba(246,241,232,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .topbar.show{display:flex}.topbar .brand{font-family:var(--head);font-size:13px;letter-spacing:.34em}.topbar .brand b{color:var(--gold-deep);font-weight:400}
 .topbar .acts{display:flex;gap:6px}.iconbtn{width:32px;height:32px;border:1px solid var(--line);border-radius:50%;background:#fff;display:grid;place-items:center;font-size:14px;line-height:1}
-/* ===== GERBANG TIMELESS : nama penerima DI LUAR amplop (selalu kelihatan), amplop ivory + flap navy + segel lilin ===== */
+/* ===== PINTU GANDA TIMELESS : nama penerima DI LUAR amplop (selalu kelihatan), amplop ivory + flap navy + segel lilin ===== */
 .envelope-screen{position:fixed;z-index:100;inset:0;background:radial-gradient(ellipse at 50% 0%,#24304d 0%,#10182e 55%,#0a0f1e 100%);color:#f6f1e8;display:grid;place-items:center;overflow:hidden;transition:opacity .7s ease,visibility .7s;padding:20px 0}
 .envelope-screen.gone{opacity:0;visibility:hidden}
 .env-stage{width:min(88vw,360px);text-align:center;position:relative}
@@ -35,18 +35,27 @@ section{padding:52px 0}section + section{border-top:1px solid var(--line)}
 .env-recipient .to{font-family:var(--sans);font-size:9px;letter-spacing:.4em;color:#cbbfa5;text-transform:uppercase}
 .env-recipient .guest{font-family:var(--script);font-size:48px;line-height:1.35;color:#fffdf8;margin:6px 0 2px;padding-bottom:2px;text-shadow:0 2px 14px rgba(0,0,0,.45)}
 .env-recipient .guest-note{font-style:italic;font-size:14px;color:#d8cdb8;margin:0}
-.env-pocket{position:relative;height:210px;margin:0 auto 18px;perspective:700px}
-.env-back{position:absolute;inset:0;background:linear-gradient(180deg,#fdf8ee,#efe7da);border:2px solid #c2a878;border-radius:10px}
-.env-letter{position:absolute;left:12px;right:12px;top:12px;bottom:46px;background:#fffdf8;border:1px solid #c2a878;border-radius:6px;display:grid;place-items:center;align-content:center;gap:6px;padding:14px 10px;box-shadow:0 10px 30px rgba(16,24,46,.25);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.door-frame{position:relative;height:262px;margin:0 auto 18px;perspective:1100px}
+.door-back{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#fff6d8 0%,#fdf0c8 45%,#e8d5a0 100%);border:2px solid #c2a878;border-radius:10px;overflow:hidden;box-shadow:inset 0 0 40px rgba(194,168,120,.45)}
+.door-back::after{content:"✦";position:absolute;left:50%;top:12px;transform:translateX(-50%);color:#c2a878;font-size:14px}
+/* Kartu undangan: diam di balik pintu, pas dibuka dia MELUNCUR KELUAR ke depan */
+.env-letter{position:absolute;left:16px;right:16px;top:16px;bottom:16px;background:#fffdf8;border:1px solid #c2a878;border-radius:6px;display:grid;place-items:center;align-content:center;gap:6px;padding:14px 10px;box-shadow:0 10px 30px rgba(16,24,46,.25);transform:translateY(16px) scale(.9);opacity:.4;transition:transform 1s cubic-bezier(.2,.8,.2,1) .55s,opacity .6s ease .55s,box-shadow 1s ease .55s;z-index:1}
 .env-letter .to{font-family:var(--sans);font-size:9px;letter-spacing:.4em;color:#8a6d4b}
 .env-letter .guest{font-family:var(--script);font-size:30px;line-height:1.35;color:#1a2236}
 .env-letter .couple{font-family:var(--head);font-size:12px;letter-spacing:.18em;color:#1a2236}
-.envelope-screen.open .env-letter{transform:translateY(-42px)}
-.env-flap{position:absolute;left:0;right:0;top:0;height:100%;background:linear-gradient(180deg,#1a2236,#10182e);border:2px solid #c2a878;border-radius:10px;transform-origin:left center;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .5s .6s;box-shadow:inset 0 0 0 6px #f6f1e8,inset 0 0 0 8px #c2a878;display:grid;place-items:center}
-.env-flap::after{content:"✦ TIMELESS LOVE ✦";font-family:var(--sans);font-size:9px;letter-spacing:.32em;color:#c2a878;text-transform:uppercase}
-.env-front{display:none}
-.envelope-screen.open .env-flap{transform:perspective(700px) rotateY(-105deg);opacity:0}
-.seal{width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8a09a,#a63a34 55%,#6e1f1a);color:#fdf3e6;display:grid;place-items:center;font-family:var(--script);font-size:28px;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.35);border:none;position:relative;z-index:3;transition:transform .35s ease,opacity .35s ease}
+.envelope-screen.open .env-letter{transform:translateY(-30px) scale(1.05);opacity:1;box-shadow:0 24px 48px rgba(0,0,0,.45)}
+/* Daun pintu kiri + kanan */
+.door{position:absolute;top:0;bottom:0;width:50.4%;background:linear-gradient(180deg,#232f4d,#10182e);border:2px solid #c2a878;z-index:2;transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .45s ease .75s;backface-visibility:hidden}
+.door::after{content:"";position:absolute;inset:14px;border:1px solid rgba(194,168,120,.6);pointer-events:none}
+.door-left{left:0;transform-origin:left center;border-radius:10px 0 0 10px;box-shadow:inset 0 0 0 5px #f6f1e8,inset 0 0 0 7px rgba(194,168,120,.8)}
+.door-right{right:0;transform-origin:right center;border-radius:0 10px 10px 0;box-shadow:inset 0 0 0 5px #f6f1e8,inset 0 0 0 7px rgba(194,168,120,.8)}
+.door .knob{position:absolute;top:50%;width:13px;height:13px;margin-top:-6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#c2a878);box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.door-left .knob{right:10px}.door-right .knob{left:10px}
+.door .orn{position:absolute;top:50%;margin-top:-34px;font-size:16px;color:#c2a878}
+.door-left .orn{right:34px}.door-right .orn{left:34px}
+.envelope-screen.open .door-left{transform:perspective(1100px) rotateY(-108deg);opacity:0}
+.envelope-screen.open .door-right{transform:perspective(1100px) rotateY(108deg);opacity:0}
+.seal{width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8a09a,#a63a34 55%,#6e1f1a);color:#fdf3e6;display:grid;place-items:center;font-family:var(--script);font-size:28px;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.35);border:none;position:relative;z-index:5;margin:-58px auto 0;transition:transform .35s ease,opacity .35s ease}
 .seal:hover{transform:scale(1.06)}.envelope-screen.open .seal{transform:scale(1.6);opacity:0}
 .env-hint{font-family:var(--sans);font-size:10px;letter-spacing:.3em;color:#d8cdb8;margin-top:14px;text-transform:uppercase}
 .open-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding:13px 28px;border:1px solid #c2a878;border-radius:100px;background:#c2a878;color:#10182e;font-family:var(--sans);font-size:11px;letter-spacing:.22em;text-transform:uppercase;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .25s ease,box-shadow .25s ease}
@@ -122,7 +131,7 @@ footer{padding:14px 0 20px;text-align:center;font-family:var(--sans);font-size:9
 <body class="lock">
 <div class="preview-toolbar" id="previewToolbar"><span>Mode Pratinjau</span><a id="backToEditor" href="#">Kembali ke Editor</a></div>
 
-<!-- AMPLOP : nama penerima di LUAR amplop, selalu kelihatan sebelum dibuka -->
+<!-- PINTU GANDA : nama penerima di LUAR pintu, selalu kelihatan sebelum dibuka -->
 <div class="envelope-screen" id="envelopeScreen">
   <div class="env-stage" id="envelope">
     <div class="env-eyebrow">✦ Undangan Pernikahan ✦</div>
@@ -131,16 +140,16 @@ footer{padding:14px 0 20px;text-align:center;font-family:var(--sans);font-size:9
       <div class="guest" id="guestRecipient">Tamu Undangan</div>
       <p class="guest-note">Mohon maaf apabila ada kesalahan penulisan nama.</p>
     </div>
-    <div class="env-pocket">
-      <div class="env-back"></div>
+    <div class="door-frame">
+      <div class="door-back"></div>
       <div class="env-letter">
         <div class="to">DENGAN HORMAT</div>
         <div class="guest">Timeless Love</div>
         <div class="rule"></div>
         <div class="couple" id="envelopeNames">Mempelai &amp; Mempelai</div>
       </div>
-      <div class="env-flap"></div>
-      <div class="env-front"></div>
+      <div class="door door-left"><span class="orn">✦</span><span class="knob"></span></div>
+      <div class="door door-right"><span class="orn">✦</span><span class="knob"></span></div>
     </div>
     <button class="seal" id="openInvitation" type="button" aria-label="Buka undangan">T</button>
     <div class="env-hint">Sentuh segel lilin untuk membuka</div>
@@ -351,12 +360,12 @@ footer{padding:14px 0 20px;text-align:center;font-family:var(--sans);font-size:9
    c.append(h,p); $("envelopeScreen").append(c);
  }
 
- /* ---------- GERBANG : SEGEL LILIN -> AMPLOP TERBUKA -> BUKA ---------- */
+ /* ---------- PINTU : SEGEL LILIN -> PINTU KEBUKA -> KARTU KELUAR -> BUKA ---------- */
  function openEnvelope(){
    const screen = $("envelopeScreen"); if(screen.classList.contains("open")) return;
    screen.classList.add("open");
    const a = $("audioPlayer"); if(a.src) a.play().catch(()=>{});
-   setTimeout(()=>{ screen.classList.add("gone"); document.body.classList.remove("lock"); $("topbar").classList.add("show"); if(!slug && !previewMode){ $("floatingOrder").classList.add("visible"); let fT; window.addEventListener("scroll", ()=>{ $("floatingOrder").classList.remove("visible"); clearTimeout(fT); fT = setTimeout(()=>{ $("floatingOrder").classList.add("visible"); }, 1200); }, {passive:true}); } updateMusicButton(); }, 1250);  }
+   setTimeout(()=>{ screen.classList.add("gone"); document.body.classList.remove("lock"); $("topbar").classList.add("show"); if(!slug && !previewMode){ $("floatingOrder").classList.add("visible"); let fT; window.addEventListener("scroll", ()=>{ $("floatingOrder").classList.remove("visible"); clearTimeout(fT); fT = setTimeout(()=>{ $("floatingOrder").classList.add("visible"); }, 1200); }, {passive:true}); } updateMusicButton(); }, 2100);  }
  $("openInvitation").addEventListener("click", openEnvelope);
  $("openEnvelopeBtn").addEventListener("click", openEnvelope);
 
