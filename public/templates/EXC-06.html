@@ -34,38 +34,16 @@ section{padding:52px 0;position:relative}
 .topbar.show{display:flex}.topbar .brand{font-family:var(--royal);font-weight:700;font-size:18px;letter-spacing:.18em;color:#fff}.topbar .brand b{color:var(--gold)}
 .topbar .acts{display:flex;gap:8px}.iconbtn{width:36px;height:36px;border:1px solid rgba(217,138,160,.6);border-radius:50%;background:rgba(74,22,32,.6);color:var(--gold);display:grid;place-items:center;font-size:15px;line-height:1}
 /* ===== GERBANG ROYAL : COVER FOTO DARI GALERI (EXCLUSIVE) ===== */
-.envelope-screen{position:fixed;z-index:100;inset:0;background:#4a1620;color:#fff;display:grid;place-items:center;overflow:hidden;transition:opacity .7s ease,visibility .7s;padding:18px 0}
+.envelope-screen{position:fixed;z-index:100;inset:0;background:#4a1620;color:#fff;display:grid;place-items:center;overflow:hidden;transition:opacity .6s ease,visibility .6s}
 .envelope-screen.gone{opacity:0;visibility:hidden}
-.env-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;filter:brightness(.8)}
+.env-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;filter:brightness(.8);animation:coverZoom 8s ease-out forwards}
+@keyframes coverZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
 .envelope-screen::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(74,22,32,.72) 0%,rgba(74,22,32,.35) 45%,rgba(74,22,32,.88) 100%)}
 .env-stage{width:min(88vw,370px);text-align:center;position:relative;z-index:1}
-.env-eyebrow{font-family:var(--royal);font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;font-weight:600}
-.env-recipient{border:1px solid rgba(217,138,160,.8);border-radius:6px;padding:20px 16px 18px;margin-bottom:22px;background:rgba(74,22,32,.55);backdrop-filter:blur(4px);position:relative}
-.env-recipient::after{content:"";position:absolute;inset:6px;border:1px solid rgba(217,138,160,.4);border-radius:3px;pointer-events:none}
-.env-recipient .to{font-size:10px;letter-spacing:.32em;color:#f3c9d4;text-transform:uppercase}
-.env-recipient .guest{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.2;color:#fff;margin:8px 0 2px}
-.env-recipient .guest-note{font-family:var(--script);font-size:26px;color:#f9dfe6;margin:0}
-.env-frame{position:relative;height:250px;margin:0 auto 10px;perspective:800px}
-.env-card{position:absolute;left:22px;right:22px;top:8px;bottom:78px;background:var(--paper);color:var(--ink);border-radius:4px;display:grid;place-items:center;align-content:center;gap:6px;padding:16px 12px;box-shadow:0 14px 30px rgba(0,0,0,.5);transform:translateY(46px) scale(.84) rotate(-1.5deg);transition:transform 1s cubic-bezier(.22,.61,.36,1) .5s;z-index:1}
-.env-card .to{font-family:var(--royal);font-size:10px;letter-spacing:.32em;color:var(--gold-deep)}
-.env-card .guest{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.2;color:var(--ink)}
-.env-card .couple{font-size:13px;color:var(--ink);font-weight:500}
-.envelope-screen.open .env-card{transform:translateY(-70px) scale(1.03) rotate(1deg)}
-.env-box{position:absolute;left:12px;right:12px;bottom:0;height:120px;background:linear-gradient(180deg,#5c1a2e,#4a1620);border:1px solid rgba(217,138,160,.8);border-radius:6px;box-shadow:0 14px 0 rgba(0,0,0,.3);z-index:2;transition:transform .5s ease .55s,opacity .4s ease .55s}
-.envelope-screen.open .env-box{transform:translateY(16px) scale(.95);opacity:.85}
-.env-flap{position:absolute;left:12px;right:12px;bottom:106px;height:54px;background:linear-gradient(180deg,#6b1d2e,#4a1620);border:1px solid rgba(217,138,160,.8);border-radius:6px 6px 0 0;z-index:3;transition:transform .9s cubic-bezier(.22,.61,.36,1) .1s,opacity .5s ease .6s}
-.envelope-screen.open .env-flap{transform:translateY(-160px) rotate(-10deg);opacity:0}
-.seal{width:88px;height:88px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ffeef1,#d98aa0 55%,#8a2440);color:#3d1420;font-family:var(--royal);font-weight:700;font-size:14px;letter-spacing:.08em;box-shadow:0 8px 20px rgba(0,0,0,.5),inset 0 -4px 8px rgba(0,0,0,.25);display:grid;place-items:center;margin:14px auto 6px;position:relative;z-index:5;transition:transform .3s ease;animation:sealGlow 2.4s ease-in-out infinite}
-.seal:hover{transform:scale(1.05)}
-@keyframes sealGlow{0%,100%{box-shadow:0 8px 20px rgba(0,0,0,.5),0 0 0 rgba(217,138,160,0)}50%{box-shadow:0 8px 20px rgba(0,0,0,.5),0 0 30px rgba(217,138,160,.85)}}
-.env-hint{font-size:12px;letter-spacing:.14em;color:#f3c9d4;text-transform:uppercase;margin-top:4px}
-.open-btn{margin-top:16px;background:linear-gradient(90deg,#8a2440,#d98aa0,#8a2440);border:0;color:#fff;padding:13px 28px;border-radius:100px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;font-family:var(--royal)}
+.open-btn{margin-top:16px;background:#6b1d2e;border:1px solid rgba(255,255,255,.6);color:#fff;padding:13px 28px;border-radius:100px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;transition:transform .25s ease}
+.open-btn:active{transform:scale(.94)}
 .env-names{font-family:var(--script);font-size:34px;color:#ffeef1;margin-top:16px}
 .env-date{font-size:13px;letter-spacing:.2em;color:#f3c9d4;margin:4px 0 0;text-transform:uppercase}
-.spark{position:absolute;left:50%;top:70px;width:9px;height:9px;border-radius:50%;background:var(--gold);opacity:0;z-index:6;pointer-events:none}
-.envelope-screen.open .spark{animation:sparkFly 1.8s ease-out forwards}
-@keyframes sparkFly{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(var(--px,40px),260px) scale(1.2)}}
-/* ===== HERO ===== */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:0}
 .hero .bg{position:absolute;inset:0;width:100%;height:112%;object-fit:cover;will-change:transform}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(74,22,32,.35) 0%,rgba(74,22,32,.05) 35%,rgba(74,22,32,.55) 70%,rgba(74,22,32,.95) 100%)}
@@ -179,32 +157,20 @@ footer{padding:16px 0 22px;text-align:center;font-size:10px;letter-spacing:.28em
 <!-- GERBANG ROYAL : COVER FOTO DARI GALERI -->
 <div class="envelope-screen" id="envelopeScreen">
   <img class="env-photo" id="envelopePhoto" alt="">
-  <div class="env-stage" id="envelope">
-    <div class="env-eyebrow">Undangan Pernikahan · Exclusive</div>
-    <div class="env-recipient">
-      <div class="to">Untuk · Bapak / Ibu / Saudara/i</div>
-      <div class="guest" id="guestRecipient">Tamu Undangan</div>
-      <p class="guest-note">dengan hormat, kami mengundang Anda</p>
-    </div>
-    <div class="env-frame">
-      <span class="spark" style="--px:-60px"></span><span class="spark" style="--px:-20px;animation-delay:.15s"></span><span class="spark" style="--px:30px;animation-delay:.3s"></span><span class="spark" style="--px:70px;animation-delay:.45s"></span><span class="spark" style="--px:10px;animation-delay:.6s"></span><span class="spark" style="--px:-40px;animation-delay:.75s"></span>
-      <div class="env-card">
-        <div class="to">THE GRAND ROYAL</div>
-        <div class="guest">The Wedding Of</div>
-        <div class="couple" id="envelopeNames">Mempelai &amp; Mempelai</div>
-      </div>
-      <div class="env-box"></div>
-      <div class="env-flap"></div>
-    </div>
-    <button class="seal" id="openInvitation" type="button" aria-label="Buka undangan">EXC<br>06</button>
-    <div class="env-hint">Sentuh segel emasnya</div>
-    <button class="open-btn" id="openEnvelopeBtn" type="button">Buka Undangan</button>
-    <div class="env-names" id="envelopeCouple">Mempelai &amp; Mempelai</div>
+  <div class="env-stage" id="envelope" style="width:min(92vw,420px);text-align:center;position:relative;z-index:1">
+    <div style="font-family:var(--serif);font-size:22px;letter-spacing:.04em;color:#fff">Undangan Pernikahan</div>
+    <div class="env-names" id="envelopeCouple" style="font-size:56px;margin-top:6px">Mempelai &amp; Mempelai</div>
     <p class="env-date" id="envelopeDate"></p>
+    <div style="background:rgba(74,22,32,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:20px 16px;margin-top:22px">
+      <div style="font-family:var(--serif);font-size:20px;color:#fff;line-height:1.5">Kepada Yth;<br>Bapak/Ibu/Saudara/i</div>
+      <div class="guest" id="guestRecipient" style="font-family:var(--royal);font-weight:700;font-size:26px;color:#fff;margin:12px 0">Nama Tamu</div>
+      <div style="font-family:var(--serif);font-size:20px;color:#fff">Di Tempat</div>
+    </div>
+    <button class="open-btn" id="openInvitation" type="button" style="margin-top:22px">Open Invitation</button>
   </div>
 </div>
 
-<header class="topbar" id="topbar"><a class="brand" href="https://sahdong.my.id" target="_blank" rel="noopener">SAH<b>DONG</b></a><div class="acts"><button class="iconbtn" id="musicToggle" type="button" aria-label="Musik" hidden>♫</button><span class="eq" id="eqBars"><i></i><i></i><i></i></span><button class="iconbtn" id="shareButton" type="button" aria-label="Bagikan">↗</button></div></header>
+<header<header class="topbar" id="topbar"><a class="brand" href="https://sahdong.my.id" target="_blank" rel="noopener">SAH<b>DONG</b></a><div class="acts"><button class="iconbtn" id="musicToggle" type="button" aria-label="Musik" hidden>♫</button><span class="eq" id="eqBars"><i></i><i></i><i></i></span><button class="iconbtn" id="shareButton" type="button" aria-label="Bagikan">↗</button></div></header>
 <audio id="audioPlayer" loop preload="none"></audio>
 
 <main id="invitationContent" hidden>
@@ -442,19 +408,13 @@ function showUnavailable(message){
 
 /* ---------- GERBANG : SEGEL -> PARTIKEL EMAS -> BUKA ---------- */
 function openEnvelope(){
-   const screen = $("envelopeScreen"); if(screen.classList.contains("open")) return;
-   screen.classList.add("open");
-   const a = $("audioPlayer"); if(a.src) a.play().then(()=>updateMusicButton()).catch(()=>{}); a.addEventListener("play", updateMusicButton); a.addEventListener("pause", updateMusicButton);
-   setTimeout(()=>{ screen.classList.add("gone"); document.body.classList.remove("lock"); $("topbar").classList.add("show"); if(!slug && !previewMode){ $("floatingOrder").classList.add("visible"); let fT; window.addEventListener("scroll", ()=>{ $("floatingOrder").classList.remove("visible"); clearTimeout(fT); fT = setTimeout(()=>{ $("floatingOrder").classList.add("visible"); }, 1200); }, {passive:true}); } updateMusicButton(); }, 2100); }
+   const screen = $("envelopeScreen"); if(screen.classList.contains("gone")) return;
+   const btn = $("openInvitation"); if(btn){ btn.disabled = true; btn.textContent = "Membuka Undangan…"; }
+   const a = $("audioPlayer"); if(a.src) a.play().then(()=>updateMusicButton()).catch(()=>{});
+   screen.classList.add("gone"); document.body.classList.remove("lock"); $("topbar").classList.add("show"); if(!slug && !previewMode){ $("floatingOrder").classList.add("visible"); }
+   updateMusicButton();
+}
 $("openInvitation").addEventListener("click", openEnvelope);
-$("openEnvelopeBtn").addEventListener("click", openEnvelope);
-
-/* ---------- BAGIKAN + SALIN REKENING ---------- */
-$("shareButton").addEventListener("click", async ()=>{
-   const url = location.href, title = document.title;
-   try{ if(navigator.share){ await navigator.share({title, url}); return; } throw new Error("no-share"); }
-   catch{ try{ await navigator.clipboard.writeText(url); toast("Link undangan disalin."); }catch{ toast("Salin link dari address bar ya."); } }
-});
 $("copyAccount").addEventListener("click", async ()=>{
    const num = $("accountNumber").textContent.trim(); if(!num){ toast("Nomor rekening belum diisi."); return; }
    try{ await navigator.clipboard.writeText(num); toast("Nomor rekening disalin."); }catch{ toast("Nomor: " + num); }
