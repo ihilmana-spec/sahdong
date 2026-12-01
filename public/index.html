@@ -1,788 +1,188 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f0e8">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f3eb">
+  <meta name="description" content="SAHDONG menyediakan undangan digital pernikahan yang elegan, personal, dan mudah dibagikan. Pilih desain Basic, Premium, atau Exclusive.">
+  <meta property="og:title" content="SAHDONG — The Art of Invitation">
+  <meta property="og:description" content="Undangan digital pernikahan yang elegan, personal, dan mudah dibagikan. Mulai Rp25.000.">
+  <meta property="og:image" content="https://media.sahdong.my.id/home/og-cover.jpg">
+  <meta property="og:url" content="https://sahdong.my.id/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>SAHDONG — The Art of Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261126-luxury">
+<link rel="icon" type="image/png" href="/favicon.png">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="apple-touch-icon" href="/favicon.png">
-<meta name="description" content="Undangan pernikahan digital SAHDONG.">
-<title>Undangan Pernikahan | SAHDONG</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
-<style>
-:root{--ivory:#f7f1e9;--paper:#fffdf9;--cream:#eee4d8;--ink:#55483f;--muted:#8c7c70;--gold:#b39467;--gold2:#d8c19b;--rose:#c7a69a;--line:#e7dbce;--serif:"Cormorant Garamond",Georgia,serif;--script:"Great Vibes",cursive;--sans:"DM Sans",Arial,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:75px}body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);font-weight:300}body.lock{overflow:hidden}[hidden]{display:none!important}button,input,textarea,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{cursor:pointer}::selection{background:#dfcbb7;color:#514237}
-.topbar{position:fixed;z-index:30;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:13px clamp(16px,4vw,48px);background:#faf6f0ed;backdrop-filter:blur(14px);border-bottom:1px solid #b3946730;transform:translateY(-110%);transition:transform .45s}.topbar.visible{transform:translateY(0)}.brand{font:22px var(--serif);letter-spacing:3px;color:#80694f}.nav{display:flex;gap:22px;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:#796b60}.nav a:hover{color:var(--gold)}.nav-tools{display:flex;gap:8px;align-items:center}.icon-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:#fffaf4;color:#80694f;display:grid;place-items:center;font-size:17px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 22px;border:1px solid var(--gold);background:transparent;color:#826c50;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;transition:.25s}.btn:hover{background:var(--gold);color:white;transform:translateY(-2px)}.btn.filled{background:#a98b65;color:white;border-color:#a98b65}.btn.filled:hover{background:#8f7453}
-.hero{min-height:100svh;display:grid;place-items:center;position:relative;overflow:hidden;text-align:center;padding:80px 20px 50px;background:radial-gradient(ellipse at 8% 18%,#e9d9cd 0,transparent 28%),radial-gradient(ellipse at 91% 80%,#e6d5c5 0,transparent 31%),linear-gradient(145deg,#f2e9df,#fffdf9 52%,#f1e7dc)}.hero:before,.hero:after{content:"";position:absolute;width:min(46vw,440px);aspect-ratio:1;border:1px solid #b394674d;border-radius:49% 51% 44% 56%;transform:rotate(38deg);pointer-events:none}.hero:before{top:-56%;left:-17%}.hero:after{bottom:-59%;right:-15%}.hero-inner{position:relative;z-index:1;max-width:740px}.kicker,.section-label{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}.flourish{font:42px var(--serif);color:var(--gold);margin:15px 0 0}.hero h1{font:clamp(64px,12vw,116px)/.82 var(--script);font-weight:400;color:#806b59;margin:25px 0 22px}.hero h1 span{display:block;font-size:.7em;color:#b99385;margin:18px 0}.hero-date{font:17px var(--serif);letter-spacing:4px;color:#927c68}.hero-rule{height:1px;width:58px;background:var(--gold);margin:25px auto}.hero-copy{font:italic 18px/1.6 var(--serif);color:#8a786b}.scroll-cue{display:inline-flex;align-items:center;gap:10px;margin-top:26px;color:#9b866d;font-size:9px;letter-spacing:2px;text-transform:uppercase}.scroll-cue:after{content:"↓";font-size:16px}
-.section{position:relative;padding:100px 22px}.inner{width:min(100%,900px);margin:auto;text-align:center}.section-label{margin-bottom:15px;letter-spacing:3.5px}.section h2{font:500 clamp(37px,6vw,59px)/1.05 var(--serif);color:#786252;margin:0 0 20px}.lead{max-width:650px;margin:0 auto;color:var(--muted);font:18px/1.75 var(--serif)}.ornament-line{display:flex;align-items:center;justify-content:center;gap:12px;margin:25px auto;color:var(--gold)}.ornament-line:before,.ornament-line:after{content:"";width:45px;height:1px;background:var(--gold2)}.intro{background:var(--paper)}.intro-quote{font:58px/.7 var(--serif);color:var(--rose);margin-bottom:22px}.script-note{font:32px var(--script);color:#a88b78;margin-top:20px}
-.couple{background:linear-gradient(145deg,#f0e6dc,#f8f2ea)}.couple-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:35px;align-items:center;max-width:760px;margin:48px auto 0}.person{min-width:0}.portrait{position:relative;width:min(100%,260px);aspect-ratio:4/5;margin:0 auto 22px;padding:8px;border:1px solid #cdb895;background:#fffaf4;box-shadow:0 12px 35px #927b5b16}.portrait img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.78)}.fallback{width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(145deg,#d9c5b5,#f5ece2,#cbb3a2);font:italic 19px var(--serif);color:#fff;text-align:center}.person h3{font:500 35px var(--serif);color:#786252;margin:0 0 8px}.person p{font:15px/1.7 var(--serif);color:var(--muted);margin:0;white-space:pre-line}.amp{font:italic 54px var(--script);color:#b99385}
-.demo-gallery{background:var(--paper);overflow:hidden}
-.demo-gallery-grid{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- align-items:start;
- gap:24px 20px;
- margin:42px auto 0;
- max-width:820px;
- padding:12px 10px 22px;
-}
-.demo-gallery-grid img{
- --tilt:0deg;
- display:block;
- width:100%;
- aspect-ratio:4/5;
- height:auto;
- object-fit:cover;
- padding:9px 9px 30px;
- background:#fffefa;
- border:1px solid #e9dfd3;
- border-radius:2px;
- box-shadow:0 9px 22px #806b5926,0 2px 5px #806b5912;
- transform:rotate(var(--tilt));
- animation:polaroidFloat 7s ease-in-out infinite;
- transition:box-shadow .35s ease,filter .35s ease;
- will-change:transform;
-}
-.demo-gallery-grid img:nth-child(1){--tilt:-2deg;animation-delay:-.8s}
-.demo-gallery-grid img:nth-child(2){--tilt:2.2deg;animation-delay:-2.4s}
-.demo-gallery-grid img:nth-child(3){--tilt:-1.4deg;animation-delay:-4s}
-.demo-gallery-grid img:nth-child(4){--tilt:1.8deg;animation-delay:-1.6s}
-.demo-gallery-grid img:nth-child(5){--tilt:-2.3deg;animation-delay:-3.2s}
-.demo-gallery-grid img:nth-child(6){--tilt:1.2deg;animation-delay:-5s}
-@keyframes polaroidFloat{
- 0%,100%{transform:translateY(0) rotate(var(--tilt))}
- 50%{transform:translateY(-7px) rotate(calc(var(--tilt) * -0.55))}
-}
-.demo-gallery-grid img:hover{
- animation-play-state:paused;
- transform:translateY(-9px) rotate(0deg) scale(1.035);
- box-shadow:0 18px 30px #806b5933,0 4px 9px #806b5918;
- filter:saturate(1.05);
- z-index:2;
-}
-.event{background:var(--paper)}.event-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:44px auto 28px;max-width:760px}.event-card{padding:35px 24px;border:1px solid var(--line);background:#fffdfa;position:relative}.event-card:before{content:"";position:absolute;inset:7px;border:1px solid #eee5db;pointer-events:none}.event-card .symbol{font:27px var(--serif);color:var(--gold)}.event-card h3{font:500 31px var(--serif);color:#806b58;margin:12px 0}.event-card p{font:15px/1.9 var(--serif);color:var(--muted);margin:0;white-space:pre-line}.event-address{font:13px/1.8 var(--serif);color:#8f8174;margin:12px auto 18px;max-width:290px}.event-map-link{position:relative;z-index:1;margin-top:5px;padding:11px 15px;font-size:9px}.countdown{display:flex;justify-content:center;gap:12px;margin:35px auto}.count{width:82px;padding:13px 5px;background:#f4ede5;border:1px solid #e8dccd}.count b{display:block;font:34px var(--serif);color:#806b58}.count small{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#9a8879}
-.love-story{background:linear-gradient(145deg,#fffaf5,#f2e9df)}.love-story-card{max-width:720px;margin:34px auto 0;padding:34px 28px;background:#fffdfa;border:1px solid var(--line);box-shadow:0 14px 38px #806b5912;position:relative}.love-story-card:before{content:"“";display:block;font:70px/1 var(--serif);color:#c5a77e;margin-bottom:8px}.love-story-text{font:italic 19px/1.9 var(--serif);color:#887564;white-space:pre-line;overflow-wrap:anywhere}.love-story-sign{margin-top:22px;color:var(--gold);font:25px var(--script)}@media(max-width:520px){.love-story-card{padding:28px 20px}.love-story-text{font-size:17px}}
-.gift{background:linear-gradient(145deg,#f4ece3,#fffaf4)}.gift-box{max-width:500px;margin:35px auto 0;padding:34px 24px;background:#fffdfa;border:1px solid var(--line);box-shadow:0 15px 45px #7a604015}.gift-box .bank{font-size:10px;letter-spacing:3px;color:var(--gold)}.gift-box strong{display:block;font:30px var(--serif);letter-spacing:2px;color:#786252;margin:13px 0 5px}.gift-box p{color:var(--muted);font:15px var(--serif)}.gift-note{font-size:11px;line-height:1.7;color:#9a8a7c;margin:18px auto 0;max-width:460px}.closing{background:linear-gradient(145deg,#f1e7dc,#fffaf5);padding:110px 22px}.closing h2{font:clamp(45px,8vw,76px)/1.05 var(--script);color:#8b7460}.closing .lead{font-style:italic}footer{padding:25px 15px;background:#756052;color:#f7f0e8;text-align:center;font-size:9px;letter-spacing:2px;line-height:2}footer span{color:#e6cda7}
-.rsvp-section{background:linear-gradient(145deg,#f4ece3,#fffaf4)}
-.rsvp-wrap{max-width:680px;margin:38px auto 0;padding:30px;background:#fffdfa;border:1px solid var(--line);box-shadow:0 15px 45px #7a604015;text-align:left}
-.rsvp-form{display:grid;gap:16px}
-.rsvp-field{display:grid;gap:7px}
-.rsvp-field label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#927c68}
-.rsvp-field input,.rsvp-field select,.rsvp-field textarea{width:100%;padding:13px 14px;border:1px solid var(--line);background:#fffaf5;color:var(--ink);outline:none;border-radius:2px}
-.rsvp-field input:focus,.rsvp-field select:focus,.rsvp-field textarea:focus{border-color:var(--gold)}
-.rsvp-field textarea{min-height:95px;resize:vertical}
-.rsvp-submit{width:100%;margin-top:4px}
-.rsvp-note{font-size:11px;line-height:1.7;color:#9a8a7c;text-align:center;margin:16px auto 0}
-.guestbook-title{font:500 30px var(--serif);color:#786252;margin:36px 0 16px;text-align:center}
-.guestbook-list{display:grid;gap:12px}
-.guestbook-item{padding:16px 18px;background:#faf5ef;border-left:2px solid var(--gold2)}
-.guestbook-item strong{display:block;font:500 19px var(--serif);color:#786252;margin-bottom:5px}
-.guestbook-item p{font:15px/1.6 var(--serif);color:var(--muted);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-.guestbook-item small{display:block;margin-top:8px;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#aa9786}
-.guestbook-empty{text-align:center;color:#a18d7b;font:italic 16px var(--serif);padding:18px}
-@media(max-width:520px){.rsvp-wrap{padding:21px 16px}}
-.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s ease,transform .8s ease}.reveal.in{opacity:1;transform:translateY(0)}.envelope-screen{position:fixed;z-index:100;inset:0;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 35%,#fffaf4,#e9dbcc 90%);transition:opacity .8s,visibility .8s}.envelope-screen.dismiss{opacity:0;visibility:hidden;pointer-events:none}.envelope-content{width:min(100%,470px);text-align:center}.envelope-overline{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:#9b805f;margin-bottom:28px}.envelope{position:relative;width:min(82vw,360px);height:230px;margin:0 auto 35px;perspective:1000px;filter:drop-shadow(0 20px 20px #6c51401c)}.env-back{position:absolute;inset:0;background:#e8d9c9;border:1px solid #cbb697}.env-letter{position:absolute;left:8%;right:8%;bottom:8px;height:84%;background:#fffdf9;border:1px solid #e5d7c6;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform 1.1s,bottom 1.1s}.env-letter .mini{font-size:8px;letter-spacing:3px;color:#b39467}.env-letter strong{font:42px var(--script);color:#846c58;margin:10px 0}.env-letter span{font:13px var(--serif);letter-spacing:2px;color:#a18c77}.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#f0e4d7,#dfcbb8);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}.env-flap{position:absolute;inset:0;background:linear-gradient(145deg,#f8eee3,#e8d7c6);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .9s;backface-visibility:hidden}.seal{position:absolute;z-index:3;left:50%;top:55%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#d8b98d,#a17c50);color:#fff4e4;font:25px var(--script);box-shadow:0 3px 8px #6d4c2c40;transition:opacity .4s}.envelope.open .env-flap{transform:rotateX(180deg)}.envelope.open .env-letter{transform:translateY(-95px);bottom:25px}.envelope.open .seal{opacity:0}.open-btn{min-width:205px}.recipient{font:italic 17px var(--serif);color:#8c7867;margin:0 0 22px}.toast{position:fixed;z-index:120;bottom:22px;left:50%;transform:translate(-50%,20px);padding:13px 18px;background:#55483f;color:#fff;border-radius:3px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 30px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:700px){.nav{display:none}.topbar{padding:10px 14px}.brand{font-size:19px}.section{padding:76px 18px}.couple-grid{gap:10px}.person h3{font-size:27px}.person p{font-size:13px}.amp{font-size:40px}.portrait{padding:5px}.event-grid{grid-template-columns:1fr;max-width:420px}.event-card{padding:28px 18px}.countdown{gap:6px}.count{width:68px}.count b{font-size:29px}}
-@media(max-width:520px){
- .demo-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;padding:8px 5px 16px}
- .demo-gallery-grid img{aspect-ratio:4/5;padding:7px 7px 25px}
-}
-@media(max-width:380px){.count{width:61px}.count b{font-size:25px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-.floating-order{
- position:fixed;
- right:18px;
- bottom:22px;
- z-index:90;
- display:none;
- align-items:center;
- justify-content:center;
- padding:15px 22px;
- border-radius:50px;
- background:#a98b65;
- color:#fff;
- font-size:11px;
- font-weight:500;
- letter-spacing:1px;
- box-shadow:0 5px 20px #55483f35;
-}
-.floating-order.visible{display:flex}
-.floating-order:hover{background:#8f7453}
-#previewToolbar {
-  position: fixed;
-  z-index: 95;
-  left: 50%;
-  bottom: 16px;
-  transform: translateX(-50%);
-  width: calc(100% - 28px);
-  max-width: 520px;
-  padding: 12px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  background: #fffdf8;
-  border: 1px solid #d8c49b;
-  border-radius: 14px;
-  box-shadow: 0 5px 25px rgba(0,0,0,.16);
-  color: #59472c;
-  font-size: 13px;
-}
-#previewToolbar[hidden] {
-  display: none !important;
-}
-#previewToolbar a {
-  display: inline-block;
-  padding: 9px 14px;
-  border-radius: 8px;
-  background: #9b7b45;
-  color: #fff;
-  text-decoration: none;
-  white-space: nowrap;
-  font-size: 12px;
-}
-</style>
 </head>
-<body class="lock">
-<div class="envelope-screen" id="envelopeScreen"><div class="envelope-content"><div class="envelope-overline">You are cordially invited to</div><div class="envelope" id="envelope"><div class="env-back"></div><div class="env-letter"><span class="mini">THE WEDDING OF</span><strong id="envelopeNames">Memuat undangan...</strong><span id="envelopeDate"></span></div><div class="env-front"></div><div class="env-flap"></div><div class="seal">✧</div></div><p class="recipient">Kepada Yth. <strong id="guestRecipient">Bapak/Ibu/Saudara/i</strong></p><button class="btn filled open-btn" id="openInvitation">✧ &nbsp; Buka Undangan</button><p style="font-size:10px;color:#a18d7b;margin-top:18px">Mohon maaf apabila terdapat kesalahan penulisan nama dan gelar</p></div></div>
-<header class="topbar" id="topbar"><a href="#home" class="brand">SAHDONG</a><nav class="nav"><a href="#mempelai">Mempelai</a><a href="#acara">Acara</a><a href="#hadiah">Hadiah</a><a href="#rsvp">RSVP</a></nav><div class="nav-tools"><button class="icon-btn" id="musicToggle" aria-label="Musik">♫</button><button class="icon-btn" id="shareButton" aria-label="Bagikan">↗</button></div></header>
-<main id="invitationContent" hidden>
-<section class="hero" id="home"><div class="hero-inner reveal"><div class="kicker">The Wedding Of</div><div class="flourish">❧</div><h1 id="heroNames"></h1><div class="hero-date" id="heroDate"></div><div class="hero-rule"></div><p class="hero-copy">“Dua hati, satu janji, selamanya dalam cinta.”</p><a href="#salam" class="scroll-cue">Scroll untuk melihat undangan</a></div></section>
-<section class="section intro" id="salam"><div class="inner reveal"><div class="section-label">Assalamu’alaikum Warahmatullahi Wabarakatuh</div><div class="intro-quote">“</div><h2>Dengan memohon rahmat dan ridho Allah SWT</h2><p class="lead">Dengan penuh kebahagiaan, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada hari bahagia kami.</p><div class="ornament-line">❧</div><div class="script-note" id="introNames"></div></div></section>
-<section class="section couple" id="mempelai"><div class="inner reveal"><div class="section-label">The Bride & Groom</div><h2>Memperkenalkan</h2><p class="lead">Dua insan yang dipertemukan dalam cerita indah, kini memilih berjalan bersama.</p>
-<div class="couple-grid">
-  <article class="person" data-person="groom">
-    <div class="portrait">
-      <div class="fallback">Mempelai Pria</div>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#beranda" aria-label="SAHDONG Beranda">
+        <span class="brand-mark">S</span>
+        <span class="brand-name">SAHDONG<small>UNDANGAN DIGITAL</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+        <a href="#beranda">Beranda</a>
+        <a href="#keunggulan">Keunggulan</a>
+        <a href="#katalog">Katalog</a>
+        <a href="#harga">Harga</a>
+        <a href="#cara-kerja">Cara Kerja</a>
+        <a href="#faq">FAQ</a>
+        <div class="nav-actions" id="navActions">
+          <a class="nav-login" id="navLogin" href="/login.html">Login</a>
+          <a class="nav-register" id="navRegister" href="/register.html">Buat Akun</a>
+          <a class="nav-login" id="navDashboard" href="/dashboard.html" style="display:none">Dashboard</a>
+          <button type="button" class="nav-register" id="navLogout" style="display:none;background:none;cursor:pointer">Keluar</button>
+        </div>
+      </nav>
     </div>
-    <h3 id="groomName"></h3>
-    <p id="groomParents"></p>
-  </article>
+  </header>
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero-shade"></div>
+      <div class="hero-ornament ornament-one"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow eyebrow-light"><i></i> THE ART OF INVITATION</span>
+          <h1>Hari istimewa,<br><em>kisah yang abadi.</em></h1>
+          <p>Rayakan awal cerita bersama orang-orang tersayang melalui undangan digital yang dirancang dengan elegan, personal, dan penuh makna.</p>
+          <div class="hero-actions">
+            <a href="/template/index.html" class="btn btn-gold">Jelajahi Koleksi <span>↗</span></a>
+            <a href="#cara-kerja" class="btn btn-ghost">Kenali SAHDONG</a>
+          </div>
+          <div class="hero-caption"><span></span> A BEAUTIFUL BEGINNING DESERVES A BEAUTIFUL INVITATION</div>
+        </div>
+        <div class="hero-side-note">MOMENTS MADE<br>MEMORABLE <b>✳</b></div>
+      </div>
+      <div class="hero-bottom"><span>UNDANGAN DIGITAL UNTUK MOMEN TERISTIMEWA</span><span>01 — 06</span></div>
+    </section>
+    <section class="intro section-space" id="keunggulan">
+      <div class="container intro-grid">
+        <div class="intro-heading">
+          <span class="eyebrow">A LITTLE MORE PERSONAL</span>
+          <h2>Bukan sekadar undangan.<br><em>Ini awal sebuah kenangan.</em></h2>
+        </div>
+        <div class="intro-copy">
+          <p>Setiap pasangan memiliki cerita yang berbeda. SAHDONG membantu Anda menyampaikannya melalui undangan digital yang indah, informatif, dan mudah dibagikan kepada keluarga serta sahabat.</p>
+          <a class="text-link" href="/template/index.html">Temukan desain pilihan Anda <span>→</span></a>
+        </div>
+      </div>
+      <div class="container feature-grid">
+        <article class="feature-card"><span class="feature-number">01</span><span class="feature-symbol">✧</span><h3>Desain Berkelas</h3><p>Koleksi desain dengan sentuhan visual elegan dan modern.</p></article>
+        <article class="feature-card"><span class="feature-number">02</span><span class="feature-symbol">♡</span><h3>Cerita Personal</h3><p>Hadirkan detail acara dan kisah Anda dalam satu halaman.</p></article>
+        <article class="feature-card"><span class="feature-number">03</span><span class="feature-symbol">↗</span><h3>Mudah Dibagikan</h3><p>Kirim tautan undangan kepada tamu melalui WhatsApp.</p></article>
+        <article class="feature-card"><span class="feature-number">04</span><span class="feature-symbol">⌘</span><h3>Praktis Diakses</h3><p>Tamu dapat membuka undangan melalui ponsel maupun komputer.</p></article>
+      </div>
+    </section>
+    <section class="catalog-section section-space" id="katalog">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow">THE COLLECTION</span><h2>Temukan gaya<br><em>yang mewakili cerita.</em></h2></div>
+          <div class="section-heading-side"><p>Dari nuansa klasik hingga modern, pilih tampilan yang terasa paling dekat dengan hari istimewa Anda.</p><a class="text-link" href="/template/index.html">Lihat semua koleksi <span>→</span></a></div>
+        </div>
+        <div class="catalog-grid">
+          <article class="template-card">
+            <a class="template-image" href="/template/index.html#basic"><img src="https://media.sahdong.my.id/home/katalog-classic.jpg" alt="Inspirasi undangan pernikahan klasik" loading="lazy"><span class="template-tag">01 / CLASSIC</span><span class="image-arrow">↗</span></a>
+            <div class="template-info"><div><h3>The Classic</h3><p>Timeless &amp; graceful</p></div><span>01</span></div>
+          </article>
+          <article class="template-card template-card-raised">
+            <a class="template-image" href="/template/index.html#premium"><img src="https://media.sahdong.my.id/home/katalog-modern.jpg" alt="Inspirasi undangan pernikahan modern" loading="lazy"><span class="template-tag">02 / MODERN</span><span class="image-arrow">↗</span></a>
+            <div class="template-info"><div><h3>The Modern</h3><p>Clean &amp; contemporary</p></div><span>02</span></div>
+          </article>
+          <article class="template-card">
+            <a class="template-image" href="/template/index.html#exclusive"><img src="https://media.sahdong.my.id/home/katalog-romantic.jpg" alt="Inspirasi undangan pernikahan romantis" loading="lazy"><span class="template-tag">03 / ROMANTIC</span><span class="image-arrow">↗</span></a>
+            <div class="template-info"><div><h3>The Romance</h3><p>Soft &amp; romantic</p></div><span>03</span></div>
+          </article>
+        </div>
+        <div class="catalog-foot"><p>Masih banyak cerita dan desain untuk ditemukan.</p><a href="/template/index.html" class="btn btn-dark">Jelajahi Koleksi <span>↗</span></a></div>
+      </div>
+    </section>
 
-  <div class="amp">&</div>
-
-  <article class="person" data-person="bride">
-    <div class="portrait">
-      <div class="fallback">Mempelai Wanita</div>
-    </div>
-    <h3 id="brideName"></h3>
-    <p id="brideParents"></p>
-  </article>
-</div>
-</div></section>
-<section class="section event" id="acara"><div class="inner reveal"><div class="section-label">Save The Date</div><h2>Hari Bahagia Kami</h2><p class="lead">InsyaAllah akan dilaksanakan pada:</p><div class="countdown" aria-label="Hitung mundur"><div class="count"><b id="days">--</b><small>Hari</small></div><div class="count"><b id="hours">--</b><small>Jam</small></div><div class="count"><b id="minutes">--</b><small>Menit</small></div><div class="count"><b id="seconds">--</b><small>Detik</small></div></div><div class="event-grid"><article class="event-card"><div class="symbol">☼</div><h3>Akad Nikah</h3><p id="akadInfo"></p><div class="event-address" id="akadAddress"></div><a class="btn event-map-link" id="akadMapsButton" target="_blank" rel="noopener" hidden>⌖ &nbsp; Lokasi Akad</a></article><article class="event-card"><div class="symbol">❀</div><h3>Resepsi</h3><p id="receptionInfo"></p><div class="event-address" id="receptionAddress"></div><a class="btn event-map-link" id="receptionMapsButton" target="_blank" rel="noopener" hidden>⌖ &nbsp; Lokasi Resepsi</a></article></div></div></section>
-<section class="section love-story" id="loveStorySection"><div class="inner reveal"><div class="section-label">Our Story</div><h2 id="loveStoryHeading">Perjalanan Cinta</h2><div class="love-story-card"><p class="love-story-text" id="loveStoryText"></p><div class="love-story-sign" id="loveStorySign"></div></div></div></section>
-<section class="section demo-gallery" id="galeriDemo" hidden><div class="inner reveal"><div class="section-label">Our Moments</div><h2>Galeri Bahagia</h2><p class="lead">Sepenggal cerita indah dalam perjalanan cinta kami.</p><div class="demo-gallery-grid" id="demoGalleryGrid"></div></div></section>
-<section class="section gift" id="hadiah"><div class="inner reveal"><div class="section-label">Wedding Gift</div><h2>Tanda Kasih</h2><p class="lead">Doa restu Anda merupakan hadiah terindah bagi kami. Apabila ingin berbagi tanda kasih, dapat melalui informasi berikut.</p><div class="gift-box"><div class="bank" id="bankName"></div><strong id="accountNumber"></strong><p id="accountOwner"></p><button class="btn" id="copyAccount">▣ &nbsp; Salin Nomor Rekening</button></div></div></section>
-<section class="section rsvp-section" id="rsvp">
- <div class="inner reveal">
-  <div class="section-label">Kindly Reply</div>
-  <h2>Konfirmasi Kehadiran</h2>
-  <p class="lead">Merupakan kebahagiaan bagi kami apabila Anda dapat hadir dan berbagi doa di hari istimewa ini.</p>
-  <div class="rsvp-wrap">
-   <form class="rsvp-form" id="rsvpForm">
-    <div class="rsvp-field"><label for="rsvpName">Nama</label><input id="rsvpName" name="name" type="text" maxlength="80" placeholder="Masukkan nama Anda" required></div>
-    <div class="rsvp-field"><label for="rsvpAttendance">Konfirmasi Kehadiran</label><select id="rsvpAttendance" name="attendance" required><option value="">Pilih konfirmasi</option><option value="Hadir">InsyaAllah hadir</option><option value="Tidak hadir">Mohon maaf, tidak bisa hadir</option></select></div>
-    <div class="rsvp-field" id="rsvpCountField"><label for="rsvpCount">Jumlah tamu</label><select id="rsvpCount" name="count"><option value="1">1 orang</option><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option><option value="5">5 orang</option></select></div>
-    <div class="rsvp-field"><label for="rsvpMessage">Ucapan dan doa</label><textarea id="rsvpMessage" name="message" maxlength="500" placeholder="Tuliskan ucapan dan doa untuk kedua mempelai..."></textarea></div>
-    <button class="btn filled rsvp-submit" type="submit">Kirim Konfirmasi</button>
-   </form>
-   <p class="rsvp-note">Demo RSVP: data hanya tersimpan di browser/perangkat ini sebagai simulasi, belum dikirim ke database pemilik undangan.</p>
-   <h3 class="guestbook-title">Ucapan & Doa</h3>
-   <div class="guestbook-list" id="guestbookList"><div class="guestbook-empty">Belum ada ucapan. Jadilah yang pertama memberikan doa.</div></div>
-  </div>
- </div>
-</section>
-<section class="closing"><div class="inner reveal"><div class="flourish">❧</div><div class="section-label">Thank You</div><h2>Merupakan kehormatan bagi kami apabila Anda berkenan hadir.</h2><p class="lead">Kami yang berbahagia,<br><strong id="closingNames"></strong></p></div></section>
-</main>
-<footer id="pageFooter" hidden><span>SAHDONG — © 2026 Hilmana Design</span></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
-<a href="/pesan.html?template=BSC-01"
-   class="floating-order"
-   id="floatingOrder">
-   ✦ Pesan Undangan Ini
-</a>
- <div id="previewToolbar" hidden>
-  <span>Mode Pratinjau Undangan</span>
-  <a id="backToEditor" href="#">Kembali ke Editor</a>
-</div>
- <audio id="audioPlayer" loop preload="none"></audio>
-<script>
-(() => {
- const $ = id => document.getElementById(id);
- const params = new URLSearchParams(location.search);
- const previewId = (params.get("preview") || "").trim();
- const slug = (params.get("slug") || "").trim();
- const guest = params.get("to");
-
- let previewMode = false;
- let invitationData = null;
- let toastTimer;
-
- function toast(message) {
-  $("toast").textContent = message;
-  $("toast").classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2800);
- }
-
- function text(id, value) {
-  $(id).textContent = String(value || "").trim();
- }
-
- function formatDate(value) {
-  if (!value) return "";
-  const parts = value.split("-").map(Number);
-  if (parts.length !== 3 || parts.some(n => !Number.isFinite(n))) return value;
-  return new Intl.DateTimeFormat("id-ID", {
-   weekday: "long",
-   day: "numeric",
-   month: "long",
-   year: "numeric"
-  }).format(new Date(parts[0], parts[1] - 1, parts[2]));
- }
-
- function formatTime(value) {
-  return value ? value + " WIB" : "";
- }
-
- function addNames(element, groom, bride) {
-  element.replaceChildren();
-  element.append(document.createTextNode(groom));
-  const separator = document.createElement("span");
-  separator.textContent = " & ";
-  element.append(separator);
-  element.append(document.createTextNode(bride));
- }
-
- function applyCoupleOrder(data) {
-  const coupleGrid = document.querySelector(".couple-grid");
-
-  if (!coupleGrid) return;
-
-  const groomCard = coupleGrid.querySelector('[data-person="groom"]');
-  const brideCard = coupleGrid.querySelector('[data-person="bride"]');
-  const amp = coupleGrid.querySelector(".amp");
-
-  if (!groomCard || !brideCard || !amp) return;
-
-  const coupleOrder =
-    data?.coupleOrder === "bride_first"
-      ? "bride_first"
-      : "groom_first";
-
-  if (coupleOrder === "bride_first") {
-    brideCard.style.order = "1";
-    amp.style.order = "2";
-    groomCard.style.order = "3";
-  } else {
-    groomCard.style.order = "1";
-    amp.style.order = "2";
-    brideCard.style.order = "3";
-  }
-}
-
- function validMapUrl(value) {
-  try {
-   const url = new URL(value);
-   return url.protocol === "https:" || url.protocol === "http:";
-  } catch {
-   return false;
-  }
- }
-
- function validPhotoUrl(value) {
-  const url = String(value || "").trim();
-  return url.startsWith("/api/gallery-image?key=");
- }
-
- function getPhotoUrl(photo) {
-  if (typeof photo === "string") {
-   return validPhotoUrl(photo) ? photo : "";
-  }
-  if (!photo || typeof photo !== "object") return "";
-  const url = String(photo.url || "").trim();
-  return validPhotoUrl(url) ? url : "";
- }
-
- function renderCouplePhotos(data, useDemoFallback = false) {
-  const portraits = document.querySelectorAll(".couple-grid .portrait");
-  const groomPhoto = getPhotoUrl(data?.portraits?.groom);
-  const bridePhoto = getPhotoUrl(data?.portraits?.bride);
-  const photoUrls = [groomPhoto, bridePhoto];
-  portraits.forEach((container, index) => {
-   const label = index === 0 ? "Mempelai Pria" : "Mempelai Wanita";
-   const demoUrl = index === 0
-    ? "https://pub-4c219f620c5a4326b4a06b128c2b0b2f.r2.dev/demo/mempelai/pria.jpg"
-    : "https://pub-4c219f620c5a4326b4a06b128c2b0b2f.r2.dev/demo/mempelai/wanita.jpg";
-   const photoUrl = photoUrls[index] || (useDemoFallback ? demoUrl : "");
-   if (!photoUrl) {
-    const fallback = document.createElement("div");
-    fallback.className = "fallback";
-    fallback.textContent = label;
-    container.replaceChildren(fallback);
-    return;
-   }
-   const img = document.createElement("img");
-   img.src = photoUrl;
-   img.alt = "Foto " + label.toLowerCase();
-   img.loading = "eager";
-   img.onerror = () => {
-    const fallback = document.createElement("div");
-    fallback.className = "fallback";
-    fallback.textContent = "Foto " + label + " tidak tersedia";
-    container.replaceChildren(fallback);
-   };
-   container.replaceChildren(img);
-  });
- }
-
- function renderCustomerGallery(gallery) {
-  const galleryGrid = $("demoGalleryGrid");
-  galleryGrid.replaceChildren();
-  const photos = Array.isArray(gallery) ? gallery : [];
-  let photoCount = 0;
-  photos.forEach((photo, index) => {
-   const url = getPhotoUrl(photo);
-   if (!url) return;
-   const img = document.createElement("img");
-   img.src = url;
-   img.alt = photo.name || "Foto galeri " + (index + 1);
-   img.loading = "lazy";
-   img.onerror = () => {
-    img.remove();
-    if (!galleryGrid.querySelector("img")) {
-     $("galeriDemo").hidden = true;
+    <section class="pricing-section section-space" id="harga">
+      <div class="container">
+        <div class="section-heading centered"><span class="eyebrow">THOUGHTFULLY PRICED</span><h2>Pilih paket untuk<br><em>momen istimewa Anda.</em></h2><p>Harga transparan, fitur sesuai kebutuhan, tanpa mengurangi makna hari bahagia Anda.</p></div>
+        <div class="pricing-grid">
+          <article class="price-card"><span class="price-index">01 / BASIC</span><h3>Basic</h3><p class="price-desc">Sederhana, praktis, tetap berkesan.</p><div class="price">Rp25.000</div><div class="price-rule"></div><ul><li>Informasi acara dan mempelai</li><li>Maksimal 6 foto</li><li>Lokasi Google Maps</li><li>Countdown acara</li><li>RSVP dan ucapan tamu</li><li>Musik latar</li><li>Amplop digital</li><li>Link undangan pribadi</li></ul><p class="validity">Masa aktif 3 bulan sejak tanggal aktivasi pilihan Anda.</p><a href="/register.html?paket=basic" class="btn btn-outline-dark">Pilih Basic <span>↗</span></a></article>
+          <article class="price-card price-featured"><span class="popular-label">MOST LOVED</span><span class="price-index">02 / PREMIUM</span><h3>Premium</h3><p class="price-desc">Ruang lebih luas untuk cerita Anda.</p><div class="price">Rp45.000</div><div class="price-rule"></div><ul><li>Semua fitur Basic</li><li>Maksimal 12 foto</li><li>Love story / kisah perjalanan</li><li>Galeri foto lebih banyak</li><li>Amplop digital</li><li>Link undangan pribadi</li></ul><p class="validity">Masa aktif 6 bulan sejak tanggal aktivasi pilihan Anda.</p><a href="/register.html?paket=premium" class="btn btn-gold">Pilih Premium <span>↗</span></a></article>
+          <article class="price-card"><span class="price-index">03 / EXCLUSIVE</span><h3>Exclusive</h3><p class="price-desc">Pengalaman lengkap untuk kisah istimewa.</p><div class="price">Rp92.000</div><div class="price-rule"></div><ul><li>Semua fitur Premium</li><li>Maksimal 20 foto</li><li>Love story / kisah perjalanan</li><li>Pilihan desain eksklusif</li><li>Galeri foto lebih lengkap</li><li>Amplop digital</li><li>Link undangan pribadi</li></ul><p class="validity">Masa aktif 12 bulan sejak tanggal aktivasi pilihan Anda.</p><a href="/register.html?paket=exclusive" class="btn btn-outline-dark">Pilih Exclusive <span>↗</span></a></article>
+        </div>
+        <p class="pricing-note">Masa aktif paket dihitung mulai dari tanggal aktivasi yang Anda tentukan.</p>
+      </div>
+    </section>
+    <section class="process-section section-space" id="cara-kerja">
+      <div class="container process-grid">
+        <div class="process-heading"><span class="eyebrow eyebrow-light">A SIMPLE JOURNEY</span><h2>Dari sebuah ide,<br><em>menjadi hari istimewa.</em></h2><p>Semua proses dirancang agar Anda dapat menyiapkan undangan sendiri dengan mudah dan nyaman.</p><a href="/register.html" class="btn btn-gold" id="ctaMulai">Mulai Buat Undangan <span>↗</span></a></div>
+        <div class="steps">
+          <article class="step"><span>01</span><div><h3>Pilih desain dan paket</h3><p>Temukan template dan paket yang paling sesuai dengan kebutuhan acara.</p></div></article>
+          <article class="step"><span>02</span><div><h3>Lengkapi undangan Anda</h3><p>Isi data mempelai, detail acara, foto, dan materi undangan sendiri.</p></div></article>
+          <article class="step"><span>03</span><div><h3>Lakukan pembayaran</h3><p>Selesaikan pembayaran dan tentukan tanggal mulai aktivasi undangan.</p></div></article>
+          <article class="step"><span>04</span><div><h3>Pesanan diproses otomatis</h3><p>Setelah pembayaran terkonfirmasi, sistem memproses pesanan tanpa menunggu persetujuan admin manual.</p></div></article>
+          <article class="step"><span>05</span><div><h3>Tayang pada tanggal pilihan</h3><p>Undangan dipublikasikan otomatis sesuai tanggal aktivasi dan siap dibagikan.</p></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="quote-section"><div class="container quote-content"><span class="eyebrow eyebrow-light">YOUR MOMENT, YOUR STORY</span><h2>Satu tautan sederhana.<br><em>Kenangan sepanjang masa.</em></h2><p>Bagikan kabar bahagia dengan cara yang lebih personal.</p><a href="/template/index.html" class="btn btn-gold">Temukan Undangan Anda <span>↗</span></a></div></section>
+    <section class="faq-section section-space" id="faq">
+      <div class="container faq-grid">
+        <div class="faq-intro"><span class="eyebrow">A FEW GOOD ANSWERS</span><h2>Hal yang ingin<br><em>Anda ketahui.</em></h2><p>Temukan jawaban singkat sebelum memulai undangan digital Anda bersama SAHDONG.</p></div>
+        <div class="faq-list">
+          <details><summary>Apa itu SAHDONG?</summary><p>SAHDONG adalah platform undangan digital untuk membantu Anda membuat dan membagikan undangan acara secara online.</p></details>
+          <details><summary>Bagaimana cara memesan undangan?</summary><p>Buat akun, pilih desain dan paket, lalu lengkapi informasi acara serta materi undangan melalui akun Anda.</p></details>
+          <details><summary>Apakah undangan bisa dibuka melalui HP?</summary><p>Ya. Halaman undangan dirancang agar dapat diakses melalui ponsel maupun komputer.</p></details>
+          <details><summary>Kapan undangan mulai ditayangkan?</summary><p>Setelah pembayaran terkonfirmasi, pesanan diproses otomatis dan undangan dijadwalkan tayang pada tanggal aktivasi yang Anda pilih.</p></details>
+          <details><summary>Sejak kapan masa aktif paket dihitung?</summary><p>Masa aktif dihitung sejak tanggal aktivasi pilihan Anda: Basic 3 bulan, Premium 6 bulan, dan Exclusive 12 bulan.</p></details>
+          <details><summary>Bisakah saya memperbaiki data undangan?</summary><p>Anda dapat mengelola dan memperbaiki data undangan melalui editor akun sesuai fitur yang tersedia.</p></details>
+          <details><summary>Bagaimana cara membagikan undangan?</summary><p>Setelah undangan tayang, bagikan tautan pribadi melalui WhatsApp atau media sosial kepada keluarga dan sahabat.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-main"><div class="footer-brand"><a class="brand brand-light" href="#beranda"><span class="brand-mark">S</span><span class="brand-name">SAHDONG<small>UNDANGAN DIGITAL</small></span></a><p>Merangkai momen istimewa menjadi cerita yang selalu dikenang.</p></div><div class="footer-links"><h4>JELAJAHI</h4><a href="#beranda">Beranda</a><a href="/template/index.html">Katalog desain</a><a href="#harga">Paket harga</a><a href="#faq">FAQ</a></div><div class="footer-links"><h4>AKUN ANDA</h4><a href="/login.html" id="footerLogin">Login</a><a href="/register.html" id="footerRegister">Buat akun</a><a href="/dashboard.html" id="footerDashboard" style="display:none">Dashboard</a><a href="#cara-kerja">Cara pemesanan</a></div></div><div class="container footer-bottom"><span>© <span data-year>2026</span> Hilmana Design</span><span>Made with care by SAHDONG</span></div></footer>
+  <script src="/assets/js/app.js" defer></script>
+  <script>
+  // SAHDONG homepage — auth-aware nav (FIX: login -> dashboard, bukan login lagi)
+  // Flow yang bener: belum login = Login/Buat Akun | sudah login = Dashboard/Keluar
+  // Ini cuma ngubah tampilan nav, TIDAK ngubah desain / konten lain.
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    function setLoggedIn(isLoggedIn) {
+      if ($("navLogin")) $("navLogin").style.display = isLoggedIn ? "none" : "";
+      if ($("navRegister")) $("navRegister").style.display = isLoggedIn ? "none" : "";
+      if ($("navDashboard")) $("navDashboard").style.display = isLoggedIn ? "" : "none";
+      if ($("navLogout")) $("navLogout").style.display = isLoggedIn ? "" : "none";
+      if ($("footerLogin")) $("footerLogin").style.display = isLoggedIn ? "none" : "";
+      if ($("footerRegister")) $("footerRegister").style.display = isLoggedIn ? "none" : "";
+      if ($("footerDashboard")) $("footerDashboard").style.display = isLoggedIn ? "" : "none";
+      // CTA utama: belum login -> Register, sudah login -> langsung Katalog
+      var cta = $("ctaMulai");
+      if (cta) {
+        if (isLoggedIn) { cta.href = "/template/index.html"; cta.innerHTML = "Lanjut ke Katalog <span>↗</span>"; }
+        else { cta.href = "/register.html"; cta.innerHTML = "Mulai Buat Undangan <span>↗</span>"; }
+      }
     }
-   };
-   galleryGrid.append(img);
-   photoCount++;
-  });
-  $("galeriDemo").hidden = photoCount === 0;
- }
-
- function renderDemoPhotos() {
-  const photoBase = "https://pub-4c219f620c5a4326b4a06b128c2b0b2f.r2.dev/demo";
-  const gallery = [];
-  for (let number = 1; number <= 6; number++) {
-   const fileNumber = String(number).padStart(2, "0");
-   gallery.push({ url: photoBase + "/gallery/foto-" + fileNumber + ".jpg", name: "Foto galeri " + number });
-  }
-  const galleryGrid = $("demoGalleryGrid");
-  galleryGrid.replaceChildren();
-  gallery.forEach(photo => {
-   const img = document.createElement("img");
-   img.src = photo.url;
-   img.alt = photo.name;
-   img.loading = "lazy";
-   img.onerror = () => img.remove();
-   galleryGrid.append(img);
-  });
-  $("galeriDemo").hidden = false;
- }
-
- async function loadPreviewPhotos(invitationId, data) {
-  try {
-   const response = await fetch("/api/invitations/" + encodeURIComponent(invitationId) + "/gallery", { credentials: "same-origin", cache: "no-store" });
-   const result = await response.json();
-   if (response.ok && result.success) {
-    data.gallery = Array.isArray(result.gallery) ? result.gallery : [];
-    if (result.portraits && typeof result.portraits === "object") {
-     data.portraits = result.portraits;
-    }
-   }
-  } catch (error) {
-   console.warn("DATA FOTO PREVIEW TIDAK DAPAT DIMUAT:", error);
-  }
- }
-
- async function loadInvitation() {
-  if (previewId) {
-   try {
-    previewMode = true;
-    const response = await fetch("/api/invitations?id=" + encodeURIComponent(previewId), { credentials: "same-origin", cache: "no-store" });
-    const result = await response.json();
-    if (!response.ok || !result.success || !result.invitation) {
-     throw new Error(result.message || "Undangan tidak dapat dimuat.");
-    }
-    const invitation = result.invitation;
-    const data = invitation.invitation_data || {};
-    const groom = String(data.groom || "").trim();
-    const bride = String(data.bride || "").trim();
-    if (!groom || !bride) {
-     throw new Error("Data nama mempelai belum lengkap.");
-    }
-    invitationData = data;
-    $("previewToolbar").hidden = false;
-    $("backToEditor").href = "/editor-undangan.html?id=" + encodeURIComponent(previewId);
-    $("floatingOrder").hidden = true;
-    $("shareButton").hidden = true;
-    $("rsvp").hidden = true;
-    await loadPreviewPhotos(previewId, data);
-    renderInvitation(invitation, data, groom, bride);
-    return;
-   } catch (error) {
-    console.error("PREVIEW ERROR:", error);
-    showUnavailable(error.message || "Pratinjau undangan gagal dimuat.");
-    return;
-   }
-  }
-  if (!slug) {
-   const demoData = {
-    music: { mode: "catalog", key: "catalog/01-cinta-terakhir.mp3" },
-    groom: "Rizky Pratama",
-    bride: "Aulia Putri",
-    coupleOrder: "groom_first",
-    groomFather: "Bapak Ahmad",
-    groomMother: "Ibu Siti",
-    brideFather: "Bapak Hendra",
-    brideMother: "Ibu Rina",
-    akadDate: "2027-06-20",
-    akadTime: "08:00",
-    akadLocation: "Masjid Agung Al-Ikhlas",
-    akadAddress: "Jl. Melati Raya No. 12, Kelurahan Sukamaju, Kecamatan Cendana, Kabupaten Majalengka, Jawa Barat 45411",
-    akadMapsUrl: "https://www.google.com/maps/search/?api=1&query=Masjid+Agung+Al-Ikhlas+Jl.+Melati+Raya+No.+12+Majalengka",
-    receptionDate: "2027-06-20",
-    receptionTime: "11:00",
-    receptionLocation: "Gedung Serbaguna Puspa Bangsa",
-    receptionAddress: "Jl. Anggrek No. 25, Kelurahan Sukamaju, Kecamatan Cendana, Kabupaten Majalengka, Jawa Barat 45411",
-    receptionMapsUrl: "https://www.google.com/maps/search/?api=1&query=Gedung+Serbaguna+Puspa+Bangsa+Jl.+Anggrek+No.+25+Majalengka",
-    mapsUrl: "",
-    loveStory: "Dua hati yang dipertemukan dalam cerita indah, kini siap melangkah bersama menuju masa depan.",
-    bankName: "",
-    accountNumber: "",
-    accountOwner: ""
-   };
-   invitationData = demoData;
-   renderDemoPhotos();
-   renderInvitation(null, demoData, demoData.groom, demoData.bride, true);
-   return;
-  }
-  try {
-   const response = await fetch("/api/public-invitation?slug=" + encodeURIComponent(slug), { cache: "no-store" });
-   const result = await response.json();
-   if (!response.ok || !result.success || !result.invitation) {
-    throw new Error(result.message || "Undangan tidak tersedia.");
-   }
-   const invitation = result.invitation;
-   const data = invitation.invitation_data || {};
-   const groom = String(data.groom || "").trim();
-   const bride = String(data.bride || "").trim();
-   if (!groom || !bride) {
-    throw new Error("Data nama mempelai belum lengkap.");
-   }
-   invitationData = data;
-   renderInvitation(invitation, data, groom, bride);
-  } catch (error) {
-   console.error("LOAD INVITATION ERROR:", error);
-   showUnavailable(error.message || "Undangan tidak dapat dimuat.");
-  }
- }
-
- function configureMusic(data) {
-  const audio = $("audioPlayer");
-  const toggle = $("musicToggle");
-  audio.pause();
-  audio.removeAttribute("src");
-  audio.load();
-  toggle.hidden = true;
-  updateMusicButton();
-  const music = data && data.music;
-  if (!music || music.mode === "none") return;
-  const key = String(music.key || "");
-  const validCatalog = music.mode === "catalog" && key.startsWith("catalog/");
-  const validUpload = music.mode === "upload" && /^customer-music\/[a-zA-Z0-9_-]+\/[a-fA-F0-9-]+\.mp3$/.test(key);
-  if (!validCatalog && !validUpload) return;
-  audio.src = "/api/music-file?key=" + encodeURIComponent(key);
-  audio.load();
-  toggle.hidden = false;
-  updateMusicButton();
- }
-
- function renderInvitation(invitation, data, groom, bride, isDemo = false) {
-  configureMusic(data);
-
-  const coupleOrder =
-    data?.coupleOrder === "bride_first"
-      ? "bride_first"
-      : "groom_first";
-
-  const displayFirst =
-    coupleOrder === "bride_first" ? bride : groom;
-
-  const displaySecond =
-    coupleOrder === "bride_first" ? groom : bride;
-
-  applyCoupleOrder(data);
-
-  document.title =
-    `${displayFirst} & ${displaySecond} — Undangan Pernikahan | SAHDONG`;
-
-  document.querySelector('meta[name="description"]').content =
-    `Undangan pernikahan ${displayFirst} dan ${displaySecond}.`;
-
-  if (guest) {
-   $("guestRecipient").textContent = guest.replace(/[<>]/g, "").slice(0, 80);
-  }
-
-  text("envelopeNames", `${displayFirst} & ${displaySecond}`);
-  text("envelopeDate", formatDate(data.akadDate || data.receptionDate));
-
-  addNames($("heroNames"), displayFirst, displaySecond);
-
-  text("heroDate", formatDate(data.akadDate || data.receptionDate));
-  text("introNames", `With love, ${displayFirst} & ${displaySecond}`);
-
-  text("groomName", groom);
-  text("brideName", bride);
-
-  text(
-   "groomParents",
-   `Putra dari\n${data.groomFather || ""} & ${data.groomMother || ""}`
-  );
-
-  text(
-   "brideParents",
-   `Putri dari\n${data.brideFather || ""} & ${data.brideMother || ""}`
-  );
-
-  renderCouplePhotos(data, isDemo);
-
-  if (!isDemo) {
-   renderCustomerGallery(data.gallery);
-  }
-
-  text(
-   "akadInfo",
-   [formatDate(data.akadDate), formatTime(data.akadTime), data.akadLocation || ""].filter(Boolean).join("\n")
-  );
-
-  text(
-   "receptionInfo",
-   [formatDate(data.receptionDate), formatTime(data.receptionTime), data.receptionLocation || ""].filter(Boolean).join("\n")
-  );
-
-  text("akadAddress", data.akadAddress || "");
-  text("receptionAddress", data.receptionAddress || "");
-
-  const akadMap = data.akadMapsUrl || "";
-  const receptionMap = data.receptionMapsUrl || data.mapsUrl || "";
-
-  $("akadMapsButton").hidden = true;
-  $("receptionMapsButton").hidden = true;
-
-  if (validMapUrl(akadMap)) {
-   $("akadMapsButton").href = akadMap;
-   $("akadMapsButton").hidden = false;
-  }
-
-  if (validMapUrl(receptionMap)) {
-   $("receptionMapsButton").href = receptionMap;
-   $("receptionMapsButton").hidden = false;
-  }
-
-  text("bankName", data.bankName || "Informasi Rekening");
-  text("accountNumber", data.accountNumber || "Informasi rekening belum tersedia");
-  text("accountOwner", data.accountOwner ? `a.n. ${data.accountOwner}` : "");
-
-  $("copyAccount").hidden = !data.accountNumber;
-
-  const loveStorySection = $("loveStorySection");
-  const loveStoryText = String(data.loveStory || "").trim();
-  const defaultLoveStory = "Setiap kisah memiliki awal yang sederhana. Dari perkenalan, tumbuh rasa saling mengenal dan memahami. Dalam perjalanan, kami belajar untuk saling menguatkan, menjaga, dan menerima. Kini, dengan penuh syukur dan doa keluarga, kami siap melangkah bersama menuju babak baru kehidupan.";
-  const loveStoryMode = data.loveStoryMode || "";
-  const hideLoveStory = loveStoryMode === "hidden" || data.showLoveStory === false;
-  loveStorySection.hidden = hideLoveStory;
-  if (!hideLoveStory) {
-   text("loveStoryHeading", data.loveStoryTitle || "Perjalanan Cinta");
-   text("loveStoryText", loveStoryMode === "custom" ? (loveStoryText || "") : (loveStoryText || defaultLoveStory));
-   text("loveStorySign", `${displayFirst} & ${displaySecond}`);
-  }
-
-  text("closingNames", `${displayFirst} & ${displaySecond}`);
-
-  startCountdown(data.akadDate, data.akadTime);
-
-  $("invitationContent").hidden = false;
-  $("pageFooter").hidden = false;
-  document.querySelectorAll(".reveal").forEach(el => { el.classList.add("in"); });
- }
-
- function startCountdown(dateValue, timeValue) {
-  if (!dateValue) {
-   ["days", "hours", "minutes", "seconds"].forEach(id => text(id, "00"));
-   return;
-  }
-  const time = timeValue || "08:00";
-  const target = new Date(`${dateValue}T${time}:00+07:00`).getTime();
-  if (!Number.isFinite(target)) return;
-  function update() {
-   const diff = Math.max(0, target - Date.now());
-   const values = { days: Math.floor(diff / 86400000), hours: Math.floor(diff % 86400000 / 3600000), minutes: Math.floor(diff % 3600000 / 60000), seconds: Math.floor(diff % 60000 / 1000) };
-   Object.entries(values).forEach(([id, value]) => { text(id, String(value).padStart(2, "0")); });
-  }
-  update();
-  setInterval(update, 1000);
- }
-
- function showUnavailable(message) {
-  $("envelopeScreen").innerHTML = "";
-  const content = document.createElement("div");
-  content.className = "envelope-content";
-  const heading = document.createElement("h2");
-  heading.textContent = "Undangan Belum Tersedia";
-  heading.style.cssText = "font:40px var(--serif);color:#786252";
-  const paragraph = document.createElement("p");
-  paragraph.textContent = message;
-  paragraph.style.cssText = "font:16px/1.7 var(--serif);color:#8c7867;margin:20px 0";
-  content.append(heading, paragraph);
-  $("envelopeScreen").append(content);
-  $("invitationContent").hidden = true;
-  $("pageFooter").hidden = true;
- }
-
- const audio = $("audioPlayer");
-
- function updateMusicButton() {
-  $("musicToggle").textContent = audio.paused ? "♫" : "Ⅱ";
- }
-
- $("openInvitation").addEventListener("click", () => {
-  $("envelope").classList.add("open");
-  $("openInvitation").disabled = true;
-  $("openInvitation").textContent = "Membuka undangan…";
-  if (audio.getAttribute("src")) {
-   audio.play().catch(() => { toast("Musik belum dapat diputar. Gunakan tombol musik untuk mencoba lagi."); });
-  }
-  setTimeout(() => {
-   $("envelopeScreen").classList.add("dismiss");
-   document.body.classList.remove("lock");
-   $("topbar").classList.add("visible");
-   if (!slug && !previewMode) {
-    $("floatingOrder").classList.add("visible");
-   }
-  }, 850);
- });
-
- $("musicToggle").addEventListener("click", () => {
-  if (!audio.getAttribute("src")) return;
-  if (audio.paused) {
-   audio.play().then(() => { updateMusicButton(); toast("Musik diputar."); }).catch(() => toast("Musik tidak dapat diputar."));
-  } else {
-   audio.pause();
-   updateMusicButton();
-   toast("Musik dijeda.");
-  }
- });
-
- audio.addEventListener("play", updateMusicButton);
- audio.addEventListener("pause", updateMusicButton);
- audio.addEventListener("error", () => { updateMusicButton(); toast("File musik tidak dapat dimuat."); });
-
- $("copyAccount").addEventListener("click", async () => {
-  const number = invitationData?.accountNumber;
-  if (!number) { toast("Informasi rekening belum tersedia."); return; }
-  try { await navigator.clipboard.writeText(number); toast("Nomor rekening berhasil disalin."); }
-  catch { toast("Tidak dapat menyalin nomor rekening."); }
- });
-
- window.addEventListener("scroll", () => $("topbar").classList.toggle("visible", window.scrollY > 280), { passive: true });
-
- if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(entries => {
-   entries.forEach(entry => {
-    if (entry.isIntersecting) { entry.target.classList.add("in"); } else { entry.target.classList.remove("in"); }
-   });
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
- } else {
-  document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
- }
-
- $("shareButton").addEventListener("click", async () => {
-  const shareData = { title: document.title, text: "Kami mengundang Anda untuk hadir di hari bahagia kami.", url: location.href };
-  try {
-   if (navigator.share) { await navigator.share(shareData); }
-   else { await navigator.clipboard.writeText(location.href); toast("Link undangan berhasil disalin."); }
-  } catch (error) {
-   if (error.name !== "AbortError") { toast("Tidak dapat membagikan tautan."); }
-  }
- });
-
- const rsvpStorageKey = "sahdong-rsvp-" + (slug || "demo-bsc-01");
- const rsvpForm = $("rsvpForm");
- const attendanceSelect = $("rsvpAttendance");
- const countField = $("rsvpCountField");
- const guestbookList = $("guestbookList");
-
- function readGuestbook() {
-  try { const saved = JSON.parse(localStorage.getItem(rsvpStorageKey) || "[]"); return Array.isArray(saved) ? saved : []; }
-  catch { return []; }
- }
-
- function renderGuestbook() {
-  const entries = readGuestbook().slice().reverse();
-  guestbookList.replaceChildren();
-  if (!entries.length) {
-   const empty = document.createElement("div");
-   empty.className = "guestbook-empty";
-   empty.textContent = "Belum ada ucapan. Jadilah yang pertama memberikan doa.";
-   guestbookList.append(empty);
-   return;
-  }
-  entries.slice(0, 10).forEach(entry => {
-   const item = document.createElement("article");
-   item.className = "guestbook-item";
-   const name = document.createElement("strong");
-   name.textContent = entry.name || "Tamu";
-   const message = document.createElement("p");
-   message.textContent = entry.message || (entry.attendance === "Hadir" ? "InsyaAllah hadir." : "Terima kasih atas undangannya.");
-   const meta = document.createElement("small");
-   meta.textContent = (entry.attendance || "") + (entry.attendance === "Hadir" ? " · " + (entry.count || 1) + " orang" : "");
-   item.append(name, message, meta);
-   guestbookList.append(item);
-  });
- }
-
- attendanceSelect.addEventListener("change", () => {
-  const attending = attendanceSelect.value === "Hadir";
-  countField.hidden = !attending;
-  $("rsvpCount").required = attending;
- });
-
- if (guest) {
-  $("rsvpName").value = guest.replace(/[<>]/g, "").slice(0, 80);
- }
-
- rsvpForm.addEventListener("submit", event => {
-  event.preventDefault();
-  if (previewMode) return;
-  const name = $("rsvpName").value.trim();
-  const attendance = attendanceSelect.value;
-  const message = $("rsvpMessage").value.trim();
-  const count = attendance === "Hadir" ? Number($("rsvpCount").value || 1) : 0;
-  if (!name || !attendance) { toast("Lengkapi nama dan konfirmasi kehadiran."); return; }
-  const entries = readGuestbook();
-  entries.push({ name, attendance, count, message, createdAt: new Date().toISOString() });
-  try {
-   localStorage.setItem(rsvpStorageKey, JSON.stringify(entries.slice(-50)));
-   rsvpForm.reset();
-   countField.hidden = false;
-   $("rsvpCount").required = false;
-   renderGuestbook();
-   toast("Terima kasih, konfirmasi dan ucapan tersimpan di demo.");
-  } catch { toast("Browser tidak dapat menyimpan data demo ini."); }
- });
-
- if (!previewMode) {
-  renderGuestbook();
- }
-
- loadInvitation();
-
-})();
-</script>
+    // Default: anggap belum login sampai /api/me bilang sebaliknya (biar gak kedip ke Dashboard dulu)
+    setLoggedIn(false);
+    fetch("/api/me", { credentials: "same-origin", headers: { "Accept": "application/json" } })
+      .then(function (r) { return { ok: r.ok, status: r.status }; })
+      .then(function (s) { if (s.ok) setLoggedIn(true); })
+      .catch(function () { /* tetap tampil Login/Buat Akun */ });
+    var logoutBtn = $("navLogout");
+    if (logoutBtn) logoutBtn.addEventListener("click", function () {
+      fetch("/api/logout", { method: "POST", credentials: "same-origin" })
+        .catch(function () {})
+        .finally(function () { window.location.reload(); });
+    });
+    // Tahun footer otomatis
+    document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  })();
+  </script>
 </body>
 </html>
