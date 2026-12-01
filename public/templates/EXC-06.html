@@ -134,21 +134,18 @@ footer{padding-bottom:96px}
 .tl p{margin:0;line-height:1.75;color:#4a3d2e}
 .story-sign{font-family:var(--script);font-size:38px;color:var(--ink);text-align:center;margin-top:26px}
 /* ===== GALERI EXCLUSIVE : 20 FOTO — MOSAIK ROYAL (GAYA BARU) ===== */
-
-/* GALERI MAISON : lookbook 1 kolom, 1 foto 1 halaman */
-.gallery-grid{counter-reset:maison; display:flex!important;flex-direction:column;gap:64px!important;margin-top:36px}
-.gallery-grid figure{counter-increment:maison; margin:0!important;border:none!important;border-radius:2px!important;overflow:visible!important;position:relative;cursor:zoom-in;opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform 1s ease;padding:0;background:transparent!important;box-shadow:none!important;grid-row:auto!important;grid-column:auto!important}
-.gallery-grid figure.in{opacity:1;transform:translateY(0)}
-.gallery-grid figure.tall{grid-row:auto!important}
-.gallery-grid figure.wide{grid-column:auto!important}
-.gallery-grid figure:hover{transform:translateY(-2px);box-shadow:none!important}
-.gallery-grid img{width:100%!important;height:auto!important;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:2px!important;filter:grayscale(.12) contrast(1.02);transition:transform .8s ease,filter .8s ease}
-.gallery-grid figure:hover img{transform:scale(1.012);filter:grayscale(0)}
-.gallery-grid figure::after{display:block!important;position:absolute;top:14px;left:14px;background:rgba(10,10,10,.55);backdrop-filter:blur(4px);padding:6px 10px;font-size:9px;letter-spacing:.3em;color:#f5f1e8}
-.gallery-grid figure::before{content:"";display:block;height:1px;background:rgba(245,241,232,.22);margin:0 0 18px}
-.gallery-grid figcaption{position:static!important;opacity:1!important;transform:none!important;display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;font-family:"Jost",sans-serif!important;font-size:10px!important;letter-spacing:.32em!important;text-transform:uppercase!important;color:rgba(245,241,232,.65)!important;text-shadow:none!important}
-.gallery-grid figcaption::after{content:"MAISON — No. " attr(data-num);letter-spacing:.28em}
-
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:104px;gap:8px}
+.gallery-grid figure{margin:0;border:1px solid rgba(201,162,75,.7);border-radius:12px;overflow:hidden;position:relative;cursor:zoom-in;opacity:0;transform:scale(.9);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1),box-shadow .4s ease;padding:0;background:#17100a;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.gallery-grid figure.in{opacity:1;transform:scale(1)}
+.gallery-grid figure.tall{grid-row:span 2}
+.gallery-grid figure.wide{grid-column:span 2}
+.gallery-grid figure:hover{transform:scale(1.03);box-shadow:0 14px 28px rgba(0,0,0,.45);z-index:2}
+.gallery-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+.gallery-grid figure:hover img{transform:scale(1.1)}
+.gallery-grid figure::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(14,10,6,.55));opacity:0;transition:opacity .4s ease}
+.gallery-grid figure:hover::after{opacity:1}
+.gallery-grid figcaption{position:absolute;left:10px;bottom:8px;z-index:2;font-family:var(--script);font-size:22px;color:#fff;opacity:0;transform:translateY(6px);transition:opacity .4s ease,transform .4s ease;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.gallery-grid figure:hover figcaption{opacity:1;transform:translateY(0)}
 .film-empty{font-family:var(--script);font-size:30px;color:var(--soft);text-align:center;padding:18px 0}
 /* ===== FORM ===== */
 .field{margin-bottom:14px}.field label{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);margin-bottom:7px;font-weight:500}
@@ -194,7 +191,7 @@ body{background:#0a0a0a!important;color:#f5f1e8!important}
 .scroll-bg{display:none!important}
 /* Layout sepi : banyak ruang kosong, 1 halaman 1 hal */
 #invitationContent{max-width:520px;margin:0 auto}
-main section{padding:88px 0!important} #invitationContent{padding-bottom:40px}
+main section{padding:88px 0!important}
 .wrap{padding:0 28px!important}
 /* HAPUS KARTU / KACA / EMAS : semua jadi transparan, tanpa border rame */
 .glass,.card,.box,.panel,.couple-card,.event-card,.story-card,.gift-card,.rsvp-card,.guestbook-item{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:none!important;box-shadow:none!important;border-radius:0!important}
@@ -234,8 +231,6 @@ main section input::placeholder, main section textarea::placeholder{color:rgba(2
 .iconbtn{width:32px;height:32px;flex:none;border:1px solid rgba(245,241,232,.3)!important;background:transparent!important;color:#f5f1e8!important}
 /* Nomor private di atas tiap halaman */
 .maison-no{font-size:9px;letter-spacing:.38em;text-transform:uppercase;color:rgba(245,241,232,.5);text-align:center;margin:0 0 28px}
-.bottom-nav{display:none!important;visibility:hidden!important;pointer-events:none!important}
-/* Navigasi dibuang — Maison tanpa nav bawah */
 </style>
 </head>
 <body class="lock">
@@ -263,7 +258,7 @@ main section input::placeholder, main section textarea::placeholder{color:rgba(2
   </div>
 </div>
 
-
+<nav class="bottom-nav" id="bottomNav"><a href="#sec-home" data-nav="sec-home"><span class="ic">⌂</span>Beranda</a><a href="#sec-couple" data-nav="sec-couple"><span class="ic">♥</span>Mempelai</a><a href="#sec-acara" data-nav="sec-acara"><span class="ic">◷</span>Acara</a><a href="#sec-gallery" data-nav="sec-gallery"><span class="ic">▦</span>Galeri</a><a href="#sec-rsvp" data-nav="sec-rsvp"><span class="ic">✉</span>RSVP</a><a href="#sec-gift" data-nav="sec-gift"><span class="ic">🎁</span>Hadiah</a></nav>
 <header class="topbar" id="topbar"><a class="brand" href="https://sahdong.my.id" target="_blank" rel="noopener">SAH<b>DONG</b></a><div class="acts"><button class="iconbtn" id="musicToggle" type="button" aria-label="Musik" hidden>♫</button><button class="iconbtn" id="shareButton" type="button" aria-label="Bagikan">↗</button></div></header>
 <audio id="audioPlayer" loop preload="none"></audio>
 
@@ -315,7 +310,7 @@ main section input::placeholder, main section textarea::placeholder{color:rgba(2
 
   <!-- GALERI EXCLUSIVE : 20 FOTO — MASUK SATU-SATU -->
   <section id="sec-gallery" data-bg="5"><div class="wrap">
-    <div style="text-align:center"><div class="glass" style="padding:22px"><span class="eyebrow">Koleksi</span><h2 class="sec">Koleksi<span class="dot">.</span></h2><p class="sec-sub" style="margin-bottom:0">Satu halaman, satu foto. Geser perlahan — seperti membalik lookbook.</p></div></div>
+    <div style="text-align:center"><div class="glass" style="padding:22px"><span class="eyebrow">Galeri</span><h2 class="sec">Momen Royal Kami<span class="dot">.</span></h2><p class="sec-sub" style="margin-bottom:0">Gulir ke bawah, foto-fotonya muncul satu-satu. Sentuh foto untuk melihat lebih besar</p></div></div>
     <div class="gallery-grid" id="galleryGrid" style="margin-top:18px"></div>
     <div class="film-empty" id="galleryEmpty" hidden>Belum ada foto galeri.</div>
   </div></section>
@@ -598,14 +593,6 @@ async function loadInvitation(){
    }catch(e){ console.error("LOAD INVITATION ERROR:", e); showUnavailable(e.message || "Undangan tidak dapat dimuat."); }
 }
 loadInvitation();
-})();
-</script>
-
-<script>
-/* MAISON gallery : beri nomor 01/20 di tiap foto */
-(function(){ var g=document.getElementById('galleryGrid'); if(!g) return;
-  var mo=new MutationObserver(function(){ g.querySelectorAll('figure').forEach(function(f,i){ if(!f.querySelector('.maison-num')){ var b=document.createElement('span'); b.className='maison-num'; b.textContent=String(i+1).padStart(2,'0')+' / 20'; b.style.cssText='position:absolute;top:14px;left:14px;z-index:3;background:rgba(10,10,10,.55);padding:6px 10px;font-size:9px;letter-spacing:.3em;color:#f5f1e8'; f.appendChild(b);} var cap=f.querySelector('figcaption'); if(cap && !cap.dataset.done){ cap.dataset.done='1'; cap.textContent=(cap.textContent||'Momen').trim()+' — '+(String(i+1).padStart(2,'0')); } }); });
-  mo.observe(g,{childList:true,subtree:true});
 })();
 </script>
 </body>
