@@ -1,204 +1,245 @@
-<!DOCTYPE html>
-<html lang="id"><head>
+<!DOCTYPE html><html lang="id"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SAHDONG — Undangan Pernikahan Digital, Bikin Sendiri</title>
 <meta name="description" content="SAHDONG — undangan pernikahan digital. Daftar, pilih template, bayar, isi editor, lalu terbitkan kalau sudah siap. Basic Rp25.000, Premium Rp45.000, Exclusive Rp92.000.">
 <meta name="robots" content="index, follow"><link rel="canonical" href="https://sahdong.my.id/">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="icon" type="image/x-icon" href="/favicon.ico">
 <meta property="og:type" content="website"><meta property="og:locale" content="id_ID"><meta property="og:site_name" content="SAHDONG">
 <meta property="og:url" content="https://sahdong.my.id/"><meta property="og:title" content="SAHDONG — Undangan Pernikahan Digital, Bikin Sendiri">
 <meta property="og:description" content="Daftar, pilih template, bayar, isi editor, lalu terbitkan kalau sudah siap.">
 <meta property="og:image" content="https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=80&auto=format&fit=crop">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--ink:#1A1713;--ink2:#2C2620;--paper:#FAF6EE;--gold:#C6A15B;--gold2:#E4C98A;--muted:#7A7166;--line:rgba(255,255,255,.14);--line2:#E9DFCB}
-body{font-family:'Inter',Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
-h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;font-weight:500}
+body{font-family:Arial,Helvetica,sans-serif;background:#FAF7F0;color:#2B2620;line-height:1.6;padding-bottom:84px}
 a{text-decoration:none;color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-/* NAV — gelap, melayang */
-.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 28px));z-index:99;background:rgba(26,23,19,.82);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:10px 12px 10px 22px;display:flex;align-items:center;justify-content:space-between}
-.nav .logo{color:#fff;font-family:'Playfair Display',serif;font-size:22px;letter-spacing:4px}
-.nav .logo em{color:var(--gold);font-style:normal}
-.nav-links{display:flex;gap:26px;color:#D8CFBE;font-size:14px}
-.nav-links a:hover{color:#fff}
-.nav-cta{display:flex;gap:8px}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;transition:.25s}
-.pill-gold{background:var(--gold);color:#1A1713}
-.pill-gold:hover{background:var(--gold2);transform:translateY(-2px)}
-.pill-ghost{border:1px solid rgba(255,255,255,.3);color:#fff}
-.pill-ghost:hover{border-color:#fff}
-.pill-dark{background:var(--ink);color:#fff}
-.pill-dark:hover{background:#000;transform:translateY(-2px)}
-.pill-line{border:1px solid #D8CDB4;color:var(--ink);background:#fff}
-.pill-line:hover{border-color:var(--ink)}
-/* HERO — full gelap, foto kanan, teks besar */
-.hero{background:radial-gradient(900px 500px at 85% 10%,rgba(198,161,91,.35),transparent 60%),linear-gradient(180deg,#1A1713,#262019);color:#fff;border-radius:0 0 44px 44px;padding:150px 0 60px;position:relative;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
-.kicker{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold2)}
-.kicker i{width:7px;height:7px;border-radius:50%;background:#7ED491;display:inline-block;animation:blink 1.6s infinite}
-@keyframes blink{50%{opacity:.3}}
-.hero h1{font-size:clamp(42px,5.6vw,72px);line-height:.98;margin:22px 0 18px}
-.hero h1 em{color:var(--gold2);font-style:italic}
-.hero p.lead{color:#CFC5B1;font-size:17px;max-width:520px}
-.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.hero-mini{display:flex;gap:22px;margin-top:30px;color:#CFC5B1;font-size:13px}
-.hero-mini b{color:#fff;font-size:18px;display:block}
-.hero-visual{position:relative}
-.hero-visual .main{width:100%;height:520px;object-fit:cover;border-radius:28px;border:1px solid var(--line);display:block}
-.hero-visual .float-card{position:absolute;left:-18px;bottom:28px;background:#fff;color:var(--ink);border-radius:18px;padding:14px 16px;box-shadow:0 20px 40px rgba(0,0,0,.35);display:flex;gap:12px;align-items:center;animation:floaty 5s ease-in-out infinite}
-.hero-visual .float-card img{width:52px;height:52px;border-radius:12px;object-fit:cover}
-.hero-visual .badge{position:absolute;right:16px;top:16px;background:rgba(26,23,19,.8);backdrop-filter:blur(8px);color:#fff;border-radius:999px;padding:9px 14px;font-size:13px;border:1px solid var(--line)}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-/* STRIP */
-.strip{background:var(--ink);color:#E4C98A;overflow:hidden;padding:13px 0;transform:rotate(-.6deg) scale(1.02);margin:26px 0}
-.strip-track{display:flex;gap:36px;white-space:nowrap;animation:marq 20s linear infinite;font-size:13px;letter-spacing:2px;text-transform:uppercase}
-@keyframes marq{to{transform:translateX(-50%)}}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+/* HEADER — kayak Link Undangan: logo kiri, Masuk|Daftar kanan */
+header{position:sticky;top:0;background:rgba(250,247,240,.95);backdrop-filter:blur(8px);border-bottom:1px solid #EDE6D6;z-index:60}
+.head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;max-width:1100px;margin:0 auto}
+.logo{font-family:Georgia,serif;font-size:24px;letter-spacing:3px;font-weight:bold}
+.logo em{color:#C6A15B;font-style:normal}
+.logo small{display:block;font-family:Arial,sans-serif;font-size:9px;letter-spacing:3px;color:#8A8172;font-weight:normal}
+.btn-login{background:#1F4E5F;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:bold;box-shadow:0 6px 16px rgba(31,78,95,.25)}
+/* HERO — teks kiri, mockup HP kanan */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:36px 0 20px}
+.hero h1{font-family:Georgia,serif;font-size:clamp(38px,6vw,58px);line-height:1.05;font-weight:normal}
+.hero h1 em{color:#C6A15B;font-style:italic}
+.hero .sub{font-size:17px;color:#5B5348;margin:14px 0 6px}
+.hero .big5{font-family:Georgia,serif;font-size:52px;line-height:1}
+.hero .big5 small{font-size:20px}
+.hero .tag{font-size:15px;color:#5B5348;margin-top:8px}
+.btn-buat-hero{display:inline-block;background:#1F4E5F;color:#fff;padding:14px 26px;border-radius:999px;font-weight:bold;margin-top:20px}
+.phone-hero{position:relative;background:#fff;border:10px solid #1A1713;border-radius:36px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.22);max-width:300px;margin:0 auto}
+.phone-hero img{width:100%;height:520px;object-fit:cover;display:block}
+.phone-hero .in{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;padding:44px 18px 18px;text-align:center}
+.phone-hero .in b{font-family:Georgia,serif;font-size:20px}
+.phone-hero .in p{font-size:12px;opacity:.85}
+/* STATS — 4 kotak warna, angka jujur */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0}
+.stat{border-radius:6px;padding:14px;text-align:center;color:#fff}
+.stat b{font-size:26px;display:block}
+.stat span{font-size:12px;letter-spacing:1px}
+.s1{background:#C4554A}.s2{background:#2E6B7E}.s3{background:#7B5CA6}.s4{background:#3F8F5F}
 /* SECTION */
-section{padding:72px 0}
-.sec-head{max-width:640px;margin-bottom:32px}
-.sec-head .eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#A9853F;font-weight:700}
-.sec-head h2{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:12px 0 10px}
-.sec-head p{color:var(--muted)}
-/* KATALOG — kartu besar, scroll horizontal di HP */
-.katalog{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.kartu{background:#fff;border:1px solid var(--line2);border-radius:26px;overflow:hidden;transition:.3s;position:relative}
-.kartu:hover{transform:translateY(-6px);box-shadow:0 22px 40px rgba(26,23,19,.14)}
-.kartu img{width:100%;height:320px;object-fit:cover;display:block;transition:.7s}
-.kartu:hover img{transform:scale(1.06)}
-.kartu-body{padding:18px 20px 20px}
-.chip{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:#A9853F}
-.kartu-body h3{font-size:24px;margin:6px 0 4px}
-.kartu-body p{color:var(--muted);font-size:14px}
-.kartu-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
-.price{font-weight:700;font-size:17px}
-/* LANGKAH — timeline horizontal */
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
-.steps::before{content:"";position:absolute;left:20px;right:20px;top:38px;height:2px;background:linear-gradient(90deg,var(--gold),#E9DFCB);z-index:0}
-.step{background:#fff;border:1px solid var(--line2);border-radius:22px;padding:22px;position:relative;z-index:1;transition:.3s}
-.step:hover{transform:translateY(-5px)}
-.step .num{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--gold2);display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:22px;margin-bottom:14px}
-.step h3{font-size:19px;margin-bottom:6px}
-.step p{color:var(--muted);font-size:13.5px}
-/* FITUR — bento */
-.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.bento>div{background:#fff;border:1px solid var(--line2);border-radius:22px;padding:24px;transition:.3s}
-.bento>div:hover{transform:translateY(-4px)}
-.bento .big{grid-column:span 2;background:var(--ink);color:#fff}
-.bento .big p{color:#CFC5B1}
-.bento h3{font-size:20px;margin:10px 0 6px}
-.bento p{color:var(--muted);font-size:14px}
-.bento .ico{font-size:28px}
-/* HARGA — dark card */
-.harga{background:var(--ink);color:#fff;border-radius:36px;padding:48px}
-.harga .sec-head p{color:#CFC5B1}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.plan{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column}
-.plan.hot{background:#FAF6EE;color:var(--ink);border-color:var(--gold);transform:scale(1.03);box-shadow:0 24px 50px rgba(0,0,0,.35)}
-.plan h3{font-size:22px}
-.plan .rp{font-family:'Playfair Display',serif;font-size:38px;margin:10px 0 2px}
-.plan .dur{font-size:13px;opacity:.7}
-.plan ul{list-style:none;margin:18px 0;flex:1;font-size:14px}
-.plan li{padding:8px 0;border-bottom:1px solid rgba(128,128,128,.18)}
-.plan li:last-child{border-bottom:none}
-/* FAQ */
-.faq{max-width:760px;margin:0 auto}
-.faq details{background:#fff;border:1px solid var(--line2);border-radius:16px;padding:18px 20px;margin-bottom:10px}
-.faq summary{cursor:pointer;font-size:17px;font-weight:600}
-.faq p{color:var(--muted);font-size:14px;margin-top:10px}
-/* CTA AKHIR */
-.cta-end{background:linear-gradient(120deg,#1A1713,#3A2F22);color:#fff;border-radius:36px;padding:56px 40px;text-align:center;position:relative;overflow:hidden}
-.cta-end::before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(198,161,91,.4),transparent 70%);right:-100px;top:-140px}
-.cta-end h2{font-size:clamp(30px,4vw,48px);line-height:1.05}
-.cta-end p{color:#CFC5B1;max-width:520px;margin:14px auto 24px}
-footer{padding:30px 0 40px;color:var(--muted);font-size:13px}
-.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.foot a{margin-right:16px}.foot a:hover{color:var(--ink)}
-.reveal{opacity:0;transform:translateY(24px);transition:.7s}
-.reveal.in{opacity:1;transform:none}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.katalog,.bento,.plans{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.hero{padding-top:130px}.hero-visual .main{height:380px}}
-.nav-mobile{display:none;gap:8px;flex-wrap:wrap;justify-content:center;padding:12px 14px;background:#fff;border-bottom:1px solid #E9DFCB;position:sticky;top:0;z-index:90;font-size:13px;font-weight:600}
-.nav-mobile a{background:#FAF6EE;border:1px solid #E9DFCB;padding:8px 12px;border-radius:999px}
-@media(max-width:900px){.nav-links{display:none}.nav-mobile{display:flex}.nav{position:static;transform:none;width:auto;border-radius:0;border:none}}
-
-@media(max-width:560px){.katalog,.bento,.plans,.steps{grid-template-columns:1fr}.bento .big{grid-column:span 1}.hero-visual .float-card{left:10px}}
+section{padding:30px 0}
+.sec-title{font-family:Georgia,serif;font-size:clamp(28px,5vw,38px);text-align:center;font-weight:normal}
+.sec-line{width:72px;height:6px;background:#4A3B52;border-radius:99px;margin:14px auto}
+.sec-sub{text-align:center;color:#6B6257;max-width:560px;margin:0 auto}
+/* FILTER KATALOG */
+.filter-bar{text-align:center;margin:24px 0 8px}
+.btn-kategori{background:#1F4E5F;color:#fff;padding:14px 22px;border-radius:8px;font-weight:bold;display:inline-block}
+.sorts{display:flex;gap:10px;justify-content:center;margin:16px 0}
+.sort{flex:1;max-width:220px;background:#fff;border:1px solid #EDE6D6;border-radius:999px;padding:10px;text-align:center;cursor:pointer;font-size:14px}
+.sort.active{border-color:#1F4E5F;box-shadow:0 0 0 2px rgba(31,78,95,.15)}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 20px}
+.chip{padding:8px 16px;border-radius:999px;background:#fff;border:1px solid #EDE6D6;font-size:13px;cursor:pointer}
+.chip.active{background:#1F4E5F;color:#fff;border-color:#1F4E5F}
+.katalog{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.tpl{background:#fff;border-radius:22px;overflow:hidden;border:1px solid #EDE6D6;padding:18px 18px 20px;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.05)}
+.phone{position:relative;border:6px solid #1A1713;border-radius:20px;overflow:hidden;max-width:230px;margin:0 auto}
+.phone img{width:100%;height:340px;object-fit:cover;display:block}
+.phone-tag{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;padding:5px 9px;border-radius:99px}
+.tpl h3{font-family:Georgia,serif;font-size:20px;margin-top:16px;font-weight:normal}
+.tpl .kode{font-size:12px;color:#8A8172;letter-spacing:1px}
+.tpl .versi{font-size:12px;color:#1F4E5F;margin-top:12px;letter-spacing:1px}
+.tpl .tier{font-weight:bold;font-size:15px}
+.tier-basic{color:#1F4E5F}.tier-premium{color:#A9853F}.tier-exclusive{color:#4A3B52}
+.tpl-btn{display:flex;gap:10px;justify-content:center;margin-top:16px}
+.btn-contoh{background:#1F4E5F;color:#fff;padding:11px 22px;border-radius:999px;font-weight:bold;font-size:14px}
+.btn-buat{background:#fff;color:#2E7D32;border:1.5px solid #2E7D32;padding:10px 22px;border-radius:999px;font-weight:bold;font-size:14px}
+/* CARA + HARGA */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:24px}
+.step{background:#fff;border:1px solid #EDE6D6;border-radius:18px;padding:18px;text-align:center}
+.step b{font-family:Georgia,serif;font-size:32px;color:#C6A15B;display:block}
+.step h4{font-size:16px;margin:8px 0 4px}
+.step p{font-size:13px;color:#6B6257}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.plan{background:#fff;border:1px solid #EDE6D6;border-radius:20px;padding:24px}
+.plan.hot{border:2px solid #C6A15B}
+.plan h4{font-size:20px}.plan .rp{font-family:Georgia,serif;font-size:32px;margin:8px 0 2px}.plan .dur{font-size:13px;color:#6B6257}
+.plan ul{list-style:none;font-size:14px;margin:16px 0}.plan li{padding:7px 0;border-bottom:1px solid #F0EAD9}.plan li:last-child{border:none}
+/* KONTAK — kayak screenshot: VIA WA atau form */
+.kontak{background:#fff;border:1px solid #EDE6D6;border-radius:22px;padding:32px;max-width:640px;margin:0 auto}
+.kontak h3{font-family:Georgia,serif;font-size:28px;text-align:center;font-weight:normal}
+.kontak p{color:#6B6257;text-align:center;margin:10px 0 18px;font-size:14px}
+.wa-big{display:flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#fff;font-weight:bold;padding:14px;border-radius:999px;margin:12px 0}
+.atau{text-align:center;font-family:Georgia,serif;font-size:28px;margin:14px 0;color:#5B5348}
+.kontak label{display:block;font-size:14px;margin:12px 0 6px}
+.kontak input,.kontak textarea{width:100%;border:1px solid #EDE6D6;border-radius:999px;padding:14px 18px;font-size:15px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.kontak textarea{border-radius:18px;min-height:140px;resize:vertical}
+.btn-kirim{background:#1F4E5F;color:#fff;border:none;padding:13px 30px;border-radius:999px;font-weight:bold;font-size:16px;margin-top:16px;cursor:pointer}
+/* BOTTOM NAV — nempel kayak di screenshot */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #EDE6D6;display:flex;z-index:70;padding-bottom:env(safe-area-inset-bottom)}
+.bottomnav a{flex:1;text-align:center;padding:10px 2px 8px;font-size:12px;color:#1F4E5F}
+.bottomnav a.active{color:#C4554A;font-weight:bold}
+.bottomnav .ic{font-size:22px;display:block}
+/* WA FLOAT */
+.wa-float{position:fixed;right:16px;bottom:96px;z-index:80;background:#25D366;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:30px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.wa-label{position:fixed;right:16px;bottom:162px;background:#fff;border:1px solid #EDE6D6;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:bold;box-shadow:0 6px 16px rgba(0,0,0,.12);z-index:80}
+footer{padding:26px 0 10px;text-align:center;color:#8A8172;font-size:13px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center}.hero .sub,.hero .tag{margin-left:auto;margin-right:auto}.stats{grid-template-columns:repeat(2,1fr)}.steps,.plans{grid-template-columns:1fr}.katalog{grid-template-columns:1fr 1fr}.phone img{height:260px}}
+@media(max-width:440px){.katalog{grid-template-columns:1fr}.phone img{height:340px}}
 </style></head>
 <body>
-<header class="nav"><a class="logo" href="/">SAH<em>DONG</em> <small style="font-family:Inter,Arial,sans-serif;font-size:10px;letter-spacing:2px;color:#CFC5B1;display:block;margin-top:-4px">UNDANGAN NIKAH DIGITAL</small></a>
-<nav class="nav-links"><a href="#katalog">📖 Katalog Template</a><a href="#cara">📝 Cara Buat (5 Langkah)</a><a href="#fitur">✨ Fitur</a><a href="#harga">💰 Harga Paket</a><a href="#faq">❓ FAQ</a></nav>
-<div class="nav-cta"><a class="pill pill-ghost" href="/login.html">Masuk</a><a class="pill pill-gold" href="/register.html">Buat Undangan &rarr;</a></div></header>
-<div class="nav-mobile"><a href="#katalog">📖 Katalog</a><a href="#cara">📝 Cara Buat</a><a href="#harga">💰 Harga</a><a href="#faq">❓ FAQ</a><a href="/register.html">➡️ Buat Undangan</a></div>
-
-<section class="hero"><div class="wrap hero-grid"><div>
-<span class="kicker"><i></i> Undangan Pernikahan Digital</span>
-<h1>Undangan nikah,<br><em>bikin sendiri aja.</em></h1>
-<p class="lead">Daftar, pilih template, bayar, isi editor, lalu terbitkan kalau sudah siap. Urutannya gitu aja.</p>
-<div class="hero-cta"><a class="pill pill-gold" href="/register.html">Buat Undangan &rarr;</a><a class="pill pill-ghost" href="#katalog">Lihat Katalog</a></div>
-<div class="hero-mini"><div><b>14</b>Template pilihan</div><div><b>Rp25rb</b>Mulai dari</div><div><b>12 bln</b>Masa aktif terlama</div></div>
-</div>
-<div class="hero-visual">
-<img class="main" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=80&auto=format&fit=crop" alt="Contoh undangan SAHDONG">
-<span class="badge">Classic Bloom &middot; BSC-02</span>
-<div class="float-card"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=900&q=80&auto=format&fit=crop" alt=""><div><b style="font-size:15px">BSC-02 &mdash; Classic Bloom</b><div style="font-size:13px;color:#7A7166">Basic &middot; Rp25.000 &middot; 3 bulan</div></div></div>
-</div></div></section>
-
-<div class="strip" aria-hidden="true"><div class="strip-track"><span>Daftar &nbsp;&middot;&nbsp; Pilih Template &nbsp;&middot;&nbsp; Bayar &nbsp;&middot;&nbsp; Isi Editor &nbsp;&middot;&nbsp; Terbitkan Undangan &nbsp;&mdash;&nbsp; </span><span>Daftar &nbsp;&middot;&nbsp; Pilih Template &nbsp;&middot;&nbsp; Bayar &nbsp;&middot;&nbsp; Isi Editor &nbsp;&middot;&nbsp; Terbitkan Undangan &nbsp;&mdash;&nbsp; </span></div></div>
-
+<header><div class="head"><a class="logo" href="/">SAHDONG<small>UNDANGAN NIKAH DIGITAL</small></a><a class="btn-login" href="/login.html">👤 Masuk | Daftar</a></div></header>
 <main class="wrap">
-<section id="katalog"><div class="sec-head"><div class="eyebrow">Langkah 2 &middot; Katalog</div><h2>Pilih yang kamu suka.</h2><p>Ini 6 contohnya. Sisanya ada di halaman katalog, bisa dilihat satu-satu.</p></div>
-<div class="katalog">
-<div class="kartu"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=900&q=80&auto=format&fit=crop" alt="Classic Bloom"><div class="kartu-body"><span class="chip">Basic</span><h3>Classic Bloom</h3><p>BSC-02 &middot; Bunga klasik, simpel.</p><div class="kartu-foot"><span class="price">Rp25.000</span><a class="pill pill-line" href="/templates/BSC-02.html">Lihat &rarr;</a></div></div></div>
-<div class="kartu"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=900&q=80&auto=format&fit=crop" alt="Golden Day"><div class="kartu-body"><span class="chip">Basic</span><h3>Golden Day</h3><p>BSC-08 &middot; Nuansa emas, hangat.</p><div class="kartu-foot"><span class="price">Rp25.000</span><a class="pill pill-line" href="/templates/BSC-08.html">Lihat &rarr;</a></div></div></div>
-<div class="kartu"><img src="https://images.unsplash.com/photo-1465495976277-7b80b0f8c5f5?w=900&q=80&auto=format&fit=crop" alt="Sweet Minimal"><div class="kartu-body"><span class="chip">Basic</span><h3>Sweet Minimal</h3><p>BSC-10 &middot; Bersih dan simpel.</p><div class="kartu-foot"><span class="price">Rp25.000</span><a class="pill pill-line" href="/templates/BSC-10.html">Lihat &rarr;</a></div></div></div>
-<div class="kartu"><img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=900&q=80&auto=format&fit=crop" alt="Royal Romance"><div class="kartu-body"><span class="chip">Premium</span><h3>Royal Romance</h3><p>PRM-01 &middot; Galeri 12 foto.</p><div class="kartu-foot"><span class="price">Rp45.000</span><a class="pill pill-line" href="/templates/PRM-01.html">Lihat &rarr;</a></div></div></div>
-<div class="kartu"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=900&q=80&auto=format&fit=crop" alt="Champagne Love"><div class="kartu-body"><span class="chip">Premium</span><h3>Champagne Love</h3><p>PRM-02 &middot; Champagne gold, lembut.</p><div class="kartu-foot"><span class="price">Rp45.000</span><a class="pill pill-line" href="/templates/PRM-02.html">Lihat &rarr;</a></div></div></div>
-<div class="kartu"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=900&q=80&auto=format&fit=crop" alt="The Grand Royal"><div class="kartu-body"><span class="chip">Exclusive</span><h3>The Grand Royal</h3><p>EXC-01 &middot; Galeri 20 foto.</p><div class="kartu-foot"><span class="price">Rp92.000</span><a class="pill pill-line" href="/templates/EXC-01.html">Lihat &rarr;</a></div></div></div>
+<!-- HERO -->
+<section class="hero"><div>
+<h1>SAHDONG<br><em>Undangan Nikah,</em><br>Bikin Sendiri Aja.</h1>
+<p class="sub">Buat undangan online hanya</p><div class="big5">5 <small>langkah</small></div>
+<p class="tag">Daftar, pilih template, bayar, isi editor,<br>lalu terbitkan kalau sudah siap.</p>
+<a class="btn-buat-hero" href="/register.html">✎ Buat Sekarang</a>
 </div>
-<div style="text-align:center;margin-top:26px"><a class="pill pill-dark" href="/katalog.html">Lihat Semua Template &rarr;</a></div></section>
-
-<section id="cara"><div class="sec-head"><div class="eyebrow">Cara Buat &middot; 5 Langkah</div><h2>Urutannya begini.</h2><p>Bayar dulu, baru isi editor. Bukan kebalik.</p></div>
+<div class="phone-hero"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700&q=80&auto=format&fit=crop" alt="Contoh undangan SAHDONG di HP"><div class="in"><b>The Wedding Of</b><p>Nama Kamu &amp; Pasanganmu<br>Save The Date &middot; Countdown &middot; RSVP</p></div></div>
+</section>
+<!-- STATS JUJUR -->
+<div class="stats">
+<div class="stat s1"><b>14</b><span>TEMPLATE PILIHAN</span></div>
+<div class="stat s2"><b>3</b><span>PAKET HARGA</span></div>
+<div class="stat s3"><b>20</b><span>FOTO GALERI MAX</span></div>
+<div class="stat s4"><b>12 bln</b><span>MASA AKTIF TERLAMA</span></div>
+</div>
+<!-- KATALOG SEMUA -->
+<section id="katalog"><h2 class="sec-title">Template Desain | Tema</h2><div class="sec-line"></div><p class="sec-sub">Semua template SAHDONG ada di sini. Pilih yang kamu suka, lihat contohnya, kalau cocok langsung tekan Buat.</p>
+<div class="filter-bar"><a class="btn-kategori" href="#katalog">☰ Pilih Kategori Acara</a></div>
+<div class="sorts"><div class="sort active" data-sort="baru">🔵 Terbaru</div><div class="sort" data-sort="pop">⚪ Populer</div></div>
+<div class="chips"><button class="chip active" data-filter="all">Semua</button><button class="chip" data-filter="basic">Basic</button><button class="chip" data-filter="premium">Premium</button><button class="chip" data-filter="exclusive">Exclusive</button></div>
+<div class="katalog" id="katalogGrid"><article class="tpl" data-tier="basic" data-pop="14">
+<div class="phone"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80&auto=format&fit=crop" alt="BSC-01 BSC-01"><span class="phone-tag">BSC-01</span></div>
+<h3>BSC-01</h3><p class="kode">BSC-01</p>
+<p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-basic">Basic &middot; Rp25.000</p>
+<div class="tpl-btn"><a class="btn-contoh" href="/templates/BSC-01.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=BSC-01">✎ Buat</a></div>
+</article><article class="tpl" data-tier="basic" data-pop="13">
+<div class="phone"><img src="https://images.unsplash.com/photo-1465495976277-7b80b0f8c5f5?w=600&q=80&auto=format&fit=crop" alt="Classic Bloom BSC-02"><span class="phone-tag">BSC-02</span></div>
+<h3>Classic Bloom</h3><p class="kode">BSC-02</p>
+<p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-basic">Basic &middot; Rp25.000</p>
+<div class="tpl-btn"><a class="btn-contoh" href="/templates/BSC-02.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=BSC-02">✎ Buat</a></div>
+</article><article class="tpl" data-tier="basic" data-pop="12">
+<div class="phone"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600&q=80&auto=format&fit=crop" alt="BSC-03 BSC-03"><span class="phone-tag">BSC-03</span></div>
+<h3>BSC-03</h3><p class="kode">BSC-03</p>
+<p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-basic">Basic &middot; Rp25.000</p>
+<div class="tpl-btn"><a class="btn-contoh" href="/templates/BSC-03.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=BSC-03">✎ Buat</a></div>
+</article><article class="tpl" data-tier="basic" data-pop="11">
+<div class="phone"><img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=600&q=80&auto=format&fit=crop" alt="BSC-04 BSC-04"><span class="phone-tag">BSC-04</span></div>
+<h3>BSC-04</h3><p class="kode">BSC-04</p>
+<p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-basic">Basic &middot; Rp25.000</p>
+<div class="tpl-btn"><a class="btn-contoh" href="/templates/BSC-04.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=BSC-04">✎ Buat</a></div>
+</article><article class="tpl" data-tier="basic" data-pop="10">
+<div class="phone"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&q=80&auto=format&fit=crop" alt="BSC-05 BSC-05"><span class="phone-tag">BSC-05</span></div>
+<h3>BSC-05</h3><p class="kode">BSC-05</p>
+<p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-basic">Basic &middot; Rp25.000</p>
+<div class="tpl-btn"><a class="btn-contoh" href="/templates/BSC-05.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=BSC-05">✎ Buat</a></div>
+</article><article class="tpl" data-tier="basic" data-pop="9">
+<div class="phone"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=80&auto=format&fit=crop" alt="BSC-06 BSC-06"><span class="phone-tag">BSC-06</span></div>
+<h3>BSC-06</h3><p class="kode">BSC-06</p>
+<p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-basic">Basic &middot; Rp25.000</p>
+<div class="tpl-btn"><a class="btn-contoh" href="/templates/BSC-06.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=BSC-06">✎ Buat</a></div>
+</article><article class="tpl" data-tier="basic" data-pop="8">
+<div class="phone"><img src="https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?w=600&q=80&auto=format&fit=crop" alt="BSC-07 BSC-07"><span class="phone-tag">BSC-07</span></div>
+<h3>BSC-07</h3><p class="kode">BSC-07</p>
+<p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-basic">Basic &middot; Rp25.000</p>
+<div class="tpl-btn"><a class="btn-contoh" href="/templates/BSC-07.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=BSC-07">✎ Buat</a></div>
+</article><article class="tpl" data-tier="basic" data-pop="7">
+<div class="phone"><img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=600&q=80&auto=format&fit=crop" alt="Golden Day BSC-08"><span class="phone-tag">BSC-08</span></div>
+<h3>Golden Day</h3><p class="kode">BSC-08</p>
+<p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-basic">Basic &middot; Rp25.000</p>
+<div class="tpl-btn"><a class="btn-contoh" href="/templates/BSC-08.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=BSC-08">✎ Buat</a></div>
+</article><article class="tpl" data-tier="basic" data-pop="6">
+<div class="phone"><img src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?w=600&q=80&auto=format&fit=crop" alt="Timeless Love BSC-09"><span class="phone-tag">BSC-09</span></div>
+<h3>Timeless Love</h3><p class="kode">BSC-09</p>
+<p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-basic">Basic &middot; Rp25.000</p>
+<div class="tpl-btn"><a class="btn-contoh" href="/templates/BSC-09.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=BSC-09">✎ Buat</a></div>
+</article><article class="tpl" data-tier="basic" data-pop="5">
+<div class="phone"><img src="https://images.unsplash.com/photo-1510076857177-7470076d4098?w=600&q=80&auto=format&fit=crop" alt="Sweet Minimal BSC-10"><span class="phone-tag">BSC-10</span></div>
+<h3>Sweet Minimal</h3><p class="kode">BSC-10</p>
+<p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-basic">Basic &middot; Rp25.000</p>
+<div class="tpl-btn"><a class="btn-contoh" href="/templates/BSC-10.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=BSC-10">✎ Buat</a></div>
+</article><article class="tpl" data-tier="premium" data-pop="4">
+<div class="phone"><img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=600&q=80&auto=format&fit=crop" alt="Royal Romance PRM-01"><span class="phone-tag">PRM-01</span></div>
+<h3>Royal Romance</h3><p class="kode">PRM-01</p>
+<p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-premium">Premium &middot; Rp45.000</p>
+<div class="tpl-btn"><a class="btn-contoh" href="/templates/PRM-01.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=PRM-01">✎ Buat</a></div>
+</article><article class="tpl" data-tier="premium" data-pop="3">
+<div class="phone"><img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=600&q=80&auto=format&fit=crop" alt="Champagne Love PRM-02"><span class="phone-tag">PRM-02</span></div>
+<h3>Champagne Love</h3><p class="kode">PRM-02</p>
+<p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-premium">Premium &middot; Rp45.000</p>
+<div class="tpl-btn"><a class="btn-contoh" href="/templates/PRM-02.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=PRM-02">✎ Buat</a></div>
+</article><article class="tpl" data-tier="exclusive" data-pop="2">
+<div class="phone"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80&auto=format&fit=crop" alt="The Grand Royal EXC-01"><span class="phone-tag">EXC-01</span></div>
+<h3>The Grand Royal</h3><p class="kode">EXC-01</p>
+<p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-exclusive">Exclusive &middot; Rp92.000</p>
+<div class="tpl-btn"><a class="btn-contoh" href="/templates/EXC-01.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=EXC-01">✎ Buat</a></div>
+</article><article class="tpl" data-tier="exclusive" data-pop="1">
+<div class="phone"><img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=600&q=80&auto=format&fit=crop" alt="Black Elegance EXC-02"><span class="phone-tag">EXC-02</span></div>
+<h3>Black Elegance</h3><p class="kode">EXC-02</p>
+<p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-exclusive">Exclusive &middot; Rp92.000</p>
+<div class="tpl-btn"><a class="btn-contoh" href="/templates/EXC-02.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=EXC-02">✎ Buat</a></div>
+</article></div>
+<p style="text-align:center;color:#6B6257;font-size:13px;margin-top:16px">Foto di atas masih foto contoh. Foto template asli SAHDONG ada di halaman Contoh masing-masing.</p></section>
+<!-- CARA -->
+<section id="cara"><h2 class="sec-title">Cara Buatnya?</h2><div class="sec-line"></div><p class="sec-sub">Urutannya begini. Bayar dulu, baru isi editor.</p>
 <div class="steps">
-<div class="step"><div class="num">1</div><h3>Daftar</h3><p>Buat akun SAHDONG dulu.</p></div>
-<div class="step"><div class="num">2</div><h3>Pilih Template</h3><p>Pilih desain dan paket yang kamu suka.</p></div>
-<div class="step"><div class="num">3</div><h3>Bayar</h3><p>Bayar sesuai paket. Kalau sudah terkonfirmasi, editor kebuka.</p></div>
-<div class="step"><div class="num">4</div><h3>Isi Editor</h3><p>Isi sendiri: nama, acara, foto, galeri, dan detail undangannya.</p></div>
-<div class="step"><div class="num">5</div><h3>Terbitkan</h3><p>Tekan Terbitkan kalau sudah siap.</p></div>
+<div class="step"><b>1</b><h4>Daftar</h4><p>Buat akun SAHDONG dulu.</p></div>
+<div class="step"><b>2</b><h4>Pilih Template</h4><p>Pilih desain dan paket yang kamu suka.</p></div>
+<div class="step"><b>3</b><h4>Bayar</h4><p>Bayar sesuai paket. Kalau sudah terkonfirmasi, editor kebuka.</p></div>
+<div class="step"><b>4</b><h4>Isi Editor</h4><p>Isi sendiri: nama, acara, foto, galeri, detail undangan.</p></div>
+<div class="step"><b>5</b><h4>Terbitkan</h4><p>Tekan Terbitkan kalau sudah siap.</p></div>
 </div></section>
-
-<section id="fitur"><div class="sec-head"><div class="eyebrow">Isi Undangannya</div><h2>Apa aja yang ada di undangannya.</h2><p>Kurang lebih ini isinya.</p></div>
-<div class="bento">
-<div class="big"><div class="ico">&#128197;</div><h3>RSVP yang langsung tercatat</h3><p>Tamu konfirmasi hadir atau tidak, langsung tercatat. Kamu bisa lihat dari dashboard, nggak perlu nanya satu-satu.</p></div>
-<div><div class="ico">&#128247;</div><h3>Galeri foto</h3><p>Basic 10 foto, Premium 12 foto, Exclusive 20 foto.</p></div>
-<div><div class="ico">&#128176;</div><h3>Amplop Digital</h3><p>Tamu kirim tanda kasih lewat rekening / e-wallet yang kamu cantumkan.</p></div>
-<div><div class="ico">&#127925;</div><h3>Musik latar</h3><p>Ada musiknya, sesuai paket yang kamu pilih.</p></div>
-<div><div class="ico">&#128205;</div><h3>Google Maps</h3><p>Tamu klik &ldquo;Lihat Lokasi&rdquo;, langsung kebuka maps-nya.</p></div>
-<div><div class="ico">&#128172;</div><h3>Link tamu personal</h3><p>Setiap tamu dapat tautan dengan namanya sendiri.</p></div>
-</div></section>
-
-<section id="harga"><div class="harga"><div class="sec-head"><div class="eyebrow" style="color:var(--gold2)">Langkah 3 &middot; Harga</div><h2 style="color:#fff">Bayar sekali, beres.</h2><p>Masa aktif dihitung sejak tanggal aktivasi yang kamu pilih.</p></div>
+<!-- HARGA -->
+<section id="harga"><h2 class="sec-title">Harga</h2><div class="sec-line"></div><p class="sec-sub">Bayar sekali. Masa aktif dihitung sejak tanggal aktivasi yang kamu pilih.</p>
 <div class="plans">
-<div class="plan"><h3>Basic</h3><div class="rp">Rp25.000</div><div class="dur">Per undangan &middot; aktif 3 bulan</div><ul><li>Template Basic</li><li>Galeri 10 foto</li><li>RSVP tamu</li><li>Link tamu personal</li><li>Google Maps</li></ul><a class="pill pill-line" href="/register.html">Pilih Basic</a></div>
-<div class="plan hot"><h3>Premium</h3><div class="rp">Rp45.000</div><div class="dur">Per undangan &middot; aktif 6 bulan</div><ul><li>Semua di Basic</li><li>Template Premium</li><li>Galeri 12 foto</li><li>Musik latar</li><li>Amplop digital</li></ul><a class="pill pill-dark" href="/register.html">Pilih Premium</a></div>
-<div class="plan"><h3>Exclusive</h3><div class="rp">Rp92.000</div><div class="dur">Per undangan &middot; aktif 12 bulan</div><ul><li>Semua di Premium</li><li>Template Exclusive</li><li>Galeri 20 foto</li><li>Semua fitur Premium</li></ul><a class="pill pill-line" href="/register.html">Pilih Exclusive</a></div>
-</div></div></section>
-
-<section id="faq"><div class="sec-head" style="text-align:center;margin:0 auto 28px"><div class="eyebrow">FAQ</div><h2>Yang sering ditanya.</h2></div>
-<div class="faq">
-<details><summary>Urutannya gimana sih?</summary><p>Daftar, pilih template, bayar, isi editor, lalu terbitkan kalau sudah siap.</p></details>
-<details><summary>Kapan editor kebuka?</summary><p>Setelah pembayaran terkonfirmasi, editor kebuka dan kamu bisa langsung isi.</p></details>
-<details><summary>Kapan undangan terbit?</summary><p>Setelah kamu selesai isi editor dan tekan Terbitkan, sesuai tanggal aktivasi yang kamu pilih.</p></details>
-<details><summary>Harganya berapa?</summary><p>Basic Rp25.000 aktif 3 bulan, Premium Rp45.000 aktif 6 bulan, Exclusive Rp92.000 aktif 12 bulan.</p></details>
-<details><summary>Bisa dibuka lewat HP?</summary><p>Bisa. Undangannya bisa dibuka lewat HP maupun komputer.</p></details>
-<details><summary>Kalau ada yang salah ketik, bisa dibenerin?</summary><p>Bisa, lewat editor di akun kamu, sesuai fitur yang tersedia.</p></details>
+<div class="plan"><h4>Basic</h4><div class="rp">Rp25.000</div><div class="dur">Per undangan &middot; aktif 3 bulan</div><ul><li>Template Basic (10 template)</li><li>Galeri 10 foto</li><li>RSVP tamu</li><li>Link tamu personal</li><li>Google Maps</li></ul><a class="btn-contoh" href="/register.html">Pilih Basic</a></div>
+<div class="plan hot"><h4>Premium</h4><div class="rp">Rp45.000</div><div class="dur">Per undangan &middot; aktif 6 bulan</div><ul><li>Semua di Basic</li><li>Template Premium</li><li>Galeri 12 foto</li><li>Musik latar</li><li>Amplop digital</li></ul><a class="btn-contoh" href="/register.html">Pilih Premium</a></div>
+<div class="plan"><h4>Exclusive</h4><div class="rp">Rp92.000</div><div class="dur">Per undangan &middot; aktif 12 bulan</div><ul><li>Semua di Premium</li><li>Template Exclusive</li><li>Galeri 20 foto</li><li>Semua fitur Premium</li></ul><a class="btn-contoh" href="/register.html">Pilih Exclusive</a></div>
 </div></section>
-
-<section style="padding-top:0"><div class="cta-end"><h2>Udah lihat-lihat.<br>Gas bikin?</h2><p>Kalau bingung, chat aja: WA 0859-4664-7625 &middot; IG @sahdong_invitation &middot; cs@sahdong.my.id</p><a class="pill pill-gold" href="/register.html">Buat Undangan &rarr;</a></div></section>
+<!-- KONTAK -->
+<section id="kontak"><div class="kontak"><h3>Hubungi Kami</h3><p>Jika ada hal yang ingin disampaikan atau ada pertanyaan, hubungi kami,</p>
+<a class="wa-big" href="https://wa.me/6285946647625?text=Halo%20SAHDONG%2C%20saya%20mau%20tanya%20soal%20undangan%20digital." target="_blank" rel="noopener">💬 VIA WHATSAPP</a>
+<div class="atau">ATAU</div><p>silahkan sampaikan melalui form berikut</p>
+<label>Nama</label><input id="fNama" placeholder="Tulis namamu disini...">
+<label>Email</label><input id="fEmail" type="email" placeholder="Tulis email aktif kamu disini...">
+<label>Pesan</label><textarea id="fPesan" placeholder="Tulis pesanmu disini..."></textarea>
+<button class="btn-kirim" onclick="kirimWA()">Kirim &gt;</button>
+<p style="font-size:12px;margin-top:14px">Form ini membuka WhatsApp dengan pesanmu sudah terisi. Instagram: @sahdong_invitation &middot; Email: cs@sahdong.my.id</p>
+</div></section>
 </main>
-<footer><div class="wrap foot"><div>&copy; Hilmana Design &mdash; SAHDONG</div><div><a href="/legal/privasi.html">Privasi</a><a href="/legal/syarat-ketentuan.html">Syarat &amp; Ketentuan</a><a href="/legal/refund.html">Refund</a></div></div></footer>
-<script>var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});document.querySelectorAll('section, .kartu, .step, .plan').forEach(function(el){el.classList.add('reveal');io.observe(el)});</script>
+<footer>&copy; Hilmana Design &mdash; SAHDONG &middot; <a href="/legal/privasi.html">Privasi</a> &middot; <a href="/legal/syarat-ketentuan.html">Syarat &amp; Ketentuan</a> &middot; <a href="/legal/refund.html">Refund</a></footer>
+<div class="wa-label">Butuh Bantuan?</div>
+<a class="wa-float" href="https://wa.me/6285946647625" target="_blank" rel="noopener" aria-label="Chat WhatsApp">💬</a>
+<nav class="bottomnav">
+<a href="#katalog" class="active"><span class="ic">📖</span>Desain Tema</a>
+<a href="#cara"><span class="ic">📋</span>Layanan</a>
+<a href="#harga"><span class="ic">🏷️</span>Harga</a>
+<a href="#katalog"><span class="ic">ℹ️</span>Tentang</a>
+<a href="#kontak"><span class="ic">✉️</span>Kontak</a>
+</nav>
+<script>
+function kirimWA(){var n=document.getElementById('fNama').value.trim(),e=document.getElementById('fEmail').value.trim(),p=document.getElementById('fPesan').value.trim();if(!n||!p){alert('Isi nama dan pesan dulu ya.');return;}var t='Halo SAHDONG, saya '+n+(e?' ('+e+')':'')+'.\n\n'+p;window.open('https://wa.me/6285946647625?text='+encodeURIComponent(t),'_blank');}
+// filter tier
+document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('active')});c.classList.add('active');var f=c.dataset.filter;document.querySelectorAll('.tpl').forEach(function(t){t.style.display=(f==='all'||t.dataset.tier===f)?'':'none';});});});
+// sort terbaru / populer
+document.querySelectorAll('.sort').forEach(function(s){s.addEventListener('click',function(){document.querySelectorAll('.sort').forEach(function(x){x.classList.remove('active')});s.classList.add('active');var grid=document.getElementById('katalogGrid');var items=Array.from(grid.children);items.sort(function(a,b){var pa=+a.dataset.pop,pb=+b.dataset.pop;return s.dataset.sort==='pop'?pb-pa:pa-pb;});items.forEach(function(it){grid.appendChild(it);});});});
+// bottom nav active
+document.querySelectorAll('.bottomnav a').forEach(function(a){a.addEventListener('click',function(){document.querySelectorAll('.bottomnav a').forEach(function(x){x.classList.remove('active')});a.classList.add('active');});});
+</script>
 </body></html>
