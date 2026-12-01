@@ -17,6 +17,8 @@
 <meta name="twitter:title" content="SAHDONG — Undangan Pernikahan Digital, Bikin Sendiri">
 <meta name="twitter:description" content="Buat undangan pernikahan digital sendiri dengan 30 pilihan template SAHDONG.">
 <meta name="twitter:image" content="https://sahdong.my.id/og-sahdong.jpg">
+<meta name="author" content="Hilmana Design">
+<meta name="theme-color" content="#FAF7F0">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Arial,Helvetica,sans-serif;background:#FAF7F0;color:#2B2620;line-height:1.6;padding-bottom:84px}
@@ -245,7 +247,133 @@ footer a{color:#8a6d3b}
 .tpl.js-reveal:nth-child(2n),.step.js-reveal:nth-child(2n),.plan.js-reveal:nth-child(2n){transition-delay:.08s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.js-reveal{opacity:1;transform:none}}
 
-</style></head>
+</style><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://sahdong.my.id/#organization",
+      "name": "SAHDONG",
+      "url": "https://sahdong.my.id/",
+      "description": "Layanan undangan pernikahan digital yang memungkinkan pengguna memilih template, mengisi detail undangan, dan menerbitkannya sendiri.",
+      "email": "cs@sahdong.my.id",
+      "telephone": "+6285946647625",
+      "sameAs": [
+        "https://www.instagram.com/sahdong_invitation/"
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+6285946647625",
+          "contactType": "customer service",
+          "email": "cs@sahdong.my.id",
+          "availableLanguage": [
+            "Indonesian"
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sahdong.my.id/#website",
+      "url": "https://sahdong.my.id/",
+      "name": "SAHDONG",
+      "inLanguage": "id-ID",
+      "publisher": {
+        "@id": "https://sahdong.my.id/#organization"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://sahdong.my.id/#layanan",
+      "name": "Layanan Undangan Pernikahan Digital SAHDONG",
+      "serviceType": "Pembuatan undangan pernikahan digital",
+      "description": "Buat undangan pernikahan digital sendiri dengan pilihan template Basic, Premium, dan Exclusive. Isi detail acara, foto, dan informasi undangan melalui editor, lalu terbitkan saat siap.",
+      "provider": {
+        "@id": "https://sahdong.my.id/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Indonesia"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Paket Basic SAHDONG",
+          "price": "25000",
+          "priceCurrency": "IDR",
+          "url": "https://sahdong.my.id/register.html",
+          "description": "Masa aktif 3 bulan dan galeri maksimal 6 foto."
+        },
+        {
+          "@type": "Offer",
+          "name": "Paket Premium SAHDONG",
+          "price": "45000",
+          "priceCurrency": "IDR",
+          "url": "https://sahdong.my.id/register.html",
+          "description": "Masa aktif 6 bulan dan galeri maksimal 12 foto."
+        },
+        {
+          "@type": "Offer",
+          "name": "Paket Exclusive SAHDONG",
+          "price": "92000",
+          "priceCurrency": "IDR",
+          "url": "https://sahdong.my.id/register.html",
+          "description": "Masa aktif 12 bulan dan galeri maksimal 20 foto."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sahdong.my.id/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Bagaimana cara membuat undangan di SAHDONG?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Daftar menggunakan email, pilih template dan paket, lakukan pembayaran, lalu isi undangan melalui editor. Setelah selesai, tekan tombol Terbitkan dan bagikan tautannya kepada tamu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kapan masa aktif undangan mulai dihitung?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Masa aktif dihitung sejak tanggal aktivasi atau tanggal terbit yang kamu pilih, bukan sejak tanggal pemesanan atau pembayaran."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Berapa jumlah foto yang bisa diunggah?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Basic maksimal 6 foto, Premium maksimal 12 foto, dan Exclusive maksimal 20 foto untuk galeri."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah semua paket memiliki fitur Love Story?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fitur Love Story tersedia pada paket Premium dan Exclusive. Paket Basic tidak termasuk fitur Love Story."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah undangan langsung terbit setelah pembayaran?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tidak. Setelah pembayaran terkonfirmasi dan data diisi, kamu tetap mengatur sendiri kapan undangan siap diterbitkan."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
 <body>
 <header>
   <div class="head">
@@ -273,7 +401,7 @@ footer a{color:#8a6d3b}
 <a class="btn-buat-hero" href="/register.html">✦ Mulai Buat Undangan</a>
 </div>
 <div>
-<div class="phone-hero"><img id="heroImg" src="https://media.sahdong.my.id/mockup/01.jpg" alt="Contoh undangan SAHDONG"></div>
+<div class="phone-hero"><img id="heroImg" src="https://media.sahdong.my.id/mockup/01.jpg" alt="Contoh tampilan undangan pernikahan digital SAHDONG di layar ponsel"></div>
 <div class="hero-dots" id="heroDots"></div>
 </div>
 </section>
@@ -284,77 +412,77 @@ footer a{color:#8a6d3b}
 <div class="stat s4"><b>12 bln</b><span>MASA AKTIF TERLAMA</span></div>
 </div>
 
-<section id="katalog"><h2 class="sec-title">Template Desain | Tema</h2><div class="sec-line"></div><p class="sec-sub">Intip beberapa contoh desain undangan SAHDONG. Temukan gaya yang paling cocok, lalu jelajahi seluruh 30 template di katalog lengkap.</p>
+<section id="katalog" aria-labelledby="judul-katalog"><h2 class="sec-title" id="judul-katalog">Template Undangan Pernikahan Digital</h2><div class="sec-line"></div><p class="sec-sub">Intip beberapa contoh desain undangan SAHDONG. Temukan gaya yang paling cocok, lalu jelajahi seluruh 30 template di katalog lengkap.</p>
 <div class="filter-bar"><span class="btn-kategori">Jelajahi desain berdasarkan paket</span></div>
 <div class="sorts"><div class="sort active" data-sort="baru">🔵 Terbaru</div><div class="sort" data-sort="pop">⚪ Populer</div></div>
 <div class="chips"><button class="chip active" data-filter="all">Semua</button><button class="chip" data-filter="basic">Basic</button><button class="chip" data-filter="premium">Premium</button><button class="chip" data-filter="exclusive">Exclusive</button></div>
 <div class="katalog" id="katalogGrid"><article class="tpl" data-tier="basic" data-pop="14">
-<div class="phone"><img src="https://media.sahdong.my.id/catalog/BSC-01.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80&auto=format&fit=crop'" alt="BSC-01 BSC-01" loading="lazy"></div>
-<h3>BSC-01</h3><p class="kode">BSC-01</p>
+<div class="phone"><img src="https://media.sahdong.my.id/catalog/BSC-01.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80&auto=format&fit=crop'" alt="Template undangan pernikahan digital BSC-01 Ivory Love dari SAHDONG" loading="lazy"></div>
+<h3>Ivory Love</h3><p class="kode">BSC-01</p>
 <p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-basic">Basic &middot; Rp25.000</p>
 <div class="tpl-btn"><a class="btn-contoh" href="/templates/BSC-01.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=BSC-01">✎ Buat</a></div>
 </article><article class="tpl" data-tier="basic" data-pop="13">
-<div class="phone"><img src="https://media.sahdong.my.id/catalog/BSC-02.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1465495976277-7b80b0f8c5f5?w=600&q=80&auto=format&fit=crop'" alt="Classic Bloom BSC-02" loading="lazy"></div>
+<div class="phone"><img src="https://media.sahdong.my.id/catalog/BSC-02.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1465495976277-7b80b0f8c5f5?w=600&q=80&auto=format&fit=crop'" alt="Template undangan pernikahan digital Classic Bloom BSC-02 dari SAHDONG" loading="lazy"></div>
 <h3>Classic Bloom</h3><p class="kode">BSC-02</p>
 <p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-basic">Basic &middot; Rp25.000</p>
 <div class="tpl-btn"><a class="btn-contoh" href="/templates/BSC-02.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=BSC-02">✎ Buat</a></div>
 </article><article class="tpl" data-tier="basic" data-pop="12">
-<div class="phone"><img src="https://media.sahdong.my.id/catalog/BSC-03.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600&q=80&auto=format&fit=crop'" alt="BSC-03 BSC-03" loading="lazy"></div>
-<h3>BSC-03</h3><p class="kode">BSC-03</p>
+<div class="phone"><img src="https://media.sahdong.my.id/catalog/BSC-03.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600&q=80&auto=format&fit=crop'" alt="Template undangan pernikahan digital BSC-03 Pure Elegance dari SAHDONG" loading="lazy"></div>
+<h3>Pure Elegance</h3><p class="kode">BSC-03</p>
 <p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-basic">Basic &middot; Rp25.000</p>
 <div class="tpl-btn"><a class="btn-contoh" href="/templates/BSC-03.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=BSC-03">✎ Buat</a></div>
 </article><article class="tpl" data-tier="basic" data-pop="11">
-<div class="phone"><img src="https://media.sahdong.my.id/catalog/BSC-04.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=600&q=80&auto=format&fit=crop'" alt="BSC-04 BSC-04" loading="lazy"></div>
-<h3>BSC-04</h3><p class="kode">BSC-04</p>
+<div class="phone"><img src="https://media.sahdong.my.id/catalog/BSC-04.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=600&q=80&auto=format&fit=crop'" alt="Template undangan pernikahan digital BSC-04 Soft Romance dari SAHDONG" loading="lazy"></div>
+<h3>Soft Romance</h3><p class="kode">BSC-04</p>
 <p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-basic">Basic &middot; Rp25.000</p>
 <div class="tpl-btn"><a class="btn-contoh" href="/templates/BSC-04.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=BSC-04">✎ Buat</a></div>
 </article><article class="tpl" data-tier="basic" data-pop="10">
-<div class="phone"><img src="https://media.sahdong.my.id/catalog/BSC-05.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80&auto=format&fit=crop'" alt="BSC-05 BSC-05" loading="lazy"></div>
-<h3>BSC-05</h3><p class="kode">BSC-05</p>
+<div class="phone"><img src="https://media.sahdong.my.id/catalog/BSC-05.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80&auto=format&fit=crop'" alt="Template undangan pernikahan digital BSC-05 Garden White dari SAHDONG" loading="lazy"></div>
+<h3>Garden White</h3><p class="kode">BSC-05</p>
 <p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-basic">Basic &middot; Rp25.000</p>
 <div class="tpl-btn"><a class="btn-contoh" href="/templates/BSC-05.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=BSC-05">✎ Buat</a></div>
 </article><article class="tpl" data-tier="basic" data-pop="9">
-<div class="phone"><img src="https://media.sahdong.my.id/catalog/BSC-06.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1465495976277-7b80b0f8c5f5?w=600&q=80&auto=format&fit=crop'" alt="BSC-06 BSC-06" loading="lazy"></div>
-<h3>BSC-06</h3><p class="kode">BSC-06</p>
+<div class="phone"><img src="https://media.sahdong.my.id/catalog/BSC-06.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1465495976277-7b80b0f8c5f5?w=600&q=80&auto=format&fit=crop'" alt="Template undangan pernikahan digital BSC-06 Simple Grace dari SAHDONG" loading="lazy"></div>
+<h3>Simple Grace</h3><p class="kode">BSC-06</p>
 <p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-basic">Basic &middot; Rp25.000</p>
 <div class="tpl-btn"><a class="btn-contoh" href="/templates/BSC-06.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=BSC-06">✎ Buat</a></div>
 </article><article class="tpl" data-tier="basic" data-pop="8">
-<div class="phone"><img src="https://media.sahdong.my.id/catalog/BSC-07.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600&q=80&auto=format&fit=crop'" alt="BSC-07 BSC-07" loading="lazy"></div>
-<h3>BSC-07</h3><p class="kode">BSC-07</p>
+<div class="phone"><img src="https://media.sahdong.my.id/catalog/BSC-07.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600&q=80&auto=format&fit=crop'" alt="Template undangan pernikahan digital BSC-07 Floral Dream dari SAHDONG" loading="lazy"></div>
+<h3>Floral Dream</h3><p class="kode">BSC-07</p>
 <p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-basic">Basic &middot; Rp25.000</p>
 <div class="tpl-btn"><a class="btn-contoh" href="/templates/BSC-07.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=BSC-07">✎ Buat</a></div>
 </article><article class="tpl" data-tier="basic" data-pop="7">
-<div class="phone"><img src="https://media.sahdong.my.id/catalog/BSC-08.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=600&q=80&auto=format&fit=crop'" alt="Golden Day BSC-08" loading="lazy"></div>
+<div class="phone"><img src="https://media.sahdong.my.id/catalog/BSC-08.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=600&q=80&auto=format&fit=crop'" alt="Template undangan pernikahan digital Golden Day BSC-08 dari SAHDONG" loading="lazy"></div>
 <h3>Golden Day</h3><p class="kode">BSC-08</p>
 <p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-basic">Basic &middot; Rp25.000</p>
 <div class="tpl-btn"><a class="btn-contoh" href="/templates/BSC-08.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=BSC-08">✎ Buat</a></div>
 </article><article class="tpl" data-tier="basic" data-pop="6">
-<div class="phone"><img src="https://media.sahdong.my.id/catalog/BSC-09.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80&auto=format&fit=crop'" alt="Timeless Love BSC-09" loading="lazy"></div>
+<div class="phone"><img src="https://media.sahdong.my.id/catalog/BSC-09.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80&auto=format&fit=crop'" alt="Template undangan pernikahan digital Timeless Love BSC-09 dari SAHDONG" loading="lazy"></div>
 <h3>Timeless Love</h3><p class="kode">BSC-09</p>
 <p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-basic">Basic &middot; Rp25.000</p>
 <div class="tpl-btn"><a class="btn-contoh" href="/templates/BSC-09.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=BSC-09">✎ Buat</a></div>
 </article><article class="tpl" data-tier="basic" data-pop="5">
-<div class="phone"><img src="https://media.sahdong.my.id/catalog/BSC-10.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1465495976277-7b80b0f8c5f5?w=600&q=80&auto=format&fit=crop'" alt="Sweet Minimal BSC-10" loading="lazy"></div>
+<div class="phone"><img src="https://media.sahdong.my.id/catalog/BSC-10.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1465495976277-7b80b0f8c5f5?w=600&q=80&auto=format&fit=crop'" alt="Template undangan pernikahan digital Sweet Minimal BSC-10 dari SAHDONG" loading="lazy"></div>
 <h3>Sweet Minimal</h3><p class="kode">BSC-10</p>
 <p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-basic">Basic &middot; Rp25.000</p>
 <div class="tpl-btn"><a class="btn-contoh" href="/templates/BSC-10.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=BSC-10">✎ Buat</a></div>
 </article><article class="tpl" data-tier="premium" data-pop="4">
-<div class="phone"><img src="https://media.sahdong.my.id/catalog/PRM-01.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600&q=80&auto=format&fit=crop'" alt="Royal Romance PRM-01" loading="lazy"></div>
+<div class="phone"><img src="https://media.sahdong.my.id/catalog/PRM-01.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600&q=80&auto=format&fit=crop'" alt="Template undangan pernikahan digital Royal Romance PRM-01 dari SAHDONG" loading="lazy"></div>
 <h3>Royal Romance</h3><p class="kode">PRM-01</p>
 <p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-premium">Premium &middot; Rp45.000</p>
 <div class="tpl-btn"><a class="btn-contoh" href="/templates/PRM-01.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=PRM-01">✎ Buat</a></div>
 </article><article class="tpl" data-tier="premium" data-pop="3">
-<div class="phone"><img src="https://media.sahdong.my.id/catalog/PRM-02.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=600&q=80&auto=format&fit=crop'" alt="Champagne Love PRM-02" loading="lazy"></div>
+<div class="phone"><img src="https://media.sahdong.my.id/catalog/PRM-02.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=600&q=80&auto=format&fit=crop'" alt="Template undangan pernikahan digital Champagne Love PRM-02 dari SAHDONG" loading="lazy"></div>
 <h3>Champagne Love</h3><p class="kode">PRM-02</p>
 <p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-premium">Premium &middot; Rp45.000</p>
 <div class="tpl-btn"><a class="btn-contoh" href="/templates/PRM-02.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=PRM-02">✎ Buat</a></div>
 </article><article class="tpl" data-tier="exclusive" data-pop="2">
-<div class="phone"><img src="https://media.sahdong.my.id/catalog/EXC-01.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80&auto=format&fit=crop'" alt="The Grand Royal EXC-01" loading="lazy"></div>
+<div class="phone"><img src="https://media.sahdong.my.id/catalog/EXC-01.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80&auto=format&fit=crop'" alt="Template undangan pernikahan digital The Grand Royal EXC-01 dari SAHDONG" loading="lazy"></div>
 <h3>The Grand Royal</h3><p class="kode">EXC-01</p>
 <p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-exclusive">Exclusive &middot; Rp92.000</p>
 <div class="tpl-btn"><a class="btn-contoh" href="/templates/EXC-01.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=EXC-01">✎ Buat</a></div>
 </article><article class="tpl" data-tier="exclusive" data-pop="1">
-<div class="phone"><img src="https://media.sahdong.my.id/catalog/EXC-02.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1465495976277-7b80b0f8c5f5?w=600&q=80&auto=format&fit=crop'" alt="Black Elegance EXC-02" loading="lazy"></div>
+<div class="phone"><img src="https://media.sahdong.my.id/catalog/EXC-02.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1465495976277-7b80b0f8c5f5?w=600&q=80&auto=format&fit=crop'" alt="Template undangan pernikahan digital Black Elegance EXC-02 dari SAHDONG" loading="lazy"></div>
 <h3>Black Elegance</h3><p class="kode">EXC-02</p>
 <p class="versi">TERSEDIA UNTUK VERSI:</p><p class="tier tier-exclusive">Exclusive &middot; Rp92.000</p>
 <div class="tpl-btn"><a class="btn-contoh" href="/templates/EXC-02.html">ⓘ Contoh</a><a class="btn-buat" href="/register.html?template=EXC-02">✎ Buat</a></div>
