@@ -5,12 +5,47 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7f3eb">
   <meta name="description" content="SAHDONG menyediakan undangan digital pernikahan yang elegan, personal, dan mudah dibagikan. Pilih desain Basic, Premium, atau Exclusive.">
+  <link rel="canonical" href="https://sahdong.my.id/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "SAHDONG",
+        "url": "https://sahdong.my.id/",
+        "inLanguage": "id-ID",
+        "description": "SAHDONG menyediakan undangan digital pernikahan yang elegan, personal, dan mudah dibagikan. Pilih desain Basic, Premium, atau Exclusive."
+      },
+      {
+        "@type": "LocalBusiness",
+        "name": "SAHDONG",
+        "url": "https://sahdong.my.id/",
+        "description": "Undangan digital pernikahan yang elegan, personal, dan mudah dibagikan. Mulai Rp25.000.",
+        "email": "cs@sahdong.my.id",
+        "telephone": "+62-859-4664-7625",
+        "priceRange": "Rp25.000 - Rp92.000",
+        "currenciesAccepted": "IDR",
+        "areaServed": "ID",
+        "inLanguage": "id-ID",
+        "sameAs": ["https://www.instagram.com/sahdong_invitation"]
+      }
+    ]
+  }
+  </script>
   <meta property="og:title" content="SAHDONG — The Art of Invitation">
   <meta property="og:description" content="Undangan digital pernikahan yang elegan, personal, dan mudah dibagikan. Mulai Rp25.000.">
-  <meta property="og:image" content="https://media.sahdong.my.id/home/og-cover.jpg">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?q=80&w=1200&auto=format&fit=crop">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pasangan pengantin di taman — SAHDONG">
   <meta property="og:url" content="https://sahdong.my.id/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SAHDONG — The Art of Invitation">
+  <meta name="twitter:description" content="Undangan digital pernikahan yang elegan, personal, dan mudah dibagikan. Mulai Rp25.000.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?q=80&w=1200&auto=format&fit=crop">
   <title>SAHDONG — The Art of Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,6 +53,88 @@
   <link rel="stylesheet" href="/assets/css/style.css?v=20261126-luxury">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <style>
+    .hero {
+      background-image: url("https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?q=80&w=1800&auto=format&fit=crop");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .quote-section {
+      background-image: url("https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=1800&auto=format&fit=crop");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .template-image { background: #e9e1d3; }
+    .template-image img { background: #e9e1d3; }
+    .template-cta { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .template-cta a { font-size: 13px; font-weight: 700; text-decoration: none; padding: 9px 14px; border-radius: 999px; border: 1px solid #2f2a24; color: #2f2a24; }
+    .template-cta a.template-order { background: #2f2a24; color: #f7f3eb; }
+    .contact-section { text-align: center; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      max-width: 960px;
+      margin: 34px auto 0;
+      text-align: left;
+    }
+    .contact-card {
+      background: #fff;
+      border: 1px solid #ead9c2;
+      border-radius: 18px;
+      padding: 26px 24px;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .contact-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(90, 60, 30, .10); }
+    .contact-icon {
+      width: 48px; height: 48px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: #f7efe3; font-size: 22px; margin-bottom: 14px;
+    }
+    .contact-card h3 { font-family: "Playfair Display", serif; font-size: 19px; margin: 0 0 6px; }
+    .contact-card p { margin: 0; color: #6f6a61; font-size: 14.5px; line-height: 1.55; }
+    .contact-card .contact-value { display: block; margin-top: 10px; font-weight: 700; color: #2f6a4a; font-size: 14.5px; word-break: break-all; }
+    @media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }
+
+    /* ── FIX NAV HP: jangan ngandelin style.css ── */
+    .site-header { position: relative; z-index: 200; }
+    .menu-toggle { position: relative; z-index: 210; pointer-events: auto; cursor: pointer; }
+    .menu-toggle span { pointer-events: none; }
+    @media (max-width: 900px) {
+      .menu-toggle { display: flex !important; }
+      .main-nav {
+        display: none !important;
+        position: absolute !important;
+        top: 100% !important; left: 0 !important; right: 0 !important;
+        flex-direction: column !important;
+        background: #fffdf8 !important;
+        padding: 16px 20px 22px !important;
+        box-shadow: 0 18px 34px rgba(60,40,20,.16) !important;
+        border-top: 1px solid #ead9c2 !important;
+        z-index: 205 !important;
+        pointer-events: auto !important;
+      }
+      .main-nav.open, .main-nav.active, .main-nav.show, body.nav-open .main-nav { display: flex !important; }
+      .main-nav a, .main-nav button { pointer-events: auto !important; }
+      .main-nav .nav-actions { display: flex !important; flex-direction: column !important; gap: 10px !important; margin-top: 12px !important; }
+    }
+
+    .wa-float {
+      position: fixed; right: 18px; bottom: 18px; z-index: 90;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: #25d366; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; text-decoration: none;
+      box-shadow: 0 10px 24px rgba(37, 211, 102, .45);
+      transition: transform .2s ease;
+    }
+    .wa-float:hover { transform: scale(1.07); }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -36,6 +153,7 @@
         <a href="#harga">Harga</a>
         <a href="#cara-kerja">Cara Kerja</a>
         <a href="#faq">FAQ</a>
+        <a href="#kontak">Kontak</a>
         <div class="nav-actions" id="navActions">
           <a class="nav-login" id="navLogin" href="/login.html">Login</a>
           <a class="nav-register" id="navRegister" href="/register.html">Buat Akun</a>
@@ -62,7 +180,7 @@
         </div>
         <div class="hero-side-note">MOMENTS MADE<br>MEMORABLE <b>✳</b></div>
       </div>
-      <div class="hero-bottom"><span>UNDANGAN DIGITAL UNTUK MOMEN TERISTIMEWA</span><span>01 — 06</span></div>
+      <div class="hero-bottom"><span>UNDANGAN DIGITAL UNTUK MOMEN TERISTIMEWA</span><span>01 — 10</span></div>
     </section>
     <section class="intro section-space" id="keunggulan">
       <div class="container intro-grid">
@@ -90,22 +208,34 @@
         </div>
         <div class="catalog-grid">
           <article class="template-card">
-            <a class="template-image" href="/template/index.html#basic"><img src="https://media.sahdong.my.id/home/katalog-classic.jpg" alt="Inspirasi undangan pernikahan klasik" loading="lazy"><span class="template-tag">01 / CLASSIC</span><span class="image-arrow">↗</span></a>
-            <div class="template-info"><div><h3>The Classic</h3><p>Timeless &amp; graceful</p></div><span>01</span></div>
+            <a class="template-image" href="/templates/BSC-08.html"><img src="https://media.sahdong.my.id/catalog/BSC-08.jpg" alt="BSC-08 Golden Day — undangan pernikahan nuansa emas" loading="lazy"><span class="template-tag">BSC-08 / GOLDEN DAY</span><span class="image-arrow">↗</span></a>
+            <div class="template-info"><div><h3>Golden Day</h3><p>Hangat &amp; elegan · BSC-08</p></div><span>01</span></div>
+            <div class="template-cta"><a href="/templates/BSC-08.html">Lihat Demo</a><a class="template-order" href="/pesan.html?template=BSC-08">Pesan · Rp25.000</a></div>
           </article>
           <article class="template-card template-card-raised">
-            <a class="template-image" href="/template/index.html#premium"><img src="https://media.sahdong.my.id/home/katalog-modern.jpg" alt="Inspirasi undangan pernikahan modern" loading="lazy"><span class="template-tag">02 / MODERN</span><span class="image-arrow">↗</span></a>
-            <div class="template-info"><div><h3>The Modern</h3><p>Clean &amp; contemporary</p></div><span>02</span></div>
+            <a class="template-image" href="/templates/BSC-07.html"><img src="https://media.sahdong.my.id/catalog/BSC-07.jpg" alt="BSC-07 Floral Dream — undangan pernikahan bunga" loading="lazy"><span class="template-tag">BSC-07 / FLORAL DREAM</span><span class="image-arrow">↗</span></a>
+            <div class="template-info"><div><h3>Floral Dream</h3><p>Lembut &amp; romantis · BSC-07</p></div><span>02</span></div>
+            <div class="template-cta"><a href="/templates/BSC-07.html">Lihat Demo</a><a class="template-order" href="/pesan.html?template=BSC-07">Pesan · Rp25.000</a></div>
           </article>
           <article class="template-card">
-            <a class="template-image" href="/template/index.html#exclusive"><img src="https://media.sahdong.my.id/home/katalog-romantic.jpg" alt="Inspirasi undangan pernikahan romantis" loading="lazy"><span class="template-tag">03 / ROMANTIC</span><span class="image-arrow">↗</span></a>
-            <div class="template-info"><div><h3>The Romance</h3><p>Soft &amp; romantic</p></div><span>03</span></div>
+            <a class="template-image" href="/templates/BSC-02.html"><img src="https://media.sahdong.my.id/catalog/BSC-02.jpg" alt="BSC-02 Classic Bloom — undangan pernikahan klasik bunga" loading="lazy"><span class="template-tag">BSC-02 / CLASSIC BLOOM</span><span class="image-arrow">↗</span></a>
+            <div class="template-info"><div><h3>Classic Bloom</h3><p>Klasik &amp; berbunga · BSC-02</p></div><span>03</span></div>
+            <div class="template-cta"><a href="/templates/BSC-02.html">Lihat Demo</a><a class="template-order" href="/pesan.html?template=BSC-02">Pesan · Rp25.000</a></div>
+          </article>
+          <article class="template-card">
+            <a class="template-image" href="/templates/BSC-09.html"><img src="https://media.sahdong.my.id/catalog/BSC-09.jpg" alt="BSC-09 Timeless Love — undangan pernikahan klasik abadi" loading="lazy"><span class="template-tag">BSC-09 / TIMELESS LOVE</span><span class="image-arrow">↗</span></a>
+            <div class="template-info"><div><h3>Timeless Love</h3><p>Klasik &amp; abadi · BSC-09</p></div><span>04</span></div>
+            <div class="template-cta"><a href="/templates/BSC-09.html">Lihat Demo</a><a class="template-order" href="/pesan.html?template=BSC-09">Pesan · Rp25.000</a></div>
+          </article>
+          <article class="template-card template-card-raised">
+            <a class="template-image" href="/templates/BSC-10.html"><img src="https://media.sahdong.my.id/catalog/BSC-10.jpg" alt="BSC-10 Sweet Minimal — undangan pernikahan manis minimal" loading="lazy"><span class="template-tag">BSC-10 / SWEET MINIMAL</span><span class="image-arrow">↗</span></a>
+            <div class="template-info"><div><h3>Sweet Minimal</h3><p>Manis &amp; minimal · BSC-10</p></div><span>05</span></div>
+            <div class="template-cta"><a href="/templates/BSC-10.html">Lihat Demo</a><a class="template-order" href="/pesan.html?template=BSC-10">Pesan · Rp25.000</a></div>
           </article>
         </div>
         <div class="catalog-foot"><p>Masih banyak cerita dan desain untuk ditemukan.</p><a href="/template/index.html" class="btn btn-dark">Jelajahi Koleksi <span>↗</span></a></div>
       </div>
     </section>
-
     <section class="pricing-section section-space" id="harga">
       <div class="container">
         <div class="section-heading centered"><span class="eyebrow">THOUGHTFULLY PRICED</span><h2>Pilih paket untuk<br><em>momen istimewa Anda.</em></h2><p>Harga transparan, fitur sesuai kebutuhan, tanpa mengurangi makna hari bahagia Anda.</p></div>
@@ -144,13 +274,30 @@
         </div>
       </div>
     </section>
+  <section class="contact-section section-space" id="kontak">
+    <h2 class="section-title">Perlu Bantuan? Hubungi Kami</h2>
+    <div class="contact-grid">
+      <a class="contact-card" href="https://wa.me/6285946647625?text=Halo%20SAHDONG%2C%20saya%20mau%20tanya%20soal%20undangan%20pernikahan." target="_blank" rel="noopener">
+        <span class="contact-icon">💬</span>
+        <h3>WhatsApp</h3>
+        <span class="contact-value">Chat WhatsApp →</span>
+      </a>
+      <a class="contact-card" href="https://instagram.com/sahdong_invitation" target="_blank" rel="noopener">
+        <span class="contact-icon">📸</span>
+        <h3>Instagram</h3>
+        <span class="contact-value">@sahdong_invitation →</span>
+      </a>
+      <a class="contact-card" href="mailto:cs@sahdong.my.id?subject=Tanya%20soal%20undangan%20SAHDONG">
+        <span class="contact-icon">✉</span>
+        <h3>Email</h3>
+        <span class="contact-value">cs@sahdong.my.id →</span>
+      </a>
+    </div>
+  </section>
   </main>
-  <footer class="site-footer"><div class="container footer-main"><div class="footer-brand"><a class="brand brand-light" href="#beranda"><span class="brand-mark">S</span><span class="brand-name">SAHDONG<small>UNDANGAN DIGITAL</small></span></a><p>Merangkai momen istimewa menjadi cerita yang selalu dikenang.</p></div><div class="footer-links"><h4>JELAJAHI</h4><a href="#beranda">Beranda</a><a href="/template/index.html">Katalog desain</a><a href="#harga">Paket harga</a><a href="#faq">FAQ</a></div><div class="footer-links"><h4>AKUN ANDA</h4><a href="/login.html" id="footerLogin">Login</a><a href="/register.html" id="footerRegister">Buat akun</a><a href="/dashboard.html" id="footerDashboard" style="display:none">Dashboard</a><a href="#cara-kerja">Cara pemesanan</a></div></div><div class="container footer-bottom"><span>© <span data-year>2026</span> Hilmana Design</span><span>Made with care by SAHDONG</span></div></footer>
+  <footer class="site-footer"><div class="container footer-main"><div class="footer-brand"><a class="brand brand-light" href="#beranda"><span class="brand-mark">S</span><span class="brand-name">SAHDONG<small>UNDANGAN DIGITAL</small></span></a><p>Merangkai momen istimewa menjadi cerita yang selalu dikenang.</p></div><div class="footer-links"><h4>JELAJAHI</h4><a href="#beranda">Beranda</a><a href="/template/index.html">Katalog desain</a><a href="https://wa.me/6285946647625?text=Halo%20SAHDONG%2C%20saya%20mau%20tanya%20soal%20undangan%20pernikahan." target="_blank" rel="noopener">WhatsApp</a><a href="https://instagram.com/sahdong_invitation" target="_blank" rel="noopener">Instagram</a><a href="mailto:cs@sahdong.my.id">Email</a><a href="#harga">Paket harga</a><a href="#faq">FAQ</a></div><div class="footer-links"><h4>AKUN ANDA</h4><a href="/login.html" id="footerLogin">Login</a><a href="/register.html" id="footerRegister">Buat akun</a><a href="/dashboard.html" id="footerDashboard" style="display:none">Dashboard</a><a href="#cara-kerja">Cara pemesanan</a></div><div class="footer-links"><h4>LEGAL</h4><a href="/legal/privasi.html">Kebijakan Privasi</a><a href="/legal/syarat-ketentuan.html">Syarat &amp; Ketentuan</a><a href="/legal/refund.html">Refund &amp; Pembatalan</a></div></div><div class="container footer-bottom"><span>© <span data-year>2026</span> Hilmana Design</span><span>Made with care by SAHDONG</span></div></footer>
   <script src="/assets/js/app.js" defer></script>
   <script>
-  // SAHDONG homepage — auth-aware nav (FIX: login -> dashboard, bukan login lagi)
-  // Flow yang bener: belum login = Login/Buat Akun | sudah login = Dashboard/Keluar
-  // Ini cuma ngubah tampilan nav, TIDAK ngubah desain / konten lain.
   (function () {
     var $ = function (id) { return document.getElementById(id); };
     function setLoggedIn(isLoggedIn) {
@@ -161,28 +308,45 @@
       if ($("footerLogin")) $("footerLogin").style.display = isLoggedIn ? "none" : "";
       if ($("footerRegister")) $("footerRegister").style.display = isLoggedIn ? "none" : "";
       if ($("footerDashboard")) $("footerDashboard").style.display = isLoggedIn ? "" : "none";
-      // CTA utama: belum login -> Register, sudah login -> langsung Katalog
       var cta = $("ctaMulai");
       if (cta) {
         if (isLoggedIn) { cta.href = "/template/index.html"; cta.innerHTML = "Lanjut ke Katalog <span>↗</span>"; }
         else { cta.href = "/register.html"; cta.innerHTML = "Mulai Buat Undangan <span>↗</span>"; }
       }
     }
-    // Default: anggap belum login sampai /api/me bilang sebaliknya (biar gak kedip ke Dashboard dulu)
     setLoggedIn(false);
     fetch("/api/me", { credentials: "same-origin", headers: { "Accept": "application/json" } })
       .then(function (r) { return { ok: r.ok, status: r.status }; })
       .then(function (s) { if (s.ok) setLoggedIn(true); })
-      .catch(function () { /* tetap tampil Login/Buat Akun */ });
+      .catch(function () {});
     var logoutBtn = $("navLogout");
     if (logoutBtn) logoutBtn.addEventListener("click", function () {
       fetch("/api/logout", { method: "POST", credentials: "same-origin" })
         .catch(function () {})
         .finally(function () { window.location.reload(); });
     });
-    // Tahun footer otomatis
     document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+    var toggle = $("menuToggle"), nav = $("mainNav");
+    function setNav(open) {
+      if (!nav) return;
+      nav.classList.toggle("open", open);
+      nav.classList.toggle("active", open);
+      nav.classList.toggle("show", open);
+      document.body.classList.toggle("nav-open", open);
+      if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    if (toggle && nav) toggle.addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var isOpen = nav.classList.contains("open") || nav.classList.contains("active");
+      setNav(!isOpen);
+    });
+    if (nav) nav.querySelectorAll("a, button").forEach(function (el) { el.addEventListener("click", function () { setNav(false); }); });
+    document.addEventListener("click", function (e) {
+      if (!nav || !toggle) return;
+      if (nav.classList.contains("open") && !nav.contains(e.target) && !toggle.contains(e.target)) setNav(false);
+    });
   })();
   </script>
+  <a class="wa-float" href="https://wa.me/6285946647625?text=Halo%20SAHDONG%2C%20saya%20mau%20tanya%20soal%20undangan%20pernikahan." target="_blank" rel="noopener" aria-label="Chat WhatsApp SAHDONG">💬</a>
 </body>
 </html>
