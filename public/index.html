@@ -103,15 +103,135 @@ footer{padding:26px 0 10px;text-align:center;color:#8A8172;font-size:13px}
 .about-card p{font-size:13px;margin:0 0 10px}
 .about-card a{color:#8a6d3b;font-weight:700}
 @media(max-width:700px){.about-grid{grid-template-columns:1fr}.about{padding:20px 16px}}
+
+/* POLISH SAHDONG — visual refresh */
+:root{--navy:#1f4e5f;--gold:#c6a15b;--cream:#faf7f0;--ink:#2b2620;--muted:#71695e;--line:#e9e1d3}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{background:linear-gradient(180deg,#fbf8f2 0%,#f7f1e6 100%);color:var(--ink);padding-bottom:88px}
+header{background:rgba(250,247,240,.94);border-bottom:1px solid rgba(198,161,91,.24);box-shadow:0 5px 24px rgba(49,39,25,.045)}
+.head{gap:18px;min-height:76px}
+.logo{flex:0 0 auto;font-size:25px;letter-spacing:3.5px;color:#273a37}
+.logo small{letter-spacing:2.5px}
+.topnav{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,26px);margin-left:auto}
+.topnav a{font-size:13px;font-weight:700;color:#655d52;transition:color .2s}
+.topnav a:hover,.topnav a:focus{color:var(--gold)}
+.auth-actions{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.btn-login,.btn-register{display:inline-flex;align-items:center;justify-content:center;min-width:88px;padding:10px 17px;border-radius:999px;font-size:13px;font-weight:700;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-login{background:transparent;color:var(--navy);border:1px solid rgba(31,78,95,.35);box-shadow:none}
+.btn-register{background:var(--navy);color:#fff;box-shadow:0 7px 18px rgba(31,78,95,.2)}
+.btn-login:hover,.btn-register:hover,.btn-buat-hero:hover{transform:translateY(-2px)}
+.wrap{max-width:1160px}
+.hero{padding:62px 0 34px;gap:clamp(28px,6vw,78px);min-height:570px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#98763c;font-size:11px;font-weight:700;letter-spacing:2px;margin-bottom:18px}
+.eyebrow:before{content:"";width:26px;height:1px;background:var(--gold)}
+.hero h1{font-size:clamp(42px,6vw,68px);letter-spacing:-1.5px;line-height:1.02;color:#282b26}
+.hero h1 em{color:#ad8a4d}
+.hero .sub{font-size:18px;color:#746b5e;margin-top:22px}
+.hero .big5{font-size:64px;color:var(--navy);letter-spacing:-2px}
+.hero .big5 small{font-size:22px;letter-spacing:0;color:#82796c}
+.hero .tag{font-size:15px;line-height:1.8;color:#746b5e}
+.btn-buat-hero{background:var(--navy);padding:15px 27px;border-radius:999px;box-shadow:0 10px 24px rgba(31,78,95,.2);letter-spacing:.2px}
+.phone-hero{max-width:320px;border:9px solid #211f1b;border-radius:42px;box-shadow:0 30px 65px rgba(43,34,22,.24);transform:rotate(1.5deg)}
+.phone-hero img{height:550px}
+.hero-dots button{transition:all .2s}
+.stats{gap:14px;margin:20px 0 42px}
+.stat{border-radius:16px;padding:19px 12px;box-shadow:0 10px 24px rgba(43,34,22,.08)}
+.stat b{font-family:Georgia,serif;font-size:30px}
+.stat span{font-size:10px;letter-spacing:1.2px}
+section{padding:44px 0}
+.sec-title{color:#2b302a;letter-spacing:-.5px}
+.sec-line{height:3px;width:54px;background:var(--gold);margin:15px auto}
+.sec-sub{font-size:14px;line-height:1.8;color:#756d61}
+.about{border-radius:24px;padding:34px;box-shadow:0 14px 38px rgba(43,34,22,.045)}
+.about-card{background:#f8f3e9}
+.btn-kategori{background:#f0e7d7;color:#6f572f;border:1px solid #e6d8bd;padding:11px 20px;border-radius:999px;font-size:13px}
+.sort{border-radius:999px;background:rgba(255,255,255,.75)}
+.chip{transition:all .2s}
+.chip:hover{border-color:var(--gold)}
+.katalog{gap:20px}
+.tpl{border-radius:22px;padding:18px 18px 22px;box-shadow:0 10px 28px rgba(43,34,22,.055);transition:transform .25s,box-shadow .25s}
+.tpl:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(43,34,22,.11)}
+.phone{border:5px solid #211f1b;border-radius:23px;box-shadow:0 10px 22px rgba(0,0,0,.12)}
+.tpl h3{font-size:22px;color:#302c25}
+.tpl .kode{letter-spacing:1.5px}
+.tpl-btn{flex-wrap:wrap}
+.btn-contoh,.btn-buat{display:inline-flex;align-items:center;justify-content:center;min-width:105px;border-radius:999px;padding:11px 18px;transition:transform .2s,box-shadow .2s}
+.btn-contoh:hover,.btn-buat:hover{transform:translateY(-2px)}
+.btn-buat{color:#2f7048;border-color:#83a58b}
+.step{border-radius:18px;box-shadow:0 8px 22px rgba(43,34,22,.035)}
+.step b{color:#b18d4e}
+.plan{border-radius:22px;box-shadow:0 10px 28px rgba(43,34,22,.045)}
+.plan.hot{box-shadow:0 14px 32px rgba(166,129,61,.13)}
+.plan .rp{color:#273a37}
+.kontak{border-radius:24px;box-shadow:0 12px 32px rgba(43,34,22,.05)}
+footer{padding:30px 0 18px}
+footer a{color:#8a6d3b}
+.bottomnav{background:rgba(255,255,255,.96);backdrop-filter:blur(12px);box-shadow:0 -8px 28px rgba(43,34,22,.07);border-top:1px solid #eee5d6}
+.bottomnav a{padding:9px 2px 7px;font-weight:600;color:#82796c;transition:color .2s}
+.bottomnav a.active{color:var(--navy)}
+.bottomnav .ic{font-size:20px;margin-bottom:1px}
+.wa-float{box-shadow:0 12px 28px rgba(0,0,0,.2)}
+@media(max-width:850px){
+ .head{gap:10px}
+ .topnav{gap:12px}
+ .topnav a{font-size:12px}
+ .btn-login,.btn-register{min-width:72px;padding:9px 12px}
+}
+@media(max-width:760px){
+ .head{padding:11px 14px;min-height:70px;flex-wrap:wrap}
+ .topnav{display:none}
+ .auth-actions{margin-left:auto}
+ .hero{padding:38px 0 22px;min-height:0;gap:28px}
+ .hero h1{font-size:clamp(40px,11vw,54px)}
+ .hero .sub{margin-top:18px}
+ .phone-hero{max-width:270px}
+ .phone-hero img{height:450px}
+ .stats{margin:22px 0 30px;gap:9px}
+ .stat{padding:15px 8px}
+ .stat b{font-size:25px}
+ section{padding:32px 0}
+ .about{padding:23px 18px}
+ .steps,.plans{gap:12px}
+ .plan{padding:22px}
+ .wa-label{right:14px;bottom:160px}
+ .wa-float{right:14px;bottom:94px;width:54px;height:54px}
+}
+@media(max-width:440px){
+ .logo{font-size:22px;letter-spacing:2.5px}
+ .logo small{font-size:8px;letter-spacing:2px}
+ .btn-login,.btn-register{min-width:67px;padding:9px 11px;font-size:12px}
+ .katalog{grid-template-columns:1fr}
+ .phone img{height:340px}
+ .bottomnav a{font-size:10px}
+ .bottomnav .ic{font-size:19px}
+ .hero .big5{font-size:58px}
+}
+
 </style></head>
 <body>
-<header><div class="head"><a class="logo" href="/">SAHDONG<small>UNDANGAN NIKAH DIGITAL</small></a><a href="#tentang" style="font-size:13px;font-weight:700;margin-right:14px">Tentang</a><a class="btn-login" href="/login.html">👤 Masuk | Daftar</a></div></header>
+<header>
+  <div class="head">
+    <a class="logo" href="/" aria-label="SAHDONG beranda">SAHDONG<small>UNDANGAN NIKAH DIGITAL</small></a>
+    <nav class="topnav" aria-label="Navigasi utama">
+      <a href="#tentang">Tentang</a>
+      <a href="#katalog">Template</a>
+      <a href="#cara">Cara Kerja</a>
+      <a href="#harga">Harga</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <div class="auth-actions">
+      <a class="btn-login" href="/login.html">Masuk</a>
+      <a class="btn-register" href="/register.html">Daftar</a>
+    </div>
+  </div>
+</header>
 <main class="wrap">
 <section class="hero"><div>
+<p class="eyebrow">UNDANGAN DIGITAL • PRAKTIS • BERKESAN</p>
 <h1>SAHDONG<br><em>Undangan Nikah,</em><br>Bikin Sendiri Aja.</h1>
 <p class="sub">Buat undangan online hanya</p><div class="big5">5 <small>langkah</small></div>
 <p class="tag">Daftar, pilih template, bayar, isi editor,<br>lalu terbitkan kalau sudah siap.</p>
-<a class="btn-buat-hero" href="/register.html">✎ Buat Sekarang</a>
+<a class="btn-buat-hero" href="/register.html">✦ Mulai Buat Undangan</a>
 </div>
 <div>
 <div class="phone-hero"><img id="heroImg" src="https://media.sahdong.my.id/mockup/01.jpg" alt="Contoh undangan SAHDONG"></div>
@@ -150,7 +270,7 @@ footer{padding:26px 0 10px;text-align:center;color:#8A8172;font-size:13px}
 </div>
 </section>
 <section id="katalog"><h2 class="sec-title">Template Desain | Tema</h2><div class="sec-line"></div><p class="sec-sub">Semua template SAHDONG ada di sini. Pilih yang kamu suka, lihat contohnya, kalau cocok langsung tekan Buat.</p>
-<div class="filter-bar"><a class="btn-kategori" href="#katalog">☰ Pilih Kategori Acara</a></div>
+<div class="filter-bar"><span class="btn-kategori">Jelajahi desain berdasarkan paket</span></div>
 <div class="sorts"><div class="sort active" data-sort="baru">🔵 Terbaru</div><div class="sort" data-sort="pop">⚪ Populer</div></div>
 <div class="chips"><button class="chip active" data-filter="all">Semua</button><button class="chip" data-filter="basic">Basic</button><button class="chip" data-filter="premium">Premium</button><button class="chip" data-filter="exclusive">Exclusive</button></div>
 <div class="katalog" id="katalogGrid"><article class="tpl" data-tier="basic" data-pop="14">
@@ -253,7 +373,7 @@ footer{padding:26px 0 10px;text-align:center;color:#8A8172;font-size:13px}
 <a href="#katalog" class="active"><span class="ic">📖</span>Desain Tema</a>
 <a href="#cara"><span class="ic">📋</span>Layanan</a>
 <a href="#harga"><span class="ic">🏷️</span>Harga</a>
-<a href="#katalog"><span class="ic">ℹ️</span>Tentang</a>
+<a href="#tentang"><span class="ic">ℹ️</span>Tentang</a>
 <a href="#kontak"><span class="ic">✉️</span>Kontak</a>
 </nav>
 <script>
@@ -269,7 +389,23 @@ paintDots();restartHero();
 document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('active')});c.classList.add('active');var f=c.dataset.filter;document.querySelectorAll('.tpl').forEach(function(t){t.style.display=(f==='all'||t.dataset.tier===f)?'':'none';});});});
 // sort terbaru / populer
 document.querySelectorAll('.sort').forEach(function(s){s.addEventListener('click',function(){document.querySelectorAll('.sort').forEach(function(x){x.classList.remove('active')});s.classList.add('active');var grid=document.getElementById('katalogGrid');var items=Array.from(grid.children);items.sort(function(a,b){var pa=+a.dataset.pop,pb=+b.dataset.pop;return s.dataset.sort==='pop'?pb-pa:pa-pb;});items.forEach(function(it){grid.appendChild(it);});});});
-// bottom nav active
-document.querySelectorAll('.bottomnav a').forEach(function(a){a.addEventListener('click',function(){document.querySelectorAll('.bottomnav a').forEach(function(x){x.classList.remove('active')});a.classList.add('active');});});
+// bottom nav active: mengikuti bagian halaman yang sedang dibuka
+var navLinks=Array.from(document.querySelectorAll('.bottomnav a'));
+var navSections=navLinks.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+function setActiveNav(id){
+  navLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});
+}
+if('IntersectionObserver' in window){
+  var navObserver=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){if(entry.isIntersecting)setActiveNav(entry.target.id);});
+  },{rootMargin:'-25% 0px -60% 0px',threshold:0});
+  navSections.forEach(function(section){navObserver.observe(section);});
+}
+navLinks.forEach(function(a){
+  a.addEventListener('click',function(){
+    var target=document.querySelector(a.getAttribute('href'));
+    if(target)setActiveNav(target.id);
+  });
+});
 </script>
 </body></html>
