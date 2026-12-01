@@ -17,9 +17,9 @@
 h2.sec{font-family:var(--serif);font-weight:600;font-size:36px;text-align:center;margin:16px 0 8px;color:#2f3327;line-height:1.08}
 .sec-sub{color:#7a7a6a;text-align:center;margin:0 0 26px;font-family:var(--serif);font-size:19px;line-height:1.45}
 .paper{background:var(--paper);border:1px solid var(--line);box-shadow:0 20px 50px rgba(51,77,49,.16);padding:32px 24px;position:relative;border-radius:22px}
-.topbar{position:fixed;top:0;left:0;right:0;z-index:40;display:none;align-items:center;justify-content:space-between;padding:11px 16px;background:rgba(251,247,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(125,154,122,.35)}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:40;display:none;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 14px;background:rgba(251,247,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(125,154,122,.35)}.topbar .acts{display:flex;flex-direction:row;align-items:center;gap:8px;flex:none}.topbar .brand{font-size:13px;white-space:nowrap}
 .topbar.show{display:flex}.topbar .brand{font-weight:700;font-size:14px;letter-spacing:.28em;color:#334d31}.topbar .brand b{color:#7d9a7a}
-.iconbtn{width:36px;height:36px;border:1px solid rgba(79,111,76,.45);border-radius:50%;background:#fff;color:#4f6f4c;display:grid;place-items:center;font-size:15px}
+.iconbtn{width:32px;height:32px;flex:none;border:1px solid rgba(79,111,76,.45);border-radius:50%;background:#fff;color:#4f6f4c;display:grid;place-items:center;font-size:15px}
 .envelope-screen{position:fixed;z-index:100;inset:0;background:#e9f0e0;color:#2f3327;display:grid;place-items:center;overflow:hidden;transition:opacity .7s ease,visibility .7s;padding:18px 0}
 .envelope-screen.gone{opacity:0;visibility:hidden}
 .env-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;filter:brightness(1.05) saturate(.85)}
@@ -33,15 +33,15 @@ h2.sec{font-family:var(--serif);font-weight:600;font-size:36px;text-align:center
 .bud-label{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#334d31;margin-top:14px;text-shadow:0 2px 8px rgba(255,255,255,.7)}
 .envelope-screen.opening .env-stage{animation:envZoom 2s cubic-bezier(.22,.61,.36,1) forwards}@keyframes envZoom{0%{transform:scale(1);opacity:1}25%{transform:scale(1.04);opacity:1}100%{transform:scale(1.16);opacity:0}}
 .petal{position:absolute;left:50%;top:52%;width:14px;height:20px;border-radius:70% 30% 70% 30%;background:#f3c8c8;z-index:7;pointer-events:none;animation:petalFly 1.6s ease-out forwards}@keyframes petalFly{0%{opacity:1;transform:translate(0,0) scale(1) rotate(0)}100%{opacity:0;transform:translate(var(--bx,30px),var(--by,-120px)) scale(.4) rotate(280deg)}}
-.hero-mini{text-align:center;padding:54px 0 6px;color:#334d31}
+.hero-mini{text-align:center;padding:58px 16px 6px;color:#334d31}.hero-mini h1{padding:0 4px}
 .hero-mini .crown{font-size:10px;letter-spacing:.44em;color:#4f6f4c;text-transform:uppercase}
 .hero-mini h1{font-family:var(--serif);font-size:clamp(44px,11vw,64px);font-weight:500;line-height:.98;margin:16px 0 8px}
 .hero-mini h1 em{font-style:italic;color:#c98a8a}
 .hero-mini .date{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#4f6f4c}
-.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
-.count>div{background:#fff;border:1px solid rgba(125,154,122,.5);padding:14px 3px;text-align:center;border-radius:14px}
-.count b{font-family:var(--serif);font-size:30px;font-weight:500;display:block;line-height:1;color:#334d31}
-.count span{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:#4f6f4c}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:520px;margin:22px auto 0}
+.count>div{background:#fff;border:1px solid rgba(125,154,122,.5);padding:16px 2px 13px;text-align:center;border-radius:16px;box-shadow:0 10px 22px rgba(51,77,49,.1)}
+.count b{font-family:var(--serif);font-size:28px;font-weight:500;display:block;line-height:1;color:#334d31}
+.count span{font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:#4f6f4c}
 .progress-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:18px;box-shadow:0 10px 28px rgba(51,77,49,.1)}
 .progress-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .progress-top b{font-family:var(--serif);font-size:22px;color:#334d31}
