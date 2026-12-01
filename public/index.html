@@ -92,9 +92,20 @@ section{padding:30px 0}
 footer{padding:26px 0 10px;text-align:center;color:#8A8172;font-size:13px}
 @media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center}.hero .sub,.hero .tag{margin-left:auto;margin-right:auto}.stats{grid-template-columns:repeat(2,1fr)}.steps,.plans{grid-template-columns:1fr}.katalog{grid-template-columns:1fr 1fr}.phone img{height:260px}}
 @media(max-width:440px){.katalog{grid-template-columns:1fr}.phone img{height:340px}}
+
+.about{background:#fff;border:1px solid #EDE6D6;border-radius:18px;padding:28px 24px;margin:22px 0}
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
+.about p{color:#4a443c;font-size:15px;line-height:1.75;margin:0 0 12px}
+.about ul{margin:0;padding-left:18px;color:#4a443c;font-size:14px;line-height:1.8}
+.about ul li{margin-bottom:4px}
+.about-card{background:#FAF7F0;border:1px solid #EDE6D6;border-radius:14px;padding:18px}
+.about-card h3{font-size:15px;margin:0 0 8px}
+.about-card p{font-size:13px;margin:0 0 10px}
+.about-card a{color:#8a6d3b;font-weight:700}
+@media(max-width:700px){.about-grid{grid-template-columns:1fr}.about{padding:20px 16px}}
 </style></head>
 <body>
-<header><div class="head"><a class="logo" href="/">SAHDONG<small>UNDANGAN NIKAH DIGITAL</small></a><a class="btn-login" href="/login.html">👤 Masuk | Daftar</a></div></header>
+<header><div class="head"><a class="logo" href="/">SAHDONG<small>UNDANGAN NIKAH DIGITAL</small></a><a href="#tentang" style="font-size:13px;font-weight:700;margin-right:14px">Tentang</a><a class="btn-login" href="/login.html">👤 Masuk | Daftar</a></div></header>
 <main class="wrap">
 <section class="hero"><div>
 <h1>SAHDONG<br><em>Undangan Nikah,</em><br>Bikin Sendiri Aja.</h1>
@@ -113,6 +124,31 @@ footer{padding:26px 0 10px;text-align:center;color:#8A8172;font-size:13px}
 <div class="stat s3"><b>20</b><span>FOTO GALERI MAX</span></div>
 <div class="stat s4"><b>12 bln</b><span>MASA AKTIF TERLAMA</span></div>
 </div>
+<section id="tentang" class="about">
+<h2 class="sec-title">Tentang SAHDONG</h2><div class="sec-line"></div>
+<div class="about-grid">
+<div>
+<p><strong>SAHDONG</strong> adalah layanan undangan pernikahan digital. Mempelai bikin sendiri undangannya lewat editor: pilih template, isi nama mempelai, jadwal acara, foto, dan lokasi — lalu bagikan satu link undangan ke semua tamu.</p>
+<p>Nggak perlu install aplikasi, nggak perlu cetak undangan. Tamu buka link-nya dari HP, langsung lihat undangan lengkap: jadwal akad &amp; resepsi, hitung mundur, lokasi Google Maps, RSVP, ucapan, amplop digital, dan musik latar.</p>
+<p>Setiap undangan dapat <strong>link pribadi per tamu</strong>, contohnya <code>sahdong.my.id/u/nama-tamu</code> — jadi nama tamu yang muncul di undangan otomatis sesuai yang diundang.</p>
+<ul>
+<li>14 template pilihan: Basic, Premium, Exclusive</li>
+<li>Galeri foto: Basic 6 foto, Premium 12 foto, Exclusive 20 foto</li>
+<li>Masa aktif: Basic 3 bulan, Premium 6 bulan, Exclusive 12 bulan</li>
+<li>Musik latar: pilih dari katalog SAHDONG atau upload MP3 sendiri</li>
+</ul>
+</div>
+<div class="about-card">
+<h3>Kenapa SAHDONG?</h3>
+<p>Praktis, hemat, dan tetap berkesan. Satu link untuk semua tamu, bisa diedit sampai diterbitkan, dan tetap bisa dibagikan ulang lewat WhatsApp kapan saja.</p>
+<p>Perlu bantuan?<br>
+<a href="https://wa.me/6285946647625" target="_blank" rel="noopener">WhatsApp SAHDONG</a><br>
+<a href="https://instagram.com/sahdong_invitation" target="_blank" rel="noopener">Instagram @sahdong_invitation</a><br>
+<a href="mailto:cs@sahdong.my.id">cs@sahdong.my.id</a></p>
+<p style="color:#85877f">SAHDONG oleh Hilmana Design.</p>
+</div>
+</div>
+</section>
 <section id="katalog"><h2 class="sec-title">Template Desain | Tema</h2><div class="sec-line"></div><p class="sec-sub">Semua template SAHDONG ada di sini. Pilih yang kamu suka, lihat contohnya, kalau cocok langsung tekan Buat.</p>
 <div class="filter-bar"><a class="btn-kategori" href="#katalog">☰ Pilih Kategori Acara</a></div>
 <div class="sorts"><div class="sort active" data-sort="baru">🔵 Terbaru</div><div class="sort" data-sort="pop">⚪ Populer</div></div>
@@ -198,7 +234,7 @@ footer{padding:26px 0 10px;text-align:center;color:#8A8172;font-size:13px}
 </div></section>
 <section id="harga"><h2 class="sec-title">Harga</h2><div class="sec-line"></div><p class="sec-sub">Bayar sekali. Masa aktif dihitung sejak tanggal aktivasi yang kamu pilih.</p>
 <div class="plans">
-<div class="plan"><h4>Basic</h4><div class="rp">Rp25.000</div><div class="dur">Per undangan &middot; aktif 3 bulan</div><ul><li>Template Basic (10 template)</li><li>Galeri 10 foto</li><li>RSVP tamu</li><li>Link tamu personal</li><li>Google Maps</li></ul><a class="btn-contoh" href="/register.html">Pilih Basic</a></div>
+<div class="plan"><h4>Basic</h4><div class="rp">Rp25.000</div><div class="dur">Per undangan &middot; aktif 3 bulan</div><ul><li>Template Basic (10 template)</li><li>Galeri 6 foto</li><li>RSVP tamu</li><li>Link tamu personal</li><li>Google Maps</li></ul><a class="btn-contoh" href="/register.html">Pilih Basic</a></div>
 <div class="plan hot"><h4>Premium</h4><div class="rp">Rp45.000</div><div class="dur">Per undangan &middot; aktif 6 bulan</div><ul><li>Semua di Basic</li><li>Template Premium</li><li>Galeri 12 foto</li><li>Musik latar</li><li>Amplop digital</li></ul><a class="btn-contoh" href="/register.html">Pilih Premium</a></div>
 <div class="plan"><h4>Exclusive</h4><div class="rp">Rp92.000</div><div class="dur">Per undangan &middot; aktif 12 bulan</div><ul><li>Semua di Premium</li><li>Template Exclusive</li><li>Galeri 20 foto</li><li>Semua fitur Premium</li></ul><a class="btn-contoh" href="/register.html">Pilih Exclusive</a></div>
 </div></section>
