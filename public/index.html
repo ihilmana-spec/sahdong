@@ -7,7 +7,7 @@
 <meta property="og:type" content="website"><meta property="og:locale" content="id_ID"><meta property="og:site_name" content="SAHDONG">
 <meta property="og:url" content="https://sahdong.my.id/"><meta property="og:title" content="SAHDONG — Undangan Pernikahan Digital, Bikin Sendiri">
 <meta property="og:description" content="Daftar, pilih template, bayar, isi editor, lalu terbitkan kalau sudah siap.">
-<meta property="og:image" content="https://media.sahdong.my.id/Mockup/01.jpg">
+<meta property="og:image" content="https://media.sahdong.my.id/mockup/01.jpg">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Arial,Helvetica,sans-serif;background:#FAF7F0;color:#2B2620;line-height:1.6;padding-bottom:84px}
@@ -77,9 +77,10 @@ section{padding:30px 0}
 .kontak h3{font-family:Georgia,serif;font-size:28px;font-weight:normal}
 .kontak p{color:#6B6257;margin:10px 0 22px;font-size:14px}
 .logo-row{display:flex;gap:22px;justify-content:center;align-items:center}
-.logo-btn{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:38px;transition:.2s;box-shadow:0 10px 22px rgba(0,0,0,.12)}
+.logo-btn{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:24px;transition:.2s;box-shadow:0 10px 22px rgba(0,0,0,.12)}
 .logo-btn:hover{transform:translateY(-3px) scale(1.04)}
 .logo-wa{background:#25D366}.logo-ig{background:linear-gradient(135deg,#F9CE34,#EE2A7B,#6228D7)}
+.logo-mail{background:#1F4E5F}
 .logo-label{font-size:13px;font-weight:bold;margin-top:8px;color:#2B2620}
 .logo-item{text-align:center}
 .bottomnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #EDE6D6;display:flex;z-index:70;padding-bottom:env(safe-area-inset-bottom)}
@@ -102,7 +103,7 @@ footer{padding:26px 0 10px;text-align:center;color:#8A8172;font-size:13px}
 <a class="btn-buat-hero" href="/register.html">✎ Buat Sekarang</a>
 </div>
 <div>
-<div class="phone-hero"><img id="heroImg" src="https://media.sahdong.my.id/Mockup/01.jpg" alt="Contoh undangan SAHDONG"></div>
+<div class="phone-hero"><img id="heroImg" src="https://media.sahdong.my.id/mockup/01.jpg" alt="Contoh undangan SAHDONG"></div>
 <div class="hero-dots" id="heroDots"></div>
 </div>
 </section>
@@ -205,6 +206,7 @@ footer{padding:26px 0 10px;text-align:center;color:#8A8172;font-size:13px}
 <div class="logo-row">
 <div class="logo-item"><a class="logo-btn logo-wa" href="https://wa.me/6285946647625?text=Halo%20SAHDONG%2C%20saya%20mau%20tanya%20soal%20undangan%20digital." target="_blank" rel="noopener" aria-label="Chat WhatsApp SAHDONG">💬</a><div class="logo-label">WhatsApp</div></div>
 <div class="logo-item"><a class="logo-btn logo-ig" href="https://instagram.com/sahdong_invitation" target="_blank" rel="noopener" aria-label="Instagram SAHDONG">📸</a><div class="logo-label">Instagram</div></div>
+<div class="logo-item"><a class="logo-btn logo-mail" href="mailto:cs@sahdong.my.id?subject=Tanya%20soal%20undangan%20SAHDONG" aria-label="Email SAHDONG">✉️</a><div class="logo-label">Email</div></div>
 </div>
 </div></section>
 </main>
@@ -219,8 +221,8 @@ footer{padding:26px 0 10px;text-align:center;color:#8A8172;font-size:13px}
 <a href="#kontak"><span class="ic">✉️</span>Kontak</a>
 </nav>
 <script>
-// HERO: muter Mockup/01.jpg -> 06.jpg, tanpa teks di atas gambar
-var heroFiles=["https://media.sahdong.my.id/Mockup/01.jpg","https://media.sahdong.my.id/Mockup/02.jpg","https://media.sahdong.my.id/Mockup/03.jpg","https://media.sahdong.my.id/Mockup/04.jpg","https://media.sahdong.my.id/Mockup/05.jpg","https://media.sahdong.my.id/Mockup/06.jpg"];
+// HERO: muter mockup/01.jpg -> 06.jpg, tanpa teks di atas gambar
+var heroFiles=["https://media.sahdong.my.id/mockup/01.jpg","https://media.sahdong.my.id/mockup/02.jpg","https://media.sahdong.my.id/mockup/03.jpg","https://media.sahdong.my.id/mockup/04.jpg","https://media.sahdong.my.id/mockup/05.jpg","https://media.sahdong.my.id/mockup/06.jpg","https://media.sahdong.my.id/mockup/07.jpg","https://media.sahdong.my.id/mockup/08.jpg","https://media.sahdong.my.id/mockup/09.jpg"];
 var heroImg=document.getElementById('heroImg'),heroDots=document.getElementById('heroDots'),heroIdx=0,heroTimer=null;
 heroFiles.forEach(function(_,i){var b=document.createElement('button');b.setAttribute('aria-label','Mockup '+(i+1));b.addEventListener('click',function(){showHero(i);restartHero();});heroDots.appendChild(b);});
 function paintDots(){Array.from(heroDots.children).forEach(function(d,i){d.className=i===heroIdx?'on':'';});}
