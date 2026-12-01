@@ -127,6 +127,55 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-family:Arial,Helveti
 .foot a:hover{color:var(--gold-dark)}
 @media(max-width:900px){.hero{grid-template-columns:1fr}h1{font-size:38px}.grid,.features,.pricing{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.nav-links{display:none}}
 @media(max-width:560px){.grid,.features,.pricing,.steps{grid-template-columns:1fr}.hero-card img{height:280px}}
+
+/* ===== EFEK / ANIMASI V6 ===== */
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes glowPulse{0%,100%{box-shadow:0 16px 36px rgba(198,161,91,.18)}50%{box-shadow:0 16px 44px rgba(198,161,91,.42)}}
+@keyframes shine{0%{left:-80%}100%{left:130%}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+/* hero: gradasi hidup + orbs */
+.hero{position:relative}
+.hero::before{content:"";position:absolute;inset:-20px -40px auto -40px;height:420px;background:radial-gradient(520px 260px at 15% 10%,rgba(198,161,91,.28),transparent 70%),radial-gradient(420px 240px at 85% 30%,rgba(198,161,91,.18),transparent 70%);pointer-events:none;z-index:-1}
+.hero>div:first-child{animation:fadeUp .8s ease both}
+.hero-card{animation:floaty 5s ease-in-out infinite,popIn .8s ease both}
+.hero-card img{transition:transform .8s ease}
+.hero-card:hover img{transform:scale(1.05)}
+/* marquee strip */
+.marquee{overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:0 -20px;background:var(--cream)}
+.marquee-track{display:inline-flex;gap:0;animation:marquee 22s linear infinite;font-family:Arial,Helvetica,sans-serif;letter-spacing:3px;text-transform:uppercase;font-size:12px;color:var(--gold-dark)}
+.marquee-track span{padding:0 22px}
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+/* kartu: hover naik + gambar zoom */
+.card,.feature,.step,.plan,.stat{transition:transform .35s ease,box-shadow .35s ease}
+.card:hover,.feature:hover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(43,38,32,.12)}
+.card img{transition:transform .8s ease}
+.card:hover img{transform:scale(1.06)}
+/* tombol: shine */
+.btn{position:relative;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(43,38,32,.14)}
+.btn-gold::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg)}
+.btn-gold:hover::after{animation:shine .8s ease}
+/* steps: garis + nomor nge-pop */
+.step:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:0 16px 30px rgba(43,38,32,.12)}
+.step b{transition:transform .3s ease}
+.step:hover b{transform:scale(1.15)}
+/* pricing populer: glow */
+.plan.popular{animation:glowPulse 3.2s ease-in-out infinite}
+/* FAQ: buka halus */
+.faq details{transition:box-shadow .3s ease}
+.faq details[open]{box-shadow:0 12px 26px rgba(43,38,32,.08)}
+/* kontak: gradasi */
+.contact{background:linear-gradient(120deg,#2B2620,#3D352A 55%,#2B2620);position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(198,161,91,.35),transparent 70%);right:-80px;top:-120px}
+/* judul section: garis emas muncul */
+h2{position:relative}
+
 </style>
 </head>
 <body>
@@ -153,6 +202,8 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-family:Arial,Helveti
 <div class="hero-card-body"><b>Classic Bloom &mdash; BSC-02</b><p>Coba lihat dulu. Kalau cocok, baru daftar.</p><a class="btn btn-gold" href="/templates/BSC-02.html">Lihat Template</a></div>
 </div>
 </section>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Daftar &middot; Pilih Template &middot; Bayar &middot; Isi Editor &middot; Terbitkan Undangan &nbsp;&mdash;&nbsp; </span><span>Daftar &middot; Pilih Template &middot; Bayar &middot; Isi Editor &middot; Terbitkan Undangan &nbsp;&mdash;&nbsp; </span><span>Daftar &middot; Pilih Template &middot; Bayar &middot; Isi Editor &middot; Terbitkan Undangan &nbsp;&mdash;&nbsp; </span><span>Daftar &middot; Pilih Template &middot; Bayar &middot; Isi Editor &middot; Terbitkan Undangan &nbsp;&mdash;&nbsp; </span></div></div>
+
 
 <!-- STATS JUJUR -->
 <section style="padding-top:0"><div class="stats">
@@ -259,5 +310,16 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-family:Arial,Helveti
 // Filter katalog di homepage: klik filter -> ke halaman katalog (paket via query)
 document.querySelectorAll('.filter').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();window.location.href=el.getAttribute('href');});});
 </script>
+
+<script>
+// Reveal saat scroll
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('section, .card, .feature, .step, .plan, .stat').forEach(function(el){el.classList.add('reveal');io.observe(el);});
+// Angka stats: hitung naik
+var counters=document.querySelectorAll('.stat b');
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;cio.unobserve(el);var txt=el.textContent.trim();var num=parseInt(txt,10);if(isNaN(num))return;var suffix=txt.replace(String(num),'');var cur=0;var t=setInterval(function(){cur+=Math.max(1,Math.ceil(num/30));if(cur>=num){cur=num;clearInterval(t);}el.textContent=cur+suffix;},28);});},{threshold:.5});
+counters.forEach(function(el){cio.observe(el);});
+</script>
+
 </body>
 </html>
