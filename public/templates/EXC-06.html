@@ -40,7 +40,7 @@ section{padding:52px 0;position:relative}
 .bottom-nav a .ic{width:44px;height:30px;border-radius:100px;display:grid;place-items:center;font-size:17px;line-height:1;transition:background .25s ease,transform .25s ease}
 .bottom-nav a.active{color:#fff}
 .bottom-nav a.active .ic{background:linear-gradient(90deg,#8f6d1e,#c9a24b);box-shadow:0 4px 12px rgba(201,162,75,.5);transform:translateY(-2px)}
-footer{padding-bottom:0}
+footer{padding-bottom:96px}
 /* ===== GERBANG ROYAL : COVER FOTO DARI GALERI (EXCLUSIVE) ===== */
 .envelope-screen{position:fixed;z-index:100;inset:0;background:#0e0a06;color:#fff;display:grid;place-items:center;overflow:hidden;transition:opacity .7s ease,visibility .7s;padding:18px 0}
 .envelope-screen.gone{opacity:0;visibility:hidden}
@@ -134,18 +134,18 @@ footer{padding-bottom:0}
 .tl p{margin:0;line-height:1.75;color:#4a3d2e}
 .story-sign{font-family:var(--script);font-size:38px;color:var(--ink);text-align:center;margin-top:26px}
 /* ===== GALERI EXCLUSIVE : 20 FOTO — MOSAIK ROYAL (GAYA BARU) ===== */
-
-/* GALERI MAISON : lookbook 1 kolom — DIPAKSA TAMPIL, bukan nunggu observer */
-.gallery-grid{display:flex!important;flex-direction:column;gap:56px!important;margin-top:36px}
-.gallery-grid figure{margin:0!important;border:none!important;border-radius:2px!important;overflow:hidden!important;position:relative;cursor:zoom-in;opacity:1!important;transform:none!important;padding:0;background:#111!important;box-shadow:none!important;min-height:320px}
-.gallery-grid figure.in{opacity:1!important;transform:none!important}
-.gallery-grid figure.tall,.gallery-grid figure.wide{grid-row:auto!important;grid-column:auto!important}
-.gallery-grid figure:hover{transform:none;box-shadow:none!important}
-.gallery-grid img{width:100%!important;height:480px!important;object-fit:cover;display:block;border-radius:2px!important;filter:grayscale(.12) contrast(1.02)}
-.gallery-grid figure::after{display:none}
-.gallery-grid figure::before{content:"";display:block;height:1px;background:rgba(245,241,232,.22);margin:0 0 18px}
-.gallery-grid figcaption{position:static!important;opacity:1!important;transform:none!important;display:block;margin-top:14px;font-family:"Jost",sans-serif!important;font-size:10px!important;letter-spacing:.32em!important;text-transform:uppercase!important;color:rgba(245,241,232,.65)!important;text-shadow:none!important}
-
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:104px;gap:8px}
+.gallery-grid figure{margin:0;border:1px solid rgba(201,162,75,.7);border-radius:12px;overflow:hidden;position:relative;cursor:zoom-in;opacity:0;transform:scale(.9);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1),box-shadow .4s ease;padding:0;background:#17100a;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.gallery-grid figure.in{opacity:1;transform:scale(1)}
+.gallery-grid figure.tall{grid-row:span 2}
+.gallery-grid figure.wide{grid-column:span 2}
+.gallery-grid figure:hover{transform:scale(1.03);box-shadow:0 14px 28px rgba(0,0,0,.45);z-index:2}
+.gallery-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+.gallery-grid figure:hover img{transform:scale(1.1)}
+.gallery-grid figure::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(14,10,6,.55));opacity:0;transition:opacity .4s ease}
+.gallery-grid figure:hover::after{opacity:1}
+.gallery-grid figcaption{position:absolute;left:10px;bottom:8px;z-index:2;font-family:var(--script);font-size:22px;color:#fff;opacity:0;transform:translateY(6px);transition:opacity .4s ease,transform .4s ease;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.gallery-grid figure:hover figcaption{opacity:1;transform:translateY(0)}
 .film-empty{font-family:var(--script);font-size:30px;color:var(--soft);text-align:center;padding:18px 0}
 /* ===== FORM ===== */
 .field{margin-bottom:14px}.field label{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);margin-bottom:7px;font-weight:500}
@@ -155,7 +155,7 @@ footer{padding-bottom:0}
 .guestbook-empty{font-family:var(--script);font-size:30px;color:var(--soft);text-align:center;padding:18px 0}
 /* ===== PENUTUP ===== */
 .closing{text-align:center}.closing .script{font-family:var(--script);font-size:52px;line-height:1.2;margin-top:10px;color:var(--ink)}.closing .script em{font-style:normal;color:var(--gold-deep)}.closing p{font-size:16px;color:var(--soft);max-width:420px;margin:14px auto;line-height:1.65}
-footer{padding:14px 12px calc(14px + env(safe-area-inset-bottom));text-align:center;font-size:11px;letter-spacing:.18em;line-height:1.5;color:#f3e7c8;border-top:1px solid rgba(201,162,75,.85);background:#0e0a06;position:relative;z-index:1}footer b{color:#fff;font-weight:700}footer .foot-brand{font-family:var(--royal);font-size:13px;letter-spacing:.28em;color:#fff}footer .foot-brand b{color:var(--gold)}footer .foot-sub{font-size:10px;letter-spacing:.16em;color:#e8d5a8}
+footer{padding:12px 12px calc(78px + env(safe-area-inset-bottom));text-align:center;font-size:11px;letter-spacing:.18em;line-height:1.5;color:#f3e7c8;border-top:1px solid rgba(201,162,75,.85);background:#0e0a06;position:relative;z-index:1}footer b{color:#fff;font-weight:700}footer .foot-brand{font-family:var(--royal);font-size:13px;letter-spacing:.28em;color:#fff}footer .foot-brand b{color:var(--gold)}footer .foot-sub{font-size:10px;letter-spacing:.16em;color:#e8d5a8}
 .floating-order{position:fixed;right:14px;bottom:96px;z-index:90;display:none;align-items:center;justify-content:center;padding:13px 20px;border-radius:100px;background:linear-gradient(90deg,#8f6d1e,#c9a24b);color:#fff;font-size:12px;letter-spacing:.08em;box-shadow:0 8px 20px rgba(0,0,0,.4)}
 .floating-order.visible{display:flex}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#17100a;color:#fff;padding:12px 20px;font-size:13px;opacity:0;pointer-events:none;transition:.3s;z-index:90;border-radius:100px;border:1px solid rgba(201,162,75,.6)}.toast.show{opacity:1;transform:translate(-50%,0)}
@@ -183,69 +183,52 @@ footer{padding:14px 12px calc(14px + env(safe-area-inset-bottom));text-align:cen
 .field input,.field select,.field textarea{color:#17100a;font-weight:500}
 .field label{color:#17100a;font-weight:700}
 
-/* ===== EXC-06 MAISON — Quiet Luxury (A) : hitam + gading, sepi, 1 foto 1 halaman ===== */
+/* ===== EXC-06 MAISON — Quiet Luxury : hitam + gading, sepi ===== */
 :root{--bg:#0a0a0a!important;--paper:#f5f1e8!important;--ink:#f5f1e8!important;--soft:rgba(245,241,232,.62)!important;--gold:#f5f1e8!important;--gold-deep:#f5f1e8!important;--gold-soft:#f5f1e8!important;--champ:#f5f1e8!important;--line:rgba(245,241,232,.22)!important}
-html{background:#0a0a0a}
-body{background:#0a0a0a!important;color:#f5f1e8!important}
-/* Matikan background foto rame EXC-01 — Maison itu sepi */
+html{background:#0a0a0a} body{background:#0a0a0a!important;color:#f5f1e8!important}
 .scroll-bg{display:none!important}
-/* Layout sepi : banyak ruang kosong, 1 halaman 1 hal */
-#invitationContent{max-width:520px;margin:0 auto}
-main section{padding:88px 0!important}
+#invitationContent{max-width:520px;margin:0 auto;padding-bottom:40px}
+main section{padding:88px 0!important;border-bottom:1px solid rgba(245,241,232,.14)}
+main section:last-child{border-bottom:none}
 .wrap{padding:0 28px!important}
-/* HAPUS KARTU / KACA / EMAS : semua jadi transparan, tanpa border rame */
 .glass,.card,.box,.panel,.couple-card,.event-card,.story-card,.gift-card,.rsvp-card,.guestbook-item{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:none!important;box-shadow:none!important;border-radius:0!important}
-.eyebrow{background:transparent!important;color:rgba(245,241,232,.65)!important;border:none!important;letter-spacing:.42em!important;font-size:9px!important;padding:0!important;font-weight:400!important}
-/* Tipografi Maison : tipis, jarak huruf lebar, gede tapi tenang */
-h2.sec{font-family:"Cormorant Garamond",serif!important;font-weight:400!important;font-size:38px!important;letter-spacing:.06em!important;color:#f5f1e8!important;text-transform:none!important}
+.eyebrow{background:transparent!important;color:rgba(245,241,232,.65)!important;border:none!important;letter-spacing:.42em!important;font-size:9px!important;padding:0!important}
+h2.sec{font-family:"Cormorant Garamond",serif!important;font-weight:400!important;font-size:38px!important;letter-spacing:.06em!important;color:#f5f1e8!important}
 h2.sec .dot{color:#f5f1e8!important}
-.sec-sub{color:rgba(245,241,232,.62)!important;font-size:15px!important;letter-spacing:.04em!important;line-height:1.9!important}
+.sec-sub{color:rgba(245,241,232,.62)!important;font-size:15px!important;line-height:1.9!important}
 main section p, main section div, main section span, main section label, main section li{color:#f5f1e8!important}
 main section small, main section .muted{color:rgba(245,241,232,.62)!important}
-/* Foto : 1 foto gede, bingkai tipis, bukan galeri rame */
-main section img{border-radius:2px!important}
-.gallery-item img{border-radius:2px!important}
-/* Garis tipis pemisah antar halaman — khas majalah fashion */
-main section{border-bottom:1px solid rgba(245,241,232,.14)}
-main section:last-child{border-bottom:none}
-/* Tombol : pil tipis, hitam-putih */
 main section button, main section .btn, main section a.btn{background:transparent!important;color:#f5f1e8!important;border:1px solid rgba(245,241,232,.5)!important;border-radius:999px!important;letter-spacing:.14em!important}
 main section input, main section select, main section textarea{background:transparent!important;color:#f5f1e8!important;border:none!important;border-bottom:1px solid rgba(245,241,232,.35)!important;border-radius:0!important}
 main section input::placeholder, main section textarea::placeholder{color:rgba(245,241,232,.45)}
-/* Cover Maison : hitam total, cuma nama + nomor private */
-.envelope-screen{background:#0a0a0a!important}
-.env-photo{opacity:.28!important;filter:grayscale(1) contrast(1.05)}
-/* Sisi melengkung halus di desktop */
-@media(min-width:560px){ #invitationContent{border-radius:28px;margin:14px auto;box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 0 1px rgba(245,241,232,.1)} .envelope-screen{border-radius:28px;margin:14px auto;height:calc(100svh - 28px)!important} }
-/* Navigasi melayang : pil hitam, icon doang, tidak nempel bawah */
-.bottom-nav{left:50%!important;right:auto!important;transform:translateX(-50%);bottom:18px!important;width:min(380px,calc(100% - 40px));justify-content:space-between!important;gap:2px;padding:8px 10px!important;border:1px solid rgba(245,241,232,.22)!important;border-radius:999px!important;background:rgba(10,10,10,.78)!important;backdrop-filter:blur(12px);box-shadow:0 14px 34px rgba(0,0,0,.5)!important}
-.bottom-nav a{color:rgba(245,241,232,.6)!important;min-width:0!important;flex:1}
-.bottom-nav a .ic{width:38px!important;height:34px!important;font-size:16px!important}
-.bottom-nav a.active{color:#f5f1e8!important}
-.bottom-nav a.active .ic{background:#f5f1e8!important;color:#0a0a0a!important;box-shadow:none!important}
-/* Topbar : satu jajar, ramping, hitam */
-.topbar{background:rgba(10,10,10,.82)!important;border-bottom:1px solid rgba(245,241,232,.14)!important;min-height:46px;padding:8px 14px}
-.topbar .acts{display:flex;flex-direction:row;gap:8px;flex:none}
-.topbar .brand{font-size:12px!important;letter-spacing:.34em!important;white-space:nowrap}
-.topbar .brand b{font-weight:400!important}
-.iconbtn{width:32px;height:32px;flex:none;border:1px solid rgba(245,241,232,.3)!important;background:transparent!important;color:#f5f1e8!important}
-/* Nomor private di atas tiap halaman */
-.maison-no{font-size:9px;letter-spacing:.38em;text-transform:uppercase;color:rgba(245,241,232,.5);text-align:center;margin:0 0 28px}
-
-/* FIX NAMA MEMPELAI : putih + bayangan tebal + strip gelap, kebaca di foto apapun */
-#heroNames,.hero h1,#envelopeCouple,.env-names,#groomName,#brideName,.couple-card h3,#closingNames,#closingNames2,#introNames{color:#fff!important;text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.9)!important}
+/* GALERI MAISON : 1 kolom lookbook, DIPAKSA TAMPIL */
+.gallery-grid{display:flex!important;flex-direction:column;gap:56px!important;margin-top:36px}
+.gallery-grid figure{margin:0!important;border:none!important;border-radius:2px!important;overflow:hidden!important;position:relative;cursor:zoom-in;opacity:1!important;transform:none!important;padding:0;background:#111!important;box-shadow:none!important;min-height:320px}
+.gallery-grid figure.in{opacity:1!important;transform:none!important}
+.gallery-grid img{width:100%!important;height:480px!important;object-fit:cover;display:block;border-radius:2px!important;filter:grayscale(.12) contrast(1.02)}
+.gallery-grid figure::after{display:none}
+.gallery-grid figcaption{position:static!important;opacity:1!important;transform:none!important;display:block;margin-top:14px;font-size:10px!important;letter-spacing:.32em!important;text-transform:uppercase!important;color:rgba(245,241,232,.65)!important;text-shadow:none!important}
+/* NAMA MEMPELAI : putih + strip gelap, kebaca di foto apapun */
+#heroNames,.hero h1,#envelopeCouple,.env-names,#groomName,#brideName,.couple-card h3,#closingNames,#closingNames2,#introNames{color:#fff!important;text-shadow:0 2px 14px rgba(0,0,0,.9)!important}
 #heroNames,.hero h1{background:rgba(0,0,0,.45);display:inline-block;padding:10px 18px;border-radius:6px}
 #envelopeCouple,.env-names{background:rgba(0,0,0,.5);display:inline-block;padding:10px 18px;border-radius:6px}
 #groomName,#brideName,.couple-card h3{background:rgba(0,0,0,.5);display:inline-block;padding:8px 14px;border-radius:6px;font-size:30px!important;line-height:1.2}
 .couple-card .parents,.couple-card p{color:#fff!important;text-shadow:0 2px 10px rgba(0,0,0,.85)!important}
-.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 35%,rgba(0,0,0,.65) 70%,rgba(0,0,0,.95) 100%)!important}
+.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.25) 35%,rgba(0,0,0,.65) 70%,rgba(0,0,0,.95))!important}
 .hero h1 em{color:#fff!important}
-/* FIX FOOTER MAISON : ramping, hitam */
-#pageFooter{padding:14px 12px!important;background:#0a0a0a!important;border-top:1px solid rgba(245,241,232,.18)!important;color:rgba(245,241,232,.6)!important;min-height:0!important}
-#pageFooter .foot-brand{color:#f5f1e8!important}
-#pageFooter .foot-sub{color:rgba(245,241,232,.55)!important}
-/* FIX GALERI : kalau observer gagal, foto tetap tampil */
-.gallery-grid figure{animation:none!important}
+.envelope-screen{background:#0a0a0a!important} .env-photo{opacity:.28!important;filter:grayscale(1)}
+/* NAV DIBUANG TOTAL — jangan pernah tampil lagi */
+.bottom-nav,.bottomnav,nav.bottom-nav{display:none!important;visibility:hidden!important;pointer-events:none!important;height:0!important;padding:0!important;margin:0!important}
+.floating-order{display:none!important}
+/* FOOTER RAMPING */
+#pageFooter,footer{padding:14px 12px!important;background:#0a0a0a!important;border-top:1px solid rgba(245,241,232,.18)!important;color:rgba(245,241,232,.6)!important;min-height:0!important;padding-bottom:14px!important}
+#pageFooter .foot-brand{color:#f5f1e8!important} #pageFooter .foot-sub{color:rgba(245,241,232,.55)!important}
+/* TOPBAR satu jajar */
+.topbar{background:rgba(10,10,10,.82)!important;border-bottom:1px solid rgba(245,241,232,.14)!important;min-height:46px;padding:8px 14px}
+.topbar .acts{display:flex;flex-direction:row;gap:8px;flex:none}
+.topbar .brand{font-size:12px!important;letter-spacing:.34em!important;white-space:nowrap}
+.iconbtn{width:32px;height:32px;flex:none;border:1px solid rgba(245,241,232,.3)!important;background:transparent!important;color:#f5f1e8!important}
+@media(min-width:560px){ #invitationContent{border-radius:28px;margin:14px auto;box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 0 1px rgba(245,241,232,.1)} .envelope-screen{border-radius:28px;margin:14px auto;height:calc(100svh - 28px)!important} }
 </style>
 </head>
 <body class="lock">
@@ -258,7 +241,7 @@ main section input::placeholder, main section textarea::placeholder{color:rgba(2
   <img class="env-photo" id="envelopePhoto" alt="">
   <div class="env-stage" id="envelope" style="width:min(92vw,420px);height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:34px 0 40px">
     <div style="text-align:center">
-      <div style="font-family:var(--serif);font-size:22px;letter-spacing:.04em;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)">SAHDONG — PRIVATE COLLECTION</div>
+      <div style="font-family:var(--serif);font-size:22px;letter-spacing:.04em;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)">Undangan Pernikahan</div>
       <div class="env-names" id="envelopeCouple" style="font-size:64px;margin-top:6px;text-shadow:0 3px 14px rgba(0,0,0,.65)">Mempelai &amp; Mempelai</div>
       <p class="env-date" id="envelopeDate" style="text-shadow:0 2px 8px rgba(0,0,0,.6)"></p>
     </div>
@@ -273,7 +256,7 @@ main section input::placeholder, main section textarea::placeholder{color:rgba(2
   </div>
 </div>
 
-<nav class="bottom-nav" id="bottomNav"><a href="#sec-home" data-nav="sec-home"><span class="ic">⌂</span>Beranda</a><a href="#sec-couple" data-nav="sec-couple"><span class="ic">♥</span>Mempelai</a><a href="#sec-acara" data-nav="sec-acara"><span class="ic">◷</span>Acara</a><a href="#sec-gallery" data-nav="sec-gallery"><span class="ic">▦</span>Galeri</a><a href="#sec-rsvp" data-nav="sec-rsvp"><span class="ic">✉</span>RSVP</a><a href="#sec-gift" data-nav="sec-gift"><span class="ic">🎁</span>Hadiah</a></nav>
+
 <header class="topbar" id="topbar"><a class="brand" href="https://sahdong.my.id" target="_blank" rel="noopener">SAH<b>DONG</b></a><div class="acts"><button class="iconbtn" id="musicToggle" type="button" aria-label="Musik" hidden>♫</button><button class="iconbtn" id="shareButton" type="button" aria-label="Bagikan">↗</button></div></header>
 <audio id="audioPlayer" loop preload="none"></audio>
 
@@ -367,7 +350,7 @@ main section input::placeholder, main section textarea::placeholder{color:rgba(2
   </div></section>
 </main>
 <footer id="pageFooter" hidden><span class="foot-brand">SAH<b>DONG</b></span> · <span class="foot-sub">© HILMANA DESIGN</span></footer>
-<a href="/pesan.html?template=EXC-06" class="floating-order" id="floatingOrder">Pesan Undangan Ini</a>
+
 <div class="toast" id="toast"></div>
 <div class="lightbox" id="lightbox"><button type="button" id="lightboxClose" aria-label="Tutup">×</button><img id="lightboxImg" alt="Foto galeri"><div class="lightbox-nav"><button type="button" id="lightboxPrev" aria-label="Foto sebelumnya">← Sebelumnya</button><b id="lightboxCount"></b><button type="button" id="lightboxNext" aria-label="Foto berikutnya">Berikutnya →</button></div></div>
 
@@ -610,10 +593,5 @@ async function loadInvitation(){
 loadInvitation();
 })();
 </script>
-
-<script>
-/* FIX GALERI MAISON : paksa tampil walau observer gagal */
-setInterval(function(){ var g=document.getElementById('galleryGrid'); if(!g) return; if(g.hidden) g.hidden=false; g.querySelectorAll('figure').forEach(function(f){ f.classList.add('in'); f.style.opacity='1'; f.style.transform='none'; var im=f.querySelector('img'); if(im){ im.style.display='block'; } }); }, 1000);
-</script>
-</body>
+<script>/* MAISON: paksa galeri tampil + pastikan nav tidak pernah muncul */setInterval(function(){var n=document.getElementById('bottomNav'); if(n) n.remove(); var g=document.getElementById('galleryGrid'); if(g){ g.hidden=false; g.querySelectorAll('figure').forEach(function(f){ f.classList.add('in'); f.style.opacity='1'; f.style.transform='none'; }); }},800);</script></body>
 </html>
