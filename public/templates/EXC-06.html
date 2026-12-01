@@ -73,9 +73,56 @@ footer b{color:#fff;letter-spacing:.28em}
 .lightbox button{border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;padding:10px 16px;border-radius:999px}
 .lightbox .close{position:absolute;top:16px;right:16px;font-size:22px;line-height:1;width:40px;height:40px;padding:0}
 @media(max-width:380px){.couple-grid{grid-template-columns:1fr}.cover h1{font-size:36px}.count b{font-size:24px}}
+
+/* ===== EXC-06 FIX : animasi balik + background foto gallery + galeri dari sisi ===== */
+/* BACKGROUND FOTO GALLERY — fixed, ganti tiap scroll, crossfade */
+.bg-fixed{position:fixed;inset:0;z-index:-2;overflow:hidden;background:#4a1620}
+.bg-fixed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;transform:scale(1.06)}
+.bg-fixed img.active{opacity:1}
+.bg-fixed::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(74,22,32,.78),rgba(74,22,32,.55) 40%,rgba(74,22,32,.82));z-index:1}
+body{background:#4a1620}
+main,footer{position:relative;z-index:1}
+/* Semua section jadi transparan biar background foto keliatan, teks putih + shadow biar kebaca */
+main section{background:transparent!important}
+main section:nth-child(even){background:transparent!important}
+main section h2.sec, main section p, main section div, main section span, main section label{color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.65)}
+main section .sec-sub{color:rgba(255,255,255,.88)!important}
+main section .eyebrow{background:rgba(255,255,255,.16)!important;color:#fff!important;border:1px solid rgba(255,255,255,.4)}
+/* Animasi masuk tiap section : fade-up */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform 1s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{opacity:1;transform:none}
+/* GALERI DARI SISI-SISI : genap dari kiri, ganjil dari kanan */
+.gallery-grid figure{opacity:0!important;transform:translateX(-70px) scale(.96)!important;transition:opacity .9s ease,transform 1s cubic-bezier(.22,.61,.36,1)!important}
+.gallery-grid figure:nth-child(even){transform:translateX(70px) scale(.96)!important}
+.gallery-grid figure.in{opacity:1!important;transform:translateX(0) scale(1)!important}
+.gallery-grid figure:nth-child(even).in{transform:translateX(0) scale(1)!important}
+/* Hati melayang */
+.hearts{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.hearts span{position:absolute;bottom:-30px;font-size:18px;opacity:.7;animation:floatUp 7s linear infinite}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+/* MUSIK : tombol muter + equalizer */
+#musicToggle.playing{animation:spin 3s linear infinite;background:#fff!important;color:#6b1d2e!important}
+@keyframes spin{to{transform:rotate(360deg)}}
+.eq{display:none;gap:2px;align-items:flex-end;height:12px;margin-left:4px}
+#musicToggle.playing + .eq,.eq.show{display:inline-flex}
+.eq i{display:block;width:2px;background:#fff;animation:eqB 0.7s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}
+@keyframes eqB{from{height:4px}to{height:12px}}
+/* Tombol shimmer */
+.openbtn,.btn.maroon{position:relative;overflow:hidden}
+.openbtn::after,.btn.maroon::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shimmer 2.8s ease-in-out infinite}
+@keyframes shimmer{0%{left:-80%}60%,100%{left:130%}}
+/* Countdown pulse manis */
+.count>div{animation:pop .8s ease both}
+.count>div:nth-child(2){animation-delay:.1s}.count>div:nth-child(3){animation-delay:.2s}.count>div:nth-child(4){animation-delay:.3s}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.92)}to{opacity:1;transform:none}}
+/* Couple card melayang lembut */
+.couple-card{animation:floatY 4s ease-in-out infinite}
+.couple-card:nth-child(2){animation-delay:1.2s}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 </style></head>
-<body>
-<header class="topbar" id="topbar"><a class="brand" href="https://sahdong.my.id" target="_blank" rel="noopener">SAH<b>DONG</b></a><div class="acts"><button class="iconbtn" id="musicToggle" type="button" aria-label="Musik">♫</button><button class="iconbtn" id="shareButton" type="button" aria-label="Bagikan">↗</button></div></header>
+<body><div class="bg-fixed" id="bgFixed"><img id="bgA" alt=""><img id="bgB" alt=""></div><div class="hearts" id="hearts"></div>
+<header class="topbar" id="topbar"><a class="brand" href="https://sahdong.my.id" target="_blank" rel="noopener">SAH<b>DONG</b></a><div class="acts"><button class="iconbtn" id="musicToggle" type="button" aria-label="Musik">♫</button><button class="iconbtn" id="shareButton" type="button" aria-label="Bagikan">↗</button></div><span class="eq" id="eqBars"><i></i><i></i><i></i></span></header>
 <audio id="audioPlayer" loop preload="none"></audio>
 
 <!-- COVER -->
@@ -87,44 +134,44 @@ footer b{color:#fff;letter-spacing:.28em}
 </div>
 
 <main id="main" hidden>
-  <section class="center"><div class="wrap"><span class="eyebrow">Dengan Penuh Syukur</span><h2 class="sec">Kami Menikah!</h2>
+  <section class="reveal" class="center"><div class="wrap"><span class="eyebrow">Dengan Penuh Syukur</span><h2 class="sec">Kami Menikah!</h2>
   <p style="color:#5a3a40">Dengan rahmat Tuhan, kami mengundang Bapak/Ibu/Saudara/i untuk menjadi saksi hari bahagia kami.</p>
   <div class="count"><div><b id="dDay">00</b><span>Hari</span></div><div><b id="dHour">00</b><span>Jam</span></div><div><b id="dMin">00</b><span>Menit</span></div><div><b id="dSec">00</b><span>Detik</span></div></div>
   <p style="margin-top:20px;color:#8a5a64;font-size:13px">Minggu, 20 Juni 2027 • Bandung</p></div></section>
 
-  <section><div class="wrap"><div class="center"><span class="eyebrow">Mempelai</span><h2 class="sec">Dua Hati, Satu Janji</h2><p class="sec-sub">Dengan hormat, kami yang berbahagia</p></div>
+  <section class="reveal"><div class="wrap"><div class="center"><span class="eyebrow">Mempelai</span><h2 class="sec">Dua Hati, Satu Janji</h2><p class="sec-sub">Dengan hormat, kami yang berbahagia</p></div>
   <div class="couple-grid">
     <div class="couple-card"><img class="photo" id="photoGroom" alt="Mempelai pria"><h3 id="groomName">Rizky Pratama</h3><p>Putra dari<br>Bapak Ahmad &amp; Ibu Siti</p></div>
     <div class="couple-card"><img class="photo" id="photoBride" alt="Mempelai wanita"><h3 id="brideName">Aulia Putri</h3><p>Putri dari<br>Bapak Hendra &amp; Ibu Rina</p></div>
   </div><div class="amp-big">&amp;</div>
   <p class="center" style="color:#6b1d2e;font-weight:600" id="introNames">Rizky &amp; Aulia</p></div></section>
 
-  <section><div class="wrap"><div class="center"><span class="eyebrow">Waktu &amp; Tempat</span><h2 class="sec">Rangkaian Acara</h2><p class="sec-sub">Kehadiranmu adalah hadiah terindah</p></div>
+  <section class="reveal"><div class="wrap"><div class="center"><span class="eyebrow">Waktu &amp; Tempat</span><h2 class="sec">Rangkaian Acara</h2><p class="sec-sub">Kehadiranmu adalah hadiah terindah</p></div>
   <div class="event"><h3>💍 Akad Nikah</h3><p class="big">Minggu, 20 Juni 2027</p><p>08.00 WIB • Masjid Agung Al-Ikhlas</p><p>Jl. Melati No. 12, Bandung</p></div>
   <div class="event" style="background:linear-gradient(180deg,#8a2a3d,#6b1d2e)"><h3>🎉 Resepsi</h3><p class="big">Minggu, 20 Juni 2027</p><p>11.00 WIB • Gedung Sasono Utomo</p><p>Jl. Kenanga No. 8, Bandung</p></div>
   <div class="center" style="margin-top:18px"><a class="btn maroon" href="https://maps.google.com/?q=Bandung" target="_blank" rel="noopener">Lihat Lokasi →</a></div></div></section>
 
-  <section><div class="wrap"><div class="center"><span class="eyebrow">Cerita Kami</span><h2 class="sec">Kisah Cinta Kami</h2><p class="sec-sub">Dari takdir pertama, sampai janji suci</p></div>
+  <section class="reveal"><div class="wrap"><div class="center"><span class="eyebrow">Cerita Kami</span><h2 class="sec">Kisah Cinta Kami</h2><p class="sec-sub">Dari takdir pertama, sampai janji suci</p></div>
   <p class="center" style="color:#5a3a40">Dari sebuah perkenalan yang sederhana, Tuhan menulis cerita yang indah. Hari ini, kami siap menulis bab berikutnya — bersama, selamanya.</p></div></section>
 
   <!-- GALERI -->
-  <section id="sec-gallery" style="background:#fdf3f1"><div class="wrap"><div class="center gallery-head"><span class="eyebrow">Galeri</span><h2 class="sec">Momen Manis Kami</h2><p class="sec-sub" id="galleryCount">20 foto • Sentuh foto untuk melihat lebih besar</p></div>
+  <section class="reveal" id="sec-gallery" style="background:#fdf3f1"><div class="wrap"><div class="center gallery-head"><span class="eyebrow">Galeri</span><h2 class="sec">Momen Manis Kami</h2><p class="sec-sub" id="galleryCount">20 foto • Sentuh foto untuk melihat lebih besar</p></div>
   <div class="gallery-grid" id="galleryGrid"></div>
   <div class="gallery-empty" id="galleryEmpty" hidden>Belum ada foto galeri.</div>
   </div></section>
 
-  <section><div class="wrap"><div class="center"><span class="eyebrow">Konfirmasi</span><h2 class="sec">RSVP &amp; Doa Restu</h2><p class="sec-sub">Kabar darimu sangat kami nantikan</p></div>
+  <section class="reveal"><div class="wrap"><div class="center"><span class="eyebrow">Konfirmasi</span><h2 class="sec">RSVP &amp; Doa Restu</h2><p class="sec-sub">Kabar darimu sangat kami nantikan</p></div>
   <form id="rsvpForm"><div class="field"><label>Nama</label><input id="rsvpName" required placeholder="Nama lengkapmu"></div>
   <div class="field"><label>Kehadiran</label><select id="rsvpAttend"><option>Hadir, InsyaAllah</option><option>Berhalangan</option></select></div>
   <div class="field"><label>Ucapan / Doa</label><textarea id="rsvpMsg" rows="3" placeholder="Tulis doa terbaikmu untuk kami…"></textarea></div>
   <button class="btn maroon" type="submit" style="width:100%">Kirim Konfirmasi ♥</button></form>
   <div id="guestbookList"></div></div></section>
 
-  <section><div class="wrap"><div class="center"><span class="eyebrow">Tanda Kasih</span><h2 class="sec">Amplop Digital</h2><p class="sec-sub">Doa restu sudah lebih dari cukup. Tapi bila berkenan memberi tanda kasih:</p>
+  <section class="reveal"><div class="wrap"><div class="center"><span class="eyebrow">Tanda Kasih</span><h2 class="sec">Amplop Digital</h2><p class="sec-sub">Doa restu sudah lebih dari cukup. Tapi bila berkenan memberi tanda kasih:</p>
   <p style="font-weight:600">Bank BCA</p><p style="font-family:'Playfair Display',serif;font-size:28px;margin:6px 0" id="accNum">123 456 7890</p><p style="color:#8a5a64">a.n. Rizky Pratama</p>
   <button class="btn" id="copyBtn" type="button">Salin Nomor Rekening</button></div></section>
 
-  <section class="center"><div class="wrap"><span class="eyebrow">Terima Kasih</span><h2 class="sec">Sampai Jumpa di Hari Bahagia Kami</h2>
+  <section class="reveal" class="center"><div class="wrap"><span class="eyebrow">Terima Kasih</span><h2 class="sec">Sampai Jumpa di Hari Bahagia Kami</h2>
   <p style="font-family:'Great Vibes',cursive;font-size:44px;color:#7a2434;margin:8px 0">Rizky &amp; Aulia</p>
   <p style="color:#5a3a40">Merupakan suatu kehormatan apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.</p></div></section>
 </main>
@@ -213,4 +260,40 @@ footer b{color:#fff;letter-spacing:.28em}
   $('coverPhoto').src=demoGallery[0];
   renderGallery();
 })();
-</script></body></html>
+</script>
+<script>
+/* ANIMASI EXC-06 : galeri dari sisi + bg foto gallery + reveal + hearts + musik */
+(function(){
+  var photos=Array.from({length:20},(_,i)=>'https://media.sahdong.my.id/demo/gallery/foto-'+String(i+1).padStart(2,'0')+'.jpg');
+  var bgA=document.getElementById('bgA'), bgB=document.getElementById('bgB'), cur=0, showA=true;
+  function setBg(i){ var url=photos[i%photos.length]; if(!url) return; var next=showA?bgB:bgA, curr=showA?bgA:bgB; if(next.src!==url){ next.src=url; next.classList.add('active'); curr.classList.remove('active'); showA=!showA; } }
+  setBg(0);
+  // Ganti background tiap scroll — tiap section pakai foto gallery beda
+  var secs=[].slice.call(document.querySelectorAll('main section, .cover'));
+  function onScroll(){
+    var mid=window.innerHeight*0.4;
+    var idx=0; secs.forEach(function(sec,i){ var r=sec.getBoundingClientRect(); if(r.top<mid) idx=i; });
+    setBg(idx);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  // Reveal + galeri dari sisi
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  // Galeri : observer khusus — kalau gagal, fallback paksa .in setelah 1.5 detik
+  var gio=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); gio.unobserve(e.target); } }); },{threshold:0.1});
+  function bindGallery(){ document.querySelectorAll('#galleryGrid figure').forEach(function(f){ gio.observe(f); }); }
+  setTimeout(bindGallery,600);
+  setTimeout(function(){ document.querySelectorAll('#galleryGrid figure').forEach(function(f){ f.classList.add('in'); }); document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); }); },2500);
+  // Hati melayang
+  var hearts=document.getElementById('hearts');
+  setInterval(function(){ if(!hearts) return; if(hearts.children.length>14) return; var sp=document.createElement('span'); sp.textContent=['♥','💗','🌸','♥'][Math.floor(Math.random()*4)]; sp.style.left=Math.random()*96+'vw'; sp.style.animationDuration=(5+Math.random()*4)+'s'; sp.style.fontSize=(12+Math.random()*14)+'px'; hearts.appendChild(sp); setTimeout(function(){ sp.remove(); },9000); },1200);
+  // Musik : tombol muter + equalizer nyala pas play
+  var mt=document.getElementById('musicToggle'), eq=document.getElementById('eqBars'), audio=document.getElementById('audioPlayer');
+  if(mt&&audio){
+    var orig=mt.addEventListener; // jangan duplikat, cukup pantau
+    audio.addEventListener('play',function(){ mt.classList.add('playing'); if(eq) eq.classList.add('show'); });
+    audio.addEventListener('pause',function(){ mt.classList.remove('playing'); if(eq) eq.classList.remove('show'); });
+  }
+})();
+</script>
+</body></html>
