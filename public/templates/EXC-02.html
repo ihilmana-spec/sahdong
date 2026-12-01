@@ -27,9 +27,9 @@ h2.sec{font-family:var(--royal);font-weight:400;font-size:28px;text-align:center
 .envelope-screen.gone{opacity:0;visibility:hidden}
 .env-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.75)}
 .envelope-screen::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.72) 0%,rgba(10,10,10,.15) 45%,rgba(10,10,10,.92) 100%);pointer-events:none}
-.env-frame{position:absolute;inset:16px;border:1px solid rgba(255,255,255,.55);z-index:2;pointer-events:none}
+.env-frame{position:absolute;inset:16px;border:1px solid rgba(255,255,255,.55);z-index:4;pointer-events:none}
 .env-frame::after{content:"";position:absolute;inset:7px;border:1px solid rgba(255,255,255,.28)}
-.env-stage{position:relative;z-index:3;height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:36px 22px 38px;text-align:center}
+.env-stage{position:relative;z-index:6;height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:36px 22px 38px;text-align:center}
 .env-top{font-family:var(--serif);font-size:20px;letter-spacing:.05em;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 .env-names{font-family:var(--royal);font-size:52px;line-height:1.05;margin-top:10px;text-shadow:0 3px 14px rgba(0,0,0,.7);letter-spacing:.02em}
 .env-date{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#e8e4da;margin-top:10px}
@@ -38,8 +38,8 @@ h2.sec{font-family:var(--royal);font-weight:400;font-size:28px;text-align:center
 .guest-card .guest{font-family:var(--royal);font-size:26px;color:#fff;margin:12px 0}
 .guest-card .place{font-family:var(--serif);font-size:19px;color:#fff}
 /* amplop 2 pintu */
-.doors{position:absolute;inset:0;z-index:5;pointer-events:none}
-.door{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(180deg,#1a1a1a,#0a0a0a);border:1px solid rgba(200,200,200,.4);transition:transform 1.1s cubic-bezier(.22,.61,.36,1) .2s;pointer-events:none}
+.doors{position:absolute;inset:0;z-index:2;pointer-events:none}
+.door{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(180deg,rgba(26,26,26,.92),rgba(10,10,10,.92));border:1px solid rgba(200,200,200,.4);transition:transform 1.1s cubic-bezier(.22,.61,.36,1) .2s;pointer-events:none}
 .door.left{left:0;transform-origin:left center}
 .door.right{right:0;transform-origin:right center}
 .envelope-screen.open .door.left{transform:perspective(900px) rotateY(-105deg)}
