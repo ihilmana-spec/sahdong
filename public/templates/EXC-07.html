@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EXC-07 · Once Upon a Forever — SAHDONG</title>
-<meta name="description" content="Undangan pernikahan storybook fairytale — sage green, emas, dan pink. Template Exclusive SAHDONG.">
+<meta name="description" content="Undangan pernikahan storybook fairytale — ilustrasi cat air sage green, emas, dan pink. Template Exclusive SAHDONG.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--sage:#cfe0b4;--sage2:#e7f0d4;--sage-deep:#7d9a5a;--cream:#fdf9ec;--paper:#fbf6e7;--ink:#4a4632;--gold:#a98a3f;--gold2:#d4af5a;--rose:#c07a7a;--rose-deep:#a85d5d;--pink:#f2b8c6;--line:#ddd3ae}
+:root{--sage:#cfe0b4;--cream:#fdf9ec;--paper:#fbf6e7;--ink:#4a4632;--gold:#a98a3f;--gold2:#d4af5a;--rose:#c07a7a;--rose-deep:#a85d5d;--line:#ddd3ae}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"Jost",sans-serif;background:#dfe8c8;color:var(--ink);overflow-x:hidden}
+body{font-family:"Jost",sans-serif;background:#e9efD6;color:var(--ink);overflow-x:hidden}
 body.locked{overflow:hidden}
 .serif{font-family:"Cormorant Garamond",serif}
 .script{font-family:"Great Vibes",cursive;font-weight:400}
@@ -28,83 +28,82 @@ h2.sec{font-family:"Cormorant Garamond",serif;font-size:38px;font-weight:600;tex
 .btn:hover{transform:translateY(-2px);background:var(--rose-deep)}
 .btn.ghost{background:rgba(255,255,255,.75);color:#6b5a1f;border:1px solid var(--gold2);box-shadow:none}
 .btn.small{padding:10px 20px;font-size:12px}
-.flower{position:absolute;font-size:22px;opacity:.85;pointer-events:none}
+/* ornamen bunga cat air di pojok section */
+.corner{position:absolute;width:170px;pointer-events:none;opacity:.95;z-index:1}
+.corner.tl{top:0;left:0;transform:rotate(180deg)}
+.corner.tr{top:0;right:0;transform:scaleX(-1) rotate(180deg)}
+.corner.bl{bottom:0;left:0;transform:scaleX(-1)}
+.corner.br{bottom:0;right:0}
+/* bingkai emas cat air: foto di bawah, bingkai PNG transparan di atas */
+.frame-wrap{position:relative;width:100%;margin:0 auto}
+.frame-wrap .photo{position:absolute;inset:11% 13.5% 12% 13.5%;width:73%;height:77%;object-fit:cover;border-radius:50%;background:#e9eecb}
+.frame-wrap .frame-img{position:relative;z-index:2;width:100%;pointer-events:none}
+.frame-wrap .ph{position:absolute;inset:0;display:grid;place-items:center;font-family:"Great Vibes",cursive;font-size:32px;color:#8a7a2e;text-align:center;padding:20%}
 /* ---------- COVER ---------- */
-#cover{position:fixed;inset:0;z-index:100;background:linear-gradient(180deg,#d9e6b8,#eef4d8);display:flex;align-items:center;justify-content:center;transition:opacity .8s,visibility .8s}
+#cover{position:fixed;inset:0;z-index:100;background:#dfe8c8 url("https://media.sahdong.my.id/exc07/forest.jpg") center/cover no-repeat;display:flex;align-items:center;justify-content:center;transition:opacity .8s,visibility .8s}
 #cover.hide{opacity:0;visibility:hidden;pointer-events:none}
-.cover-frame{position:relative;width:min(430px,92vw);height:min(760px,94vh);border:1.5px solid #b39a4a;outline:1px solid rgba(179,154,74,.5);outline-offset:8px;padding:18px;display:flex;flex-direction:column;align-items:center;background:radial-gradient(circle at 50% 30%,#f4f8e2,#dde9b8)}
-.cover-frame:before,.cover-frame:after{content:"❀";position:absolute;color:#c27d9a;font-size:26px}
-.cover-frame:before{top:6px;left:10px}.cover-frame:after{bottom:6px;right:10px}
-.cover-names{font-family:"Great Vibes",cursive;font-size:52px;line-height:1;color:#8a7a2e;text-align:center;margin-top:10px}
-.cover-photo{position:relative;width:82%;margin:18px auto 0;aspect-ratio:3/3.6;overflow:hidden;border-radius:48% 48% 8% 8%/34% 34% 6% 6%;border:3px solid #d9c37a;outline:2px solid #b39a4a;outline-offset:5px;box-shadow:0 18px 40px rgba(90,100,50,.3);background:#e9eecb;display:grid;place-items:center}
-.cover-photo img{width:100%;height:100%;object-fit:cover}
-.cover-photo .ph{font-family:"Great Vibes",cursive;font-size:34px;color:#8a7a2e}
-.guest-box{text-align:center;margin-top:auto;padding-bottom:6px}
+.cover-inner{position:relative;width:min(430px,92vw);height:min(770px,95vh);display:flex;flex-direction:column;align-items:center;padding:14px 10px}
+.cover-names{font-family:"Great Vibes",cursive;font-size:54px;line-height:1;color:#7a6a24;text-align:center;text-shadow:0 2px 0 rgba(255,255,255,.7);margin-top:6px}
+.cover-sub{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:#8a7a2e;margin-top:6px}
+#cover .frame-wrap{width:84%;margin-top:14px}
+.guest-box{text-align:center;margin-top:auto;padding-bottom:8px;background:rgba(253,249,236,.72);border-radius:18px;padding:14px 18px 16px;backdrop-filter:blur(3px)}
 .guest-box .vip{font-size:11px;letter-spacing:.35em;color:var(--gold);text-transform:uppercase}
 .guest-box .dear{font-size:14px;color:#6d6a4e;margin-top:4px}
 .guest-box .gname{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:600;color:#4d4a2f}
-#openBtn{margin-top:14px}
-.petal{position:absolute;top:-20px;font-size:16px;animation:fall linear infinite;opacity:.7;pointer-events:none}
+#openBtn{margin-top:12px}
+.petal{position:absolute;top:-24px;font-size:16px;color:#e8a2b4;animation:fall linear infinite;opacity:.8;pointer-events:none}
 @keyframes fall{to{transform:translateY(110vh) rotate(320deg)}}
 /* ---------- HERO ---------- */
 #sec-home{background:linear-gradient(180deg,#eaf2d2,#fdf9ec);padding-top:78px}
-.crest{width:92px;height:92px;margin:0 auto;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;position:relative;background:#fbf6e7}
+.crest{width:92px;height:92px;margin:0 auto;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;position:relative;background:#fbf6e7;z-index:2}
 .crest:before{content:"";position:absolute;inset:6px;border:1px dashed var(--gold);border-radius:50%}
 .crest span{font-family:"Great Vibes",cursive;font-size:52px;color:var(--gold);line-height:1}
-.oval-frame{position:relative;width:88%;margin:22px auto 0;aspect-ratio:3/3.8;overflow:hidden;border-radius:50%;border:4px solid #d9c37a;outline:2px solid #a98a3f;outline-offset:7px;box-shadow:0 22px 44px rgba(90,100,50,.28);background:#e9eecb;display:grid;place-items:center}
-.oval-frame img{width:100%;height:100%;object-fit:cover}
-.oval-frame .ph{font-family:"Great Vibes",cursive;font-size:34px;color:#8a7a2e}
-.name-card{position:relative;margin:-34px auto 0;width:86%;text-align:center;background:#fdf6e3;border:1px solid #e3d39a;border-radius:16px;padding:34px 16px 18px;box-shadow:0 14px 30px rgba(90,100,50,.16)}
-.bow{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:30px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.15))}
+#sec-home .frame-wrap{width:92%;margin-top:18px}
+.name-card{position:relative;margin:-26px auto 0;width:88%;text-align:center;background:#fdf6e3;border:1px solid #e3d39a;border-radius:16px;padding:26px 16px 18px;box-shadow:0 14px 30px rgba(90,100,50,.16);z-index:3}
 .name-card .nm{font-family:"Great Vibes",cursive;font-size:44px;color:#7a6a24;line-height:1}
 .name-card .tag{font-size:12px;letter-spacing:.2em;color:#8a7a2e;margin-top:8px}
 .name-card .hash{font-size:13px;color:var(--rose-deep);margin-top:4px}
-/* ---------- CURTAIN QUOTE ---------- */
-#sec-quote{background:var(--cream);padding:0}
-.curtain{position:relative;max-width:520px;margin:0 auto;padding:70px 30px 56px;text-align:center;background:linear-gradient(180deg,#f6cdd6,#fbeef0 30%,#fdf6e7 100%);overflow:hidden}
-.curtain:before,.curtain:after{content:"";position:absolute;top:0;width:74px;height:100%;background:repeating-linear-gradient(180deg,#efa9bd 0 26px,#f7cdd6 26px 52px);opacity:.9}
-.curtain:before{left:0;border-right:2px solid #d98a9f;border-bottom-right-radius:70px 30px}
-.curtain:after{right:0;border-left:2px solid #d98a9f;border-bottom-left-radius:70px 30px}
-.curtain blockquote{font-family:"Cormorant Garamond",serif;font-size:27px;font-style:italic;line-height:1.5;color:#6b4a3a;max-width:300px;margin:0 auto}
-.curtain .swans{margin-top:18px;font-size:13px;letter-spacing:.3em;color:#b98a9f}
+/* ---------- QUOTE / TIRAI ---------- */
+#sec-quote{padding:0}
+.curtain{position:relative;max-width:520px;margin:0 auto;min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:url("https://media.sahdong.my.id/exc07/curtain.jpg") center/cover no-repeat;padding:70px 30px 56px}
+.curtain blockquote{font-family:"Cormorant Garamond",serif;font-size:28px;font-style:italic;line-height:1.5;color:#6b4a3a;max-width:330px;margin:0 auto;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.curtain .swans{margin-top:18px;font-size:13px;letter-spacing:.3em;color:#a85d5d}
 /* ---------- COUPLE ---------- */
 #sec-couple{background:linear-gradient(180deg,#fdf9ec,#eef4d2)}
-.couple-card{background:rgba(255,253,244,.95);border:1px solid var(--line);border-radius:26px;padding:22px 20px 26px;text-align:center;margin-top:26px;box-shadow:0 16px 34px rgba(90,100,50,.12)}
-.couple-card .oval-frame{width:72%;margin:0 auto}
-.couple-card h3{font-family:"Great Vibes",cursive;font-size:42px;font-weight:400;color:#6b5a1f;margin-top:16px;line-height:1}
+.couple-card{background:rgba(255,253,244,.95);border:1px solid var(--line);border-radius:26px;padding:22px 20px 26px;text-align:center;margin-top:26px;box-shadow:0 16px 34px rgba(90,100,50,.12);position:relative;z-index:2}
+.couple-card .frame-wrap{width:76%}
+.couple-card h3{font-family:"Great Vibes",cursive;font-size:42px;font-weight:400;color:#6b5a1f;margin-top:10px;line-height:1}
 .couple-card .parents{font-size:13px;line-height:1.7;color:#7a7759;margin-top:8px}
 .amp{font-family:"Great Vibes",cursive;font-size:64px;text-align:center;color:var(--rose);line-height:1;margin:22px 0 0}
 /* ---------- SAVE THE DATE ---------- */
 #sec-date{background:linear-gradient(180deg,#eef4d2,#d9e6b8)}
-.cal{background:#fdf6e3;border:1px solid #e3d39a;border-radius:20px;padding:20px;box-shadow:0 16px 34px rgba(90,100,50,.14)}
+.cal{background:#fdf6e3;border:1px solid #e3d39a;border-radius:20px;padding:20px;box-shadow:0 16px 34px rgba(90,100,50,.14);position:relative;z-index:2}
 .cal h3{font-family:"Great Vibes",cursive;font-size:40px;font-weight:400;text-align:center;color:#6b5a1f}
 .cal .mon{font-family:"Cormorant Garamond",serif;font-size:22px;text-align:center;color:#8a7a2e;margin:2px 0 12px}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:12px}
 .cal-grid .dow{font-weight:600;color:#a98a3f;letter-spacing:.06em}
 .cal-grid .day{padding:8px 0;border-radius:50%;color:#6d6a4e}
 .cal-grid .day.hl{background:var(--rose);color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(168,93,93,.4)}
-.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px;position:relative;z-index:2}
 .cd>div{background:#fdf6e3;border:1px solid #e3d39a;border-radius:14px;padding:14px 4px;text-align:center}
 .cd b{font-family:"Cormorant Garamond",serif;font-size:30px;color:#6b5a1f;display:block;line-height:1}
 .cd span{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#8a7a2e}
 /* ---------- ACARA ---------- */
 #sec-acara{background:var(--cream)}
-.event-card{margin-top:22px;padding:26px 22px;text-align:center}
-.event-card .ico{font-size:34px}
+.event-card{margin-top:22px;padding:30px 22px;text-align:center;position:relative;z-index:2}
 .event-card h3{font-family:"Great Vibes",cursive;font-size:38px;font-weight:400;color:#6b5a1f;margin-top:6px}
 .event-card .time{font-family:"Cormorant Garamond",serif;font-size:24px;color:#8a7a2e;margin-top:4px}
 .event-card .venue{font-weight:600;margin-top:10px;font-size:15px}
 .event-card .addr{font-size:13px;line-height:1.7;color:#7a7759;margin-top:4px}
 /* ---------- DRESSCODE ---------- */
 #sec-dress{background:linear-gradient(180deg,#fdf9ec,#eef4d2)}
-.dress-box{margin-top:22px;padding:26px 22px;text-align:center}
-.dress-icons{font-size:44px;letter-spacing:14px;margin:14px 0}
-.swatches{display:flex;justify-content:center;gap:10px;margin:10px 0 4px}
+.dress-box{margin-top:22px;padding:26px 22px;text-align:center;position:relative;z-index:2}
+.swatches{display:flex;justify-content:center;gap:10px;margin:14px 0 4px}
 .swatches span{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.18);display:inline-block}
 .note{margin-top:18px;background:#f7ecd2;border:1px dashed #c9a94f;border-radius:14px;padding:14px;font-size:13px;line-height:1.7;color:#6d5c1f}
 /* ---------- RSVP ---------- */
 #sec-rsvp{background:linear-gradient(180deg,#eef4d2,#d9e6b8)}
-.rsvp-card{margin-top:22px;padding:28px 22px}
+.rsvp-card{margin-top:22px;padding:28px 22px;position:relative;z-index:2}
 .rsvp-choice{display:grid;gap:10px;margin:16px 0}
 .choice{border:2px solid #e3d39a;background:#fff;border-radius:999px;padding:13px;font-family:"Jost",sans-serif;font-size:14px;font-weight:600;cursor:pointer;color:#6d6a4e;transition:.2s}
 .choice.on{background:var(--rose);border-color:var(--rose);color:#fff}
@@ -118,32 +117,30 @@ h2.sec{font-family:"Cormorant Garamond",serif;font-size:38px;font-weight:600;tex
 .wish-item small{font-size:10px;letter-spacing:.2em;color:#a98a3f;text-transform:uppercase}
 /* ---------- RUNDOWN ---------- */
 #sec-rundown{background:var(--cream)}
-.timeline{margin-top:24px;position:relative;padding-left:26px}
+.timeline{margin-top:24px;position:relative;padding-left:26px;z-index:2}
 .timeline:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(#d9c37a,#f2b8c6)}
 .tl{position:relative;padding-bottom:20px}
-.tl:before{content:"❀";position:absolute;left:-26px;top:-2px;font-size:17px}
+.tl:before{content:"❀";position:absolute;left:-26px;top:-2px;font-size:17px;color:#c07a7a}
 .tl b{font-family:"Cormorant Garamond",serif;font-size:22px;color:#6b5a1f}
 .tl p{font-size:13px;color:#7a7759;margin-top:2px}
 /* ---------- GALERI ---------- */
 #sec-gallery{background:linear-gradient(180deg,#fdf9ec,#eef4d2)}
-.slider{position:relative;margin-top:22px}
-.slide-frame{border-radius:26px 26px 8px 8px;overflow:hidden;border:3px solid #d9c37a;outline:1px solid #a98a3f;outline-offset:4px;aspect-ratio:3/3.6;background:#e9eecb;display:grid;place-items:center;box-shadow:0 18px 36px rgba(90,100,50,.22)}
-.slide-frame img{width:100%;height:100%;object-fit:cover}
-.slide-frame .ph{font-family:"Great Vibes",cursive;font-size:34px;color:#8a7a2e;text-align:center;padding:20px}
-.slide-cap{text-align:center;font-family:"Cormorant Garamond",serif;font-size:22px;color:#6b5a1f;margin-top:14px}
-.nav-btn{position:absolute;top:44%;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:rgba(255,255,255,.9);cursor:pointer;font-size:18px;color:#6b5a1f;box-shadow:0 6px 14px rgba(0,0,0,.15)}
-.nav-btn.prev{left:-6px}.nav-btn.next{right:-6px}
+.slider{position:relative;margin-top:22px;z-index:2}
+.slider .frame-wrap{width:94%}
+.slide-cap{text-align:center;font-family:"Cormorant Garamond",serif;font-size:22px;color:#6b5a1f;margin-top:10px}
+.nav-btn{position:absolute;top:44%;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:rgba(255,255,255,.9);cursor:pointer;font-size:18px;color:#6b5a1f;box-shadow:0 6px 14px rgba(0,0,0,.15);z-index:5}
+.nav-btn.prev{left:-2px}.nav-btn.next{right:-2px}
 .dots{display:flex;justify-content:center;gap:7px;margin-top:14px}
 .dots span{width:8px;height:8px;border-radius:50%;background:#d9cfa3;cursor:pointer}
 .dots span.on{background:var(--rose);width:22px;border-radius:99px}
 /* ---------- STORY ---------- */
 #sec-story{background:var(--cream)}
-.story-card{margin-top:22px;padding:26px 22px;text-align:center}
+.story-card{margin-top:22px;padding:26px 22px;text-align:center;position:relative;z-index:2}
 .story-card h3{font-family:"Cormorant Garamond",serif;font-size:26px;color:#6b5a1f}
 .story-card p{font-size:14.5px;line-height:1.85;color:#6d6a4e;margin-top:10px}
 /* ---------- GIFT ---------- */
 #sec-gift{background:linear-gradient(180deg,#fdf9ec,#eef4d2)}
-.gift-card{margin-top:22px;padding:26px 22px;text-align:center}
+.gift-card{margin-top:22px;padding:26px 22px;text-align:center;position:relative;z-index:2}
 .acc{border:1px solid #e3d39a;border-radius:14px;margin-top:12px;overflow:hidden;text-align:left}
 .acc-head{width:100%;background:#f7ecd2;border:0;padding:14px 16px;font:inherit;font-weight:600;color:#6b5a1f;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
 .acc-body{display:none;padding:14px 16px 16px;font-size:14px;line-height:1.8}
@@ -151,9 +148,10 @@ h2.sec{font-family:"Cormorant Garamond",serif;font-size:38px;font-weight:600;tex
 .acc.open .acc-head span:last-child{transform:rotate(180deg)}
 /* ---------- PENUTUP ---------- */
 #sec-closing{background:linear-gradient(180deg,#d9e6b8,#c8daa4);padding-bottom:40px}
-.closing-card{padding:34px 22px;text-align:center}
+.closing-card{padding:34px 22px;text-align:center;position:relative;z-index:2}
 .closing-card .script{font-size:48px;color:#6b5a1f;line-height:1.1}
 .closing-card p{font-size:14px;line-height:1.8;color:#5d5a40;margin-top:12px}
+#sec-closing .frame-wrap{width:84%;margin-top:28px}
 footer{text-align:center;padding:26px 10px 34px;font-size:12px;letter-spacing:.22em;color:#6d6a4e;text-transform:uppercase}
 footer a{color:#6b5a1f;text-decoration:none;font-weight:600}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#4a4632;color:#fff;padding:12px 20px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.3s;z-index:200;max-width:90vw;text-align:center}
@@ -169,9 +167,10 @@ footer a{color:#6b5a1f;text-decoration:none;font-weight:600}
 
 <!-- COVER -->
 <div id="cover">
-  <div class="cover-frame">
+  <div class="cover-inner">
+    <div class="cover-sub">The Wedding Of</div>
     <div class="cover-names" id="coverNames">Aisyah &amp; Rizky</div>
-    <div class="cover-photo" id="coverPhotoBox"><img id="coverPhoto" alt="Foto mempelai"><span class="ph" id="coverPh" hidden>Once upon a time…</span></div>
+    <div class="frame-wrap" ><img class="photo" id="coverPhoto" alt="Foto mempelai"><span class="ph" id="coverPh" hidden>Once upon a time…</span><img class="frame-img" onerror="this.style.display='none'" src="https://media.sahdong.my.id/exc07/frame.png" alt="" aria-hidden="true"></div>
     <div class="guest-box">
       <div class="vip">✦ Dearest Guest ✦</div>
       <div class="dear">Kepada Yth. Bapak / Ibu / Saudara/i</div>
@@ -187,12 +186,13 @@ footer a{color:#6b5a1f;text-decoration:none;font-weight:600}
 <main id="mainContent" hidden>
   <!-- HERO -->
   <section id="sec-home">
+    <img onerror="this.style.display='none'" class="corner tl" src="https://media.sahdong.my.id/exc07/flowers.png" alt="" aria-hidden="true">
+    <img onerror="this.style.display='none'" class="corner tr" src="https://media.sahdong.my.id/exc07/flowers.png" alt="" aria-hidden="true">
     <div class="wrap">
       <span class="eyebrow">A Tale of Two Hearts</span>
       <div class="crest"><span id="monogram">A</span></div>
-      <div class="oval-frame reveal"><img id="heroPhoto" alt="Foto mempelai"><span class="ph" id="heroPh" hidden>Our fairytale begins</span></div>
+      <div class="frame-wrap" ><img class="photo" id="heroPhoto" alt="Foto mempelai"><span class="ph" id="heroPh" hidden>Our fairytale begins</span><img class="frame-img" onerror="this.style.display='none'" src="https://media.sahdong.my.id/exc07/frame.png" alt="" aria-hidden="true"></div>
       <div class="name-card reveal">
-        <div class="bow">🎀</div>
         <div class="nm" id="heroNames">Aisyah &amp; Rizky</div>
         <div class="tag" id="heroDate">Sabtu, 02 Januari 2027</div>
         <div class="hash" id="heroHash">#OnceUponAisyahRizky</div>
@@ -205,29 +205,33 @@ footer a{color:#6b5a1f;text-decoration:none;font-weight:600}
   <!-- QUOTE -->
   <section id="sec-quote"><div class="curtain reveal">
     <blockquote id="quoteText">“A thousand little moments led us to this beautiful forever.”</blockquote>
-    <div class="swans">♡ ♡ ♡</div>
+    <div class="swans">✦ ✦ ✦</div>
   </div></section>
 
   <!-- COUPLE -->
-  <section id="sec-couple"><div class="wrap">
+  <section id="sec-couple">
+    <img onerror="this.style.display='none'" class="corner tr" src="https://media.sahdong.my.id/exc07/flowers.png" alt="" aria-hidden="true">
+    <div class="wrap">
     <span class="eyebrow">Once Upon a Forever</span>
     <h2 class="sec">Mempelai Berbahagia</h2>
     <p class="sec-sub" id="introText">Di bawah langit yang sama, dua jalan bertemu dan menjadi satu cerita. Dengan bahagia, kami mengundangmu menyaksikan awal dari selamanya kami.</p>
     <div class="couple-card reveal">
-      <div class="oval-frame"><img id="portraitGroom" alt="Mempelai pria"><span class="ph" id="pgPh" hidden>Mempelai Pria</span></div>
+      <div class="frame-wrap" ><img class="photo" id="portraitGroom" alt="Foto mempelai"><span class="ph" id="pgPh" hidden>Mempelai Pria</span><img class="frame-img" onerror="this.style.display='none'" src="https://media.sahdong.my.id/exc07/frame.png" alt="" aria-hidden="true"></div>
       <h3 id="groomName">Rizky</h3>
       <p class="parents" id="groomParents"></p>
     </div>
     <div class="amp">&amp;</div>
     <div class="couple-card reveal">
-      <div class="oval-frame"><img id="portraitBride" alt="Mempelai wanita"><span class="ph" id="pbPh" hidden>Mempelai Wanita</span></div>
+      <div class="frame-wrap" ><img class="photo" id="portraitBride" alt="Foto mempelai"><span class="ph" id="pbPh" hidden>Mempelai Wanita</span><img class="frame-img" onerror="this.style.display='none'" src="https://media.sahdong.my.id/exc07/frame.png" alt="" aria-hidden="true"></div>
       <h3 id="brideName">Aisyah</h3>
       <p class="parents" id="brideParents"></p>
     </div>
   </div></section>
 
   <!-- SAVE THE DATE -->
-  <section id="sec-date"><div class="wrap">
+  <section id="sec-date">
+    <img onerror="this.style.display='none'" class="corner tl" src="https://media.sahdong.my.id/exc07/flowers.png" alt="" aria-hidden="true">
+    <div class="wrap">
     <span class="eyebrow">Mark Your Calendar</span>
     <h2 class="sec">Save the Date</h2>
     <div class="cal reveal" style="margin-top:22px">
@@ -241,16 +245,17 @@ footer a{color:#6b5a1f;text-decoration:none;font-weight:600}
       <div><b id="cdM">00</b><span>Minutes</span></div>
       <div><b id="cdS">00</b><span>Seconds</span></div>
     </div>
-    <div style="text-align:center;margin-top:18px"><button class="btn" id="icsBtn">Add to Calendar</button></div>
+    <div style="text-align:center;margin-top:18px;position:relative;z-index:2"><button class="btn" id="icsBtn">Add to Calendar</button></div>
   </div></section>
 
   <!-- ACARA -->
-  <section id="sec-acara"><div class="wrap">
+  <section id="sec-acara">
+    <img onerror="this.style.display='none'" class="corner br" src="https://media.sahdong.my.id/exc07/flowers.png" alt="" aria-hidden="true">
+    <div class="wrap">
     <span class="eyebrow">A Day to Remember</span>
     <h2 class="sec">Waktu &amp; Tempat</h2>
     <p class="sec-sub">Dengan hati penuh syukur, kami mengundangmu merayakan hari ketika dua jiwa memulai perjalanan bersama.</p>
     <div class="card event-card reveal">
-      <div class="ico">💍</div>
       <h3>Akad Nikah</h3>
       <div class="time" id="akadWhen"></div>
       <div class="venue" id="akadVenue"></div>
@@ -258,7 +263,6 @@ footer a{color:#6b5a1f;text-decoration:none;font-weight:600}
       <div style="margin-top:14px"><a class="btn ghost small" id="akadMaps" href="#" target="_blank" rel="noopener">View Maps</a></div>
     </div>
     <div class="card event-card reveal">
-      <div class="ico">🥂</div>
       <h3>Resepsi</h3>
       <div class="time" id="recWhen"></div>
       <div class="venue" id="recVenue"></div>
@@ -268,12 +272,13 @@ footer a{color:#6b5a1f;text-decoration:none;font-weight:600}
   </div></section>
 
   <!-- DRESSCODE -->
-  <section id="sec-dress"><div class="wrap">
+  <section id="sec-dress">
+    <img onerror="this.style.display='none'" class="corner tl" src="https://media.sahdong.my.id/exc07/flowers.png" alt="" aria-hidden="true">
+    <div class="wrap">
     <span class="eyebrow">What to Wear</span>
     <h2 class="sec">Dresscode</h2>
     <p class="sec-sub">Datanglah dengan busana terbaikmu, terinspirasi pesona taman kerajaan yang abadi.</p>
     <div class="card dress-box reveal">
-      <div class="dress-icons">🤵 👗</div>
       <p style="font-weight:600;letter-spacing:.14em;font-size:12px;text-transform:uppercase;color:#8a7a2e">Men — Garden &nbsp;·&nbsp; Women — Garden Party</p>
       <div class="swatches"><span style="background:#3a3a34"></span><span style="background:#8fae7a"></span><span style="background:#e8d9a0"></span><span style="background:#e8a2b4"></span><span style="background:#c9b896"></span></div>
       <div class="note"><b>Note:</b> Kami mohon tamu tidak mengenakan putih atau gading, karena warna tersebut khusus untuk mempelai wanita.</div>
@@ -281,7 +286,9 @@ footer a{color:#6b5a1f;text-decoration:none;font-weight:600}
   </div></section>
 
   <!-- RSVP -->
-  <section id="sec-rsvp"><div class="wrap">
+  <section id="sec-rsvp">
+    <img onerror="this.style.display='none'" class="corner tr" src="https://media.sahdong.my.id/exc07/flowers.png" alt="" aria-hidden="true">
+    <div class="wrap">
     <span class="eyebrow">Be Our Guest</span>
     <h2 class="sec">RSVP</h2>
     <p class="sec-sub" id="rsvpNote">Mohon konfirmasi kehadiranmu sebelum hari-H, agar kami bisa menyambutmu dengan sebaik-baiknya.</p>
@@ -289,7 +296,7 @@ footer a{color:#6b5a1f;text-decoration:none;font-weight:600}
       <form id="rsvpForm">
         <label style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a7a2e;font-weight:600">Will you be joining our celebration?</label>
         <div class="rsvp-choice">
-          <button type="button" class="choice on" data-att="Hadir">Joyfully Accept ✓</button>
+          <button type="button" class="choice on" data-att="Hadir">Joyfully Accept</button>
           <button type="button" class="choice" data-att="Tidak hadir">Regretfully Decline</button>
         </div>
         <div class="field"><label for="rsvpName">Nama</label><input id="rsvpName" required placeholder="Nama lengkapmu"></div>
@@ -302,18 +309,22 @@ footer a{color:#6b5a1f;text-decoration:none;font-weight:600}
   </div></section>
 
   <!-- RUNDOWN -->
-  <section id="sec-rundown"><div class="wrap">
+  <section id="sec-rundown">
+    <img onerror="this.style.display='none'" class="corner bl" src="https://media.sahdong.my.id/exc07/flowers.png" alt="" aria-hidden="true">
+    <div class="wrap">
     <span class="eyebrow">The Order of the Day</span>
     <h2 class="sec">Rundown Acara</h2>
     <div class="timeline reveal" id="rundown"></div>
   </div></section>
 
   <!-- GALERI -->
-  <section id="sec-gallery"><div class="wrap">
+  <section id="sec-gallery">
+    <img onerror="this.style.display='none'" class="corner tr" src="https://media.sahdong.my.id/exc07/flowers.png" alt="" aria-hidden="true">
+    <div class="wrap">
     <span class="eyebrow">Every Chapter Brought Us Closer</span>
     <h2 class="sec">The Chapters of Us</h2>
     <div class="slider reveal">
-      <div class="slide-frame" id="slideFrame"><img id="slideImg" alt="Foto galeri"><span class="ph" id="slidePh" hidden>Belum ada foto galeri.<br>Foto akan tampil di sini setelah diunggah dari editor.</span></div>
+      <div class="frame-wrap" ><img class="photo" id="slideImg" alt="Foto mempelai"><span class="ph" id="slidePh" hidden>Belum ada foto galeri. Foto akan tampil di sini setelah diunggah dari editor.</span><img class="frame-img" onerror="this.style.display='none'" src="https://media.sahdong.my.id/exc07/frame.png" alt="" aria-hidden="true"></div>
       <button class="nav-btn prev" id="slidePrev" aria-label="Foto sebelumnya">‹</button>
       <button class="nav-btn next" id="slideNext" aria-label="Foto berikutnya">›</button>
       <div class="slide-cap" id="slideCap">Chapter 01</div>
@@ -322,7 +333,9 @@ footer a{color:#6b5a1f;text-decoration:none;font-weight:600}
   </div></section>
 
   <!-- STORY -->
-  <section id="sec-story"><div class="wrap">
+  <section id="sec-story">
+    <img onerror="this.style.display='none'" class="corner tl" src="https://media.sahdong.my.id/exc07/flowers.png" alt="" aria-hidden="true">
+    <div class="wrap">
     <span class="eyebrow">Scenes of Forever</span>
     <h2 class="sec">Where Our Story Began</h2>
     <div class="card story-card reveal"><h3 id="storyTitle">Bab Pertama Kami</h3><p id="storyText"></p>
@@ -332,19 +345,22 @@ footer a{color:#6b5a1f;text-decoration:none;font-weight:600}
   </div></section>
 
   <!-- KEEPSAKE -->
-  <section id="sec-keepsake" style="background:var(--cream)"><div class="wrap">
+  <section id="sec-keepsake" style="background:var(--cream)">
+    <img onerror="this.style.display='none'" class="corner br" src="https://media.sahdong.my.id/exc07/flowers.png" alt="" aria-hidden="true">
+    <div class="wrap">
     <span class="eyebrow">A Fairytale Keepsake</span>
     <h2 class="sec">Abadikan Momenmu</h2>
     <p class="sec-sub">Bagikan momenmu saat menghadiri pernikahan kami dengan hashtag di bawah ini.</p>
-    <div class="card reveal" style="margin-top:22px;padding:26px 22px;text-align:center">
-      <div style="font-size:44px">📸</div>
+    <div class="card reveal" style="margin-top:22px;padding:26px 22px;text-align:center;position:relative;z-index:2">
       <p style="font-family:'Cormorant Garamond',serif;font-size:24px;color:#6b5a1f;margin-top:8px" id="keepHash">#OnceUponAisyahRizky</p>
       <button class="btn" id="copyHashBtn2" style="margin-top:14px">Salin Hashtag</button>
     </div>
   </div></section>
 
   <!-- GIFT -->
-  <section id="sec-gift"><div class="wrap">
+  <section id="sec-gift">
+    <img onerror="this.style.display='none'" class="corner tl" src="https://media.sahdong.my.id/exc07/flowers.png" alt="" aria-hidden="true">
+    <div class="wrap">
     <span class="eyebrow">A Little Blessing</span>
     <h2 class="sec">Amplop Digital</h2>
     <p class="sec-sub">Kehadiranmu adalah hadiah terbesar bagi kami. Namun jika berkenan memberi tanda kasih, kami sediakan amplop digital berikut.</p>
@@ -366,7 +382,7 @@ footer a{color:#6b5a1f;text-decoration:none;font-weight:600}
       <p id="closingText">Terima kasih sudah menjadi bagian dari cerita kami. Doa dan kehadiranmu membuat hari istimewa ini jauh lebih bermakna, dan akan selalu kami kenang.</p>
       <div class="script" id="closingNames" style="font-size:40px;margin-top:18px">Aisyah &amp; Rizky</div>
     </div>
-    <div class="oval-frame reveal" style="width:80%;margin-top:28px"><img id="closingPhoto" alt="Foto penutup"><span class="ph" id="closingPh" hidden>…and they lived happily ever after</span></div>
+    <div class="frame-wrap" ><img class="photo" id="closingPhoto" alt="Foto mempelai"><span class="ph" id="closingPh" hidden>…and they lived happily ever after</span><img class="frame-img" onerror="this.style.display='none'" src="https://media.sahdong.my.id/exc07/frame.png" alt="" aria-hidden="true"></div>
   </div></section>
   <footer>SAHDONG · <a href="https://sahdong.my.id" target="_blank" rel="noopener">sahdong.my.id</a></footer>
 </main>
