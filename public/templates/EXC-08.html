@@ -89,7 +89,6 @@ section{padding:52px 0;position:relative}
 .portrait .fallback{font-size:12px;letter-spacing:.2em;color:var(--gold-deep);text-transform:uppercase;padding:10px}
 .couple-card h3{font-family:var(--serif);font-size:26px;margin:14px 0 4px;color:var(--ink);line-height:1.15}
 .couple-card .parents{font-size:14px;color:var(--soft);margin:0;line-height:1.5}
-.amp-big{font-family:var(--script);font-size:56px;color:var(--gold-deep);text-align:center;line-height:1;margin:18px 0 4px}
 /* ===== ACARA ===== */
 .event-card{background:rgba(253,251,244,.8);backdrop-filter:blur(12px);border:1px solid rgba(212,184,120,.6);border-radius:16px;padding:26px 22px;margin-bottom:16px;position:relative;overflow:hidden}
 .event-card.akad{background:linear-gradient(180deg,rgba(7,34,45,.7),rgba(20,96,111,.7));color:#fff;border-color:#07222d}
@@ -186,7 +185,7 @@ footer{padding:12px 12px calc(20px + env(safe-area-inset-bottom));text-align:cen
 .couple-stack .portrait{border:2px solid rgba(232,205,138,.85);box-shadow:0 14px 30px rgba(0,0,0,.45)}
 .couple-stack .groom-card .portrait{aspect-ratio:4/5;border-radius:18px 18px 18px 4px}
 .couple-stack .bride-card .portrait{aspect-ratio:1/1;border-radius:50%;transform:rotate(2deg)}
-.amp-mid{font-family:var(--royal);font-size:56px;color:var(--gold);text-align:center;line-height:1;margin:6px 0 -8px;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.amp-mid{display:flex;align-items:center;gap:16px;justify-content:center;font-family:var(--royal);font-size:52px;color:var(--gold);line-height:1;margin:24px 0;text-shadow:0 2px 14px rgba(0,0,0,.7)} .amp-mid::before,.amp-mid::after{content:"";height:1px;width:72px;background:linear-gradient(90deg,transparent,var(--gold))} .amp-mid::after{background:linear-gradient(90deg,var(--gold),transparent)}
 .gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
 .g-item{margin:0;position:relative;border-radius:14px;overflow:hidden;cursor:zoom-in;border:1px solid rgba(232,205,138,.5);opacity:0;transform:translateY(22px) scale(.93);transition:opacity .55s ease,transform .55s cubic-bezier(.22,.61,.36,1);transition-delay:var(--d,0ms)}
 .g-item.show{opacity:1;transform:none}
@@ -210,12 +209,22 @@ option{color:#10222b}
 .couple-stack .groom-card{align-self:flex-start;text-align:left;margin-top:0}
 .couple-stack .bride-card{align-self:flex-end;text-align:right;margin-top:24px}
 .couple-stack .couple-card .portrait{aspect-ratio:4/5;border-radius:18px;transform:none}
-.amp-mid{margin:16px 0 4px}
+.amp-mid{margin:24px 0}
 
 /* ===== REVISI 2: FONT CERITA HARUS KELIATAN — dulu #3d4c52 abu gelap ===== */
 .tl p{color:#fdf6dd!important;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 .tl h3{color:#fdf6dd!important;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 .tl .chapter{color:#e8cd8a!important;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.couple-stack .groom-card{order:1}.couple-stack .amp-mid{order:2}.couple-stack .bride-card{order:3}
+
+/* ===== ANIMASI MUNCUL BERULANG — tiap swipe & tiap scroll ===== */
+.reveal{opacity:0;transition:opacity .6s ease,transform .6s cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--rd,0)*70ms);will-change:opacity,transform}
+.reveal[data-anim="up"]{transform:translateY(26px)}
+.reveal[data-anim="left"]{transform:translateX(-34px)}
+.reveal[data-anim="right"]{transform:translateX(34px)}
+.reveal[data-anim="zoom"]{transform:scale(.92)}
+.reveal[data-anim="flip"]{transform:perspective(600px) rotateX(10deg) translateY(14px)}
+.reveal.in{opacity:1;transform:none}
 </style>
 </head>
 <body class="lock">
@@ -385,10 +394,10 @@ function playGalleryAppear(){
   const page = $("sec-gallery"); if(!page) return;
   if(!galleryIO){
     galleryIO = new IntersectionObserver(entries => {
-      entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add("show"); galleryIO.unobserve(en.target); } });
+      entries.forEach(en => { if(en.isIntersecting) en.target.classList.add("show"); else en.target.classList.remove("show"); });
     }, {root: page, threshold: 0.15});
   }
-  page.querySelectorAll(".g-item:not(.show)").forEach(el => galleryIO.observe(el));
+  page.querySelectorAll(".g-item").forEach(el => { el.classList.remove("show"); galleryIO.unobserve(el); galleryIO.observe(el); });
 }
 
 /* ---------- RENDER ---------- */
@@ -512,11 +521,31 @@ function pageFx(){
   const ring = document.createElement("span"); ring.className = "page-fx-ring"; vp.appendChild(ring); setTimeout(() => ring.remove(), 1000);
   for(let i=0;i<9;i++){ const b = document.createElement("span"); b.className = "page-fx-burst"; const a = Math.random()*Math.PI*2, d = 40+Math.random()*90; b.style.setProperty("--bx", Math.cos(a)*d+"px"); b.style.left = (30+Math.random()*40)+"%"; b.style.top = (45+Math.random()*25)+"%"; vp.appendChild(b); setTimeout(() => b.remove(), 1100); }
 }
+/* ---------- ANIMASI MUNCUL BERULANG: swipe kanan/kiri & scroll atas/bawah ---------- */
+const REVEAL_ANIMS = ["up","left","right","zoom","flip"];
+(function markReveal(){
+  const els = document.querySelectorAll(".page .wrap > *, .page .glass > *, .page .hero-inner > *, .page .tl, .page .couple-stack > *");
+  els.forEach((el, i) => { if(el.classList.contains("reveal")) return; el.classList.add("reveal"); el.dataset.anim = REVEAL_ANIMS[i % REVEAL_ANIMS.length]; el.style.setProperty("--rd", (i % 4)); });
+})();
+const revealObservers = new Map();
+function setupReveal(page){
+  if(revealObservers.has(page)) return;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if(en.isIntersecting) en.target.classList.add("in"); else en.target.classList.remove("in"); });
+  }, {root: page, threshold: 0.12});
+  page.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  revealObservers.set(page, io);
+}
+pages.forEach(setupReveal);
+function replayPage(i){
+  const page = pages[i]; if(!page) return;
+  const io = revealObservers.get(page);
+  page.querySelectorAll(".reveal").forEach(el => { el.classList.remove("in"); if(io){ io.unobserve(el); io.observe(el); } });
+}
 function enterPage(i){
   const page = pages[i]; if(!page) return;
   if(page.id === "sec-gallery") playGalleryAppear();
-  page.querySelectorAll(".reveal").forEach(el => el.classList.remove("in"));
-  setTimeout(() => { page.querySelectorAll(".reveal").forEach((el, k) => setTimeout(() => el.classList.add("in"), k*90)); }, 80);
+  replayPage(i);
 }
 function goToPage(i, withFx=true){
   if(!pages.length) return;
