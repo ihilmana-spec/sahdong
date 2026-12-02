@@ -13,7 +13,7 @@
 :root{--deep:#0b2e3a;--deep2:#07222d;--teal:#14606f;--pearl:#f6f1e2;--paper:#fdfbf4;--ink:#10222b;--soft:#5d7078;--gold:#d4b878;--gold-deep:#a9853c;--foam:#cfe8e4;--serif:"Cormorant Garamond",serif;--royal:"Marcellus",serif;--body:"Jost",sans-serif;--script:"Great Vibes",cursive}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}body{margin:0;background:var(--deep);color:var(--ink);font-family:var(--body);font-size:17px;font-weight:300;overflow-x:hidden}html,body{max-width:100%;overflow-x:hidden}body.lock{overflow:hidden}[hidden]{display:none!important}button,input,textarea,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{cursor:pointer}::selection{background:var(--gold)}
 .wrap{max-width:520px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
-/* ===== BACKGROUND : exc8/bg.jpg + lapisan laut ===== */
+/* ===== BACKGROUND : exc08/bg.jpg + lapisan laut ===== */
 .sea-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--deep)}
 .sea-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;filter:brightness(.9) saturate(1.05)}
 .sea-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,46,58,.35),rgba(11,46,58,.15) 40%,rgba(7,34,45,.75))}
@@ -40,7 +40,8 @@ section{padding:52px 0;position:relative}
 .topbar.show{display:flex}.topbar .brand{font-family:var(--royal);font-size:18px;letter-spacing:.18em;color:#fff}.topbar .brand b{color:var(--gold)}
 .topbar .acts{display:flex;gap:8px}.iconbtn{width:36px;height:36px;border:1px solid rgba(212,184,120,.6);border-radius:50%;background:rgba(7,34,45,.6);color:var(--gold);display:grid;place-items:center;font-size:15px;line-height:1}
 /* tombol musik kerang */
-#musicToggle{position:fixed;right:16px;bottom:16px;z-index:120;width:54px;height:54px;border-radius:50%;border:2px solid #fff;background:linear-gradient(180deg,#d4b878,#a9853c);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 10px 22px rgba(0,0,0,.3)}
+/* tombol musik ikut topbar — nggak nongol di cover */
+#musicToggle{border-color:rgba(212,184,120,.6)}
 /* ===== COVER : PENCET KERANG ===== */
 .cover{position:fixed;inset:0;z-index:100;overflow:hidden;display:grid;place-items:center;transition:opacity .7s ease,visibility .7s;padding:18px 0;background:var(--deep)}
 .cover.gone{opacity:0;visibility:hidden}
@@ -180,11 +181,11 @@ footer{padding:12px 12px calc(20px + env(safe-area-inset-bottom));text-align:cen
 </head>
 <body class="lock">
 <div class="preview-toolbar" id="previewToolbar"><span>Mode Pratinjau</span><a id="backToEditor" href="#">Kembali ke Editor</a></div>
-<div class="sea-bg" id="seaBg"><img src="https://media.sahdong.my.id/exc8/bg.jpg" alt=""></div>
+<div class="sea-bg" id="seaBg"><img src="https://media.sahdong.my.id/exc08/bg.jpg" alt=""></div>
 
 <!-- COVER : PENCET KERANG -->
 <div class="cover" id="coverScreen">
-  <img class="cover-bg" id="coverImg" src="https://media.sahdong.my.id/exc8/bg.jpg" alt="">
+  <img class="cover-bg" id="coverImg" src="https://media.sahdong.my.id/exc08/bg.jpg" alt="">
   <div class="cover-stage" id="coverStage">
     <div>
       <h1>Undangan Pernikahan</h1>
@@ -205,8 +206,7 @@ footer{padding:12px 12px calc(20px + env(safe-area-inset-bottom));text-align:cen
   </div>
 </div>
 
-<header class="topbar" id="topbar"><a class="brand" href="https://sahdong.my.id" target="_blank" rel="noopener">SAH<b>DONG</b></a><div class="acts"><button class="iconbtn" id="shareButton" type="button" aria-label="Bagikan">↗</button></div></header>
-<button id="musicToggle" aria-label="Putar / jeda musik" hidden>♫</button>
+<header class="topbar" id="topbar"><a class="brand" href="https://sahdong.my.id" target="_blank" rel="noopener">SAH<b>DONG</b></a><div class="acts"><button class="iconbtn" id="musicToggle" type="button" aria-label="Putar / jeda musik" hidden>♫</button><button class="iconbtn" id="shareButton" type="button" aria-label="Bagikan">↗</button></div></header>
 <audio id="audioPlayer" loop preload="none"></audio>
 
 <main id="invitationContent" hidden><div class="swipe-viewport" id="swipeViewport"><div class="swipe-track" id="swipeTrack">
