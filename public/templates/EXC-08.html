@@ -400,6 +400,16 @@ function playGalleryAppear(){
   page.querySelectorAll(".g-item").forEach(el => { el.classList.remove("show"); galleryIO.unobserve(el); galleryIO.observe(el); });
 }
 
+/* ---------- LIGHTBOX GALERI — dibalikin, kehapus pas ganti swipe -> grid ---------- */
+function updateGalleryCount(){ text("lightboxCount", galleryPhotos.length ? (galleryIndex+1) + " / " + galleryPhotos.length : ""); }
+function openLightbox(i){ if(!galleryPhotos.length) return; galleryIndex = i; $("lightboxImg").src = galleryPhotos[i]; $("lightbox").classList.add("show"); updateGalleryCount(); }
+function closeLightbox(){ $("lightbox").classList.remove("show"); }
+function galleryLightStep(dir){ if(!galleryPhotos.length) return; galleryIndex = (galleryIndex + dir + galleryPhotos.length) % galleryPhotos.length; $("lightboxImg").src = galleryPhotos[galleryIndex]; updateGalleryCount(); }
+$("lightboxPrev").addEventListener("click", e => { e.stopPropagation(); galleryLightStep(-1); });
+$("lightboxNext").addEventListener("click", e => { e.stopPropagation(); galleryLightStep(1); });
+$("lightboxClose").addEventListener("click", closeLightbox);
+$("lightbox").addEventListener("click", e => { if(e.target === $("lightbox")) closeLightbox(); });
+
 /* ---------- RENDER ---------- */
 function renderInvitation(invitation, data, groom, bride, isDemo=false){
    if(invitation && invitation.music && !data.music) data.music = invitation.music;
