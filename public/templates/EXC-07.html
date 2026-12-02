@@ -35,9 +35,8 @@ h2.sec{font-family:"Cormorant Garamond",serif;font-size:38px;font-weight:600;tex
 .corner.bl{bottom:0;left:0;transform:scaleX(-1)}
 .corner.br{bottom:0;right:0}
 /* bingkai emas cat air: foto di bawah, bingkai PNG transparan di atas */
-.frame-wrap{position:relative;width:100%;margin:0 auto}
-.frame-wrap .photo{position:absolute;inset:22% 24.6% 21.6% 24.6%;width:50.9%;height:56.4%;object-fit:cover;border-radius:50%;background:#e9eecb}
-.frame-wrap .frame-img{position:relative;z-index:2;width:100%;pointer-events:none}
+.frame-wrap{position:relative;width:100%;margin:0 auto;aspect-ratio:3/3.7;border-radius:50%;overflow:hidden;border:4px solid #d9c37a;outline:2px solid #a98a3f;outline-offset:6px;box-shadow:0 22px 44px rgba(90,100,50,.28);background:#e9eecb}
+.frame-wrap .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;background:#e9eecb}
 .frame-wrap .ph{position:absolute;inset:0;display:grid;place-items:center;font-family:"Great Vibes",cursive;font-size:32px;color:#8a7a2e;text-align:center;padding:20%}
 /* ---------- COVER ---------- */
 #cover{position:fixed;inset:0;z-index:100;background:#dfe8c8 url("https://media.sahdong.my.id/exc07/forest.jpg") center/cover no-repeat;display:flex;align-items:center;justify-content:center;transition:opacity .8s,visibility .8s}
@@ -128,6 +127,10 @@ h2.sec{font-family:"Cormorant Garamond",serif;font-size:38px;font-weight:600;tex
 #sec-gallery{background:linear-gradient(180deg,#fdf9ec,#eef4d2)}
 .slider{position:relative;margin-top:22px;z-index:2}
 .slider .frame-wrap{width:94%}
+.thumbs{display:flex;gap:6px;overflow-x:auto;padding:10px 4px 4px;scrollbar-width:thin}
+.thumbs img{width:52px;height:52px;object-fit:cover;border-radius:50%;border:2px solid #e3d39a;cursor:pointer;flex:none;opacity:.55;transition:.25s}
+.thumbs img.on{opacity:1;border-color:var(--rose);transform:scale(1.12);box-shadow:0 4px 12px rgba(168,93,93,.4)}
+.slide-note{text-align:center;font-size:12px;color:#8a7a2e;margin-top:8px;line-height:1.6}
 .slide-cap{text-align:center;font-family:"Cormorant Garamond",serif;font-size:22px;color:#6b5a1f;margin-top:10px}
 .nav-btn{position:absolute;top:44%;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:rgba(255,255,255,.9);cursor:pointer;font-size:18px;color:#6b5a1f;box-shadow:0 6px 14px rgba(0,0,0,.15);z-index:5}
 .nav-btn.prev{left:-2px}.nav-btn.next{right:-2px}
@@ -159,7 +162,16 @@ footer a{color:#6b5a1f;text-decoration:none;font-weight:600}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #musicToggle{position:fixed;right:16px;bottom:16px;z-index:120;width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:var(--rose);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 10px 22px rgba(0,0,0,.25);display:none}
 #musicToggle.show{display:block}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+#musicToggle.playing{background:var(--rose-deep);box-shadow:0 0 0 0 rgba(168,93,93,.5);animation:musicPulse 1.6s infinite}
+#musicToggle.need-tap{animation:musicPulse 1s infinite}
+@keyframes musicPulse{0%{box-shadow:0 0 0 0 rgba(168,93,93,.55)}100%{box-shadow:0 0 0 16px rgba(168,93,93,0)}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.reveal[data-anim="left"]{transform:translateX(-46px)}
+.reveal[data-anim="right"]{transform:translateX(46px)}
+.reveal[data-anim="zoom"]{transform:scale(.88)}
+.reveal[data-anim="flip"]{transform:perspective(600px) rotateY(14deg)}
+.reveal.slide-anim{animation:slidePop .6s ease}
+@keyframes slidePop{from{opacity:.2;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -171,7 +183,7 @@ footer a{color:#6b5a1f;text-decoration:none;font-weight:600}
   <div class="cover-inner">
     <div class="cover-sub">The Wedding Of</div>
     <div class="cover-names" id="coverNames">Aisyah &amp; Rizky</div>
-    <div class="frame-wrap" ><img class="photo" id="coverPhoto" alt="Foto mempelai"><span class="ph" id="coverPh" hidden>Once upon a time…</span><img class="frame-img" onerror="this.style.display='none'" src="https://media.sahdong.my.id/exc07/frame.png" alt="" aria-hidden="true"></div>
+    <div class="frame-wrap" ><img class="photo" id="coverPhoto" alt="Foto mempelai"><span class="ph" id="coverPh" hidden>Once upon a time…</span></div>
     <div class="guest-box">
       <div class="vip">✦ Dearest Guest ✦</div>
       <div class="dear">Kepada Yth. Bapak / Ibu / Saudara/i</div>
@@ -192,7 +204,7 @@ footer a{color:#6b5a1f;text-decoration:none;font-weight:600}
     <div class="wrap">
       <span class="eyebrow">A Tale of Two Hearts</span>
       <div class="crest"><span id="monogram">A</span></div>
-      <div class="frame-wrap" ><img class="photo" id="heroPhoto" alt="Foto mempelai"><span class="ph" id="heroPh" hidden>Our fairytale begins</span><img class="frame-img" onerror="this.style.display='none'" src="https://media.sahdong.my.id/exc07/frame.png" alt="" aria-hidden="true"></div>
+      <div class="frame-wrap" ><img class="photo" id="heroPhoto" alt="Foto mempelai"><span class="ph" id="heroPh" hidden>Our fairytale begins</span></div>
       <div class="name-card reveal">
         <div class="nm" id="heroNames">Aisyah &amp; Rizky</div>
         <div class="tag" id="heroDate">Sabtu, 02 Januari 2027</div>
@@ -217,13 +229,13 @@ footer a{color:#6b5a1f;text-decoration:none;font-weight:600}
     <h2 class="sec">Mempelai Berbahagia</h2>
     <p class="sec-sub" id="introText">Di bawah langit yang sama, dua jalan bertemu dan menjadi satu cerita. Dengan bahagia, kami mengundangmu menyaksikan awal dari selamanya kami.</p>
     <div class="couple-card reveal">
-      <div class="frame-wrap" ><img class="photo" id="portraitGroom" alt="Foto mempelai"><span class="ph" id="pgPh" hidden>Mempelai Pria</span><img class="frame-img" onerror="this.style.display='none'" src="https://media.sahdong.my.id/exc07/frame.png" alt="" aria-hidden="true"></div>
+      <div class="frame-wrap" ><img class="photo" id="portraitGroom" alt="Foto mempelai"><span class="ph" id="pgPh" hidden>Mempelai Pria</span></div>
       <h3 id="groomName">Rizky</h3>
       <p class="parents" id="groomParents"></p>
     </div>
     <div class="amp">&amp;</div>
     <div class="couple-card reveal">
-      <div class="frame-wrap" ><img class="photo" id="portraitBride" alt="Foto mempelai"><span class="ph" id="pbPh" hidden>Mempelai Wanita</span><img class="frame-img" onerror="this.style.display='none'" src="https://media.sahdong.my.id/exc07/frame.png" alt="" aria-hidden="true"></div>
+      <div class="frame-wrap" ><img class="photo" id="portraitBride" alt="Foto mempelai"><span class="ph" id="pbPh" hidden>Mempelai Wanita</span></div>
       <h3 id="brideName">Aisyah</h3>
       <p class="parents" id="brideParents"></p>
     </div>
@@ -325,11 +337,13 @@ footer a{color:#6b5a1f;text-decoration:none;font-weight:600}
     <span class="eyebrow">Every Chapter Brought Us Closer</span>
     <h2 class="sec">The Chapters of Us</h2>
     <div class="slider reveal">
-      <div class="frame-wrap" ><img class="photo" id="slideImg" alt="Foto mempelai"><span class="ph" id="slidePh" hidden>Belum ada foto galeri. Foto akan tampil di sini setelah diunggah dari editor.</span><img class="frame-img" onerror="this.style.display='none'" src="https://media.sahdong.my.id/exc07/frame.png" alt="" aria-hidden="true"></div>
+      <div class="frame-wrap" ><img class="photo" id="slideImg" alt="Foto mempelai"><span class="ph" id="slidePh" hidden>Belum ada foto galeri. Foto akan tampil di sini setelah diunggah dari editor.</span></div>
       <button class="nav-btn prev" id="slidePrev" aria-label="Foto sebelumnya">‹</button>
       <button class="nav-btn next" id="slideNext" aria-label="Foto berikutnya">›</button>
       <div class="slide-cap" id="slideCap">Chapter 01</div>
       <div class="dots" id="slideDots"></div>
+      <div class="thumbs" id="slideThumbs"></div>
+      <p class="slide-note">Geser untuk melihat 20 momen kami — ketuk thumbnail untuk melompat ke chapter-nya.</p>
     </div>
   </div></section>
 
@@ -383,7 +397,7 @@ footer a{color:#6b5a1f;text-decoration:none;font-weight:600}
       <p id="closingText">Terima kasih sudah menjadi bagian dari cerita kami. Doa dan kehadiranmu membuat hari istimewa ini jauh lebih bermakna, dan akan selalu kami kenang.</p>
       <div class="script" id="closingNames" style="font-size:40px;margin-top:18px">Aisyah &amp; Rizky</div>
     </div>
-    <div class="frame-wrap" ><img class="photo" id="closingPhoto" alt="Foto mempelai"><span class="ph" id="closingPh" hidden>…and they lived happily ever after</span><img class="frame-img" onerror="this.style.display='none'" src="https://media.sahdong.my.id/exc07/frame.png" alt="" aria-hidden="true"></div>
+    <div class="frame-wrap" ><img class="photo" id="closingPhoto" alt="Foto mempelai"><span class="ph" id="closingPh" hidden>…and they lived happily ever after</span></div>
   </div></section>
   <footer>SAHDONG · <a href="https://sahdong.my.id" target="_blank" rel="noopener">sahdong.my.id</a></footer>
 </main>
@@ -444,13 +458,15 @@ function startCountdown(akadDate, akadTime){
 
 /* ---------- GALERI SLIDER ---------- */
 function renderSlide(){
-  const img = $("slideImg"), ph = $("slidePh"), cap = $("slideCap"), dots = $("slideDots");
-  dots.replaceChildren();
-  if(!galleryPhotos.length){ img.hidden = true; ph.hidden = false; cap.textContent = "Chapter 01"; return; }
+  const img = $("slideImg"), ph = $("slidePh"), cap = $("slideCap"), dots = $("slideDots"), thumbs = $("slideThumbs");
+  dots.replaceChildren(); if(thumbs) thumbs.replaceChildren();
+  if(!galleryPhotos.length){ img.hidden = true; ph.hidden = false; cap.textContent = "Chapter 01 / 20"; return; }
   img.hidden = false; ph.hidden = true;
   img.src = galleryPhotos[galleryIndex];
-  cap.textContent = "Chapter " + String(galleryIndex+1).padStart(2,"0");
-  galleryPhotos.forEach((_,i)=>{ const d = document.createElement("span"); if(i===galleryIndex) d.className="on"; d.addEventListener("click",()=>{ galleryIndex=i; renderSlide(); }); dots.appendChild(d); });
+  img.classList.remove("slide-anim"); void img.offsetWidth; img.classList.add("slide-anim");
+  cap.textContent = "Chapter " + String(galleryIndex+1).padStart(2,"0") + " / " + String(galleryPhotos.length).padStart(2,"0");
+  galleryPhotos.forEach((url,i)=>{ const d = document.createElement("span"); if(i===galleryIndex) d.className="on"; d.addEventListener("click",()=>{ galleryIndex=i; renderSlide(); }); dots.appendChild(d); });
+  if(thumbs) galleryPhotos.forEach((url,i)=>{ const th = document.createElement("img"); th.src = url; th.alt = "Chapter " + (i+1); if(i===galleryIndex) th.className="on"; th.addEventListener("click",()=>{ galleryIndex=i; renderSlide(); }); thumbs.appendChild(th); if(i===galleryIndex) th.scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"}); });
 }
 function stepSlide(n){ if(!galleryPhotos.length) return; galleryIndex = (galleryIndex + n + galleryPhotos.length) % galleryPhotos.length; renderSlide(); }
 $("slidePrev").addEventListener("click",()=>stepSlide(-1));
@@ -558,15 +574,16 @@ $("openBtn").addEventListener("click", () => {
   document.body.classList.remove("locked");
   $("mainContent").hidden = false;
   const audio = $("audioPlayer");
-  if(audio.src) audio.play().catch(()=>{});
-  document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+  if(audio.src) audio.play().then(()=>{ $("musicToggle").classList.add("playing"); }).catch(()=>{ $("musicToggle").classList.add("need-tap"); toast("Ketuk tombol musik di pojok untuk memutar lagu."); });
   window.scrollTo(0,0);
 });
 $("musicToggle").addEventListener("click", () => {
-  const a = $("audioPlayer"); if(!a.src) return;
-  if(a.paused){ a.play().catch(()=>{}); $("musicToggle").textContent = "❚❚"; }
-  else { a.pause(); $("musicToggle").textContent = "♫"; }
+  const a = $("audioPlayer"); if(!a.src) { toast("Musik belum diatur mempelai."); return; }
+  if(a.paused){ a.play().then(()=>{ $("musicToggle").classList.add("playing"); $("musicToggle").classList.remove("need-tap"); $("musicToggle").textContent = "❚❚"; }).catch(()=>{ toast("Ketuk sekali lagi untuk memutar musik."); }); }
+  else { a.pause(); $("musicToggle").classList.remove("playing"); $("musicToggle").textContent = "♫"; }
 });
+$("audioPlayer").addEventListener("pause", ()=>{ $("musicToggle").classList.remove("playing"); $("musicToggle").textContent = "♫"; });
+$("audioPlayer").addEventListener("play", ()=>{ $("musicToggle").classList.add("playing"); $("musicToggle").classList.remove("need-tap"); $("musicToggle").textContent = "❚❚"; });
 async function copyText(t, msg){ try{ await navigator.clipboard.writeText(t); toast(msg); }catch{ toast(t); } }
 $("copyHashBtn").addEventListener("click", ()=> copyText($("heroHash").textContent, "Hashtag disalin."));
 $("copyHashBtn2").addEventListener("click", ()=> copyText($("heroHash").textContent, "Hashtag disalin."));
@@ -616,7 +633,15 @@ $("rsvpForm").addEventListener("submit", async e => {
   finally{ btn.disabled = false; }
 });
 /* ---------- SCROLL REVEAL ---------- */
-const io = new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting) en.target.classList.add("in"); }), {threshold:.12});
+/* ANIMASI SCROLL — hidup SETIAP kali elemen masuk layar, bukan sekali saja.
+   Masuk layar: tambah .in (animasi jalan). Keluar layar: lepas .in, jadi pas
+   di-scroll balik, animasinya keulang lagi. */
+const revealAnims = ["up","left","right","zoom","flip"];
+document.querySelectorAll(".reveal").forEach((el, i) => { el.dataset.anim = revealAnims[i % revealAnims.length]; el.style.transitionDelay = ((i % 3) * 110) + "ms"; });
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if(en.isIntersecting){ en.target.classList.add("in"); }
+  else { en.target.classList.remove("in"); }
+}), {threshold:.15});
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
 /* ---------- LOAD ---------- */
@@ -644,7 +669,7 @@ async function loadInvitation(){
     receptionDate:"2027-01-02", receptionTime:"11:00", receptionVenue:"Gedung Serbaguna Puspa Bangsa", receptionAddress:"Jl. Melati No. 12, Jakarta Selatan", receptionMapsUrl:"https://maps.google.com/?q=Jakarta",
     loveStoryMode:"template", bankName:"BCA", accountNumber:"123 456 7890", accountOwner:"Aisyah Maharani",
     closing:"Terima kasih sudah menjadi bagian dari cerita kami. Doa dan kehadiranmu membuat hari istimewa ini jauh lebih bermakna, dan akan selalu kami kenang.",
-    gallery: Array.from({length: 8}, (_, i) => ({url:"https://media.sahdong.my.id/demo/gallery/foto-" + String(i+1).padStart(2,"0") + ".jpg"})) };
+    gallery: Array.from({length: 20}, (_, i) => ({url:"https://media.sahdong.my.id/demo/gallery/foto-" + String(i+1).padStart(2,"0") + ".jpg"})) };
   demoData.portraits = {groom:{url:"https://media.sahdong.my.id/demo/mempelai/pria.jpg"}, bride:{url:"https://media.sahdong.my.id/demo/mempelai/wanita.jpg"}};
   renderInvitation(null, demoData, demoData.groom, demoData.bride, true); renderGuestbook();
 }
