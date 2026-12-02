@@ -83,7 +83,6 @@ section{padding:52px 0;position:relative}
 .count b{font-family:var(--royal);font-size:28px;display:block;line-height:1}
 .count span{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#f6f1e2}
 /* ===== MEMPELAI ===== */
-.couple-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .couple-card{background:rgba(253,251,244,.8);backdrop-filter:blur(12px);border:1px solid rgba(212,184,120,.6);border-radius:16px;padding:16px 12px 18px;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
 .portrait{width:100%;aspect-ratio:3/4;border-radius:150px 150px 12px 12px;overflow:hidden;background:var(--foam);border:1px solid var(--gold);display:grid;place-items:center}
 .portrait img{width:100%;height:100%;object-fit:cover}
@@ -177,6 +176,34 @@ footer{padding:12px 12px calc(20px + env(safe-area-inset-bottom));text-align:cen
 .page-fx-ring{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;border:2px solid rgba(212,184,120,.9);z-index:70;pointer-events:none;animation:rippleOut 1s ease-out forwards}
 .page-fx-burst{position:absolute;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#cfe8e4);z-index:70;pointer-events:none;animation:burstUp 1.1s ease-out forwards}
 .swipe-hint-top{text-align:center;color:#f6f1e2;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:12px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+
+/* ===== REVISI: MEMPELAI BERTINGKAT, GALERI GRID, KARTU TRANSPARAN, FONT KREM ===== */
+:root{--ink:#fdf6dd;--soft:rgba(246,241,226,.88);--gold:#e8cd8a}
+.couple-stack{display:flex;flex-direction:column}
+.couple-stack .couple-card{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:0!important;padding:0}
+.couple-stack .groom-card{width:80%;align-self:flex-start;text-align:left}
+.couple-stack .bride-card{width:80%;align-self:flex-end;text-align:right;margin-top:-52px}
+.couple-stack .portrait{border:2px solid rgba(232,205,138,.85);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.couple-stack .groom-card .portrait{aspect-ratio:4/5;border-radius:18px 18px 18px 4px}
+.couple-stack .bride-card .portrait{aspect-ratio:1/1;border-radius:50%;transform:rotate(2deg)}
+.amp-mid{font-family:var(--royal);font-size:56px;color:var(--gold);text-align:center;line-height:1;margin:6px 0 -8px;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.g-item{margin:0;position:relative;border-radius:14px;overflow:hidden;cursor:zoom-in;border:1px solid rgba(232,205,138,.5);opacity:0;transform:translateY(22px) scale(.93);transition:opacity .55s ease,transform .55s cubic-bezier(.22,.61,.36,1);transition-delay:var(--d,0ms)}
+.g-item.show{opacity:1;transform:none}
+.g-item img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.g-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fdf6dd;text-align:center;background:linear-gradient(180deg,transparent,rgba(4,24,32,.75))}
+.gallery-empty{grid-column:1/-1;text-align:center;color:var(--soft);padding:30px 0}
+.gallery-hint{text-align:center;color:var(--soft);font-size:13px;letter-spacing:.12em;margin:14px 0 0;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+/* SEMUA KARTU TRANSPARAN PENUH — tanpa kaca susu, tanpa blur, tanpa bayangan */
+.glass,.event-card,.couple-card,.story-card,.count-card,.gift-card,.rsvp-card,.info-card,.card,.cover-panel{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:1px solid rgba(232,205,138,.45)!important}
+.glass{border-color:rgba(232,205,138,.45)!important}
+/* FONT KREM — keliatan di atas background laut yang gelap */
+body,.page,.sec,.sec-sub,.parents,.event-card,.couple-card{color:#fdf6dd}
+.sec,.sec-sub,.eyebrow,.parents,.gallery-hint,.couple-card h3{text-shadow:0 2px 12px rgba(0,0,0,.65)}
+.sec-sub{color:rgba(246,241,226,.88)}
+input,textarea,select{background:rgba(4,24,32,.45)!important;color:#fdf6dd!important;border:1px solid rgba(232,205,138,.6)!important}
+input::placeholder,textarea::placeholder{color:rgba(246,241,226,.6)}
+option{color:#10222b}
 </style>
 </head>
 <body class="lock">
@@ -222,11 +249,11 @@ footer{padding:12px 12px calc(20px + env(safe-area-inset-bottom));text-align:cen
 
   <section class="page" id="sec-couple" data-bg="2"><div class="wrap">
     <div style="text-align:center"><div class="glass" style="padding:22px"><span class="eyebrow">Mempelai</span><h2 class="sec">Dua Hati, Satu Samudra<span class="dot">.</span></h2><p class="sec-sub" style="margin-bottom:0">Dengan hormat, kami yang berbahagia</p></div></div>
-    <div class="couple-grid" style="margin-top:18px">
-      <div class="couple-card" data-person="groom"><div class="portrait" id="portraitGroom"></div><h3 id="groomName"></h3><p class="parents" id="groomParents"></p></div>
-      <div class="couple-card" data-person="bride"><div class="portrait" id="portraitBride"></div><h3 id="brideName"></h3><p class="parents" id="brideParents"></p></div>
+    <div class="couple-stack" style="margin-top:18px">
+      <div class="couple-card groom-card" data-person="groom"><div class="portrait" id="portraitGroom"></div><h3 id="groomName"></h3><p class="parents" id="groomParents"></p></div>
+      <div class="amp-mid">&amp;</div>
+      <div class="couple-card bride-card" data-person="bride"><div class="portrait" id="portraitBride"></div><h3 id="brideName"></h3><p class="parents" id="brideParents"></p></div>
     </div>
-    <div class="amp-big">&amp;</div>
     <p style="text-align:center;color:#f6f1e2;margin:0;font-weight:500;text-shadow:0 1px 6px rgba(0,0,0,.6)" id="introNames"></p>
   </div></section>
 
@@ -248,18 +275,9 @@ footer{padding:12px 12px calc(20px + env(safe-area-inset-bottom));text-align:cen
 
   <!-- GALERI SWIPE : 20 FOTO — TIAP SWIPE ADA EFEK -->
   <section class="page" id="sec-gallery" data-bg="5"><div class="wrap">
-    <div style="text-align:center"><div class="glass" style="padding:22px"><span class="eyebrow">Galeri</span><h2 class="sec">Mutiara Momen Kami<span class="dot">.</span></h2><p class="sec-sub" style="margin-bottom:0">Swipe kiri-kanan, tiap swipe fotonya muncul pakai efek</p></div></div>
-    <div class="swipe-stage" id="swipeStage" style="margin-top:18px">
-      <div class="swipe-frame" id="swipeFrame">
-        <img id="slideImg" alt="Momen" hidden>
-        <div class="ph" id="slidePh" hidden>Belum ada foto galeri.</div>
-        <div class="swipe-cap" id="slideCap"><div class="ch" id="slideChapter">Chapter 01 / 20</div><div class="tt" id="slideTitle">Momen 1</div></div>
-      </div>
-    </div>
-    <div class="swipe-nav"><button type="button" id="slidePrev" aria-label="Foto sebelumnya">‹</button><b id="slideCounter">01 / 20</b><button type="button" id="slideNext" aria-label="Foto berikutnya">›</button></div>
-    <div class="swipe-dots" id="slideDots"></div>
-    <div class="swipe-progress"><i id="slideProgress" style="width:5%"></i></div>
-    <p class="swipe-hint">← Swipe untuk melihat momen berikutnya →</p>
+    <div style="text-align:center"><div class="glass" style="padding:22px"><span class="eyebrow">Galeri</span><h2 class="sec">Mutiara Momen Kami<span class="dot">.</span></h2><p class="sec-sub" style="margin-bottom:0">Momen kami, muncul satu per satu — ketuk untuk memperbesar</p></div></div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+    <p class="gallery-hint">Ketuk foto untuk memperbesar</p>
   </div></section>
 
   <section class="page" id="sec-rsvp" data-bg="6"><div class="wrap"><div class="glass">
@@ -316,7 +334,7 @@ function getGalleryUrl(it){ if(typeof it==="string") return it.trim(); if(!it ||
 function getPhotoUrl(ph){ const raw = getGalleryUrl(ph); if(!raw) return ""; return validPhotoUrl(raw) ? raw : ""; }
 function splitLocation(data, kind){ const venue = String(data[kind+"Venue"]||"").trim(); const address = String(data[kind+"Address"]||"").trim(); if(venue || address) return {venue, address}; const combined = String(data[kind+"Location"]||"").trim(); const lines = combined.split(/\n/).map(s=>s.trim()).filter(Boolean); return {venue: lines[0]||"", address: lines.slice(1).join("\n")}; }
 function parentsOf(data, who){ const f = String(data[who+"Father"]||"").trim(), m = String(data[who+"Mother"]||"").trim(); const kids = [f,m].filter(Boolean); if(!kids.length) return ""; return (who==="groom" ? "Putra" : "Putri") + " dari pasangan " + kids.join(" & "); }
-function applyCoupleOrder(data){ const grid = document.querySelector(".couple-grid"); if(!grid) return; const g = grid.querySelector('[data-person="groom"]'), b = grid.querySelector('[data-person="bride"]'); if(!g || !b) return; const bf = data?.coupleOrder === "bride_first"; b.style.order = bf ? 1 : 2; g.style.order = bf ? 2 : 1; }
+function applyCoupleOrder(data){ const grid = document.querySelector(".couple-stack"); if(!grid) return; const g = grid.querySelector('[data-person="groom"]'), b = grid.querySelector('[data-person="bride"]'); if(!g || !b) return; const bf = data?.coupleOrder === "bride_first"; b.style.order = bf ? 1 : 2; g.style.order = bf ? 2 : 1; }
 
 /* ---------- GELEMBUNG NAIK TERUS ---------- */
 setInterval(() => { if(document.hidden) return; const b = document.createElement("span"); b.className = "bubble"; const s = 6 + Math.random()*16; b.style.width = b.style.height = s + "px"; b.style.left = (Math.random()*100) + "vw"; b.style.setProperty("--drift", (Math.random()*80-40) + "px"); b.style.animationDuration = (7 + Math.random()*7) + "s"; document.body.appendChild(b); setTimeout(() => b.remove(), 15000); }, 1600);
@@ -335,44 +353,28 @@ function configureMusic(data){
 function updateMusicButton(){ const a = $("audioPlayer"); $("musicToggle").textContent = (!a.src || a.paused) ? "♫" : "❚❚"; }
 $("musicToggle").addEventListener("click", ()=>{ const a = $("audioPlayer"); if(!a.src) return; if(a.paused){ a.play().catch(()=>{}); } else { a.pause(); } updateMusicButton(); });
 
-/* ---------- GALERI SWIPE — TIAP SWIPE SELALU ADA EFEK ---------- */
-function swipeFx(){
-  const frame = $("swipeFrame"); if(!frame) return;
-  frame.classList.remove("slide-anim"); void frame.offsetWidth; frame.classList.add("slide-anim");
-  const ring = document.createElement("span"); ring.className = "swipe-ring"; frame.appendChild(ring); setTimeout(() => ring.remove(), 1000);
-  for(let i=0;i<7;i++){ const b = document.createElement("span"); b.className = "swipe-burst"; const a = Math.random()*Math.PI*2, d = 30+Math.random()*70; b.style.setProperty("--bx", Math.cos(a)*d+"px"); b.style.left = (30+Math.random()*40)+"%"; b.style.top = (60+Math.random()*20)+"%"; frame.appendChild(b); setTimeout(() => b.remove(), 1100); }
+/* ---------- GALERI GRID — EFEK MUNCUL SATU PER SATU, KETUK UNTUK PERBESAR ---------- */
+function renderGallery(){
+  const grid = $("galleryGrid"); if(!grid) return;
+  grid.replaceChildren();
+  if(!galleryPhotos.length){ grid.innerHTML = '<div class="gallery-empty">Belum ada foto galeri.</div>'; return; }
+  galleryPhotos.forEach((src, i) => {
+    const fig = document.createElement("figure"); fig.className = "g-item"; fig.style.setProperty("--d", (i*70)+"ms");
+    const img = document.createElement("img"); img.src = src; img.alt = "Momen " + (i+1); img.loading = "lazy";
+    const cap = document.createElement("figcaption"); cap.textContent = "Momen " + (i+1);
+    fig.appendChild(img); fig.appendChild(cap);
+    fig.addEventListener("click", () => openLightbox(i));
+    grid.appendChild(fig);
+  });
+  if(typeof updateGalleryCount === "function") updateGalleryCount();
 }
-function renderSlide(){
-  const img = $("slideImg"), ph = $("slidePh"), dots = $("slideDots");
-  if(!galleryPhotos.length){ img.hidden = true; ph.hidden = false; $("slideCap").hidden = true; dots.replaceChildren(); text("slideCounter", "00 / 00"); $("slideProgress").style.width = "0%"; return; }
-  $("slideCap").hidden = false;
-  img.hidden = false; ph.hidden = true; img.src = galleryPhotos[galleryIndex];
-  text("slideChapter", "Chapter " + String(galleryIndex+1).padStart(2,"0") + " / " + String(galleryPhotos.length).padStart(2,"0"));
-  text("slideTitle", "Momen " + (galleryIndex+1));
-  text("slideCounter", String(galleryIndex+1).padStart(2,"0") + " / " + String(galleryPhotos.length).padStart(2,"0"));
-  $("slideProgress").style.width = ((galleryIndex+1)/galleryPhotos.length*100) + "%";
-  dots.replaceChildren();
-  galleryPhotos.forEach((_, i) => { const d = document.createElement("button"); d.type = "button"; d.setAttribute("aria-label", "Ke foto " + (i+1)); if(i===galleryIndex) d.className = "on"; d.addEventListener("click", () => { galleryIndex = i; renderSlide(); swipeFx(); }); dots.appendChild(d); });
-  updateGalleryCount();
+function playGalleryAppear(){
+  const page = $("sec-gallery"); if(!page) return;
+  page.querySelectorAll(".g-item").forEach((el, k) => {
+    el.classList.remove("show"); void el.offsetWidth;
+    setTimeout(() => el.classList.add("show"), 60 + k*70);
+  });
 }
-function galleryStep(dir){ if(!galleryPhotos.length) return; galleryIndex = (galleryIndex + dir + galleryPhotos.length) % galleryPhotos.length; renderSlide(); swipeFx(); }
-$("slidePrev").addEventListener("click", () => galleryStep(-1));
-$("slideNext").addEventListener("click", () => galleryStep(1));
-$("slideImg").addEventListener("click", () => openLightbox(galleryIndex));
-(function(){ const st = $("swipeStage"); let sx = 0, sy = 0, moved = false;
-  st.addEventListener("touchstart", e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; moved = false; }, {passive:true});
-  st.addEventListener("touchmove", e => { const t = e.touches[0]; if(Math.abs(t.clientX - sx) > 24 && Math.abs(t.clientX - sx) > Math.abs(t.clientY - sy)) moved = true; }, {passive:true});
-  st.addEventListener("touchend", e => { if(!moved) return; const dx = e.changedTouches[0].clientX - sx; if(Math.abs(dx) > 40) galleryStep(dx < 0 ? 1 : -1); }, {passive:true});
-  let mx = null; st.addEventListener("mousedown", e => { mx = e.clientX; }); st.addEventListener("mouseup", e => { if(mx === null) return; const dx = e.clientX - mx; mx = null; if(Math.abs(dx) > 60) galleryStep(dx < 0 ? 1 : -1); });
-})();
-function updateGalleryCount(){ text("lightboxCount", galleryPhotos.length ? (galleryIndex+1) + " / " + galleryPhotos.length : ""); }
-function openLightbox(i){ if(!galleryPhotos.length) return; galleryIndex = i; $("lightboxImg").src = galleryPhotos[i]; $("lightbox").classList.add("show"); updateGalleryCount(); }
-function closeLightbox(){ $("lightbox").classList.remove("show"); }
-function galleryLightStep(dir){ if(!galleryPhotos.length) return; galleryIndex = (galleryIndex + dir + galleryPhotos.length) % galleryPhotos.length; $("lightboxImg").src = galleryPhotos[galleryIndex]; renderSlide(); updateGalleryCount(); }
-$("lightboxPrev").addEventListener("click", e=>{ e.stopPropagation(); galleryLightStep(-1); });
-$("lightboxNext").addEventListener("click", e=>{ e.stopPropagation(); galleryLightStep(1); });
-$("lightboxClose").addEventListener("click", closeLightbox);
-$("lightbox").addEventListener("click", e=>{ if(e.target === $("lightbox")) closeLightbox(); });
 
 /* ---------- RENDER ---------- */
 function renderInvitation(invitation, data, groom, bride, isDemo=false){
@@ -402,7 +404,7 @@ function renderInvitation(invitation, data, groom, bride, isDemo=false){
    const closing = $("closingNames"); closing.innerHTML = ""; const ce = document.createElement("em"); ce.textContent = first; closing.append(ce, document.createTextNode(" & " + second));
    text("closingNames2", first + " & " + second);
    const urls = (Array.isArray(data.gallery)?data.gallery:[]).map(getPhotoUrl).filter(Boolean).slice(0,20);
-   galleryPhotos = urls; galleryIndex = 0; renderSlide();
+   galleryPhotos = urls; galleryIndex = 0; renderGallery();
    const coverUrl = (galleryPhotos.length ? galleryPhotos[0] : "") || getPhotoUrl(data?.portraits?.groom) || getPhotoUrl(data?.portraits?.bride) || (isDemo ? "https://media.sahdong.my.id/demo/gallery/foto-01.jpg" : "");
    const cover = $("coverPhoto");
    if(coverUrl){ cover.src = coverUrl; } else { cover.removeAttribute("src"); cover.style.background = "#07222d"; }
@@ -497,6 +499,7 @@ function pageFx(){
 }
 function enterPage(i){
   const page = pages[i]; if(!page) return;
+  if(page.id === "sec-gallery") playGalleryAppear();
   page.querySelectorAll(".reveal").forEach(el => el.classList.remove("in"));
   setTimeout(() => { page.querySelectorAll(".reveal").forEach((el, k) => setTimeout(() => el.classList.add("in"), k*90)); }, 80);
 }
@@ -517,7 +520,7 @@ $("pageNext").addEventListener("click", () => goToPage(pageIndex+1));
 document.addEventListener("keydown", e => { if(e.key === "ArrowRight") goToPage(pageIndex+1); if(e.key === "ArrowLeft") goToPage(pageIndex-1); });
 (function pageSwipe(){
   const vp = $("swipeViewport"); let sx = 0, sy = 0, dragging = false, locked = false;
-  function isInteractive(el){ return !!el.closest("input,textarea,select,button,a,#swipeStage,.lightbox"); }
+  function isInteractive(el){ return !!el.closest("input,textarea,select,button,a,.lightbox"); }
   vp.addEventListener("touchstart", e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; dragging = true; locked = isInteractive(e.target); }, {passive:true});
   vp.addEventListener("touchmove", e => { if(!dragging || locked) return; const t = e.touches[0]; const dx = t.clientX - sx, dy = t.clientY - sy; if(Math.abs(dx) > 28 && Math.abs(dx) > Math.abs(dy)) { e.preventDefault(); } }, {passive:false});
   vp.addEventListener("touchend", e => { if(!dragging) return; dragging = false; if(locked) return; const dx = e.changedTouches[0].clientX - sx; if(Math.abs(dx) > 55) goToPage(pageIndex + (dx < 0 ? 1 : -1)); }, {passive:true});
