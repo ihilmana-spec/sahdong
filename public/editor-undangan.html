@@ -644,7 +644,7 @@ input:focus,textarea:focus,select:focus {
         </p>
         <div class="publish-actions">
           <button class="btn-publish" id="publishButton" onclick="publishInvitation()">
-            Terbitkan Undangan
+            Tinjau & Terbitkan Undangan
           </button>
         </div>
       </div>
@@ -2027,7 +2027,7 @@ async function saveInvitation() {
     $("headerSaveButton").disabled = true;
     $("bottomSaveButton").disabled = true;
 
-    await apiJson(
+    const saveResult = await apiJson(
       "/api/invitations?id=" + encodeURIComponent(invitationId),
       {
         method:"PUT",
@@ -2038,6 +2038,22 @@ async function saveInvitation() {
         })
       }
     );
+
+    // PENTING (slug dua nama): PUT sekarang bisa ganti slug jadi
+    // "rizky-aulia". Respons-nya bawa slug baru — langsung update cache
+    // editor, JANGAN nunggu reload. Kalau tidak, Daftar Tamu yang dibikin
+    // habis Simpan masih pakai slug lama yang sudah tidak ada di DB
+    // (link tamu-nya mati).
+    const newSlug = saveResult?.invitation?.slug || saveResult?.slug || "";
+    if (newSlug) {
+      window.__sahdongSlug = newSlug;
+      window.__sahdongPublicUrl = window.location.origin + "/u/" + encodeURIComponent(newSlug);
+      const pubLink = $("publicInvitationLink");
+      if (pubLink) {
+        pubLink.href = window.__sahdongPublicUrl;
+        pubLink.style.display = "inline-block";
+      }
+    }
 
     showStatus("Perubahan undangan berhasil disimpan.","success");
 
