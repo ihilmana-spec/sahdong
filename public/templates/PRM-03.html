@@ -12,14 +12,14 @@
 <style>
 :root{--maroon:#5a0f1e;--maroon-deep:#2a060d;--gold:#e8c07a;--gold-soft:#f9e8c3;--cream:#fff8ec;--ink:#fff8ec;--soft:#f3d9d9;--line:rgba(249,232,195,.45);--serif:"Cormorant Garamond",serif;--body:"Jost",sans-serif;--script:"Great Vibes",cursive}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;font-family:var(--body);font-weight:300;font-size:17px;color:var(--ink);overflow-x:hidden;background:#2a060d}
+body{margin:0;font-family:var(--body);font-weight:300;font-size:17px;color:var(--ink);overflow-x:hidden;background:#000;display:flex;flex-direction:column;align-items:center}
 /* BACKGROUND TUNGGAL — satu-satunya resource background */
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:url("https://media.sahdong.my.id/prm03/bg.jpg") center/cover no-repeat fixed}
-body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(42,6,13,.72),rgba(90,15,30,.58) 35%,rgba(42,6,13,.78));backdrop-filter:blur(1px)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url("https://media.sahdong.my.id/prm03/bg.jpg") center center/cover no-repeat}
+/* tanpa lapisan — langsung background saja */
 body.lock{overflow:hidden}[hidden]{display:none!important}button,input,textarea,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{cursor:pointer}::selection{background:rgba(232,192,122,.4)}
 /* LAYAR TETAP DI TENGAH */
-.wrap{max-width:520px;margin:0 auto;padding:0 22px}
-main{max-width:520px;margin:0 auto;position:relative}
+.wrap{width:100%;max-width:520px;margin-left:auto;margin-right:auto;padding:0 22px}
+main{width:100%;max-width:520px;margin-left:auto;margin-right:auto;position:relative;left:0;right:0}
 .eyebrow{display:inline-block;background:rgba(249,232,195,.18);border:1px solid var(--line);color:var(--gold-soft);font-size:11px;letter-spacing:.3em;text-transform:uppercase;padding:8px 18px;border-radius:100px;font-weight:500;backdrop-filter:blur(4px)}
 h2.sec{font-family:var(--serif);font-weight:600;font-size:36px;text-align:center;margin:16px 0 8px;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.55)}h2.sec .dot{color:var(--gold)}
 .sec-sub{color:#f3d9d9;text-align:center;margin:0 0 28px;font-size:16px;line-height:1.6;text-shadow:0 1px 10px rgba(0,0,0,.6)}
@@ -27,7 +27,7 @@ section{padding:52px 0;scroll-margin-top:72px}
 /* KARTU TRANSPARAN TOTAL — font tetap jelas */
 .card,.event-card,.couple-card,.guestbook-item,.gallery-grid figure{background:transparent!important;border:1px solid var(--line);border-radius:18px;box-shadow:none}
 .event-card,.couple-card,.guestbook-item{padding:22px}
-p,span,small,strong,b,label{ text-shadow:0 1px 8px rgba(0,0,0,.45)}
+p,span,small,strong,b,label{ text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}
 .couple-card h3,.event-card .d,.guestbook-item strong{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 /* SCROLL — muncul tiap scroll, layar tetap central */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .8s cubic-bezier(.22,.61,.36,1)}
@@ -40,12 +40,12 @@ p,span,small,strong,b,label{ text-shadow:0 1px 8px rgba(0,0,0,.45)}
 @keyframes heartbeat{0%,100%{transform:scale(1)}30%{transform:scale(1.12)}45%{transform:scale(1.02)}}
 @keyframes petalFall{0%{opacity:0;transform:translate(0,0) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translate(var(--px,40px),280px) rotate(340deg)}}
 /* TOPBAR CANTIK */
-.topbar{position:fixed;top:0;left:0;right:0;z-index:40;display:none;align-items:center;justify-content:space-between;padding:10px 16px;background:rgba(42,6,13,.72);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;z-index:40;display:none;align-items:center;justify-content:space-between;padding:10px 16px;background:transparent;border-bottom:1px solid var(--line)}
 .topbar.show{display:flex}.topbar .brand{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.14em;color:#fff}.topbar .brand b{color:var(--gold)}
 .topbar .acts{display:flex;gap:8px}.iconbtn{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;font-size:15px}
 /* ===== COVER AMPLOP — LEBIH MANIS, BUKAN KAYAK PRM-01 ===== */
-.envelope-screen{position:fixed;z-index:100;inset:0;background:url("https://media.sahdong.my.id/prm03/bg.jpg") center/cover no-repeat;color:#fff;display:grid;place-items:center;overflow:hidden;transition:opacity .7s ease,visibility .7s;padding:18px}
-.envelope-screen::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,6,13,.62),rgba(90,15,30,.45) 50%,rgba(42,6,13,.78))}
+.envelope-screen{position:fixed;z-index:100;inset:0;background:url("https://media.sahdong.my.id/prm03/bg.jpg") center center/cover no-repeat;color:#fff;display:grid;place-items:center;overflow:hidden;transition:opacity .7s ease,visibility .7s;padding:18px}
+/* tanpa lapisan amplop — langsung background saja */
 .envelope-screen.gone{opacity:0;visibility:hidden}
 .env-stage{width:min(88vw,380px);text-align:center;position:relative;z-index:1}
 .env-sweet{font-family:var(--script);font-size:34px;color:var(--gold-soft);text-shadow:0 2px 14px rgba(0,0,0,.5);margin:0}
@@ -67,7 +67,7 @@ p,span,small,strong,b,label{ text-shadow:0 1px 8px rgba(0,0,0,.45)}
 /* HERO — pakai background tunggal juga */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:0;text-align:center}
 .hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,6,13,.25),rgba(42,6,13,.05) 35%,rgba(42,6,13,.55) 70%,rgba(42,6,13,.92))}
+/* tanpa lapisan hero — langsung background saja */
 .hero-frame{position:absolute;inset:18px;border:1px solid rgba(249,232,195,.7);z-index:2;pointer-events:none}
 .hero-frame::after{content:"";position:absolute;inset:7px;border:1px solid rgba(249,232,195,.35)}
 .hero-inner{position:relative;z-index:3;color:#fff;padding:0 26px 96px}
@@ -127,11 +127,11 @@ p,span,small,strong,b,label{ text-shadow:0 1px 8px rgba(0,0,0,.45)}
 /* NAVIGASI CANTIK — pill bawah */
 .bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:80;display:none;gap:4px;padding:8px;background:rgba(42,6,13,.82);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:100px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
 .bottom-nav.show{display:flex}.bottom-nav a{padding:9px 12px;border-radius:100px;font-size:12px;letter-spacing:.06em;color:#f3d9d9;white-space:nowrap}.bottom-nav a.active,.bottom-nav a:hover{background:rgba(249,232,195,.2);color:#fff}
-footer{padding:16px 0 96px;text-align:center;font-size:12px;letter-spacing:.14em;color:#f3d9d9;border-top:1px solid var(--line)}footer b{color:#fff;font-weight:600}
+footer{width:100%;max-width:520px;margin-left:auto;margin-right:auto;padding:16px 0 96px;text-align:center;font-size:12px;letter-spacing:.14em;color:#f3d9d9;border-top:1px solid var(--line)}footer b{color:#fff;font-weight:600}
 .floating-order{position:fixed;right:14px;bottom:78px;z-index:90;display:none;align-items:center;justify-content:center;padding:12px 18px;border-radius:100px;background:linear-gradient(180deg,#fff8ec,#e8c07a);color:#5a0f1e;font-size:12px;letter-spacing:.06em;font-weight:600;box-shadow:0 8px 20px rgba(0,0,0,.4)}
 .floating-order.visible{display:flex}
-.toast{position:fixed;left:50%;bottom:82px;transform:translate(-50%,20px);background:#2a060d;color:#fff;padding:12px 20px;font-size:13px;opacity:0;pointer-events:none;transition:.3s;z-index:95;border-radius:100px;border:1px solid var(--line)}.toast.show{opacity:1;transform:translate(-50%,0)}
-.preview-toolbar{display:none;gap:8px;justify-content:center;padding:10px;background:#2a060d;color:#fff;font-size:12px}.preview-toolbar.show{display:flex}.preview-toolbar a{color:#f9e8c3;text-decoration:underline}
+.toast{position:fixed;left:50%;bottom:82px;transform:translate(-50%,20px);background:#000;color:#fff;padding:12px 20px;font-size:13px;opacity:0;pointer-events:none;transition:.3s;z-index:95;border-radius:100px;border:1px solid var(--line)}.toast.show{opacity:1;transform:translate(-50%,0)}
+.preview-toolbar{display:none;gap:8px;justify-content:center;padding:10px;background:#000;color:#fff;font-size:12px}.preview-toolbar.show{display:flex}.preview-toolbar a{color:#f9e8c3;text-decoration:underline}
 .lightbox{position:fixed;inset:0;z-index:120;background:rgba(42,6,13,.92);display:none;place-items:center;padding:20px}
 .lightbox.show{display:grid}.lightbox img{max-width:100%;max-height:82vh;object-fit:contain;border:3px solid var(--gold-soft);border-radius:12px}
 .lightbox button{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:#f9e8c3;font-size:20px}
