@@ -1,35 +1,25 @@
 
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
   <url>
     <loc>https://sahdong.my.id/</loc>
-    <lastmod>2026-12-02</lastmod>
   </url>
-
+  <url>
+    <loc>https://sahdong.my.id/katalog.html</loc>
+  </url>
   <url>
     <loc>https://sahdong.my.id/template/</loc>
-    <lastmod>2026-12-02</lastmod>
   </url>
-
   <url>
     <loc>https://sahdong.my.id/templates/BSC-01</loc>
-    <lastmod>2026-12-02</lastmod>
   </url>
-
   <url>
     <loc>https://sahdong.my.id/legal/privasi</loc>
-    <lastmod>2026-12-02</lastmod>
   </url>
-
   <url>
     <loc>https://sahdong.my.id/legal/syarat-ketentuan</loc>
-    <lastmod>2026-12-02</lastmod>
   </url>
-
   <url>
     <loc>https://sahdong.my.id/legal/refund</loc>
-    <lastmod>2026-12-02</lastmod>
   </url>
-
 </urlset>
