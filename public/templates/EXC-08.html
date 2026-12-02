@@ -204,6 +204,18 @@ body,.page,.sec,.sec-sub,.parents,.event-card,.couple-card{color:#fdf6dd}
 input,textarea,select{background:rgba(4,24,32,.45)!important;color:#fdf6dd!important;border:1px solid rgba(232,205,138,.6)!important}
 input::placeholder,textarea::placeholder{color:rgba(246,241,226,.6)}
 option{color:#10222b}
+
+/* ===== REVISI 2: MEMPELAI BENTUK SAMA & RAPIH — tanpa tumpang tindih ===== */
+.couple-stack .couple-card{width:84%}
+.couple-stack .groom-card{align-self:flex-start;text-align:left;margin-top:0}
+.couple-stack .bride-card{align-self:flex-end;text-align:right;margin-top:24px}
+.couple-stack .couple-card .portrait{aspect-ratio:4/5;border-radius:18px;transform:none}
+.amp-mid{margin:16px 0 4px}
+
+/* ===== REVISI 2: FONT CERITA HARUS KELIATAN — dulu #3d4c52 abu gelap ===== */
+.tl p{color:#fdf6dd!important;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.tl h3{color:#fdf6dd!important;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.tl .chapter{color:#e8cd8a!important;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 </style>
 </head>
 <body class="lock">
@@ -359,7 +371,7 @@ function renderGallery(){
   grid.replaceChildren();
   if(!galleryPhotos.length){ grid.innerHTML = '<div class="gallery-empty">Belum ada foto galeri.</div>'; return; }
   galleryPhotos.forEach((src, i) => {
-    const fig = document.createElement("figure"); fig.className = "g-item"; fig.style.setProperty("--d", (i*70)+"ms");
+    const fig = document.createElement("figure"); fig.className = "g-item"; fig.style.setProperty("--d", ((i%4)*80)+"ms");
     const img = document.createElement("img"); img.src = src; img.alt = "Momen " + (i+1); img.loading = "lazy";
     const cap = document.createElement("figcaption"); cap.textContent = "Momen " + (i+1);
     fig.appendChild(img); fig.appendChild(cap);
@@ -368,12 +380,15 @@ function renderGallery(){
   });
   if(typeof updateGalleryCount === "function") updateGalleryCount();
 }
+let galleryIO = null;
 function playGalleryAppear(){
   const page = $("sec-gallery"); if(!page) return;
-  page.querySelectorAll(".g-item").forEach((el, k) => {
-    el.classList.remove("show"); void el.offsetWidth;
-    setTimeout(() => el.classList.add("show"), 60 + k*70);
-  });
+  if(!galleryIO){
+    galleryIO = new IntersectionObserver(entries => {
+      entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add("show"); galleryIO.unobserve(en.target); } });
+    }, {root: page, threshold: 0.15});
+  }
+  page.querySelectorAll(".g-item:not(.show)").forEach(el => galleryIO.observe(el));
 }
 
 /* ---------- RENDER ---------- */
