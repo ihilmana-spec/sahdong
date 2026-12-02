@@ -37,6 +37,32 @@ function createSlug(text) {
     .slice(0, 60);
 }
 
+// Slug dari DUA nama mempelai: "Rizky Pratama" + "Aulia Putri"
+// -> "rizky-pratama-aulia-putri"
+// Kalau salah satu kosong -> null (jangan ganti slug lama).
+function createCoupleSlug(groom, bride) {
+  const g = String(groom || "").trim();
+  const b = String(bride || "").trim();
+  if (!g || !b) return null;
+  const slug = createSlug(g + "-" + b);
+  return slug || null;
+}
+
+// Cari slug unik: kalau "rizky-aulia" sudah dipakai undangan lain,
+// coba "rizky-aulia-2", "rizky-aulia-3", dst.
+async function findUniqueSlug(env, baseSlug, excludeId) {
+  let slug = baseSlug;
+  let n = 2;
+  while (true) {
+    const row = await env.DB.prepare(
+      "SELECT id FROM invitations WHERE slug = ? LIMIT 1"
+    ).bind(slug).first();
+    if (!row || row.id === excludeId) return slug;
+    slug = baseSlug + "-" + n;
+    n++;
+  }
+}
+
 function isValidTemplate(code) {
   return /^(BSC|PRM|EXC)-(0[1-9]|10)$/.test(code);
 }
@@ -312,6 +338,7 @@ export async function onRequestPut({ request, env }) {
     const existing = await env.DB.prepare(`
       SELECT
         i.id,
+        i.slug,
         i.status,
         i.review_status,
         i.invitation_data,
@@ -456,6 +483,19 @@ export async function onRequestPut({ request, env }) {
 
     const invitationJson = JSON.stringify(safeInvitationData);
 
+    // === SLUG DARI DUA NAMA MEMPELAI ===
+    // PUT ini cuma boleh jalan saat status masih draft (dicek di atas),
+    // jadi aman ganti slug di sini: link lama belum kesebar ke tamu.
+    // Kalau nama belum lengkap, slug lama dipertahankan.
+    let finalSlug = existing.slug;
+    const coupleSlug = createCoupleSlug(
+      safeInvitationData.groom,
+      safeInvitationData.bride
+    );
+    if (coupleSlug && coupleSlug !== existing.slug) {
+      finalSlug = await findUniqueSlug(env, coupleSlug, invitationId);
+    }
+
     if (invitationJson.length > 100000) {
       return Response.json(
         { success: false, message: "Data undangan terlalu besar." },
@@ -469,6 +509,7 @@ export async function onRequestPut({ request, env }) {
       UPDATE invitations
       SET
         title = ?,
+        slug = ?,
         invitation_data = ?,
         updated_at = CURRENT_TIMESTAMP
       WHERE id = ?
@@ -486,6 +527,7 @@ export async function onRequestPut({ request, env }) {
         )
     `).bind(
       title,
+      finalSlug,
       invitationJson,
       invitationId,
       user.id
@@ -503,7 +545,8 @@ export async function onRequestPut({ request, env }) {
 
     return Response.json({
       success: true,
-      message: "Perubahan undangan berhasil disimpan."
+      message: "Perubahan undangan berhasil disimpan.",
+      invitation: { id: invitationId, slug: finalSlug }
     });
 
   } catch (error) {
