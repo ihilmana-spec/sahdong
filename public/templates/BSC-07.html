@@ -17,11 +17,9 @@
 h2.sec{font-family:var(--head);font-weight:400;font-size:27px;letter-spacing:.06em;text-align:center;margin:10px 0 6px}
 .sec-sub{font-style:italic;color:var(--soft);text-align:center;margin:0 0 26px;font-size:18px}
 section{padding:52px 0}section + section{border-top:1px solid var(--line)}
-/* ===== TOPBAR RAMPING ===== */
 .topbar{position:fixed;top:0;left:0;right:0;z-index:40;display:none;align-items:center;justify-content:space-between;padding:8px 14px;background:rgba(253,246,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .topbar.show{display:flex}.topbar .brand{font-family:var(--head);font-size:13px;letter-spacing:.34em}.topbar .brand b{color:var(--gold);font-weight:400}
 .topbar .acts{display:flex;gap:6px}.iconbtn{width:32px;height:32px;border:1px solid var(--line);border-radius:50%;background:#fff;display:grid;place-items:center;font-size:14px;line-height:1}
-/* ===== PEMBUKA BSC-07 : GERBANG TAMAN — dua pintu geser terbuka, bunga-bunga berjatuhan ===== */
 .envelope-screen{position:fixed;z-index:100;inset:0;background:linear-gradient(180deg,#fdf6f1,#f6ecec);display:grid;place-items:center;overflow:hidden;transition:opacity .7s ease,visibility .7s}
 .envelope-screen.gone{opacity:0;visibility:hidden}
 .env-stage{width:min(88vw,360px);text-align:center;position:relative}
@@ -53,7 +51,6 @@ section{padding:52px 0}section + section{border-top:1px solid var(--line)}
 @keyframes sealpulse{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.25);opacity:0}}
 .envelope-screen.open .seal::after{display:none}
 .env-names{font-family:var(--script);font-size:34px;margin:6px 0 0}.env-date{font-style:italic;color:var(--soft);font-size:16px;margin:0}
-
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;text-align:center;color:#fff;overflow:hidden}
 .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 18s ease-in-out infinite alternate}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.1)}}
@@ -61,28 +58,24 @@ section{padding:52px 0}section + section{border-top:1px solid var(--line)}
 .hero-inner{position:relative;z-index:2;width:100%;padding:0 22px 56px}
 .hero .eyebrow{color:#f3e8cf}.hero h1{font-family:var(--script);font-weight:400;font-size:clamp(56px,15vw,84px);line-height:1;margin:14px 0 4px}
 .hero .amp{font-family:var(--head);font-size:14px;letter-spacing:.5em}.hero .date{font-style:italic;font-size:20px;margin:14px 0 0}.hero .scroll{font-family:var(--sans);font-size:9px;letter-spacing:.4em;margin-top:26px;opacity:.85}
-/* ===== COUNTDOWN : GARIS TIPIS, BUKAN KOTAK ===== */
 .count{display:flex;justify-content:center;gap:0;margin:6px 0 0}.count>div{padding:0 16px;text-align:center}.count>div+div{border-left:1px solid var(--line)}
 .count b{display:block;font-family:var(--head);font-weight:400;font-size:30px}.count span{font-family:var(--sans);font-size:9px;letter-spacing:.3em;color:var(--soft);text-transform:uppercase}
-/* ===== MEMPELAI ===== */
 .couple-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.couple-card{text-align:center}
 .portrait{aspect-ratio:3/4;overflow:hidden;border:1px solid var(--line);padding:6px;background:#fff}.portrait img{width:100%;height:100%;object-fit:cover;display:block}
 .portrait .fallback{width:100%;height:100%;display:grid;place-items:center;background:var(--sage-soft);color:var(--sage);font-family:var(--sans);font-size:11px;letter-spacing:.2em}
 .couple-card h3{font-family:var(--script);font-weight:400;font-size:34px;margin:12px 0 2px}.couple-card .parents{font-style:italic;color:var(--soft);font-size:16px;margin:0}.couple-card .ig{font-family:var(--sans);font-size:10px;letter-spacing:.2em;color:var(--sage)}
 .amp-big{font-family:var(--script);font-size:52px;color:var(--gold);text-align:center;margin:2px 0}
-/* ===== ACARA ===== */
 .event-card{background:var(--paper);border:1px solid var(--line);padding:28px 22px;text-align:center;margin-bottom:14px}
 .event-card h3{font-family:var(--head);font-weight:400;font-size:20px;letter-spacing:.14em;margin:0 0 4px}.event-card .d{font-style:italic;font-size:19px;color:var(--soft);margin:0 0 4px}.event-card .t{font-family:var(--sans);font-size:11px;letter-spacing:.3em;color:var(--sage);text-transform:uppercase;margin:0 0 16px}
 .event-card .venue{font-family:var(--head);font-size:17px;letter-spacing:.04em;margin:0}.event-card .addr{font-style:italic;color:var(--soft);margin:6px 0 0;font-size:17px;white-space:pre-line}
 .btn{display:inline-block;border:1px solid var(--ink);background:transparent;color:var(--ink);padding:10px 22px;font-family:var(--sans);font-size:11px;letter-spacing:.24em;text-transform:uppercase;margin-top:16px}.btn.solid{background:var(--ink);color:#faf6ef}.btn.small{padding:8px 16px;font-size:10px}
-/* ===== LOVE STORY : GARIS WAKTU MINIMAL ===== */
 .story{position:relative;padding-left:22px}.story::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:var(--gold)}
 .story p{margin:0 0 4px;font-size:19px;line-height:1.55}.story .dot{position:absolute;left:-22px;width:13px;height:13px;border-radius:50%;border:1px solid var(--gold);background:var(--bg);margin-top:6px}.story-item{position:relative;padding:0 0 22px}.story-item:last-child{padding-bottom:0}
 .story .who{font-family:var(--sans);font-size:10px;letter-spacing:.3em;color:var(--sage);text-transform:uppercase}
 .story-sign{font-family:var(--script);font-size:36px;text-align:right;margin-top:18px}
 /* ===== GALERI BSC-07 : TAMAN MEKAR — grid staggered, kartu mekar satu-satu, ketuk untuk zoom ===== */
 .bloom{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.bloom figure{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#fff;padding:0;cursor:zoom-in;opacity:0;transform:scale(.86) translateY(14px);transition:opacity .55s ease,transform .55s ease,box-shadow .3s ease}
+.bloom figure{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#fff;padding:0;cursor:zoom-in;opacity:0;transform:scale(.86) translateY(14px);transition:opacity .55s ease,transform .55s ease,box-shadow .3s ease;transition-delay:var(--d, 0s)}
 .bloom figure:nth-child(odd){margin-top:22px}
 .bloom figure.shown{opacity:1;transform:none}
 .bloom figure:hover{box-shadow:0 12px 26px rgba(74,51,64,.16)}
@@ -95,48 +88,32 @@ section{padding:52px 0}section + section{border-top:1px solid var(--line)}
 .lightbox .lb-cap{color:#f6ecec;font-style:italic;text-align:center;margin-top:12px}
 .lightbox .lb-close{position:absolute;top:14px;right:16px;width:40px;height:40px;border:1px solid rgba(255,255,255,.5);border-radius:50%;background:transparent;color:#fff;font-size:20px}
 @keyframes bloomin{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
-
 .field{margin-bottom:14px}.field label{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
 .field input,.field select,.field textarea{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:10px 2px;font-family:var(--body);font-size:19px;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
 .guestbook-item{border-bottom:1px solid var(--line);padding:14px 2px}.guestbook-item strong{font-family:var(--head);font-weight:400;letter-spacing:.03em}.guestbook-item p{margin:4px 0;font-size:18px}.guestbook-item small{font-family:var(--sans);font-size:10px;letter-spacing:.2em;color:var(--soft);text-transform:uppercase}
 .guestbook-empty{font-style:italic;color:var(--soft);text-align:center;padding:18px 0}
-/* ===== PENUTUP ===== */
 .closing{text-align:center}.closing .script{font-family:var(--script);font-size:54px;line-height:1.35;margin-top:10px;padding-bottom:4px}.closing p{font-size:19px;font-style:italic;color:var(--soft);max-width:420px;margin:14px auto}
 footer{padding:14px 0 20px;text-align:center;font-family:var(--sans);font-size:9px;letter-spacing:.28em;color:var(--soft);border-top:1px solid var(--line);background:var(--paper)}footer b{color:var(--gold);font-weight:400}
 .floating-order{position:fixed;overflow:hidden;right:14px;bottom:18px;z-index:90;display:none;align-items:center;justify-content:center;padding:12px 18px;border-radius:100px;background:var(--sage);color:#fff;font-size:11px;letter-spacing:1px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
- .floating-order.visible{display:flex;animation:orderin .6s cubic-bezier(.2,.8,.2,1) both,orderpulse 2.4s ease-in-out 1s infinite}
- .floating-order::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:ordershine 3s ease-in-out 1.2s infinite;pointer-events:none}
- @keyframes orderin{from{opacity:0;transform:translateY(24px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
- @keyframes orderpulse{0%,100%{box-shadow:0 8px 20px rgba(0,0,0,.3),0 0 0 0 rgba(124,139,111,.55)}50%{box-shadow:0 10px 24px rgba(0,0,0,.35),0 0 0 10px rgba(124,139,111,0)}}
- @keyframes ordershine{0%{left:-80%}55%,100%{left:130%}}
- .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:#fdf6f1;padding:10px 18px;font-family:var(--sans);font-size:12px;letter-spacing:.06em;opacity:0;pointer-events:none;transition:.3s;z-index:90;border-radius:30px}.toast.show{opacity:1;transform:translate(-50%,0)}
+.floating-order.visible{display:flex;animation:orderin .6s cubic-bezier(.2,.8,.2,1) both,orderpulse 2.4s ease-in-out 1s infinite}
+.floating-order::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:ordershine 3s ease-in-out 1.2s infinite;pointer-events:none}
+@keyframes orderin{from{opacity:0;transform:translateY(24px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes orderpulse{0%,100%{box-shadow:0 8px 20px rgba(0,0,0,.3),0 0 0 0 rgba(124,139,111,.55)}50%{box-shadow:0 10px 24px rgba(0,0,0,.35),0 0 0 10px rgba(124,139,111,0)}}
+@keyframes ordershine{0%{left:-80%}55%,100%{left:130%}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:#fdf6f1;padding:10px 18px;font-family:var(--sans);font-size:12px;letter-spacing:.06em;opacity:0;pointer-events:none;transition:.3s;z-index:90;border-radius:30px}.toast.show{opacity:1;transform:translate(-50%,0)}
 .env-guest{margin-top:14px;text-align:center;font-family:var(--sans);font-size:10px;letter-spacing:.35em;color:var(--soft)}.env-guest strong{display:block;margin-top:6px;font-family:var(--script);font-size:32px;line-height:1.2;letter-spacing:0;color:var(--ink);font-weight:400;word-break:break-word}
 .preview-toolbar{display:none;gap:8px;justify-content:center;padding:10px;background:#4a3340;color:#fff;font-family:var(--sans);font-size:12px}.preview-toolbar.show{display:flex}.preview-toolbar a{color:#f3e8cf;text-decoration:underline}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* EFEK SCROLL - muncul tiap scroll bawah / atas */
 .js-scroll{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .js-scroll.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.js-scroll{opacity:1!important;transform:none!important}}
-/* EFEK GALERI MUNCUL SATU-SATU */
-.galeri-efek{
-  opacity:0;
-  transform:translateY(20px) scale(.96);
-  transition:opacity .6s ease, transform .6s ease;
-  transition-delay:var(--d, 0s);
-}
-.galeri-efek.in{
-  opacity:1;
-  transform:none;
-}
-@media(prefers-reduced-motion:reduce){
-  .galeri-efek{opacity:1!important;transform:none!important}
-}
+.galeri-efek{opacity:0;transform:translateY(20px) scale(.96);transition:opacity .6s ease, transform .6s ease;transition-delay:var(--d, 0s)}
+.galeri-efek.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.galeri-efek{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body class="lock">
 <div class="preview-toolbar" id="previewToolbar"><span>Mode Pratinjau</span><a id="backToEditor" href="#">Kembali ke Editor</a></div>
-
-<!-- PEMBUKA : GERBANG TAMAN -->
 <div class="envelope-screen" id="envelopeScreen">
   <div class="env-stage" id="envelope">
     <div class="env-gate">
@@ -158,15 +135,10 @@ footer{padding:14px 0 20px;text-align:center;font-family:var(--sans);font-size:9
     <p class="env-date" id="envelopeDate"></p>
   </div>
 </div>
-<!-- TOPBAR RAMPING -->
 <header class="topbar" id="topbar"><a class="brand" href="https://sahdong.my.id" target="_blank" rel="noopener">SAH<b>DONG</b></a><div class="acts"><button class="iconbtn" id="musicToggle" type="button" aria-label="Musik" hidden>♫</button><button class="iconbtn" id="shareButton" type="button" aria-label="Bagikan">↗</button></div></header>
 <audio id="audioPlayer" loop preload="none"></audio>
-
 <main id="invitationContent" hidden>
-  <!-- HERO -->
   <div class="hero"><img class="bg" id="coverPhoto" alt=""><div class="hero-inner"><div class="eyebrow">Undangan Pernikahan</div><h1 id="heroNames"></h1><div class="amp">— &amp; —</div><p class="date" id="heroDate"></p><div class="scroll">GULIR KE BAWAH ↓</div></div></div>
-
-  <!-- PEMBUKA + COUNTDOWN -->
   <section><div class="wrap" style="text-align:center">
     <div class="eyebrow">Dengan Penuh Syukur</div>
     <p style="font-size:21px;line-height:1.6;margin:18px 0 6px">Seperti bunga yang menemukan mataharinya,<br>kami menemukan satu sama lain<br>dan memutuskan untuk mekar bersama, selamanya.</p>
@@ -175,8 +147,6 @@ footer{padding:14px 0 20px;text-align:center;font-family:var(--sans);font-size:9
     <div class="eyebrow">Menuju Hari Bahagia</div>
     <div class="count"><div><b id="days">00</b><span>Hari</span></div><div><b id="hours">00</b><span>Jam</span></div><div><b id="minutes">00</b><span>Menit</span></div><div><b id="seconds">00</b><span>Detik</span></div></div>
   </div></section>
-
-  <!-- MEMPELAI -->
   <section><div class="wrap">
     <div class="eyebrow">Mempelai</div><h2 class="sec">Dua Bunga, Satu Taman</h2><p class="sec-sub">Dengan hormat, kami yang berbahagia</p>
     <div class="couple-grid">
@@ -186,28 +156,21 @@ footer{padding:14px 0 20px;text-align:center;font-family:var(--sans);font-size:9
     <div class="amp-big">&amp;</div>
     <p style="text-align:center;font-style:italic;color:var(--soft);margin:0" id="introNames"></p>
   </div></section>
-
-  <!-- ACARA -->
   <section><div class="wrap">
     <div class="eyebrow">Waktu &amp; Tempat</div><h2 class="sec">Rangkaian Acara</h2><p class="sec-sub">Kehadiranmu membuat taman kami semakin mekar</p>
     <div class="event-card"><h3>AKAD NIKAH</h3><p class="d" id="akadInfo"></p><p class="t" id="akadTime"></p><p class="venue" id="akadVenue"></p><p class="addr" id="akadAddress"></p><a class="btn" id="akadMapsButton" href="#" target="_blank" rel="noopener" hidden>Lihat Lokasi →</a></div>
     <div class="event-card"><h3>RESEPSI</h3><p class="d" id="receptionInfo"></p><p class="t" id="receptionTime"></p><p class="venue" id="receptionVenue"></p><p class="addr" id="receptionAddress"></p><a class="btn" id="receptionMapsButton" href="#" target="_blank" rel="noopener" hidden>Lihat Lokasi →</a></div>
   </div></section>
-
-  <!-- LOVE STORY -->
   <section><div class="wrap">
     <div class="eyebrow">Cerita Kami</div><h2 class="sec">Mekar Bersama</h2><p class="sec-sub">Dari kuncup kecil, hingga mekar selamanya</p>
     <div class="story"><div class="story-item"><span class="dot"></span><div class="who">Bab Pertama</div><p id="loveStoryText"></p></div></div>
     <div class="story-sign" id="loveStorySign"></div>
   </div></section>
-
-  <!-- GALERI TAMAN MEKAR -->
   <section><div class="wrap">
     <div class="eyebrow">Galeri</div><h2 class="sec">Taman Momen</h2><p class="sec-sub">Setiap foto adalah bunga yang mekar di taman cerita kami</p>
     <div class="bloom" id="galleryBloom"></div>
     <div class="bloom-empty" id="galleryEmpty" hidden>Belum ada foto galeri.</div>
   </div></section>
-<!-- RSVP + UCAPAN -->
   <section><div class="wrap">
     <div class="eyebrow">Konfirmasi</div><h2 class="sec">RSVP &amp; Doa Restu</h2><p class="sec-sub">Kabar darimu, seindah bunga yang mekar</p>
     <form id="rsvpForm">
@@ -219,8 +182,6 @@ footer{padding:14px 0 20px;text-align:center;font-family:var(--sans);font-size:9
     </form>
     <div id="guestbookList" style="margin-top:26px"></div>
   </div></section>
-
-  <!-- HADIAH -->
   <section><div class="wrap" style="text-align:center">
     <div class="eyebrow">Tanda Kasih</div><h2 class="sec">Amplop Digital</h2><p class="sec-sub">Doa restu sudah lebih dari cukup. Tapi bila berkenan memberi tanda kasih:</p>
     <p style="font-family:var(--head);font-size:19px;letter-spacing:.06em;margin:0" id="bankName"></p>
@@ -228,8 +189,6 @@ footer{padding:14px 0 20px;text-align:center;font-family:var(--sans);font-size:9
     <p style="font-style:italic;color:var(--soft);margin:0" id="accountOwner"></p>
     <button class="btn" id="copyAccount" type="button">Salin Nomor Rekening</button>
   </div></section>
-
-  <!-- PENUTUP -->
   <section><div class="wrap closing">
     <div class="eyebrow">Terima Kasih</div>
     <div class="script" id="closingNames"></div>
@@ -239,8 +198,7 @@ footer{padding:14px 0 20px;text-align:center;font-family:var(--sans);font-size:9
 </main>
 <footer id="pageFooter" hidden>UNDANGAN DIGITAL OLEH <b>SAHDONG</b> · © HILMANA DESIGN</footer>
 <a href="/pesan.html?template=BSC-07" class="floating-order" id="floatingOrder">✦ Pesan Undangan Ini</a>
-  <div class="toast" id="toast"></div>
-
+<div class="toast" id="toast"></div>
 <script>
 (() => {
  const $ = id => document.getElementById(id);
@@ -261,40 +219,45 @@ footer{padding:14px 0 20px;text-align:center;font-family:var(--sans);font-size:9
  function splitLocation(data, kind){ const venue = String(data[kind+"Venue"]||"").trim(); const address = String(data[kind+"Address"]||"").trim(); if(venue || address) return {venue, address}; const combined = String(data[kind+"Location"]||"").trim(); const lines = combined.split(/\n/).map(s=>s.trim()).filter(Boolean); return {venue: lines[0]||"", address: lines.slice(1).join("\n")}; }
  function parentsOf(data, who){ const f = String(data[who+"Father"]||"").trim(), m = String(data[who+"Mother"]||"").trim(); const kids = [f,m].filter(Boolean); if(!kids.length) return ""; return (who==="groom" ? "Putra" : "Putri") + " dari pasangan " + kids.join(" & "); }
  function applyCoupleOrder(data){ const grid = document.querySelector(".couple-grid"); if(!grid) return; const g = grid.querySelector('[data-person="groom"]'), b = grid.querySelector('[data-person="bride"]'); if(!g || !b) return; const bf = data?.coupleOrder === "bride_first"; b.style.order = bf ? 1 : 2; g.style.order = bf ? 2 : 1; }
-
- /* ---------- GALERI BSC-07 : TAMAN MEKAR + LIGHTBOX ---------- */
-  let bloomPhotos = [];
-  function renderGallery(gallery){
-    const urls = (Array.isArray(gallery)?gallery:[]).map(getPhotoUrl).filter(Boolean).slice(0,10);
-    bloomPhotos = urls;
-    const grid = $("galleryBloom");
-    if(!urls.length){ grid.hidden = true; $("galleryEmpty").hidden = false; return; }
-    grid.hidden = false; $("galleryEmpty").hidden = true;
-    grid.replaceChildren();
-    urls.forEach((u,i)=>{
-      const f = document.createElement("figure");
-      const img = document.createElement("img"); img.src = u; img.alt = "Momen " + (i+1); img.loading = "lazy";
-      const cap = document.createElement("figcaption"); cap.textContent = "✿ Momen " + (i+1);
-      f.append(img, cap);
-      f.addEventListener("click", ()=> openLightbox(i));
-      grid.append(f);
-      setTimeout(()=> f.classList.add("shown"), 90 * i);
-    });
-  }
-  function openLightbox(i){
-    if(!bloomPhotos.length) return;
-    let lb = $("bloomLightbox");
-    if(!lb){
-      lb = document.createElement("div"); lb.className = "lightbox"; lb.id = "bloomLightbox";
-      lb.innerHTML = '<button class="lb-close" type="button" aria-label="Tutup">×</button><div><img id="lbImg" alt=""><p class="lb-cap" id="lbCap"></p></div>';
-      document.body.append(lb);
-      lb.addEventListener("click", (e)=>{ if(e.target === lb || e.target.classList.contains("lb-close")) lb.classList.remove("show"); });
-    }
-    $("lbImg").src = bloomPhotos[i]; $("lbCap").textContent = "✿ Momen " + (i+1) + " dari " + bloomPhotos.length;
-    lb.classList.add("show");
-  }
-
-
+ let bloomPhotos = [];
+ let bloomIO = null;
+ function renderGallery(gallery){
+   const urls = (Array.isArray(gallery)?gallery:[]).map(getPhotoUrl).filter(Boolean).slice(0,10);
+   bloomPhotos = urls;
+   const grid = $("galleryBloom");
+   if(!urls.length){ grid.hidden = true; $("galleryEmpty").hidden = false; return; }
+   grid.hidden = false; $("galleryEmpty").hidden = true;
+   grid.replaceChildren();
+   if(bloomIO){ bloomIO.disconnect(); bloomIO = null; }
+   urls.forEach((u,i)=>{
+     const f = document.createElement("figure");
+     f.style.setProperty("--d", (i * 0.12) + "s");
+     const img = document.createElement("img"); img.src = u; img.alt = "Momen " + (i+1); img.loading = "lazy";
+     const cap = document.createElement("figcaption"); cap.textContent = "✿ Momen " + (i+1);
+     f.append(img, cap);
+     f.addEventListener("click", ()=> openLightbox(i));
+     grid.append(f);
+   });
+   // FIX: observer dipasang DI SINI, setelah figure kebikin. Toggle .shown tiap masuk/keluar viewport = keulang tiap scroll atas/bawah. Delay --d bikin muncul satu-satu.
+   if("IntersectionObserver" in window){
+     bloomIO = new IntersectionObserver((entries)=>{ entries.forEach((en)=>{ en.target.classList.toggle("shown", en.isIntersecting); }); }, {threshold:.15});
+     grid.querySelectorAll("figure").forEach((el)=> bloomIO.observe(el));
+   } else {
+     grid.querySelectorAll("figure").forEach((el)=> el.classList.add("shown"));
+   }
+ }
+ function openLightbox(i){
+   if(!bloomPhotos.length) return;
+   let lb = $("bloomLightbox");
+   if(!lb){
+     lb = document.createElement("div"); lb.className = "lightbox"; lb.id = "bloomLightbox";
+     lb.innerHTML = '<button class="lb-close" type="button" aria-label="Tutup">×</button><div><img id="lbImg" alt=""><p class="lb-cap" id="lbCap"></p></div>';
+     document.body.append(lb);
+     lb.addEventListener("click", (e)=>{ if(e.target === lb || e.target.classList.contains("lb-close")) lb.classList.remove("show"); });
+   }
+   $("lbImg").src = bloomPhotos[i]; $("lbCap").textContent = "✿ Momen " + (i+1) + " dari " + bloomPhotos.length;
+   lb.classList.add("show");
+ }
  function configureMusic(data){
    const audio = $("audioPlayer"), toggle = $("musicToggle");
    audio.pause(); audio.removeAttribute("src"); audio.load(); toggle.hidden = true; updateMusicButton();
@@ -307,8 +270,6 @@ footer{padding:14px 0 20px;text-align:center;font-family:var(--sans);font-size:9
  }
  function updateMusicButton(){ const a = $("audioPlayer"); $("musicToggle").textContent = (!a.src || a.paused) ? "♫" : "❚❚"; }
  $("musicToggle").addEventListener("click", ()=>{ const a = $("audioPlayer"); if(!a.src) return; if(a.paused){ a.play().catch(()=>{}); } else { a.pause(); } updateMusicButton(); });
-
- /* ---------- RENDER ---------- */
  function renderInvitation(invitation, data, groom, bride, isDemo=false){
    configureMusic(data);
    const order = data?.coupleOrder === "bride_first" ? "bride_first" : "groom_first";
@@ -316,9 +277,9 @@ footer{padding:14px 0 20px;text-align:center;font-family:var(--sans);font-size:9
    applyCoupleOrder(data);
    setGuestName();
    document.title = first + " & " + second + " — Undangan Pernikahan | SAHDONG";
-function cleanGuest(v){ return String(v||"").replace(/[<>]/g,"").slice(0,80).trim(); }
-function setGuestName(){ const name = cleanGuest(guest) || "Tamu Undangan"; const a = document.getElementById("guestRecipient"); if(a) a.textContent = name; const b = document.getElementById("guestRecipientCover"); if(b) b.textContent = name; const c = document.getElementById("rsvpName"); if(c && cleanGuest(guest)) c.value = cleanGuest(guest); }
-setGuestName();
+   function cleanGuest(v){ return String(v||"").replace(/[<>]/g,"").slice(0,80).trim(); }
+   function setGuestName(){ const name = cleanGuest(guest) || "Tamu Undangan"; const a = document.getElementById("guestRecipient"); if(a) a.textContent = name; const b = document.getElementById("guestRecipientCover"); if(b) b.textContent = name; const c = document.getElementById("rsvpName"); if(c && cleanGuest(guest)) c.value = cleanGuest(guest); }
+   setGuestName();
    text("envelopeNames", first + " & " + second); text("envelopeCouple", first + " & " + second);
    text("envelopeDate", formatDate(data.akadDate || data.receptionDate));
    text("heroNames", first + " & " + second); text("heroDate", formatDate(data.akadDate || data.receptionDate));
@@ -335,11 +296,9 @@ setGuestName();
    text("loveStoryText", story); text("loveStorySign", first + " & " + second);
    text("bankName", data.bankName || "Informasi Rekening"); text("accountNumber", data.accountNumber || "Informasi rekening belum tersedia"); text("accountOwner", data.accountOwner ? (String(data.accountOwner).trim().toLowerCase().startsWith("a.n.") ? data.accountOwner : "a.n. " + data.accountOwner) : "");
    text("closingNames", first + " & " + second); text("closingNames2", first + " & " + second);
-   // Foto sampul = foto galeri pertama, fallback potret mempelai
    const cover = $("coverPhoto");
    const coverUrl = (Array.isArray(data.gallery) && data.gallery.length ? getPhotoUrl(data.gallery[0]) : "") || getPhotoUrl(data?.portraits?.groom) || getPhotoUrl(data?.portraits?.bride) || (isDemo ? "https://media.sahdong.my.id/demo/gallery/foto-01.jpg" : "");
    if(coverUrl){ cover.src = coverUrl; } else { cover.removeAttribute("src"); cover.style.background = "#e7ddcd"; }
-   // Potret mempelai
    [["portraitGroom", data?.portraits?.groom, "Mempelai Pria"],["portraitBride", data?.portraits?.bride, "Mempelai Wanita"]].forEach(([id, ph, label])=>{
      const box = $(id); box.replaceChildren(); const url = getPhotoUrl(ph);
      if(url){ const im = document.createElement("img"); im.src = url; im.alt = label; im.loading = "eager"; box.append(im); }
@@ -362,17 +321,13 @@ setGuestName();
    const p = document.createElement("p"); p.textContent = message || "Undangan tidak dapat dimuat."; p.style.cssText = "font-style:italic;color:var(--soft)";
    c.append(h,p); $("envelopeScreen").append(c);
  }
-
- /* ---------- AMPLOP : SEGEL -> FLAP KEBUKA (kertas diam) -> BUKA ---------- */
  function openEnvelope(){
    const screen = $("envelopeScreen"); if(screen.classList.contains("open")) return;
    screen.classList.add("open");
    const a = $("audioPlayer"); if(a.src) a.play().catch(()=>{});
-   setTimeout(()=>{ screen.classList.add("gone"); document.body.classList.remove("lock"); $("topbar").classList.add("show"); if(!slug && !previewMode){ $("floatingOrder").classList.add("visible"); let fT; window.addEventListener("scroll", ()=>{ $("floatingOrder").classList.remove("visible"); clearTimeout(fT); fT = setTimeout(()=>{ $("floatingOrder").classList.add("visible"); }, 1200); }, {passive:true}); } updateMusicButton(); }, 1250);  }
+   setTimeout(()=>{ screen.classList.add("gone"); document.body.classList.remove("lock"); $("topbar").classList.add("show"); if(!slug && !previewMode){ $("floatingOrder").classList.add("visible"); let fT; window.addEventListener("scroll", ()=>{ $("floatingOrder").classList.remove("visible"); clearTimeout(fT); fT = setTimeout(()=>{ $("floatingOrder").classList.add("visible"); }, 1200); }, {passive:true}); } updateMusicButton(); }, 1250); }
  $("openInvitation").addEventListener("click", openEnvelope);
  $("openEnvelopeBtn").addEventListener("click", openEnvelope);
-
- /* ---------- BAGIKAN + SALIN REKENING ---------- */
  $("shareButton").addEventListener("click", async ()=>{
    const url = location.href, title = document.title;
    try{ if(navigator.share){ await navigator.share({title, url}); return; } throw new Error("no-share"); }
@@ -382,8 +337,6 @@ setGuestName();
    const num = $("accountNumber").textContent.trim(); if(!num){ toast("Nomor rekening belum diisi."); return; }
    try{ await navigator.clipboard.writeText(num); toast("Nomor rekening disalin."); }catch{ toast("Nomor: " + num); }
  });
-
- /* ---------- RSVP + UCAPAN ---------- */
  const rsvpStorageKey = "sahdong-rsvp-" + (slug || "demo-bsc-06");
  const rsvpForm = $("rsvpForm"), attendanceSelect = $("rsvpAttendance"), countField = $("rsvpCountField"), guestbookList = $("guestbookList");
  let guestbookCache = [];
@@ -417,8 +370,6 @@ setGuestName();
    catch(err){ toast(err.message || "RSVP gagal dikirim."); }
    finally{ if(btn) btn.disabled = false; }
  });
-
- /* ---------- LOAD ---------- */
  async function loadPreviewPhotos(invitationId, data){
    try{ const res = await fetch("/api/invitations/" + encodeURIComponent(invitationId) + "/gallery", {credentials:"same-origin", cache:"no-store"}); const r = await res.json(); if(res.ok && r.success){ data.gallery = Array.isArray(r.gallery) ? r.gallery : []; if(r.portraits && typeof r.portraits==="object") data.portraits = r.portraits; } }catch(e){ console.warn("DATA FOTO PREVIEW TIDAK DAPAT DIMUAT:", e); }
  }
@@ -443,36 +394,13 @@ setGuestName();
      renderInvitation(invitation, data, groom, bride); renderGuestbook();
    }catch(e){ console.error("LOAD INVITATION ERROR:", e); showUnavailable(e.message || "Undangan tidak dapat dimuat."); }
  }
-  /* EFEK SCROLL - toggle tiap masuk/keluar viewport, jadi ke-trigger tiap scroll bawah & atas */
  const scrollEls = document.querySelectorAll('section .wrap, .event-card, .couple-card, .story-item, .film, .count');
  scrollEls.forEach(el=>el.classList.add('js-scroll'));
  if('IntersectionObserver' in window){
    const io = new IntersectionObserver(entries=>{ entries.forEach(en=>{ en.target.classList.toggle('in', en.isIntersecting); }); }, {threshold:.12, rootMargin:'0px 0px -20px 0px'});
    scrollEls.forEach(el=>io.observe(el));
  } else { scrollEls.forEach(el=>el.classList.add('in')); }
- /* EFEK GALERI MUNCUL SATU-SATU - tiap scroll bawah / atas keulang */
-(function(){
-  // Ganti selector ini sesuai template-nya:
-  // BSC-06 filmstrip -> '#filmStrip button'
-  // Template lain yang galerinya img biasa -> '.galeri img, .gallery img, .film-strip img'
-  var items = document.querySelectorAll('#filmStrip button, .galeri img, .gallery img');
-  if(!items.length) return;
-  items.forEach(function(el, i){
-    el.classList.add('galeri-efek');
-    // Jeda 0.12 detik per foto, biar muncul gantian satu-satu
-    el.style.setProperty('--d', (i * 0.12) + 's');
-  });
-  if(!('IntersectionObserver' in window)){
-    items.forEach(function(el){ el.classList.add('in'); });
-    return;
-  }
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      en.target.classList.toggle('in', en.isIntersecting);
-    });
-  }, {threshold:.15});
-  items.forEach(function(el){ io.observe(el); });
-})();
+ /* EFEK GALERI MUNCUL SATU-SATU — sudah ditangani di renderGallery() di atas (selector #galleryBloom figure, observer setelah figure kebikin). Snippet lama yang selector-nya #filmStrip dihapus karena tidak nyambung ke BSC-07, CSS .galeri-efek tetap dipertahankan. */
  loadInvitation();
 })();
 </script>
