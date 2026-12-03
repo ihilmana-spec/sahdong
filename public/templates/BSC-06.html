@@ -101,6 +101,10 @@ footer{padding:14px 0 20px;text-align:center;font-family:var(--sans);font-size:9
 .env-guest{margin-top:14px;text-align:center;font-family:var(--sans);font-size:10px;letter-spacing:.35em;color:var(--soft)}.env-guest strong{display:block;margin-top:6px;font-family:var(--script);font-size:32px;line-height:1.2;letter-spacing:0;color:var(--ink);font-weight:400;word-break:break-word}
 .preview-toolbar{display:none;gap:8px;justify-content:center;padding:10px;background:#463b31;color:#fff;font-family:var(--sans);font-size:12px}.preview-toolbar.show{display:flex}.preview-toolbar a{color:#f3e8cf;text-decoration:underline}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* EFEK SCROLL - muncul tiap scroll bawah / atas */
+.js-scroll{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.js-scroll.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js-scroll{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body class="lock">
@@ -413,6 +417,14 @@ setGuestName();
      renderInvitation(invitation, data, groom, bride); renderGuestbook();
    }catch(e){ console.error("LOAD INVITATION ERROR:", e); showUnavailable(e.message || "Undangan tidak dapat dimuat."); }
  }
+  /* EFEK SCROLL - toggle tiap masuk/keluar viewport, jadi ke-trigger tiap scroll bawah & atas */
+ const scrollEls = document.querySelectorAll('section .wrap, .event-card, .couple-card, .story-item, .film, .count');
+ scrollEls.forEach(el=>el.classList.add('js-scroll'));
+ if('IntersectionObserver' in window){
+   const io = new IntersectionObserver(entries=>{ entries.forEach(en=>{ en.target.classList.toggle('in', en.isIntersecting); }); }, {threshold:.12, rootMargin:'0px 0px -20px 0px'});
+   scrollEls.forEach(el=>io.observe(el));
+ } else { scrollEls.forEach(el=>el.classList.add('in')); }
+
  loadInvitation();
 })();
 </script>
