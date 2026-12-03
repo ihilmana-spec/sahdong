@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="Undangan pernikahan digital SAHDONG — PRM-05 The Premiere. Undangan rasa film bioskop mewah.">
+<title>Undangan Pernikahan | SAHDONG — PRM-05 The Premiere</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0a0a0a;--black2:#111;--paper:#f7ecd2;--gold:#d4af37;--gold2:#f5d97a;--gold-dark:#a67c00;--cream:#f7ecd2;--ink:#0a0a0a;--serif:"Playfair Display",serif;--display:"Bebas Neue",sans-serif;--body:"Cormorant Garamond",serif;--royal:"Jost",sans-serif;--script:"Great Vibes",cursive}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}body{margin:0;background:#0a0a0a;color:#f7ecd2;font-family:var(--body);font-size:18px;line-height:1.65;overflow-x:hidden}body.lock{overflow:hidden}[hidden]{display:none!important}button,input,textarea,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{cursor:pointer}::selection{background:#d4af37;color:#000}
+/* FILM GRAIN + VIGNETTE — versi berat */
+.grain{position:fixed;inset:-50%;width:200%;height:200%;z-index:200;pointer-events:none;opacity:.10;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 0.9s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-2%,1%)}50%{transform:translate(1%,-2%)}75%{transform:translate(-1%,2%)}100%{transform:translate(0,0)}}
+.vignette{position:fixed;inset:0;z-index:199;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.65) 100%)}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+section{padding:52px 0;position:relative;border-bottom:1px solid rgba(212,175,55,.25)}
+.reveal{opacity:0;transform:translateY(32px) scale(.985);transition:opacity .8s ease,transform .9s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.kicker{font-family:var(--royal);font-size:10px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);font-weight:600;text-align:center;display:block}
+h2.sec{font-family:var(--display);font-weight:400;font-size:48px;text-align:center;margin:10px 0 8px;line-height:.95;letter-spacing:.04em;color:#fff}
+h2.sec em{font-family:var(--serif);font-style:italic;font-weight:700;color:var(--gold);letter-spacing:0;text-transform:none;font-size:38px}
+.sec-sub{color:#c8bfa5;text-align:center;margin:0 0 24px;font-style:italic;font-size:19px}
+.gold-line{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:20px 0;position:relative}
+.gold-line::after{content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#0a0a0a;padding:0 10px;color:var(--gold);font-size:10px}
+/* TOPBAR + BOTTOM NAV */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:40;display:none;align-items:center;justify-content:space-between;padding:10px 16px;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(212,175,55,.4)}
+.topbar.show{display:flex}.topbar .brand{font-family:var(--display);font-size:22px;letter-spacing:.12em;color:#fff}.topbar .brand b{color:var(--gold)}
+.topbar .acts{display:flex;gap:8px}.iconbtn{width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;background:transparent;color:var(--gold);display:grid;place-items:center;font-size:16px}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:80;display:none;justify-content:space-around;align-items:flex-start;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:rgba(10,10,10,.95);backdrop-filter:blur(12px);border-top:1px solid rgba(212,175,55,.4)}
+.bottom-nav.show{display:flex}
+.bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;color:#a99f85;font-size:9px;letter-spacing:.08em;padding:4px 2px;min-width:52px;font-family:var(--royal)}
+.bottom-nav a .ic{width:44px;height:30px;border:1px solid rgba(212,175,55,.5);display:grid;place-items:center;font-size:16px;background:#111;color:var(--gold)}
+.bottom-nav a.active{color:var(--gold)}.bottom-nav a.active .ic{background:var(--gold);color:#000;border-color:var(--gold)}
+/* ===== COVER — BIOSKOP ===== */
+.envelope-screen{position:fixed;z-index:100;inset:0;background:#000;color:#f7ecd2;display:grid;place-items:center;overflow:hidden;transition:opacity .8s ease,visibility .8s;padding:0}
+.envelope-screen.gone{opacity:0;visibility:hidden}
+.cinema-lights{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 0%,rgba(212,175,55,.28) 0%,transparent 45%),radial-gradient(ellipse at 80% 0%,rgba(212,175,55,.28) 0%,transparent 45%),linear-gradient(to bottom,#000 0%,#0a0a0a 60%,#000 100%)}
+.spotlight{position:absolute;top:-10%;width:180px;height:420px;background:linear-gradient(to bottom,rgba(245,217,122,.28),transparent 85%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);transform-origin:top center;animation:spot 5s ease-in-out infinite alternate}
+.spotlight.s1{left:8%}.spotlight.s2{right:8%;animation-delay:-2.5s}
+@keyframes spot{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.env-stage{width:min(92vw,430px);height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:18px 0 20px;text-align:center;position:relative;z-index:2;overflow-y:auto}
+.studio{font-family:var(--royal);font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
+.poster{border:2px solid var(--gold);padding:8px;background:#111;margin:14px 0 0;position:relative;box-shadow:0 0 0 1px #000,0 24px 60px rgba(0,0,0,.8),0 0 60px rgba(212,175,55,.18)}
+.poster::before{content:"";position:absolute;inset:8px;border:1px solid rgba(212,175,55,.5);pointer-events:none;z-index:2}
+.poster img{width:100%;height:232px;object-fit:cover;display:block;filter:contrast(1.08) saturate(1.05)}
+.poster-shine{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.28) 48%,transparent 62%);background-size:250% 100%;animation:shine 3.2s ease-in-out infinite;pointer-events:none;z-index:3}
+@keyframes shine{0%{background-position:120% 0}55%{background-position:-80% 0}100%{background-position:-80% 0}}
+.film-strip{display:flex;gap:6px;justify-content:center;margin:10px 0 0}
+.film-strip i{width:22px;height:14px;background:#222;border:1px solid rgba(212,175,55,.6);display:block}
+.movie-title{font-family:var(--display);font-size:52px;line-height:.92;margin:14px 0 4px;letter-spacing:.02em;color:#fff;text-shadow:0 0 28px rgba(212,175,55,.35)}
+.movie-title span{color:var(--gold)}
+.movie-tag{font-style:italic;color:#c8bfa5;font-size:18px;margin:0}
+.ticket{margin:14px 0 0;background:#f7ecd2;color:#111;padding:16px 14px 12px;position:relative;text-align:left;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),0 calc(100% - 10px))}
+.ticket::after{content:"";position:absolute;left:0;right:0;bottom:18px;border-top:2px dashed #999}
+.ticket .to{font-family:var(--royal);font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:#777}
+.ticket .guest{font-family:var(--serif);font-weight:800;font-size:26px;margin:6px 0 14px;color:#111;line-height:1.1}
+.ticket-meta{display:flex;justify-content:space-between;gap:8px;padding-top:12px;font-family:var(--royal);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#555}
+.barcode{font-family:monospace;font-size:18px;letter-spacing:-1px;color:#111;text-align:center;line-height:1;margin:8px 0 2px;overflow:hidden;white-space:nowrap}
+.open-btn{margin-top:14px;background:linear-gradient(180deg,#f5d97a,#d4af37);border:0;color:#000;padding:16px 28px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;font-family:var(--royal);width:100%;box-shadow:0 10px 30px rgba(212,175,55,.35)}
+.open-btn:active{transform:scale(.97)}
+.envelope-screen.opening .env-stage{animation:curtain 1.8s ease forwards}
+@keyframes curtain{to{transform:scale(1.04);opacity:0}}
+/* HERO */
+.hero-poster{border:2px solid var(--gold);padding:8px;background:#111;position:relative}
+.hero-poster img{width:100%;height:320px;object-fit:cover;display:block}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.count>div{border:1px solid rgba(212,175,55,.55);background:#111;padding:16px 2px;text-align:center;position:relative;overflow:hidden}
+.count>div::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--gold)}
+.count b{font-family:var(--display);font-size:34px;display:block;line-height:1;color:#fff;font-weight:400}.count span{font-family:var(--royal);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.cast-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cast-card{border:1px solid rgba(212,175,55,.45);background:#111;padding:10px 10px 14px;text-align:center;position:relative;overflow:hidden}
+.cast-card::before{content:"CAST";position:absolute;top:8px;left:10px;font-family:var(--royal);font-size:8px;letter-spacing:.32em;color:var(--gold)}
+.portrait{width:100%;aspect-ratio:4/5;overflow:hidden;background:#222;display:grid;place-items:center;margin-top:14px}
+.portrait img{width:100%;height:100%;object-fit:cover;filter:contrast(1.05) saturate(1.05)}
+.portrait .fallback{font-size:11px;letter-spacing:.2em;color:#aaa;text-transform:uppercase;padding:10px;font-family:var(--royal)}
+.cast-card h3{font-family:var(--serif);font-size:24px;margin:12px 0 4px;line-height:1.15;color:#fff}.cast-card .parents{font-size:15px;color:#c8bfa5;margin:0;line-height:1.5}
+.showtime{border:1px solid rgba(212,175,55,.5);background:#111;padding:22px 18px;margin-bottom:14px;position:relative;overflow:hidden}
+.showtime.akad{background:linear-gradient(180deg,#1a1405,#111);border-color:var(--gold)}
+.showtime h3{font-family:var(--royal);font-size:10px;letter-spacing:.32em;margin:0 0 10px;color:var(--gold)}
+.showtime .d{font-family:var(--serif);font-size:28px;margin:0 0 4px;font-weight:700;color:#fff}.showtime .t{font-size:14px;letter-spacing:.14em;margin:0 0 10px;color:var(--gold);font-weight:600}.showtime .venue{font-weight:600;margin:0;color:#fff}.showtime .addr{margin:4px 0 0;line-height:1.55;font-size:16px;color:#c8bfa5}
+.btn{display:inline-block;margin-top:14px;padding:12px 22px;border:1px solid var(--gold);color:var(--gold);font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;background:transparent;font-family:var(--royal)}
+.btn:hover{background:var(--gold);color:#000}.btn.solid{background:linear-gradient(180deg,#f5d97a,#d4af37);color:#000;border-color:var(--gold)}
+.timeline{position:relative;padding-left:28px;margin-top:8px}
+.timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:1px;background:linear-gradient(to bottom,var(--gold),transparent)}
+.tl{position:relative;padding-bottom:24px}.tl:last-child{padding-bottom:0}
+.tl::before{content:"";position:absolute;left:-24px;top:5px;width:12px;height:12px;background:var(--gold);border:2px solid #0a0a0a;box-shadow:0 0 0 1px var(--gold);transform:rotate(45deg)}
+.tl .chapter{font-family:var(--royal);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.tl h3{font-family:var(--serif);font-size:27px;margin:6px 0 6px;color:#fff}.tl p{margin:0;line-height:1.7;color:#d8d0b8}
+.story-sign{font-family:var(--script);font-size:46px;text-align:center;margin-top:20px;color:var(--gold)}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.gallery-grid figure{margin:0;border:1px solid rgba(212,175,55,.45);background:#111;padding:6px 6px 8px;cursor:zoom-in;opacity:0;transform:translateY(22px) scale(.98);transition:opacity .6s ease,transform .6s ease}
+.gallery-grid figure.in{opacity:1;transform:none}
+.gallery-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.gallery-grid figcaption{font-family:var(--royal);font-size:10px;letter-spacing:.12em;color:var(--gold);padding:8px 2px 0;text-align:left;text-transform:uppercase}
+.field{margin-bottom:14px}.field label{display:block;font-family:var(--royal);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;font-weight:600}
+.field input,.field select,.field textarea{width:100%;border:1px solid rgba(212,175,55,.5);border-radius:0;padding:13px;background:#111;color:#fff;outline:none}
+.guestbook-item{border:1px solid rgba(212,175,55,.35);background:#111;padding:12px 14px;margin-bottom:10px}.guestbook-item strong{font-family:var(--serif);font-size:19px;color:#fff}.guestbook-item p{margin:4px 0;font-size:16px;line-height:1.6;color:#d8d0b8}.guestbook-item small{font-family:var(--royal);font-size:10px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.guestbook-empty{font-family:var(--script);font-size:32px;color:#a99f85;text-align:center;padding:16px 0}
+.closing{text-align:center}.closing .script{font-family:var(--script);font-size:56px;line-height:1.2;margin-top:10px;color:var(--gold)}.closing p{font-size:18px;color:#c8bfa5;max-width:430px;margin:14px auto;line-height:1.65}
+footer{padding:22px 12px 96px;text-align:center;font-family:var(--royal);font-size:11px;letter-spacing:.18em;line-height:1.5;color:#a99f85;border-top:1px solid rgba(212,175,55,.35);background:#000}footer b{color:#fff}footer .foot-brand{font-family:var(--display);font-size:20px;letter-spacing:.12em;color:#fff}footer .foot-brand b{color:var(--gold)}
+.floating-order{position:fixed;right:14px;bottom:96px;z-index:90;display:none;align-items:center;justify-content:center;padding:13px 20px;background:linear-gradient(180deg,#f5d97a,#d4af37);color:#000;font-size:11px;letter-spacing:.14em;font-family:var(--royal);font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.floating-order.visible{display:flex}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#f7ecd2;color:#000;padding:12px 20px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:90;font-weight:600}.toast.show{opacity:1;transform:translate(-50%,0)}
+.preview-toolbar{display:none;gap:8px;justify-content:center;padding:10px;background:#d4af37;color:#000;font-size:12px}.preview-toolbar.show{display:flex}.preview-toolbar a{color:#000;text-decoration:underline;font-weight:700}
+.lightbox{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.96);display:none;place-items:center;padding:20px}
+.lightbox.show{display:grid}.lightbox img{max-width:100%;max-height:82vh;object-fit:contain;border:2px solid var(--gold);box-shadow:0 20px 50px rgba(0,0,0,.8),0 0 60px rgba(212,175,55,.15)}
+.lightbox button{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold);font-size:20px}
+.lightbox-nav{position:absolute;left:0;right:0;bottom:22px;display:flex;align-items:center;justify-content:center;gap:16px}
+.lightbox-nav button{position:static;width:auto;height:auto;padding:10px 18px;border-radius:0;border:1px solid var(--gold);background:rgba(0,0,0,.6);color:var(--gold);font-size:13px}
+.lightbox-nav b{color:#fff;font-family:var(--serif);font-size:16px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body class="lock">
+<div class="grain"></div><div class="vignette"></div>
+<div class="preview-toolbar" id="previewToolbar"><span>Mode Pratinjau</span><a id="backToEditor" href="#">Kembali ke Editor</a></div>
+<div class="envelope-screen" id="envelopeScreen">
+  <div class="cinema-lights"></div><div class="spotlight s1"></div><div class="spotlight s2"></div>
+  <div class="env-stage" id="envelope">
+    <div>
+      <div class="studio">SAHDONG PICTURES &nbsp; PRESENTS</div>
+      <div class="poster"><div class="poster-shine"></div><img id="envelopePhoto" alt=""><div style="display:flex;justify-content:space-between;padding:8px 2px 0;font-family:var(--royal);font-size:9px;letter-spacing:.2em;color:#a99f85"><span>A LOVE STORY</span><span id="envelopeDate">—</span></div></div>
+      <div class="film-strip"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h1 class="movie-title" id="envelopeTitle">RIZKY <span>&amp;</span> AULIA</h1>
+      <p class="movie-tag">A Love Story — Coming Soon to Your Heart</p>
+    </div>
+    <div>
+      <div class="ticket"><div class="to">Admit One &nbsp;·&nbsp; Kepada Yth;</div><div class="guest" id="guestRecipient">Nama Tamu</div><div class="barcode">||||&nbsp;||&nbsp;|||||&nbsp;||&nbsp;|||&nbsp;||||&nbsp;||&nbsp;|||||</div><div class="ticket-meta"><span>Seat: VIP</span><span>Row: Love</span><span>Price: Free</span></div></div>
+      <button class="open-btn" id="openInvitation" type="button">▶ &nbsp; Putar Filmnya</button>
+    </div>
+  </div>
+</div>
+<nav class="bottom-nav" id="bottomNav"><a href="#sec-home" data-nav="sec-home"><span class="ic">🎬</span>Film</a><a href="#sec-couple" data-nav="sec-couple"><span class="ic">♥</span>Cast</a><a href="#sec-acara" data-nav="sec-acara"><span class="ic">◷</span>Jadwal</a><a href="#sec-gallery" data-nav="sec-gallery"><span class="ic">▦</span>Scene</a><a href="#sec-rsvp" data-nav="sec-rsvp"><span class="ic">🎟</span>Tiket</a><a href="#sec-gift" data-nav="sec-gift"><span class="ic">🎁</span>Gift</a></nav>
+<header class="topbar" id="topbar"><a class="brand" href="https://sahdong.my.id" target="_blank" rel="noopener">SAH<b>DONG</b></a><div class="acts"><button class="iconbtn" id="musicToggle" type="button" aria-label="Musik" hidden>♫</button><button class="iconbtn" id="shareButton" type="button" aria-label="Bagikan">↗</button></div></header>
+<audio id="audioPlayer" loop preload="none"></audio>
+<main id="invitationContent" hidden>
+  <section id="sec-home"><div class="wrap" style="text-align:center">
+    <span class="kicker">Now Showing</span><h2 class="sec">THE <em>Premiere</em></h2><p class="sec-sub">Film terbaik tahun ini, dibintangi dua hati yang saling memilih.</p>
+    <div class="hero-poster"><img id="heroPhoto" alt=""><div style="display:flex;justify-content:space-between;padding:10px 2px 0;font-family:var(--royal);font-size:9px;letter-spacing:.2em;color:#a99f85"><span>DIRECTED BY DESTINY</span><span id="heroDate">—</span></div></div>
+    <h2 class="sec" id="heroNames" style="margin-top:22px"></h2>
+    <p style="font-size:20px;line-height:1.6;margin:10px 0 8px">Setelah sekian episode kehidupan, akhirnya mereka sampai di episode terindah: <b style="color:var(--gold)">pernikahan.</b></p>
+    <p style="font-style:italic;color:#c8bfa5">“Dan di antara tanda-tanda kebesaran-Nya, Dia menciptakan pasangan-pasangan untukmu agar kamu merasa tenteram.”<br>— QS. Ar-Rūm: 21</p>
+    <span class="kicker" style="margin-top:22px">Tayang Perdana Dalam</span>
+    <div class="count"><div><b id="days">00</b><span>Hari</span></div><div><b id="hours">00</b><span>Jam</span></div><div><b id="minutes">00</b><span>Menit</span></div><div><b id="seconds">00</b><span>Detik</span></div></div>
+  </div></section>
+  <section id="sec-couple"><div class="wrap">
+    <div style="text-align:center"><span class="kicker">Starring</span><h2 class="sec">THE <em>Cast</em></h2><p class="sec-sub">Dua pemeran utama di film kehidupan ini</p></div>
+    <div class="cast-grid" style="margin-top:8px">
+      <div class="cast-card" data-person="groom"><div class="portrait" id="portraitGroom"></div><h3 id="groomName"></h3><p class="parents" id="groomParents"></p></div>
+      <div class="cast-card" data-person="bride"><div class="portrait" id="portraitBride"></div><h3 id="brideName"></h3><p class="parents" id="brideParents"></p></div>
+    </div>
+    <p style="text-align:center;margin:16px 0 0;font-weight:600;color:var(--gold)" id="introNames"></p>
+  </div></section>
+  <section id="sec-story"><div class="wrap">
+    <div style="text-align:center"><span class="kicker">Synopsis</span><h2 class="sec">KISAH <em>Cinta</em></h2><p class="sec-sub">Sinopsis film yang nggak akan pernah bosan ditonton</p></div>
+    <div class="timeline">
+      <div class="tl"><div class="chapter">Scene 1 · Pertemuan</div><h3>Ditakdirkan Bertemu</h3><p>Dari ribuan kemungkinan di dunia ini, Tuhan memilih mempertemukan dua hati pada waktu yang paling tepat — bukan kebetulan, tapi takdir yang ditulis dengan indah.</p></div>
+      <div class="tl"><div class="chapter">Scene 2 · Perjalanan</div><h3>Cerita Yang Kami Tulis</h3><p id="loveStoryText"></p></div>
+      <div class="tl"><div class="chapter">Scene 3 · Selamanya</div><h3>Menuju Halal</h3><p>Dan kini, di hadapan keluarga dan sahabat tercinta, kami siap mengucapkan janji suci — untuk berjalan bersama, dalam suka dan duka, sampai akhir hayat.</p></div>
+    </div>
+    <div class="story-sign" id="loveStorySign"></div>
+  </div></section>
+  <section id="sec-acara"><div class="wrap">
+    <div style="text-align:center"><span class="kicker">Showtimes</span><h2 class="sec">JADWAL <em>Tayang</em></h2><p class="sec-sub">Catat tanggalnya, jangan sampai kehabisan kursi</p></div>
+    <div class="showtime akad" style="margin-top:8px"><h3>SHOWTIME 01 — AKAD NIKAH</h3><p class="d" id="akadInfo"></p><p class="t" id="akadTime"></p><p class="venue" id="akadVenue"></p><p class="addr" id="akadAddress"></p><a class="btn" id="akadMapsButton" href="#" target="_blank" rel="noopener" hidden>Lihat Lokasi →</a></div>
+    <div class="showtime resepsi"><h3>SHOWTIME 02 — RESEPSI</h3><p class="d" id="receptionInfo"></p><p class="t" id="receptionTime"></p><p class="venue" id="receptionVenue"></p><p class="addr" id="receptionAddress"></p><a class="btn" id="receptionMapsButton" href="#" target="_blank" rel="noopener" hidden>Lihat Lokasi →</a></div>
+  </div></section>
+  <section id="sec-gallery"><div class="wrap">
+    <div style="text-align:center"><span class="kicker">Behind The Scenes</span><h2 class="sec">STILLS &amp; <em>Scenes</em></h2><p class="sec-sub">Potongan adegan terbaik dari film cinta kami. Ketuk foto untuk layar lebar</p></div>
+    <div class="gallery-grid" id="galleryGrid" style="margin-top:8px"></div>
+    <div class="guestbook-empty" id="galleryEmpty" hidden>Belum ada foto galeri.</div>
+  </div></section>
+  <section id="sec-rsvp"><div class="wrap">
+    <div style="text-align:center"><span class="kicker">Book Your Seat</span><h2 class="sec">RSVP &amp; <em>Doa</em></h2><p class="sec-sub">Kursi VIP udah disiapin buat kamu</p></div>
+    <form id="rsvpForm">
+      <div class="field"><label for="rsvpName">Nama Penonton</label><input id="rsvpName" required placeholder="Nama lengkapmu"></div>
+      <div class="field"><label for="rsvpAttendance">Kehadiran</label><select id="rsvpAttendance"><option value="Hadir">Hadir, InsyaAllah</option><option value="Tidak hadir">Berhalangan</option></select></div>
+      <div class="field" id="rsvpCountField"><label for="rsvpCount">Jumlah Kursi</label><input id="rsvpCount" type="number" min="1" max="10" value="1"></div>
+      <div class="field"><label for="rsvpMessage">Review / Doa</label><textarea id="rsvpMessage" rows="3" placeholder="Kasih bintang 5 + doa terbaikmu…"></textarea></div>
+      <button class="btn solid" type="submit" style="width:100%">🎟 &nbsp; Pesan Kursi</button>
+    </form>
+    <div id="guestbookList" style="margin-top:26px"></div>
+  </div></section>
+  <section id="sec-gift"><div class="wrap" style="text-align:center">
+    <span class="kicker">Box Office</span><h2 class="sec">AMPLop <em>Digital</em></h2><p class="sec-sub">Doa restu sudah lebih dari cukup. Tapi bila berkenan memberi tanda kasih:</p>
+    <div style="border:1px solid rgba(212,175,55,.5);background:#111;padding:22px 16px">
+      <p style="font-weight:600;font-size:18px;margin:0;color:#fff" id="bankName"></p>
+      <p style="font-family:var(--serif);font-weight:700;font-size:30px;margin:8px 0 2px;color:var(--gold)" id="accountNumber"></p>
+      <p style="color:#c8bfa5;margin:0" id="accountOwner"></p>
+      <button class="btn" id="copyAccount" type="button">Salin Nomor Rekening</button>
+    </div>
+  </div></section>
+  <section><div class="wrap closing">
+    <span class="kicker">The End? No — Just The Beginning</span>
+    <div class="script" id="closingNames"></div>
+    <p id="closingText">Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.</p>
+    <p style="color:#fff;font-weight:600">Kami yang berbahagia,<br><b id="closingNames2" style="color:var(--gold)"></b></p>
+    <div class="gold-line"></div><p style="font-family:var(--royal);font-size:10px;letter-spacing:.32em;color:var(--gold)">TO BE CONTINUED · FOREVER</p>
+  </div></section>
+</main>
+<footer id="pageFooter" hidden><span class="foot-brand">SAH<b>DONG</b></span> · <span>© HILMANA DESIGN</span><br><span style="font-size:10px">THE PREMIERE — A LOVE STORY</span></footer>
+<a href="/pesan.html?template=PRM-05" class="floating-order" id="floatingOrder">Pesan Undangan Ini</a>
+<div class="toast" id="toast"></div>
+<div class="lightbox" id="lightbox"><button type="button" id="lightboxClose" aria-label="Tutup">×</button><img id="lightboxImg" alt="Foto galeri"><div class="lightbox-nav"><button type="button" id="lightboxPrev" aria-label="Foto sebelumnya">← Scene Sebelumnya</button><b id="lightboxCount"></b><button type="button" id="lightboxNext" aria-label="Foto berikutnya">Scene Berikutnya →</button></div></div>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const previewId = (params.get("preview") || "").trim();
+const slugFromPath = location.pathname.startsWith("/u/") ? decodeURIComponent(location.pathname.replace("/u/", "").split("/")[0] || "") : "";
+const slug = (params.get("slug") || slugFromPath || "").trim();
+const guest = params.get("to");
+let previewMode = false, toastTimer, galleryPhotos = [], galleryIndex = 0, countdownTimer = null;
+function toast(m){ $("toast").textContent = m; $("toast").classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2800); }
+function text(id, v){ var el=$(id); if(el) el.textContent = String(v || "").trim(); }
+function formatDate(v){ if(!v) return ""; const p = String(v).split("-").map(Number); if(p.length!==3 || p.some(n=>!Number.isFinite(n))) return v; return new Intl.DateTimeFormat("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date(p[0],p[1]-1,p[2])); }
+function formatTime(v){ return v ? v + " WIB" : ""; }
+function validMapUrl(v){ try{ const u = new URL(v); return u.protocol==="https:" || u.protocol==="http:"; }catch{ return false; } }
+function validPhotoUrl(v){ const u = String(v||"").trim(); if(!u) return false; if(u.startsWith("/api/gallery-image?key=")) return true; if(u.startsWith("https://media.sahdong.my.id/")) return true; return false; }
+function getGalleryUrl(it){ if(typeof it==="string") return it.trim(); if(!it || typeof it!=="object") return ""; return String(it.url || it.src || "").trim(); }
+function getPhotoUrl(ph){ const raw = getGalleryUrl(ph); if(!raw) return ""; return validPhotoUrl(raw) ? raw : ""; }
+function splitLocation(data, kind){ const venue = String(data[kind+"Venue"]||"").trim(); const address = String(data[kind+"Address"]||"").trim(); if(venue || address) return {venue, address}; const combined = String(data[kind+"Location"]||"").trim(); const lines = combined.split(/\n/).map(s=>s.trim()).filter(Boolean); return {venue: lines[0]||"", address: lines.slice(1).join("\n")}; }
+function parentsOf(data, who){ const f = String(data[who+"Father"]||"").trim(), m = String(data[who+"Mother"]||"").trim(); const kids = [f,m].filter(Boolean); if(!kids.length) return ""; return (who==="groom" ? "Putra" : "Putri") + " dari pasangan " + kids.join(" & "); }
+function applyCoupleOrder(data){ const grid = document.querySelector(".cast-grid"); if(!grid) return; const g = grid.querySelector('[data-person="groom"]'), b = grid.querySelector('[data-person="bride"]'); if(!g || !b) return; const bf = data?.coupleOrder === "bride_first"; b.style.order = bf ? 1 : 2; g.style.order = bf ? 2 : 1; }
+let galleryObserver = null;
+function updateGalleryCount(){ text("lightboxCount", galleryPhotos.length ? "SCENE " + (galleryIndex+1) + " / " + galleryPhotos.length : ""); }
+function renderGallery(gallery){ const urls = (Array.isArray(gallery)?gallery:[]).map(getPhotoUrl).filter(Boolean).slice(0,20); galleryPhotos = urls; galleryIndex = 0; const grid = $("galleryGrid"); if(galleryObserver){ galleryObserver.disconnect(); galleryObserver = null; } if(!urls.length){ grid.replaceChildren(); grid.hidden = true; $("galleryEmpty").hidden = false; updateGalleryCount(); return; } grid.hidden = false; $("galleryEmpty").hidden = true; grid.replaceChildren(); urls.forEach((u,i)=>{ const f = document.createElement("figure"); f.style.transitionDelay = (i * 80) + "ms"; const im = document.createElement("img"); im.src = u; im.alt = "Scene " + (i+1); im.loading = "lazy"; im.addEventListener("click", ()=> openLightbox(i)); f.addEventListener("click", ()=> openLightbox(i)); const cap = document.createElement("figcaption"); cap.textContent = "Scene " + (i+1) + " — Momen terbaik kami."; f.append(im, cap); grid.append(f); }); galleryObserver = new IntersectionObserver(entries => { entries.forEach(e => { e.target.classList.toggle("in", e.isIntersecting); }); }, { threshold: 0.15 }); grid.querySelectorAll("figure").forEach(f => galleryObserver.observe(f)); updateGalleryCount(); }
+function openLightbox(i){ galleryIndex = i; $("lightboxImg").src = galleryPhotos[i]; $("lightbox").classList.add("show"); updateGalleryCount(); }
+function closeLightbox(){ $("lightbox").classList.remove("show"); }
+function galleryStep(dir){ if(!galleryPhotos.length) return; galleryIndex = (galleryIndex + dir + galleryPhotos.length) % galleryPhotos.length; $("lightboxImg").src = galleryPhotos[galleryIndex]; updateGalleryCount(); }
+$("lightboxPrev").addEventListener("click", e=>{ e.stopPropagation(); galleryStep(-1); });
+$("lightboxNext").addEventListener("click", e=>{ e.stopPropagation(); galleryStep(1); });
+$("lightboxClose").addEventListener("click", closeLightbox);
+$("lightbox").addEventListener("click", e=>{ if(e.target === $("lightbox")) closeLightbox(); });
+function configureMusic(data){ const audio = $("audioPlayer"), toggle = $("musicToggle"); audio.pause(); audio.removeAttribute("src"); audio.load(); toggle.hidden = true; updateMusicButton(); const music = data && data.music; if(!music || music.mode==="none") return; const key = String(music.key||""); const okCatalog = music.mode==="catalog" && key.startsWith("catalog/"); const okUpload = music.mode==="upload" && (/^customer-music\/[a-zA-Z0-9_-]+\/[a-fA-F0-9-]+\.mp3$/.test(key) || /^invitations\/[a-fA-F0-9-]+\/music\/[a-fA-F0-9-]+\.mp3$/.test(key)); if(!okCatalog && !okUpload) return; audio.src = "/api/music-file?key=" + encodeURIComponent(key); audio.load(); toggle.hidden = false; updateMusicButton(); }
+function updateMusicButton(){ const a = $("audioPlayer"); $("musicToggle").textContent = (!a.src || a.paused) ? "♫" : "❚❚"; }
+$("musicToggle").addEventListener("click", ()=>{ const a = $("audioPlayer"); if(!a.src) return; if(a.paused){ a.play().catch(()=>{}); } else { a.pause(); } updateMusicButton(); });
+function renderInvitation(invitation, data, groom, bride, isDemo=false){
+   configureMusic(data);
+   const order = data?.coupleOrder === "bride_first" ? "bride_first" : "groom_first";
+   const first = order==="bride_first" ? bride : groom, second = order==="bride_first" ? groom : bride;
+   applyCoupleOrder(data);
+   document.title = first + " & " + second + " — Undangan Pernikahan | SAHDONG";
+   if(guest) $("guestRecipient").textContent = guest.replace(/[<>]/g,"").slice(0,80);
+   const firstFirst = first.split(" ")[0].toUpperCase(), secondFirst = second.split(" ")[0].toUpperCase();
+   const envTitle = $("envelopeTitle"); envTitle.innerHTML = ""; const s1 = document.createElement("span"); s1.textContent = firstFirst; envTitle.append(s1, document.createTextNode(" & "), (()=>{ const sp=document.createElement("span"); sp.textContent=secondFirst; return sp; })());
+   text("envelopeDate", formatDate(data.akadDate || data.receptionDate));
+   text("heroNames", first + " & " + second);
+   text("heroDate", formatDate(data.akadDate || data.receptionDate));
+   text("introNames", "With love, " + first + " & " + second);
+   text("groomName", groom); text("brideName", bride);
+   text("groomParents", parentsOf(data,"groom")); text("brideParents", parentsOf(data,"bride"));
+   const akad = splitLocation(data,"akad"), rec = splitLocation(data,"reception");
+   text("akadInfo", formatDate(data.akadDate)); text("akadTime", formatTime(data.akadTime));
+   text("akadVenue", akad.venue); text("akadAddress", akad.address);
+   text("receptionInfo", formatDate(data.receptionDate || data.akadDate)); text("receptionTime", formatTime(data.receptionTime || data.akadTime));
+   text("receptionVenue", rec.venue); text("receptionAddress", rec.address);
+   [["akadMapsButton", data.akadMapsUrl, akad],["receptionMapsButton", data.receptionMapsUrl, rec]].forEach(([id,url,loc])=>{ const el = $(id); if(!el) return; const q = [loc && loc.venue, loc && loc.address].filter(Boolean).join(", "); const fallback = q ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q) : ""; const finalUrl = validMapUrl(url) ? url : fallback; if(finalUrl){ el.href = finalUrl; el.hidden = false; } });
+   const storySection = $("sec-story");
+   const mode = String(data.loveStoryMode || "").trim() || (data.loveStory ? "custom" : "template");
+   if(mode === "hidden"){ if(storySection) storySection.hidden = true; }
+   else { if(storySection) storySection.hidden = false; const story = mode === "custom" ? String(data.loveStory || "").trim() : ""; text("loveStoryText", story || "Dari sebuah perkenalan yang sederhana, Tuhan menulis cerita yang indah. Hari ini, kami siap menulis bab berikutnya — bersama, selamanya."); }
+   text("loveStorySign", first + " & " + second);
+   text("bankName", data.bankName || "Informasi Rekening"); text("accountNumber", data.accountNumber || "Informasi rekening belum tersedia"); text("accountOwner", data.accountOwner ? (String(data.accountOwner).trim().toLowerCase().startsWith("a.n.") ? data.accountOwner : "a.n. " + data.accountOwner) : "");
+   const closingText = String(data.closing || "").trim();
+   text("closingText", closingText || "Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.");
+   const closing = $("closingNames"); closing.innerHTML = ""; const ce = document.createElement("em"); ce.textContent = first; closing.append(ce, document.createTextNode(" & " + second));
+   text("closingNames2", first + " & " + second);
+   renderGallery(data.gallery);
+   const coverUrl = (galleryPhotos.length ? galleryPhotos[0] : "") || getPhotoUrl(data?.portraits?.groom) || getPhotoUrl(data?.portraits?.bride) || (isDemo ? "https://media.sahdong.my.id/demo/gallery/foto-01.jpg" : "");
+   const envPhoto = $("envelopePhoto"); if(coverUrl){ envPhoto.src = coverUrl; } else { envPhoto.removeAttribute("src"); }
+   const heroPhoto = $("heroPhoto"); if(coverUrl){ heroPhoto.src = coverUrl; } else { heroPhoto.removeAttribute("src"); }
+   [["portraitGroom", data?.portraits?.groom, "Mempelai Pria"],["portraitBride", data?.portraits?.bride, "Mempelai Wanita"]].forEach(([id, ph, label])=>{ const box = $(id); box.replaceChildren(); const url = getPhotoUrl(ph); if(url){ const im = document.createElement("img"); im.src = url; im.alt = label; im.loading = "eager"; box.append(im); } else { const fb = document.createElement("div"); fb.className = "fallback"; fb.textContent = label; box.append(fb); } });
+   startCountdown(data.akadDate, data.akadTime);
+   $("invitationContent").hidden = false; $("pageFooter").hidden = false;
+}
+function startCountdown(d, t){ if(countdownTimer){ clearInterval(countdownTimer); countdownTimer = null; } if(!d){ ["days","hours","minutes","seconds"].forEach(id=>text(id,"00")); return; } const target = new Date(d + "T" + (t||"08:00") + ":00+07:00").getTime(); if(!Number.isFinite(target)) return; function update(){ const diff = Math.max(0, target - Date.now()); const v = {days:Math.floor(diff/86400000),hours:Math.floor(diff%86400000/3600000),minutes:Math.floor(diff%3600000/60000),seconds:Math.floor(diff%60000/1000)}; Object.entries(v).forEach(([id,val])=> text(id, String(val).padStart(2,"0"))); } update(); countdownTimer = setInterval(update, 1000); }
+function showUnavailable(message){ document.body.classList.remove("lock"); $("envelopeScreen").innerHTML = ""; const c = document.createElement("div"); c.style.cssText = "text-align:center;padding:40px 22px;position:relative;z-index:1"; const h = document.createElement("h2"); h.textContent = "Undangan Belum Tersedia"; h.style.cssText = "font:28px var(--serif)"; const p = document.createElement("p"); p.textContent = message || "Undangan tidak dapat dimuat."; p.style.cssText = "color:#aaa"; c.append(h,p); $("envelopeScreen").append(c); }
+function openEnvelope(){ const screen = $("envelopeScreen"); if(screen.classList.contains("open")) return; screen.classList.add("opening"); const btn = $("openInvitation"); if(btn){ btn.disabled = true; btn.textContent = "Memutar Film…"; } screen.classList.add("open"); const a = $("audioPlayer"); if(a.src) a.play().catch(()=>{}); setTimeout(()=>{ screen.classList.add("gone"); document.body.classList.remove("lock"); $("topbar").classList.add("show"); $("bottomNav").classList.add("show"); if(!slug && !previewMode){ $("floatingOrder").classList.add("visible"); let fT; window.addEventListener("scroll", ()=>{ $("floatingOrder").classList.remove("visible"); clearTimeout(fT); fT = setTimeout(()=>{ $("floatingOrder").classList.add("visible"); }, 1200); }, {passive:true}); } updateMusicButton(); }, 1800); }
+$("openInvitation").addEventListener("click", openEnvelope);
+$("shareButton").addEventListener("click", async ()=>{ const url = location.href, title = document.title; try{ if(navigator.share){ await navigator.share({title, url}); return; } throw new Error("no-share"); } catch{ try{ await navigator.clipboard.writeText(url); toast("Link undangan disalin."); }catch{ toast("Salin link dari address bar ya."); } } });
+$("copyAccount").addEventListener("click", async ()=>{ const num = $("accountNumber").textContent.trim(); if(!num){ toast("Nomor rekening belum diisi."); return; } try{ await navigator.clipboard.writeText(num); toast("Nomor rekening disalin."); }catch{ toast("Nomor: " + num); } });
+const rsvpStorageKey = "sahdong-rsvp-" + (slug || "demo-prm-05");
+const rsvpForm = $("rsvpForm"), attendanceSelect = $("rsvpAttendance"), countField = $("rsvpCountField"), guestbookList = $("guestbookList");
+let guestbookCache = [];
+attendanceSelect.addEventListener("change", ()=>{ const att = attendanceSelect.value === "Hadir"; countField.hidden = !att; $("rsvpCount").required = att; });
+if(guest) $("rsvpName").value = guest.replace(/[<>]/g,"").slice(0,80);
+function renderGuestbookEntries(entries){ guestbookList.replaceChildren(); if(!entries.length){ const e = document.createElement("div"); e.className = "guestbook-empty"; e.textContent = "Belum ada review. Jadilah penonton pertama yang kasih doa."; guestbookList.append(e); return; } entries.slice(0,50).forEach(en=>{ const it = document.createElement("article"); it.className = "guestbook-item"; const n = document.createElement("strong"); n.textContent = en.guest_name || en.name || "Tamu"; const m = document.createElement("p"); m.textContent = en.message || (en.attendance==="Hadir" ? "InsyaAllah hadir." : "Terima kasih atas undangannya."); const meta = document.createElement("small"); const att = en.attendance || ""; const cnt = en.guest_count ?? en.count ?? 1; meta.textContent = att + (att==="Hadir" ? " · " + cnt + " kursi" : ""); it.append(n,m,meta); guestbookList.append(it); }); }
+async function renderGuestbook(){ if(previewMode){ guestbookList.replaceChildren(); const e = document.createElement("div"); e.className = "guestbook-empty"; e.textContent = "Mode pratinjau: ucapan tidak ditampilkan."; guestbookList.append(e); return; } if(!slug){ try{ const saved = JSON.parse(localStorage.getItem(rsvpStorageKey)||"[]"); renderGuestbookEntries(Array.isArray(saved)?saved:[]); }catch{ renderGuestbookEntries([]); } return; } try{ const res = await fetch("/api/public-guestbook?slug=" + encodeURIComponent(slug), {cache:"no-store"}); const d = await res.json().catch(()=>({})); const entries = Array.isArray(d.entries) ? d.entries : (Array.isArray(d.guestbook) ? d.guestbook : []); guestbookCache = entries; renderGuestbookEntries(entries); } catch{ renderGuestbookEntries(guestbookCache); } }
+rsvpForm.addEventListener("submit", async e=>{ e.preventDefault(); if(previewMode){ toast("Mode pratinjau: RSVP tidak dikirim."); return; } const name = $("rsvpName").value.trim(), attendance = attendanceSelect.value, message = $("rsvpMessage").value.trim(); const count = attendance==="Hadir" ? Number($("rsvpCount").value || 1) : 0; if(!name || !attendance){ toast("Lengkapi nama dan konfirmasi kehadiran."); return; } if(!slug){ const entries = JSON.parse(localStorage.getItem(rsvpStorageKey)||"[]"); entries.push({name, attendance, count, message, createdAt:new Date().toISOString()}); try{ localStorage.setItem(rsvpStorageKey, JSON.stringify(entries.slice(-50))); rsvpForm.reset(); renderGuestbook(); toast("Terima kasih, kursi tersimpan di demo."); }catch{ toast("Browser tidak dapat menyimpan data demo ini."); } return; } const btn = rsvpForm.querySelector('button[type="submit"]'); if(btn) btn.disabled = true; try{ const res = await fetch("/api/public-guestbook?slug=" + encodeURIComponent(slug), {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({guest_name:name, attendance, guest_count:count, message})}); const d = await res.json().catch(()=>({})); if(!res.ok || d.success===false) throw new Error(d.message || "RSVP gagal dikirim."); rsvpForm.reset(); toast("Terima kasih, kursi dan ucapan terkirim."); renderGuestbook(); } catch(err){ toast(err.message || "RSVP gagal dikirim."); } finally{ if(btn) btn.disabled = false; } });
+const revealEls = document.querySelectorAll("main section");
+revealEls.forEach((el, i) => { el.classList.add("reveal"); el.style.transitionDelay = ((i % 3) * 80) + "ms"; });
+const revealIO = new IntersectionObserver(entries => { entries.forEach(e => { e.target.classList.toggle("in", e.isIntersecting); }); }, { threshold: 0.1 });
+revealEls.forEach(el => revealIO.observe(el));
+const navLinks = document.querySelectorAll(".bottom-nav a");
+navLinks.forEach(a => a.addEventListener("click", () => { navLinks.forEach(x => x.classList.remove("active")); a.classList.add("active"); }));
+const navSpy = new IntersectionObserver(entries => { entries.forEach(e => { if(e.isIntersecting){ navLinks.forEach(x => x.classList.toggle("active", x.dataset.nav === e.target.id)); } }); }, { rootMargin: "-40% 0px -55% 0px" });
+["sec-home","sec-couple","sec-acara","sec-gallery","sec-rsvp","sec-gift"].forEach(id => { const el = document.getElementById(id); if(el) navSpy.observe(el); });
+async function loadPreviewPhotos(invitationId, data){ try{ const res = await fetch("/api/invitations/" + encodeURIComponent(invitationId) + "/gallery", {credentials:"same-origin", cache:"no-store"}); const r = await res.json(); if(res.ok && r.success){ data.gallery = Array.isArray(r.gallery) ? r.gallery : []; if(r.portraits && typeof r.portraits==="object") data.portraits = r.portraits; } }catch(e){ console.warn("DATA FOTO PREVIEW TIDAK DAPAT DIMUAT:", e); } }
+async function loadInvitation(){
+   if(previewId){
+     try{ previewMode = true; const res = await fetch("/api/invitations?id=" + encodeURIComponent(previewId), {credentials:"same-origin", cache:"no-store"}); const result = await res.json(); if(!res.ok || !result.success || !result.invitation) throw new Error(result.message || "Undangan tidak dapat dimuat."); const invitation = result.invitation; const data = invitation.invitation_data || {}; const groom = String(data.groom||"").trim(), bride = String(data.bride||"").trim(); if(!groom || !bride) throw new Error("Data nama mempelai belum lengkap."); $("previewToolbar").classList.add("show"); $("floatingOrder").hidden = true; $("backToEditor").href = "/editor-undangan.html?id=" + encodeURIComponent(previewId); await loadPreviewPhotos(previewId, data); renderInvitation(invitation, data, groom, bride); renderGuestbook(); return; }catch(e){ console.error("PREVIEW ERROR:", e); showUnavailable(e.message || "Pratinjau undangan gagal dimuat."); return; }
+   }
+   if(!slug){
+     const demoData = {music:{mode:"catalog",key:"catalog/01-cinta-terakhir.mp3"}, groom:"Rizky Pratama", bride:"Aulia Putri", coupleOrder:"groom_first", groomFather:"Bapak Ahmad", groomMother:"Ibu Siti", brideFather:"Bapak Hendra", brideMother:"Ibu Rina", akadDate:"2027-06-20", akadTime:"08:00", akadVenue:"Masjid Agung Al-Ikhlas", akadAddress:"Jl. Melati No. 12, Bandung", akadMapsUrl:"", receptionDate:"2027-06-20", receptionTime:"11:00", receptionVenue:"Gedung Sasono Utomo", receptionAddress:"Jl. Kenanga No. 8, Bandung", receptionMapsUrl:"", loveStoryMode:"template", loveStory:"", closing:"", bankName:"Bank BCA", accountNumber:"123 456 7890", accountOwner:"a.n. Rizky Pratama"};
+     demoData.gallery = Array.from({length: 12}, (_, i) => ({url:"https://media.sahdong.my.id/demo/gallery/foto-" + String(i+1).padStart(2,"0") + ".jpg"}));
+     demoData.portraits = {groom:{url:"https://media.sahdong.my.id/demo/mempelai/pria.jpg"}, bride:{url:"https://media.sahdong.my.id/demo/mempelai/wanita.jpg"}};
+     renderInvitation(null, demoData, demoData.groom, demoData.bride, true); renderGuestbook(); return;
+   }
+   try{ const res = await fetch("/api/public-invitation?slug=" + encodeURIComponent(slug), {cache:"no-store"}); const result = await res.json(); if(!res.ok || !result.success || !result.invitation) throw new Error(result.message || "Undangan tidak tersedia."); const invitation = result.invitation; const data = invitation.invitation_data || {}; const groom = String(data.groom||"").trim(), bride = String(data.bride||"").trim(); if(!groom || !bride) throw new Error("Data nama mempelai belum lengkap."); renderInvitation(invitation, data, groom, bride); renderGuestbook(); }catch(e){ console.error("LOAD INVITATION ERROR:", e); showUnavailable(e.message || "Undangan tidak dapat dimuat."); }
+}
+loadInvitation();
+})();
+</script>
+</body>
+</html>
