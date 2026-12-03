@@ -117,6 +117,20 @@ footer{padding:14px 0 20px;text-align:center;font-family:var(--sans);font-size:9
 .js-scroll{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .js-scroll.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.js-scroll{opacity:1!important;transform:none!important}}
+/* EFEK GALERI MUNCUL SATU-SATU */
+.galeri-efek{
+  opacity:0;
+  transform:translateY(20px) scale(.96);
+  transition:opacity .6s ease, transform .6s ease;
+  transition-delay:var(--d, 0s);
+}
+.galeri-efek.in{
+  opacity:1;
+  transform:none;
+}
+@media(prefers-reduced-motion:reduce){
+  .galeri-efek{opacity:1!important;transform:none!important}
+}
 </style>
 </head>
 <body class="lock">
@@ -436,6 +450,29 @@ setGuestName();
    const io = new IntersectionObserver(entries=>{ entries.forEach(en=>{ en.target.classList.toggle('in', en.isIntersecting); }); }, {threshold:.12, rootMargin:'0px 0px -20px 0px'});
    scrollEls.forEach(el=>io.observe(el));
  } else { scrollEls.forEach(el=>el.classList.add('in')); }
+ /* EFEK GALERI MUNCUL SATU-SATU - tiap scroll bawah / atas keulang */
+(function(){
+  // Ganti selector ini sesuai template-nya:
+  // BSC-06 filmstrip -> '#filmStrip button'
+  // Template lain yang galerinya img biasa -> '.galeri img, .gallery img, .film-strip img'
+  var items = document.querySelectorAll('#filmStrip button, .galeri img, .gallery img');
+  if(!items.length) return;
+  items.forEach(function(el, i){
+    el.classList.add('galeri-efek');
+    // Jeda 0.12 detik per foto, biar muncul gantian satu-satu
+    el.style.setProperty('--d', (i * 0.12) + 's');
+  });
+  if(!('IntersectionObserver' in window)){
+    items.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      en.target.classList.toggle('in', en.isIntersecting);
+    });
+  }, {threshold:.15});
+  items.forEach(function(el){ io.observe(el); });
+})();
  loadInvitation();
 })();
 </script>
