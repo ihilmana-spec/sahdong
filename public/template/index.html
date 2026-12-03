@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Temukan 21 desain undangan digital pernikahan elegan di SAHDONG. Pilih paket Basic, Premium, atau Exclusive.">
+  <meta name="description" content="Temukan 26 desain undangan digital pernikahan elegan di SAHDONG. Pilih paket Basic, Premium, atau Exclusive.">
   <meta name="theme-color" content="#f7f3eb">
   <title>Katalog Undangan Digital | SAHDONG</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -100,7 +100,7 @@
   <main class="catalog-container">
     <div class="catalog-intro"><h2>Temukan Desain Favorit Anda</h2><p>Jelajahi koleksi desain SAHDONG dan pilih tampilan undangan digital yang paling sesuai dengan hari istimewa Anda.</p></div>
     <section class="catalog-package" id="basic"><div class="catalog-package-heading"><div><span class="catalog-package-label">Essential Collection</span><h2>Basic Collection</h2><p>Simple, minimalis, dan elegan · 10 desain</p></div><div class="catalog-price">Rp25.000</div></div><div class="catalog-grid" id="basic-grid"></div></section>
-    <section class="catalog-package" id="premium"><div class="catalog-package-heading"><div><span class="catalog-package-label">Signature Collection</span><h2>Premium Collection</h2><p>Romantis, modern, dan personal · 3 desain</p></div><div class="catalog-price">Rp45.000</div></div><div class="catalog-grid" id="premium-grid"></div></section>
+    <section class="catalog-package" id="premium"><div class="catalog-package-heading"><div><span class="catalog-package-label">Signature Collection</span><h2>Premium Collection</h2><p>Romantis, modern, dan personal · 8 desain</p></div><div class="catalog-price">Rp45.000</div></div><div class="catalog-grid" id="premium-grid"></div></section>
     <section class="catalog-package" id="exclusive"><div class="catalog-package-heading"><div><span class="catalog-package-label">Prestige Collection</span><h2>Exclusive Collection</h2><p>Luxury, istimewa, dan eksklusif · 8 desain</p></div><div class="catalog-price">Rp92.000</div></div><div class="catalog-grid" id="exclusive-grid"></div></section>
   </main>
   <a href="#basic" class="catalog-floating-order">✦ Pilih Desain Undangan</a>
@@ -126,12 +126,12 @@
     const fallbackPhotoIds = ["photo-1519741497674-611481863552","photo-1511285560929-80b456fea0bc"];
     const collections = [
       { id:"basic", prefix:"BSC", names:["Ivory Love","Classic Bloom","Pure Elegance","Soft Romance","Garden White","Simple Grace","Floral Dream","Golden Day","Timeless Love","Sweet Minimal"], images:["https://media.sahdong.my.id/catalog/BSC-01.jpg","https://media.sahdong.my.id/catalog/BSC-02.jpg","https://media.sahdong.my.id/catalog/BSC-03.jpg","https://media.sahdong.my.id/catalog/BSC-04.jpg","https://media.sahdong.my.id/catalog/BSC-05.jpg","https://media.sahdong.my.id/catalog/BSC-06.jpg","https://media.sahdong.my.id/catalog/BSC-07.jpg","https://media.sahdong.my.id/catalog/BSC-08.jpg","https://media.sahdong.my.id/catalog/BSC-09.jpg","https://media.sahdong.my.id/catalog/BSC-10.jpg"] },
-      { id:"premium", prefix:"PRM", names:["Royal Romance","Champagne Love","Maroon Love"], images:["https://media.sahdong.my.id/catalog/PRM-01.jpg","https://media.sahdong.my.id/catalog/PRM-02.jpg","https://media.sahdong.my.id/catalog/PRM-03.jpg"] },
+      { id:"premium", prefix:"PRM", names:["Royal Romance","Champagne Love","Maroon Love","The Wedding Times","The Premiere","The Grand Palace","Aurora","Supernova"], images:["https://media.sahdong.my.id/catalog/PRM-01.jpg","https://media.sahdong.my.id/catalog/PRM-02.jpg","https://media.sahdong.my.id/catalog/PRM-03.jpg","https://media.sahdong.my.id/catalog/PRM-04.jpg","https://media.sahdong.my.id/catalog/PRM-05.jpg","https://media.sahdong.my.id/catalog/PRM-06.jpg","https://media.sahdong.my.id/catalog/PRM-07.jpg","https://media.sahdong.my.id/catalog/PRM-08.jpg"] },
       { id:"exclusive", prefix:"EXC", names:["The Grand Royal","Black Elegance","Majestic Love","Royal Heritage","Taman Abadi","Maroon Sweet","Once Upon a Forever","Samudra Cinta"], images:["https://media.sahdong.my.id/catalog/EXC-01.jpg","https://media.sahdong.my.id/catalog/EXC-02.jpg","https://media.sahdong.my.id/catalog/EXC-03.jpg","https://media.sahdong.my.id/catalog/EXC-04.jpg","https://media.sahdong.my.id/catalog/EXC-05.jpg","https://media.sahdong.my.id/catalog/EXC-06.jpg","https://media.sahdong.my.id/catalog/EXC-07.jpg","https://media.sahdong.my.id/catalog/EXC-08.jpg"] }
     ];
     function makeUnsplashUrl(id){ if(String(id).indexOf("http")===0) return id; return "https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=700&q=80"; }
     function makeFallbackPlaceholder(name){ const d=document.createElement("div"); d.className="catalog-image-fallback"; d.textContent=name; d.setAttribute("role","img"); d.setAttribute("aria-label","Pratinjau "+name); return d; }
-    const AVAILABLE_TEMPLATES = new Set(["BSC-01","BSC-02","BSC-03","BSC-04","BSC-05","BSC-06","BSC-07","BSC-08","BSC-09","BSC-10","PRM-01","PRM-02","PRM-03","EXC-01","EXC-02","EXC-03","EXC-04","EXC-05","EXC-06","EXC-07","EXC-08"]);
+    const AVAILABLE_TEMPLATES = new Set(["BSC-01","BSC-02","BSC-03","BSC-04","BSC-05","BSC-06","BSC-07","BSC-08","BSC-09","BSC-10","PRM-01","PRM-02","PRM-03","PRM-04","PRM-05","PRM-06","PRM-07","PRM-08","EXC-01","EXC-02","EXC-03","EXC-04","EXC-05","EXC-06","EXC-07","EXC-08"]);
     function createTemplateCard(collection,name,index){
       const code = collection.prefix+"-"+String(index+1).padStart(2,"0");
       const isAvailable = AVAILABLE_TEMPLATES.has(code);
