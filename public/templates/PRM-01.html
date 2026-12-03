@@ -42,7 +42,15 @@ section + section{border-top:1px solid var(--line)}
 .env-card .guest{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.2;color:var(--emerald)}
 .env-card .couple{font-size:13px;color:var(--ink);font-weight:500}
 .envelope-screen.open .env-card{transform:translateY(-70px) scale(1.03) rotate(1deg)}
-.env-box{position:absolute;left:12px;right:12px;bottom:0;height:120px;background:linear-gradient(180deg,#123f2c,#0b3d2e);border:1px solid rgba(201,162,39,.55);border-radius:6px;box-shadow:0 14px 0 rgba(0,0,0,.25);z-index:2;transition:transform .5s ease .55s,opacity .4s ease .55s}
+.env-box{position:absolute;left:12px;right:12px;bottom:0;height:120px;background:linear-gradient(180deg,#123f2c,#0b3d2e);border:1px solid rgba(201,162,39,.55);border-radius:6px;box-shadow:0 14px 0 rgba(0,0,0,.25);z-index:2;transition:transform .5s ease .55s,opacity .4s ease .55s;display:grid;place-items:center;padding:10px 12px;text-align:center}
+.env-inbox{position:relative;z-index:3}
+.env-inbox .to{font-size:9px;letter-spacing:.32em;color:#cdbf9a;text-transform:uppercase}
+.env-inbox .guest{font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.2;color:#fff;margin:4px 0 2px}
+.env-inbox .guest-note{font-family:var(--script);font-size:22px;line-height:1;color:#d8cfa8;margin:0}
+/* Nama mempelai di atas, setelah eyebrow */
+.env-names-top{margin:0 0 14px}
+.env-names-top .env-names{margin-top:2px}
+.env-names-top .env-date{margin:2px 0 0}
 .envelope-screen.open .env-box{transform:translateY(16px) scale(.95);opacity:.85}
 .env-flap{position:absolute;left:12px;right:12px;bottom:106px;height:54px;background:linear-gradient(180deg,#1a5240,#0b3d2e);border:1px solid rgba(201,162,39,.55);border-radius:6px 6px 0 0;z-index:3;transition:transform .9s cubic-bezier(.22,.61,.36,1) .1s,opacity .5s ease .6s}
 .envelope-screen.open .env-flap{transform:translateY(-160px) rotate(-10deg);opacity:0}
@@ -137,10 +145,9 @@ footer{padding:16px 0 22px;text-align:center;font-size:10px;letter-spacing:.28em
 <div class="envelope-screen" id="envelopeScreen">
   <div class="env-stage" id="envelope">
     <div class="env-eyebrow">Undangan Pernikahan</div>
-    <div class="env-recipient">
-      <div class="to">Untuk · Bapak / Ibu / Saudara/i</div>
-      <div class="guest" id="guestRecipient">Tamu Undangan</div>
-      <p class="guest-note">dengan hormat, kami mengundang Anda</p>
+    <div class="env-names-top">
+      <div class="env-names" id="envelopeCouple">Mempelai &amp; Mempelai</div>
+      <p class="env-date" id="envelopeDate"></p>
     </div>
     <div class="env-frame">
       <span class="petal" style="--px:-60px"></span><span class="petal" style="--px:-20px;animation-delay:.15s"></span><span class="petal" style="--px:30px;animation-delay:.3s"></span><span class="petal" style="--px:70px;animation-delay:.45s"></span><span class="petal" style="--px:10px;animation-delay:.6s"></span><span class="petal" style="--px:-40px;animation-delay:.75s"></span>
@@ -149,14 +156,13 @@ footer{padding:16px 0 22px;text-align:center;font-size:10px;letter-spacing:.28em
         <div class="guest">The Wedding Of</div>
         <div class="couple" id="envelopeNames">Mempelai &amp; Mempelai</div>
       </div>
-      <div class="env-box"></div>
+      <div class="env-box"><div class="env-inbox"><div class="to">Untuk · Bapak / Ibu / Saudara/i</div><div class="guest" id="guestRecipient">Tamu Undangan</div><p class="guest-note">dengan hormat, kami mengundang Anda</p></div></div>
       <div class="env-flap"></div>
     </div>
     <button class="seal" id="openInvitation" type="button" aria-label="Buka undangan">✦</button>
     <div class="env-hint">Sentuh segel emasnya</div>
     <button class="open-btn" id="openEnvelopeBtn" type="button">Buka Undangan</button>
-    <div class="env-names" id="envelopeCouple">Mempelai &amp; Mempelai</div>
-    <p class="env-date" id="envelopeDate"></p>
+
   </div>
 </div>
 <header class="topbar" id="topbar"><a class="brand" href="https://sahdong.my.id" target="_blank" rel="noopener">SAH<b>DONG</b></a><div class="acts"><button class="iconbtn" id="musicToggle" type="button" aria-label="Musik" hidden>♫</button><button class="iconbtn" id="shareButton" type="button" aria-label="Bagikan">↗</button></div></header>
