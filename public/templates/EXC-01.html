@@ -91,17 +91,17 @@ section{padding:52px 20px;max-width:720px;margin:auto;overflow:hidden;position:r
 .envelope .env-inner{animation:envIn .85s cubic-bezier(.2,.9,.25,1) both}
 .envelope .env-photo{animation:envPhotoIn .9s .25s cubic-bezier(.2,.9,.25,1) both}
 /* Hero: slideshow 3 foto ganti scene halus kayak video + Ken Burns */
-.hero-slideshow{position:absolute;inset:0;overflow:hidden}
-.hero-slideshow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:excSlideFade 18s ease-in-out infinite}
+.hero-slideshow{display:none!important}
+.hero-slideshow img{display:none!important}
 .hero-slideshow img:nth-child(1){animation-delay:0s}
 .hero-slideshow img:nth-child(2){animation-delay:6s}
 .hero-slideshow img:nth-child(3){animation-delay:12s}
 .hero .hero-bg-wrap img{animation:excKenBurnsB 28s ease-in-out infinite alternate}
 /* Shine emas jalan pelan di frame */
 .img-frame{overflow:hidden;position:absolute}
-.img-frame::after{content:"";position:absolute;top:0;bottom:0;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);animation:excShine 5.5s ease-in-out infinite}
+.img-frame::after{content:"";position:absolute;top:0;bottom:0;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);animation:none 5.5s ease-in-out infinite}
 /* Kelopak jatuh pelan di seluruh undangan */
-.exc-petals{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.exc-petals{display:none!important}
 .exc-petals i{position:absolute;top:-6vh;width:14px;height:14px;border-radius:60% 0 60% 0;background:radial-gradient(circle at 30% 30%,#f5e6b8,#c9a86a);opacity:0;animation:excPetalFall linear infinite}
 .exc-petals i:nth-child(1){left:8%;animation-duration:13s;animation-delay:0s}
 .exc-petals i:nth-child(2){left:22%;animation-duration:17s;animation-delay:2.5s;transform:scale(.8)}
@@ -115,7 +115,7 @@ section{padding:52px 20px;max-width:720px;margin:auto;overflow:hidden;position:r
 .ornament-img{animation:excFloatY 6s ease-in-out infinite}
 /* Hemat baterai: kalau user setting reduce motion, matiin semua */
 @media (prefers-reduced-motion: reduce){
-  .envelope .env-bg img,.hero .hero-bg-wrap img,.hero-slideshow img,.envelope .env-inner,.envelope .env-photo,.ornament-img,.exc-petals{display:none!important;animation:none!important}
+  .envelope .env-bg img,.hero .hero-bg-wrap img,.hero-slideshow img,.envelope .env-inner,.envelope .env-photo,.ornament-img,.exc-petals{display:none!important}
 }
 
 
@@ -149,23 +149,23 @@ section{padding:52px 20px;max-width:720px;margin:auto;overflow:hidden;position:r
 /* === EXCLUSIVE v4 — bukan PRM lagi: gold dust, shimmer, parallax, 3D envelope === */
 .env-inner{box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(217,196,156,.6),0 0 60px rgba(217,196,156,.25) inset}
 .env-inner:before{content:"";position:absolute;inset:7px;border:1px solid rgba(217,196,156,.55);border-radius:20px;pointer-events:none}
-.env-monogram{width:74px;height:74px;font-size:15px;box-shadow:0 0 0 5px rgba(217,196,156,.1),0 0 24px rgba(217,196,156,.5);animation:excGoldPulse 2.6s ease-in-out infinite}
+.env-monogram{width:74px;height:74px;font-size:15px;box-shadow:0 0 0 5px rgba(217,196,156,.1),0 0 24px rgba(217,196,156,.5);animation:none 2.6s ease-in-out infinite}
 @keyframes excGoldPulse{0%,100%{box-shadow:0 0 0 5px rgba(217,196,156,.1),0 0 18px rgba(217,196,156,.4)}50%{box-shadow:0 0 0 8px rgba(217,196,156,.16),0 0 34px rgba(217,196,156,.75)}}
 .btn-open{box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.35) inset,0 0 26px rgba(217,196,156,.55);animation:envFadeUp .8s .5s ease both,excBtnGlow 2.2s 1.6s ease-in-out infinite}
 @keyframes excBtnGlow{0%,100%{box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.35) inset,0 0 18px rgba(217,196,156,.4)}50%{box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.35) inset,0 0 38px rgba(217,196,156,.85)}}
-.sec-title{background:linear-gradient(100deg,#0F3D2E 20%,#B89A68 45%,#D9C49C 50%,#B89A68 55%,#0F3D2E 80%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:excShimmer 5s linear infinite}
+.sec-title{background:linear-gradient(100deg,#0F3D2E 20%,#B89A68 45%,#D9C49C 50%,#B89A68 55%,#0F3D2E 80%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:none 5s linear infinite}
 @keyframes excShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 .hero-photo{box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 0 3px #D9C49C,0 0 40px rgba(217,196,156,.6)}
 .hero-photo:before{content:"";position:absolute;inset:-8px;border:1px solid rgba(217,196,156,.6);border-radius:128px 128px 24px 24px;pointer-events:none}
 .couple .person{border:1px solid rgba(184,154,104,.5);box-shadow:0 14px 34px rgba(0,0,0,.1),0 0 0 1px rgba(217,196,156,.18)}
 .couple .person:before{content:"❦";position:absolute;top:8px;right:12px;color:#D9C49C;font-size:16px}
 .event-card{box-shadow:0 16px 40px rgba(0,0,0,.35),0 0 0 1px rgba(217,196,156,.3);position:relative;overflow:hidden}
-.event-card:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.18),transparent);animation:excShine 4.5s ease-in-out infinite}
+.event-card:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.18),transparent);animation:none 4.5s ease-in-out infinite}
 .gallery-grid figure{box-shadow:0 10px 24px rgba(0,0,0,.18);border:1px solid rgba(217,196,156,.4)}
 .gallery-grid figure:hover{transform:scale(1.03) rotate(0deg)!important;z-index:2}
 .gift-card{border:1px solid rgba(184,154,104,.5);box-shadow:0 10px 26px rgba(0,0,0,.08)}
 /* Gold dust di seluruh halaman — ciri EXC, PRM nggak punya */
-.exc-gold-dust{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.exc-gold-dust{display:none!important}
 .exc-gold-dust i{position:absolute;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle,#FFF3C4,#D9C49C);opacity:0;animation:excGoldFall linear infinite;box-shadow:0 0 8px rgba(217,196,156,.9)}
 .exc-gold-dust i:nth-child(1){left:6%;animation-duration:11s;animation-delay:0s}
 .exc-gold-dust i:nth-child(2){left:18%;animation-duration:14s;animation-delay:2s}
@@ -187,12 +187,33 @@ section{padding:52px 20px;max-width:720px;margin:auto;overflow:hidden;position:r
 
 /* === TAMAN EMERALD v5 — BG keliatan di amplop + hero + section === */
 #sec-couple{background:linear-gradient(180deg,rgba(247,243,235,.92),rgba(232,239,230,.92)),url('https://media.sahdong.my.id/images/exc-01/exc01-bg-taman-emerald.jpg') center/cover no-repeat}
+
+/* === V9 REBUILD — amplop WAJIB nutupin layar pas buka link === */
+html,body{overflow-x:hidden}
+body.lock{overflow:hidden}
+.envelope{position:fixed!important;inset:0!important;width:100vw!important;max-width:100vw!important;height:100dvh!important;min-height:100dvh!important;z-index:9999!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:12px!important;background:url('https://media.sahdong.my.id/images/exc-01/exc01-bg-taman-emerald.jpg') center/cover no-repeat!important}
+.envelope.gone{opacity:0!important;visibility:hidden!important;pointer-events:none!important;display:none!important}
+.env-inner{width:100%!important;max-width:400px!important;max-height:96dvh!important;overflow:hidden!important;flex-shrink:0!important;background:linear-gradient(180deg,rgba(15,61,46,.62) 0%,rgba(15,61,46,.48) 50%,rgba(8,32,23,.68) 100%),url('https://media.sahdong.my.id/images/exc-01/exc01-bg-taman-emerald.jpg') center/cover no-repeat!important}
+/* Main konten: single column, max 480px, tidak boleh multi-kolom / numpuk */
+main, .main, .content, .wrapper{max-width:480px!important;margin:0 auto!important;overflow-x:hidden!important}
+section{width:100%!important;max-width:480px!important;margin:0 auto!important;box-sizing:border-box!important;overflow:hidden!important}
+/* Love story & teks: JANGAN columns, 1 kolom aja */
+.love-story, .story, .love-text, .story-text{columns:1!important;column-count:1!important;column-width:auto!important;text-align:center!important}
+.love-story p, .story p{max-width:100%!important;word-wrap:break-word!important;overflow-wrap:break-word!important}
+/* Hero: 1 foto aja, bukan slideshow */
+.hero{position:relative!important;overflow:hidden!important;background:url('https://media.sahdong.my.id/images/exc-01/exc01-bg-taman-emerald.jpg') center/cover no-repeat!important}
+.hero-bg, .hero-bg-wrap{display:block!important}
+.hero-bg img{opacity:.55!important}
+/* Hapus ornamen yang bikin pilar II di atas */
+.env-arch, .arch-ornament, .ornament-top{display:none!important}
+
 </style>
 </head>
 <!-- 
   EXC-01 ROYAL EMERALD - PAKET GAMBAR (1 template = 1 folder gambar)
   SPEK EXCLUSIVE (jangan diubah):
   - Galeri foto: 20 foto (bukan 12 kayak PRM, bukan 6 kayak BSC)
+  - REBUILD v9 BERSIH: amplop paksa full 100vw/100dvh + z-index 9999 + tidak ke-hide duluan, main single-column max 480px, hero 1 foto, hapus gold-dust/petals/slideshow/shine yang bikin numpuk
   - FIX v8 KONSEP GAMBAR v2: hero slideshow TIDAK ambil galleryPhotos lagi — pakai 3 scene konsep (taman + couple + taman). Amplop pakai exc01-couple.jpg paten.
   - FIX v8 KONSEP GAMBAR: amplop + hero TIDAK ambil foto dari gallery lagi — amplop pakai exc01-couple.jpg, hero pakai exc01-hero-couple.jpg, BG pakai exc01-bg-taman-emerald.jpg. Gallery cuma buat section gallery.
   - FIX v7 TAMAN: card amplop bukan lagi solid gelap — background-nya TAMAN EMERALD langsung + gradient tipis, + JS fallback jpg->jpeg->webp->png biar pasti ke-load
@@ -439,6 +460,18 @@ loadInvitation();
     test.onerror = function(){ idx++; tryNext(); };
   }
   tryNext();
+})();
+</script>
+
+
+<script>
+(function(){
+  // V9: amplop WAJIB keliatan pas buka link — jangan ke-hide duluan
+  document.addEventListener('DOMContentLoaded', function(){
+    var env = document.getElementById('envelope');
+    if(env){ env.classList.remove('gone'); env.classList.remove('opening'); env.style.display='flex'; }
+    document.body.classList.add('lock');
+  });
 })();
 </script>
 
