@@ -192,15 +192,13 @@ footer{padding:16px 0 22px;text-align:center;font-size:10px;letter-spacing:.28em
   </section>
   <section><div class="wrap">
     <div style="text-align:center"><span class="eyebrow gold">Cerita Kami</span><h2 class="sec">Kisah Cinta Kami<span class="dot">.</span></h2><p class="sec-sub">Dari takdir pertama, sampai janji suci</p></div>
-    <div class="timeline">
-      <div class="tl"><div class="chapter">Bab I · Cerita Kami</div><h3>Cerita Yang Kami Tulis</h3><p id="loveStoryText"></p></div>
-    </div>
+    <p id="loveStoryText" style="text-align:center;line-height:1.85;color:#3d4a40;margin:8px 0 0"></p>
     <div class="story-sign" id="loveStorySign"></div>
   </div></section>
   <section><div class="wrap">
     <div style="text-align:center"><span class="eyebrow">Galeri</span><h2 class="sec">Momen Royal Kami<span class="dot">.</span></h2><p class="sec-sub">Sentuh foto untuk melihat lebih besar</p></div>
     <div class="gallery-grid" id="galleryGrid"></div>
-    <p class="gallery-count" id="galleryCount" style="text-align:center;color:var(--soft);margin:16px 0 0;font-size:14px;letter-spacing:.14em"></p>
+
     <div class="film-empty" id="galleryEmpty" hidden>Belum ada foto galeri.</div>
   </div></section>
   <section><div class="wrap">
@@ -253,7 +251,7 @@ function splitLocation(data, kind){ const venue = String(data[kind+"Venue"]||"")
 function parentsOf(data, who){ const f = String(data[who+"Father"]||"").trim(), m = String(data[who+"Mother"]||"").trim(); const kids = [f,m].filter(Boolean); if(!kids.length) return ""; return (who==="groom" ? "Putra" : "Putri") + " dari pasangan " + kids.join(" & "); }
 function applyCoupleOrder(data){ const grid = document.querySelector(".couple-grid"); if(!grid) return; const g = grid.querySelector('[data-person="groom"]'), b = grid.querySelector('[data-person="bride"]'); if(!g || !b) return; const bf = data?.coupleOrder === "bride_first"; b.style.order = bf ? 1 : 2; g.style.order = bf ? 2 : 1; }
 const galIO = new IntersectionObserver(entries => { entries.forEach(e => { e.target.classList.toggle("in", e.isIntersecting); }); }, { threshold: 0.15 });
-function updateGalleryCount(){ text("galleryCount", galleryPhotos.length ? galleryPhotos.length + " FOTO" : ""); text("lightboxCount", galleryPhotos.length ? (galleryIndex+1) + " / " + galleryPhotos.length : ""); }
+function updateGalleryCount(){ text("lightboxCount", galleryPhotos.length ? (galleryIndex+1) + " / " + galleryPhotos.length : ""); }
 function renderGallery(gallery){
    const urls = (Array.isArray(gallery)?gallery:[]).map(getPhotoUrl).filter(Boolean).slice(0,6);
    galleryPhotos = urls; galleryIndex = 0;
