@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0F3D2E;--deep:#0F3D2E;--gold:#B89A68;--gold2:#D9C49C;--paper:#F7F3EB;--paper2:#E8EFE6;--muted:#6B7A6E;--line:#E3DCCF;--card:#fffdf9}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--paper);color:#2b2b2b;font-family:"Jost",sans-serif;-webkit-font-smoothing:antialiased}body.lock{overflow:hidden}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:hidden;max-width:100vw}body{margin:0;overflow-x:hidden;max-width:100vw;background:var(--paper);color:#2b2b2b;font-family:"Jost",sans-serif;-webkit-font-smoothing:antialiased}body.lock{overflow:hidden}
 a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
 .topbar{position:fixed;top:0;left:0;right:0;z-index:90;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:rgba(255,253,249,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);transform:translateY(-100%);transition:transform .4s ease}.topbar.show{transform:none}.topbar b{font-family:"Playfair Display",serif;letter-spacing:3px;font-size:20px;color:var(--ink)}.topbar .acts{display:flex;gap:8px}.iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:16px;cursor:pointer}
 .envelope{position:fixed;inset:0;z-index:200;background:#0F3D2E;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;transition:opacity .6s ease,visibility .6s;overflow:hidden}.envelope.gone{opacity:0;visibility:hidden;pointer-events:none}
@@ -53,7 +53,7 @@ a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
 .gallery-grid figure{opacity:0;transform:scale(.92) translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .gallery-grid figure.is-visible{opacity:1;transform:none}
 .gallery-grid figure:nth-child(3n+2){transition-delay:.08s}.gallery-grid figure:nth-child(3n+3){transition-delay:.16s}.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%, rgba(217,196,156,.25), transparent 45%), radial-gradient(circle at 85% 70%, rgba(255,255,255,.12), transparent 40%);opacity:.5;pointer-events:none}.hero-inner{position:relative;z-index:1;max-width:640px;margin:auto}.hero .eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold2)}.hero h1{font-family:"Great Vibes",cursive;font-size:clamp(48px,11vw,72px);font-weight:400;margin:14px 0 4px;line-height:1}.hero .and{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:28px;color:var(--gold2)}.hero .date{font-family:"Playfair Display",serif;letter-spacing:2px;font-size:14px;margin-top:12px}.countdown{display:flex;gap:10px;justify-content:center;margin:26px 0 8px}.cd{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);border-radius:14px;min-width:68px;padding:12px 8px}.cd b{font-family:"Playfair Display",serif;font-size:26px;display:block}.cd span{font-size:10px;letter-spacing:2px}.hero p{max-width:480px;margin:16px auto 0;font-size:13px;line-height:1.8;color:rgba(255,255,255,.85)}
-section{padding:52px 20px;max-width:720px;margin:auto}.sec-eyebrow{text-align:center;font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:600}.sec-title{font-family:"Playfair Display",serif;font-size:32px;text-align:center;margin:8px 0 6px;color:var(--ink);font-weight:600}.sec-sub{text-align:center;font-size:13px;color:var(--muted);line-height:1.8;max-width:480px;margin:0 auto}
+section{padding:52px 20px;max-width:720px;margin:auto;overflow:hidden;position:relative}.sec-eyebrow{text-align:center;font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:600}.sec-title{font-family:"Playfair Display",serif;font-size:32px;text-align:center;margin:8px 0 6px;color:var(--ink);font-weight:600}.sec-sub{text-align:center;font-size:13px;color:var(--muted);line-height:1.8;max-width:480px;margin:0 auto}
 .couple{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}.person{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.05)}.person img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}.person h3{font-family:"Playfair Display",serif;font-size:22px;margin:14px 0 4px;color:var(--ink)}.person p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}.person .parents{margin-top:10px;font-size:12px;color:#555}
 .event-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}.event-card{background:var(--deep);color:#fff;border-radius:18px;padding:22px;text-align:center}.event-card h4{font-family:"Playfair Display",serif;font-size:20px;margin:0 0 8px}.event-card .d{font-size:13px;line-height:1.7;color:rgba(255,255,255,.85)}.event-card .btn{display:inline-block;margin-top:14px;background:var(--gold);color:#fff;padding:10px 18px;border-radius:999px;font-size:12px;font-weight:600}
 .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px;grid-auto-rows:170px}.gallery-grid figure{margin:0;border-radius:12px;overflow:hidden;background:#eee;aspect-ratio:auto}.gallery-grid figure:nth-child(1){grid-column:span 2;transform:rotate(-1deg)}.gallery-grid figure:nth-child(1).is-visible{transform:rotate(-1deg)}.gallery-grid figure:nth-child(4){grid-row:span 2;transform:rotate(1deg)}.gallery-grid figure:nth-child(4).is-visible{transform:rotate(1deg)}.gallery-grid figure:nth-child(7){grid-column:span 2;transform:rotate(.6deg)}.gallery-grid figure:nth-child(7).is-visible{transform:rotate(.6deg)}.gallery-grid figure:nth-child(10){grid-row:span 2}.gallery-grid img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.gallery-grid figure:hover img{transform:scale(1.06)}
@@ -75,7 +75,7 @@ section{padding:52px 20px;max-width:720px;margin:auto}.sec-eyebrow{text-align:ce
 .hero .hero-bg-wrap img{width:100%;height:100%;object-fit:cover}
 .hero .hero-bg-wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,30,20,.55),rgba(10,30,20,.25) 45%,rgba(10,30,20,.75))}
 .person{position:relative;padding-top:14px}
-.person .frame-img{position:absolute;top:0;left:50%;transform:translateX(-50%);width:calc(100% + 18px);height:calc(100% + 18px);object-fit:fill;pointer-events:none;opacity:.9}
+.person .frame-img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;pointer-events:none;opacity:.9}
 
 
 /* ===== EXC ANIMASI BERGERAK — kayak video Punakawan: gambar yang gerak, bukan koding ===== */
@@ -130,8 +130,22 @@ section{padding:52px 20px;max-width:720px;margin:auto}.sec-eyebrow{text-align:ce
 .env-merak{width:110px;margin:6px auto 0;display:block;opacity:.95;animation:excFloatY 7s ease-in-out infinite}
 .hero-merak{width:96px;margin:10px auto 0;display:block;opacity:.95;animation:excFloatY 7s ease-in-out infinite}
 .person-wrap{position:relative;display:inline-block}
-.person-wrap .frame-overlay{position:absolute;inset:-14px;pointer-events:none;width:calc(100% + 28px);height:calc(100% + 28px);object-fit:fill;z-index:2}
+.person-wrap .frame-overlay{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;object-fit:contain;z-index:2}
 .person img{position:relative;z-index:1}
+
+
+/* === FIX ANCUR 06-Des — ornamen magenta dimatikan sementara === */
+/* Alasan: exc01-arch / merak / corner / divider / frame di bucket masih ada background magenta, */
+/* kalau dipasang jadi <img> dia nutupin teks + bikin halaman melebar. */
+/* Setelah file bersih di-upload (lihat file *_bersih.png), hapus blok ini untuk nyalain lagi. */
+.env-arch,.env-merak,.hero-merak,.env-corners,.frame-overlay,.ornament-img,.person .frame-img{display:none!important}
+.person-wrap{display:block!important}
+.person-wrap .frame-overlay{display:none!important}
+/* Kunci semua img biar tidak pernah melebar */
+img{max-width:100%;height:auto}
+.hero-photo,.person img{max-width:100%}
+.couple,.event-grid,.gift-grid,.gallery-grid{max-width:100%;overflow:hidden}
+.timeline{max-width:100%;overflow:hidden}
 
 </style>
 </head>
@@ -139,6 +153,7 @@ section{padding:52px 20px;max-width:720px;margin:auto}.sec-eyebrow{text-align:ce
   EXC-01 ROYAL EMERALD - PAKET GAMBAR (1 template = 1 folder gambar)
   SPEK EXCLUSIVE (jangan diubah):
   - Galeri foto: 20 foto (bukan 12 kayak PRM, bukan 6 kayak BSC)
+  - FIX 06-Des: ornamen magenta dimatikan sementara, layout dikunci overflow-x:hidden
   - Masa aktif: 12 bulan
   - Visual: image-based dari images/exc-01/ + animasi bergerak (Ken Burns + slideshow + kelopak)
 
