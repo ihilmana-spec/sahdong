@@ -21,7 +21,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:hidden;max-width:100vw}body{margin:0;overflow-x:hidden;max-width:100vw;background:var(--paper);color:#2b2b2b;font-family:"Jost",sans-serif;-webkit-font-smoothing:antialiased}body.lock{overflow:hidden}
 a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
 .topbar{position:fixed;top:0;left:0;right:0;z-index:90;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:rgba(255,253,249,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);transform:translateY(-100%);transition:transform .4s ease}.topbar.show{transform:none}.topbar b{font-family:"Playfair Display",serif;letter-spacing:3px;font-size:20px;color:var(--ink)}.topbar .acts{display:flex;gap:8px}.iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:16px;cursor:pointer}
-.envelope{position:fixed;inset:0;height:100dvh;max-height:100dvh;z-index:200;background:#0F3D2E;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 12px;transition:opacity .6s ease,visibility .6s;overflow:hidden}.envelope.gone{opacity:0;visibility:hidden;pointer-events:none}
+.envelope{position:fixed;inset:0;height:100dvh;max-height:100dvh;z-index:200;background:#0F3D2E url('https://media.sahdong.my.id/images/exc-01/exc01-bg-taman-emerald.jpg') center/cover no-repeat;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 12px;transition:opacity .6s ease,visibility .6s;overflow:hidden}.envelope.gone{opacity:0;visibility:hidden;pointer-events:none}
 .envelope.opening{animation:envWrapOut .65s ease forwards}.envelope.opening .env-inner{animation:envOut .65s ease forwards}
 @keyframes envWrapOut{from{opacity:1}to{opacity:0}}
 @keyframes envOut{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-42px) scale(.96)}}
@@ -35,7 +35,7 @@ a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
 @keyframes envFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 .btn-open{animation:envFadeUp .8s .5s ease both,btnPulse 2.4s 1.6s ease-in-out infinite}
 @keyframes btnPulse{0%,100%{box-shadow:0 12px 28px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.25) inset}50%{box-shadow:0 12px 28px rgba(0,0,0,.35),0 0 0 4px rgba(217,196,156,.35),0 0 26px rgba(217,196,156,.45)}}
-.env-bg{position:absolute;inset:0;overflow:hidden}.env-bg img{width:100%;height:100%;object-fit:cover;object-position:center;opacity:.85;filter:saturate(1.15);transform:scale(1.02)}.env-bg:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 18%,rgba(217,196,156,.22),transparent 42%),linear-gradient(180deg,rgba(15,61,46,.35) 0%,rgba(15,61,46,.28) 45%,rgba(8,32,23,.55) 100%)}
+.env-bg{position:absolute;inset:0;overflow:hidden}.env-bg img{width:100%;height:100%;object-fit:cover;object-position:center;opacity:1;filter:saturate(1.2);transform:scale(1.02)}.env-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,61,46,.18) 0%,rgba(15,61,46,.08) 45%,rgba(8,32,23,.30) 100%)}
 .env-inner{position:relative;z-index:2;max-width:400px;width:100%;max-height:96dvh;margin:auto;overflow:hidden;background:rgba(10,35,26,.82);backdrop-filter:blur(8px);border:1px solid rgba(217,196,156,.75);outline:1px solid rgba(217,196,156,.35);outline-offset:7px;border-radius:26px;padding:14px 16px 12px;box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .env-monogram{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;border:1px solid var(--gold2);display:grid;place-items:center;font-family:"Playfair Display",serif;font-size:15px;letter-spacing:1px;color:var(--gold2);background:rgba(217,196,156,.12);box-shadow:0 0 0 5px rgba(217,196,156,.08)}
 .env-eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold2)}.env-eyebrow2{font-family:"Great Vibes",cursive;font-size:26px;color:#fff;line-height:1;margin:6px 0 0}
@@ -46,15 +46,15 @@ a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
 .env-photo{width:112px;height:142px;border-radius:64px 64px 12px 12px;object-fit:cover;object-position:center top;margin:10px auto 2px;border:2px solid var(--gold2);box-shadow:0 0 0 5px rgba(217,196,156,.14),0 16px 32px rgba(0,0,0,.45)}
 .btn-open{position:relative;overflow:hidden;margin-top:14px;background:linear-gradient(135deg,#E8D9B8 0%,#D9C49C 35%,#B89A68 100%);color:#0F3D2E;border:0;padding:15px 32px;border-radius:999px;font-weight:700;cursor:pointer;font-size:14px;letter-spacing:.5px;box-shadow:0 12px 28px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.25) inset}.btn-open:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);animation:shine 2.8s infinite}@keyframes shine{0%{left:-80%}55%,100%{left:130%}}.btn-open:hover{filter:brightness(1.06)}
 .env-foot{font-size:10px;letter-spacing:2.5px;color:rgba(255,255,255,.6);margin-top:16px}
-.hero{position:relative;overflow:hidden;padding:108px 20px 62px;text-align:center;background:linear-gradient(180deg,#0F3D2E 0%,#1A5C3F 55%,#2A6B4A 100%);color:#fff}
-.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:.75;transform:scale(1.02)}.hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,61,46,.38) 0%,rgba(15,61,46,.22) 45%,rgba(15,61,46,.55) 100%)}
+.hero{position:relative;overflow:hidden;padding:108px 20px 62px;text-align:center;background:#0F3D2E url('https://media.sahdong.my.id/images/exc-01/exc01-bg-taman-emerald.jpg') center/cover no-repeat;color:#fff}
+.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:1;transform:scale(1.02)}.hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,61,46,.22) 0%,rgba(15,61,46,.10) 45%,rgba(15,61,46,.35) 100%)}
 .hero-photo{width:196px;height:258px;margin:0 auto 16px;border-radius:120px 120px 18px 18px;overflow:hidden;border:3px solid var(--gold2);box-shadow:0 14px 32px rgba(0,0,0,.35);position:relative;z-index:1}.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center top}
 .js-reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}.js-reveal.is-visible{opacity:1;transform:none}
 .gallery-grid figure{opacity:0;transform:scale(.92) translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .gallery-grid figure.is-visible{opacity:1;transform:none}
 .gallery-grid figure:nth-child(3n+2){transition-delay:.08s}.gallery-grid figure:nth-child(3n+3){transition-delay:.16s}.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%, rgba(217,196,156,.25), transparent 45%), radial-gradient(circle at 85% 70%, rgba(255,255,255,.12), transparent 40%);opacity:.5;pointer-events:none}.hero-inner{position:relative;z-index:1;max-width:640px;margin:auto}.hero .eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold2)}.hero h1{font-family:"Great Vibes",cursive;font-size:clamp(48px,11vw,72px);font-weight:400;margin:14px 0 4px;line-height:1}.hero .and{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:28px;color:var(--gold2)}.hero .date{font-family:"Playfair Display",serif;letter-spacing:2px;font-size:14px;margin-top:12px}.countdown{display:flex;gap:10px;justify-content:center;margin:26px 0 8px}.cd{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);border-radius:14px;min-width:68px;padding:12px 8px}.cd b{font-family:"Playfair Display",serif;font-size:26px;display:block}.cd span{font-size:10px;letter-spacing:2px}.hero p{max-width:480px;margin:16px auto 0;font-size:13px;line-height:1.8;color:rgba(255,255,255,.85)}
 section{padding:52px 20px;max-width:720px;margin:auto;overflow:hidden;position:relative}.sec-eyebrow{text-align:center;font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:600}.sec-title{font-family:"Playfair Display",serif;font-size:32px;text-align:center;margin:8px 0 6px;color:var(--ink);font-weight:600}.sec-sub{text-align:center;font-size:13px;color:var(--muted);line-height:1.8;max-width:480px;margin:0 auto}
-.couple{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}.person{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.05)}.person .person-wrap img{width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:10px;display:block}.person h3{font-family:"Playfair Display",serif;font-size:22px;margin:14px 0 4px;color:var(--ink)}.person p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}.person .parents{margin-top:10px;font-size:12px;color:#555}
+.couple{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}.person{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.05)}.person .person-wrap img.photo{width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:8px;display:block}.person h3{font-family:"Playfair Display",serif;font-size:22px;margin:14px 0 4px;color:var(--ink)}.person p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}.person .parents{margin-top:10px;font-size:12px;color:#555}
 .event-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}.event-card{background:var(--deep);color:#fff;border-radius:18px;padding:22px;text-align:center}.event-card h4{font-family:"Playfair Display",serif;font-size:20px;margin:0 0 8px}.event-card .d{font-size:13px;line-height:1.7;color:rgba(255,255,255,.85)}.event-card .btn{display:inline-block;margin-top:14px;background:var(--gold);color:#fff;padding:10px 18px;border-radius:999px;font-size:12px;font-weight:600}
 .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px;grid-auto-rows:170px}.gallery-grid figure{margin:0;border-radius:12px;overflow:hidden;background:#eee;aspect-ratio:auto}.gallery-grid figure:nth-child(1){grid-column:span 2;transform:rotate(-1deg)}.gallery-grid figure:nth-child(1).is-visible{transform:rotate(-1deg)}.gallery-grid figure:nth-child(4){grid-row:span 2;transform:rotate(1deg)}.gallery-grid figure:nth-child(4).is-visible{transform:rotate(1deg)}.gallery-grid figure:nth-child(7){grid-column:span 2;transform:rotate(.6deg)}.gallery-grid figure:nth-child(7).is-visible{transform:rotate(.6deg)}.gallery-grid figure:nth-child(10){grid-row:span 2}.gallery-grid img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.gallery-grid figure:hover img{transform:scale(1.06)}
 .timeline{position:relative;padding-left:28px;margin-top:28px}.timeline:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),var(--gold2))}.tl{position:relative;padding-bottom:26px}.tl:last-child{padding-bottom:0}.tl:before{content:"❦";position:absolute;left:-27px;top:0;width:20px;height:20px;border-radius:50%;background:#fff;border:1px solid var(--gold);display:grid;place-items:center;font-size:11px;box-shadow:0 0 0 3px var(--paper2)}.tl .chapter{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600}.tl h3{font-family:"Playfair Display",serif;font-size:24px;margin:6px 0 8px;color:var(--ink)}.tl p{margin:0;line-height:1.75;font-size:13px;color:#444}.story-sign{font-family:"Great Vibes",cursive;font-size:38px;text-align:center;margin-top:26px;color:var(--ink)}
@@ -129,7 +129,7 @@ section{padding:52px 20px;max-width:720px;margin:auto;overflow:hidden;position:r
 .env-arch{width:104px;max-width:48%;max-height:58px;object-fit:contain;margin:0 auto 2px;display:block;filter:drop-shadow(0 10px 22px rgba(0,0,0,.35))}
 .env-merak{width:52px;margin:4px auto 0;display:block;opacity:.95}
 .hero-merak{width:96px;margin:10px auto 0;display:block;opacity:.95;animation:excFloatY 7s ease-in-out infinite}
-.person-wrap{position:relative;display:block;width:100%;aspect-ratio:3/4;overflow:hidden;border-radius:14px;border:3px solid #B89A68;box-shadow:0 0 0 1px rgba(217,196,156,.5),0 10px 24px rgba(0,0,0,.12)}
+.person-wrap{position:relative;display:block;width:100%;aspect-ratio:3/4;overflow:visible;border-radius:14px;background:#fff;padding:8px;box-shadow:0 10px 24px rgba(0,0,0,.12)}
 /* frame-overlay dihapus: pakai border emas CSS biar tidak motong muka */
 .person img{position:relative;z-index:1}
 
@@ -145,12 +145,56 @@ section{padding:52px 20px;max-width:720px;margin:auto;overflow:hidden;position:r
 /* === FIX TOMBOL BUKA 06-Des: amplop bisa scroll, tombol sticky selalu keliatan === */
 .envelope .btn-open{position:relative;z-index:5;width:100%;max-width:320px;margin-top:8px;flex-shrink:0}
 @media(max-width:640px){.env-names{font-size:40px}.env-arch{width:110px;max-height:74px}.env-photo{width:120px;height:154px}}
+
+/* === EXCLUSIVE v4 — bukan PRM lagi: gold dust, shimmer, parallax, 3D envelope === */
+.env-inner{box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(217,196,156,.6),0 0 60px rgba(217,196,156,.25) inset}
+.env-inner:before{content:"";position:absolute;inset:8px;border:1px solid rgba(217,196,156,.35);border-radius:20px;pointer-events:none}
+.env-monogram{width:64px;height:64px;font-size:17px;box-shadow:0 0 0 5px rgba(217,196,156,.1),0 0 24px rgba(217,196,156,.5);animation:excGoldPulse 2.6s ease-in-out infinite}
+@keyframes excGoldPulse{0%,100%{box-shadow:0 0 0 5px rgba(217,196,156,.1),0 0 18px rgba(217,196,156,.4)}50%{box-shadow:0 0 0 8px rgba(217,196,156,.16),0 0 34px rgba(217,196,156,.75)}}
+.btn-open{box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.35) inset,0 0 26px rgba(217,196,156,.55);animation:envFadeUp .8s .5s ease both,excBtnGlow 2.2s 1.6s ease-in-out infinite}
+@keyframes excBtnGlow{0%,100%{box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.35) inset,0 0 18px rgba(217,196,156,.4)}50%{box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.35) inset,0 0 38px rgba(217,196,156,.85)}}
+.sec-title{background:linear-gradient(100deg,#0F3D2E 20%,#B89A68 45%,#D9C49C 50%,#B89A68 55%,#0F3D2E 80%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:excShimmer 5s linear infinite}
+@keyframes excShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.hero-photo{box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 0 3px #D9C49C,0 0 40px rgba(217,196,156,.6)}
+.hero-photo:before{content:"";position:absolute;inset:-8px;border:1px solid rgba(217,196,156,.6);border-radius:128px 128px 24px 24px;pointer-events:none}
+.couple .person{border:1px solid rgba(184,154,104,.5);box-shadow:0 14px 34px rgba(0,0,0,.1),0 0 0 1px rgba(217,196,156,.18)}
+.couple .person:before{content:"❦";position:absolute;top:8px;right:12px;color:#D9C49C;font-size:16px}
+.event-card{box-shadow:0 16px 40px rgba(0,0,0,.35),0 0 0 1px rgba(217,196,156,.3);position:relative;overflow:hidden}
+.event-card:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.18),transparent);animation:excShine 4.5s ease-in-out infinite}
+.gallery-grid figure{box-shadow:0 10px 24px rgba(0,0,0,.18);border:1px solid rgba(217,196,156,.4)}
+.gallery-grid figure:hover{transform:scale(1.03) rotate(0deg)!important;z-index:2}
+.gift-card{border:1px solid rgba(184,154,104,.5);box-shadow:0 10px 26px rgba(0,0,0,.08)}
+/* Gold dust di seluruh halaman — ciri EXC, PRM nggak punya */
+.exc-gold-dust{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.exc-gold-dust i{position:absolute;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle,#FFF3C4,#D9C49C);opacity:0;animation:excGoldFall linear infinite;box-shadow:0 0 8px rgba(217,196,156,.9)}
+.exc-gold-dust i:nth-child(1){left:6%;animation-duration:11s;animation-delay:0s}
+.exc-gold-dust i:nth-child(2){left:18%;animation-duration:14s;animation-delay:2s}
+.exc-gold-dust i:nth-child(3){left:32%;animation-duration:12s;animation-delay:4s}
+.exc-gold-dust i:nth-child(4){left:48%;animation-duration:16s;animation-delay:1s}
+.exc-gold-dust i:nth-child(5){left:62%;animation-duration:13s;animation-delay:3s}
+.exc-gold-dust i:nth-child(6){left:76%;animation-duration:15s;animation-delay:5s}
+.exc-gold-dust i:nth-child(7){left:88%;animation-duration:12s;animation-delay:2.5s}
+.exc-gold-dust i:nth-child(8){left:94%;animation-duration:17s;animation-delay:6s}
+@keyframes excGoldFall{0%{transform:translateY(-10px) translateX(0);opacity:0}10%{opacity:.95}90%{opacity:.7}100%{transform:translateY(105vh) translateX(18px);opacity:0}}
+/* Parallax halus di hero + envelope */
+.hero-bg img{will-change:transform}
+
+
+/* === FRAME EMAS BALIK LAGI v5 — pakai contain, bukan fill, biar tidak motong muka === */
+.person-wrap .frame-overlay{position:absolute;inset:-10px;width:calc(100% + 20px);height:calc(100% + 20px);object-fit:contain;object-position:center;pointer-events:none;z-index:3}
+.person-wrap img.photo{position:relative;z-index:1}
+
+
+/* === TAMAN EMERALD v5 — BG keliatan di amplop + hero + section === */
+#sec-couple{background:linear-gradient(180deg,rgba(247,243,235,.92),rgba(232,239,230,.92)),url('https://media.sahdong.my.id/images/exc-01/exc01-bg-taman-emerald.jpg') center/cover no-repeat}
 </style>
 </head>
 <!-- 
   EXC-01 ROYAL EMERALD - PAKET GAMBAR (1 template = 1 folder gambar)
   SPEK EXCLUSIVE (jangan diubah):
   - Galeri foto: 20 foto (bukan 12 kayak PRM, bukan 6 kayak BSC)
+  - FIX v5: frame emas DIBALIKIN pakai contain (tidak motong muka), BG taman emerald DIBALIKIN (opacity 1 + background-image + gradient tipis)
+  - EXCLUSIVE v4: gold dust + shimmer judul + glow tombol + monogram pulse + badge EXCLUSIVE (PRM tidak punya)
   - FIX 06-Des v3: frame jadi border CSS (tidak motong muka), amplop muat 1 layar 100dvh tanpa scroll, BG taman emerald opacity dinaikkan biar keliatan, duplikat Putra dari dihapus (env-bg ditutup, main tidak lagi kejebak di dalam envelope), ornamen DINYALAKAN LAGI karena sudah bersih, frame hanya di foto
   - Masa aktif: 12 bulan
   - Visual: image-based dari images/exc-01/ + animasi bergerak (Ken Burns + slideshow + kelopak)
@@ -168,10 +212,11 @@ section{padding:52px 20px;max-width:720px;margin:auto;overflow:hidden;position:r
   Koding HTML-nya tipis - yang bikin mewah itu gambarnya, bukan gradient/CSS.
 -->
 <body class="lock">
+<div class="exc-gold-dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="exc-petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
 <header class="topbar" id="topbar"><b>SAHDONG</b><div class="acts"><button class="iconbtn" id="musicToggle" type="button" aria-label="Musik" hidden>♫</button><button class="iconbtn" id="shareButton" type="button" aria-label="Bagikan">↗</button></div></header>
-<div class="envelope" id="envelope"><div class="env-bg"><img id="envBgImg" data-exc-image="exc01-bg-taman-emerald.jpg" src="https://media.sahdong.my.id/images/exc-01/exc01-bg-taman-emerald.jpg" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://media.sahdong.my.id/images/exc-01/exc01-bg-taman-emerald.jpeg'}else if(this.dataset.fb==1){this.dataset.fb=2;this.src='https://media.sahdong.my.id/images/exc-01/exc01-bg-taman-emerald.webp'}else{this.src='https://media.sahdong.my.id/demo/gallery/foto-02.jpg'}" alt="Background amplop EXC-01"></div><div class="env-corners"><img src="https://media.sahdong.my.id/images/exc-01/exc01-ornamen-corner.png" alt="" onerror="this.style.display='none'"><img src="https://media.sahdong.my.id/images/exc-01/exc01-ornamen-corner.png" alt="" onerror="this.style.display='none'"><img src="https://media.sahdong.my.id/images/exc-01/exc01-ornamen-corner.png" alt="" onerror="this.style.display='none'"><img src="https://media.sahdong.my.id/images/exc-01/exc01-ornamen-corner.png" alt="" onerror="this.style.display='none'"></div><div class="env-inner"><img class="env-arch" src="https://media.sahdong.my.id/images/exc-01/exc01-arch-merak.png" alt="Arch Merak Jawa" onerror="this.style.display='none'">
+<div class="envelope" id="envelope"><div class="env-bg"><img id="envBgImg" data-exc-image="exc01-bg-taman-emerald.jpg" src="https://media.sahdong.my.id/images/exc-01/exc01-bg-taman-emerald.jpg" onerror="this.onerror=null;this.src='https://media.sahdong.my.id/images/exc-01/exc01-bg-taman-emerald.jpeg'" alt="Background amplop EXC-01"></div><div class="env-corners"><img src="https://media.sahdong.my.id/images/exc-01/exc01-ornamen-corner.png" alt="" onerror="this.style.display='none'"><img src="https://media.sahdong.my.id/images/exc-01/exc01-ornamen-corner.png" alt="" onerror="this.style.display='none'"><img src="https://media.sahdong.my.id/images/exc-01/exc01-ornamen-corner.png" alt="" onerror="this.style.display='none'"><img src="https://media.sahdong.my.id/images/exc-01/exc01-ornamen-corner.png" alt="" onerror="this.style.display='none'"></div><div class="env-inner"><img class="env-arch" src="https://media.sahdong.my.id/images/exc-01/exc01-arch-merak.png" alt="Arch Merak Jawa" onerror="this.style.display='none'">
 <div class="env-monogram" id="envMonogram">R &amp; A</div>
 <div class="env-eyebrow">UNDANGAN PERNIKAHAN</div>
 <div class="env-eyebrow2">The Wedding of</div>
@@ -183,10 +228,10 @@ section{padding:52px 20px;max-width:720px;margin:auto;overflow:hidden;position:r
 <div class="env-to">Kepada Yth. Bapak / Ibu / Saudara/i</div>
 <div class="env-guest" id="guestName">Tamu Undangan</div>
 <button class="btn-open" id="openBtn">✦ &nbsp;Buka Undangan</button>
-<div class="env-foot">EMERALD GARDEN &nbsp;•&nbsp; SAHDONG</div>
+<div class="env-foot">✦ EXCLUSIVE &nbsp;•&nbsp; EMERALD GARDEN &nbsp;•&nbsp; SAHDONG ✦</div>
 </div></div>
 <main>
-<section class="hero" id="sec-home"><div class="hero-bg"><img id="heroBgImg" data-exc-image="exc01-bg-taman-emerald.jpg" src="https://media.sahdong.my.id/images/exc-01/exc01-bg-taman-emerald.jpg" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://media.sahdong.my.id/images/exc-01/exc01-bg-taman-emerald.jpeg'}else if(this.dataset.fb==1){this.dataset.fb=2;this.src='https://media.sahdong.my.id/images/exc-01/exc01-bg-taman-emerald.webp'}else{this.src='https://media.sahdong.my.id/demo/gallery/foto-02.jpg'}" alt=""></div><div class="hero-inner"><div class="hero-photo"><img id="heroPhotoImg" src="https://media.sahdong.my.id/demo/gallery/foto-01.jpg" alt="Foto mempelai dari galeri"></div><img class="hero-merak" src="https://media.sahdong.my.id/images/exc-01/exc01-ornamen-merak.png" alt="Bulu Merak Jawa" onerror="this.style.display=\'none\'">
+<section class="hero" id="sec-home"><div class="hero-bg"><img id="heroBgImg" data-exc-image="exc01-bg-taman-emerald.jpg" src="https://media.sahdong.my.id/images/exc-01/exc01-bg-taman-emerald.jpg" onerror="this.onerror=null;this.src='https://media.sahdong.my.id/images/exc-01/exc01-bg-taman-emerald.jpeg'" alt=""></div><div class="hero-inner"><div class="hero-photo"><img id="heroPhotoImg" src="https://media.sahdong.my.id/demo/gallery/foto-01.jpg" alt="Foto mempelai dari galeri"></div><img class="hero-merak" src="https://media.sahdong.my.id/images/exc-01/exc01-ornamen-merak.png" alt="Bulu Merak Jawa" onerror="this.style.display=\'none\'">
 <div class="eyebrow">EMERALD GARDEN • PERNIKAHAN TAMAN</div>
 <h1 id="heroNames">Rizky<br><span class="and">&amp;</span><br>Aulia</h1>
 <div class="date" id="heroDate">Minggu, 15 Februari 2027 • Jakarta</div>
@@ -195,8 +240,8 @@ section{padding:52px 20px;max-width:720px;margin:auto;overflow:hidden;position:r
 </div></section>
 <section id="sec-couple"><div class="sec-eyebrow">MEMPELAI</div><h2 class="sec-title">Dua Hati, Satu Tujuan</h2><img class="ornament-img" src="https://media.sahdong.my.id/images/exc-01/exc01-ornamen-divider.png" alt="" onerror="this.style.display='none'"><p class="sec-sub">Dengan penuh syukur, kami mengundang Anda untuk menjadi saksi di hari bahagia kami.</p>
 <div class="couple">
-<div class="person"><span class="person-wrap"><img id="portraitGroom" src="https://media.sahdong.my.id/demo/mempelai/pria.jpg" alt="Mempelai pria"></span><h3 id="groomName">Rizky Pratama</h3><p class="parents" id="groomParents">Bapak Ahmad &amp; Ibu Siti</p></div>
-<div class="person"><span class="person-wrap"><img id="portraitBride" src="https://media.sahdong.my.id/demo/mempelai/wanita.jpg" alt="Mempelai wanita"></span><h3 id="brideName">Aulia Putri</h3><p class="parents" id="brideParents">Bapak Hendra &amp; Ibu Rina</p></div>
+<div class="person"><span class="person-wrap"><img class="photo" id="portraitGroom" src="https://media.sahdong.my.id/demo/mempelai/pria.jpg" alt="Mempelai pria"><img class="frame-overlay" src="https://media.sahdong.my.id/images/exc-01/exc01-frame-emas.png" alt="" onerror="this.style.display='none'"></span><h3 id="groomName">Rizky Pratama</h3><p class="parents" id="groomParents">Bapak Ahmad &amp; Ibu Siti</p></div>
+<div class="person"><span class="person-wrap"><img class="photo" id="portraitBride" src="https://media.sahdong.my.id/demo/mempelai/wanita.jpg" alt="Mempelai wanita"><img class="frame-overlay" src="https://media.sahdong.my.id/images/exc-01/exc01-frame-emas.png" alt="" onerror="this.style.display='none'"></span><h3 id="brideName">Aulia Putri</h3><p class="parents" id="brideParents">Bapak Hendra &amp; Ibu Rina</p></div>
 </div></section>
 <section id="sec-acara"><div class="sec-eyebrow">WAKTU &amp; TEMPAT</div><h2 class="sec-title">Akad &amp; Resepsi</h2><p class="sec-sub">Kami menantikan kehadiran Anda di momen yang telah kami persiapkan dengan sepenuh hati.</p>
 <div class="event-grid">
