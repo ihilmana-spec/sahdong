@@ -15,6 +15,19 @@
 a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
 .topbar{position:fixed;top:0;left:0;right:0;z-index:90;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:rgba(255,253,249,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);transform:translateY(-100%);transition:transform .4s ease}.topbar.show{transform:none}.topbar b{font-family:"Playfair Display",serif;letter-spacing:3px;font-size:20px;color:var(--ink)}.topbar .acts{display:flex;gap:8px}.iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:16px;cursor:pointer}
 .envelope{position:fixed;inset:0;z-index:200;background:#0F3D2E;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;transition:opacity .6s ease,visibility .6s;overflow:hidden}.envelope.gone{opacity:0;visibility:hidden;pointer-events:none}
+.envelope.opening{animation:envWrapOut .65s ease forwards}.envelope.opening .env-inner{animation:envOut .65s ease forwards}
+@keyframes envWrapOut{from{opacity:1}to{opacity:0}}
+@keyframes envOut{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-42px) scale(.96)}}
+.env-inner{animation:envIn .85s cubic-bezier(.2,.9,.25,1) both}
+@keyframes envIn{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.env-monogram{animation:envPop .7s .15s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes envPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.env-photo{animation:envPhotoIn .9s .25s cubic-bezier(.2,.9,.25,1) both}
+@keyframes envPhotoIn{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+.env-names,.env-date,.env-date-pill,.env-to,.env-guest{animation:envFadeUp .8s .35s ease both}
+@keyframes envFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.btn-open{animation:envFadeUp .8s .5s ease both,btnPulse 2.4s 1.6s ease-in-out infinite}
+@keyframes btnPulse{0%,100%{box-shadow:0 12px 28px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.25) inset}50%{box-shadow:0 12px 28px rgba(0,0,0,.35),0 0 0 4px rgba(217,196,156,.35),0 0 26px rgba(217,196,156,.45)}}
 .env-bg{position:absolute;inset:0;overflow:hidden}.env-bg img{width:100%;height:100%;object-fit:cover;object-position:center;opacity:.32;filter:blur(2px) saturate(1.1);transform:scale(1.08)}.env-bg:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 18%,rgba(217,196,156,.38),transparent 42%),linear-gradient(180deg,rgba(15,61,46,.78) 0%,rgba(15,61,46,.68) 45%,rgba(8,32,23,.92) 100%)}
 .env-inner{position:relative;z-index:1;max-width:420px;width:100%;background:rgba(10,35,26,.82);backdrop-filter:blur(8px);border:1px solid rgba(217,196,156,.75);outline:1px solid rgba(217,196,156,.35);outline-offset:7px;border-radius:26px;padding:28px 22px 24px;box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.06)}
 .env-monogram{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;border:1px solid var(--gold2);display:grid;place-items:center;font-family:"Playfair Display",serif;font-size:15px;letter-spacing:1px;color:var(--gold2);background:rgba(217,196,156,.12);box-shadow:0 0 0 5px rgba(217,196,156,.08)}
@@ -118,12 +131,19 @@ function configureMusic(){var a=$("audioPlayer"),t=$("musicToggle");a.pause();a.
 function updateMusicButton(){var a=$("audioPlayer"),t=$("musicToggle");if(!t||t.hidden)return;t.textContent=a.paused?"♫":"❚❚"}
 $("musicToggle").addEventListener("click",function(){var a=$("audioPlayer");if(!a.src){toast("Musik belum tersedia.");return}if(a.paused){a.play().catch(function(){})}else{a.pause()}updateMusicButton()});
 $("shareButton").addEventListener("click",function(){var url=location.href;if(navigator.share){navigator.share({title:document.title,url:url}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){toast("Link undangan tersalin.")})}else{toast("Salin link dari address bar.")}});
-$("openBtn").addEventListener("click",function(){var s=$("envelope");s.classList.add("gone");document.body.classList.remove("lock");$("topbar").classList.add("show");var a=$("audioPlayer");if(a.src){a.play().then(function(){updateMusicButton()}).catch(function(){})}setTimeout(function(){document.getElementById("sec-home").scrollIntoView({behavior:"smooth"})},300)});
+$("openBtn").addEventListener("click",function(){var s=$("envelope");if(s.classList.contains("opening"))return;s.classList.add("opening");document.body.classList.remove("lock");$("topbar").classList.add("show");var a=$("audioPlayer");if(a.src){a.play().then(function(){updateMusicButton()}).catch(function(){})}setTimeout(function(){s.classList.add("gone")},650);setTimeout(function(){document.getElementById("sec-home").scrollIntoView({behavior:"smooth"})},700)});
 document.querySelectorAll(".btn-copy").forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-copy");if(navigator.clipboard){navigator.clipboard.writeText(v).then(function(){toast("Nomor rekening tersalin.")})}else{toast(v)}})});
 $("rsvpBtn").addEventListener("click",function(){var n=$("rsvpName").value.trim();var at=$("rsvpAttend").value;var msg=$("rsvpMsg").value.trim();if(!n){toast("Isi nama dulu ya.");return}var div=document.createElement("div");div.className="rsvp-item";div.innerHTML="<b>"+n.replace(/</g,"&lt;")+"</b> • "+at+"<br>"+(msg?msg.replace(/</g,"&lt;"):"—");$("rsvpList").prepend(div);$("rsvpName").value="";$("rsvpMsg").value="";toast("Terima kasih, RSVP terkirim.")});
-(function(){var p=new URLSearchParams(location.search);var to=p.get("to")||p.get("tamu");if(to){$("guestName").textContent=decodeURIComponent(to)}renderGallery();updateCountdown();setInterval(updateCountdown,1000);configureMusic();
+(function(){var p=new URLSearchParams(location.search);var to=p.get("to")||p.get("tamu");if(to){$("guestName").textContent=decodeURIComponent(to)}
+/* FIX: observer dibuat DULU sebelum renderGallery, jadi gallery ke-observe dan tidak stuck opacity:0 */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("is-visible")}else{e.target.classList.remove("is-visible")}})}, {threshold:.12,rootMargin:"0px 0px -8% 0px"});window.__revealObserver=io;
+renderGallery();updateCountdown();setInterval(updateCountdown,1000);configureMusic();
 var navLinks=document.querySelectorAll("[data-nav]");var secs=["sec-home","sec-couple","sec-acara","sec-gallery","sec-rsvp"];function onScroll(){var y=window.scrollY+120;var cur="sec-home";secs.forEach(function(id){var el=document.getElementById(id);if(el&&el.offsetTop<=y)cur=id});navLinks.forEach(function(a){a.classList.toggle("active",a.getAttribute("data-nav")===cur)})}window.addEventListener("scroll",onScroll,{passive:true});onScroll();
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("is-visible")}else{e.target.classList.remove("is-visible")}})}, {threshold:.12,rootMargin:"0px 0px -8% 0px"});window.__revealObserver=io;document.querySelectorAll("section").forEach(function(s){s.classList.add("js-reveal");io.observe(s)});
+document.querySelectorAll("section").forEach(function(s){s.classList.add("js-reveal");io.observe(s)});
+/* Safety: pastikan semua figure gallery ke-observe (kalau renderGallery jalan sebelum observer, ini yang nolong) */
+document.querySelectorAll(".gallery-grid figure").forEach(function(f){io.observe(f)});
+/* Fallback: kalau 1.2 detik gallery masih 0 yang visible (misal observer gagal), paksa tampil */
+setTimeout(function(){var figs=document.querySelectorAll(".gallery-grid figure");var vis=document.querySelectorAll(".gallery-grid figure.is-visible").length;if(figs.length&&vis===0){figs.forEach(function(f){f.classList.add("is-visible")})}},1200);
 })();
 </script>
 </body></html>
