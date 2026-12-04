@@ -21,7 +21,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:hidden;max-width:100vw}body{margin:0;overflow-x:hidden;max-width:100vw;background:var(--paper);color:#2b2b2b;font-family:"Jost",sans-serif;-webkit-font-smoothing:antialiased}body.lock{overflow:hidden}
 a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
 .topbar{position:fixed;top:0;left:0;right:0;z-index:90;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:rgba(255,253,249,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);transform:translateY(-100%);transition:transform .4s ease}.topbar.show{transform:none}.topbar b{font-family:"Playfair Display",serif;letter-spacing:3px;font-size:20px;color:var(--ink)}.topbar .acts{display:flex;gap:8px}.iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:16px;cursor:pointer}
-.envelope{position:fixed;inset:0;z-index:200;background:#0F3D2E;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;transition:opacity .6s ease,visibility .6s;overflow:hidden}.envelope.gone{opacity:0;visibility:hidden;pointer-events:none}
+.envelope{position:fixed;inset:0;z-index:200;background:#0F3D2E;color:#fff;display:flex;align-items:flex-start;justify-content:center;text-align:center;padding:12px 12px 20px;transition:opacity .6s ease,visibility .6s;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}.envelope.gone{opacity:0;visibility:hidden;pointer-events:none}
 .envelope.opening{animation:envWrapOut .65s ease forwards}.envelope.opening .env-inner{animation:envOut .65s ease forwards}
 @keyframes envWrapOut{from{opacity:1}to{opacity:0}}
 @keyframes envOut{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-42px) scale(.96)}}
@@ -36,15 +36,15 @@ a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
 .btn-open{animation:envFadeUp .8s .5s ease both,btnPulse 2.4s 1.6s ease-in-out infinite}
 @keyframes btnPulse{0%,100%{box-shadow:0 12px 28px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.25) inset}50%{box-shadow:0 12px 28px rgba(0,0,0,.35),0 0 0 4px rgba(217,196,156,.35),0 0 26px rgba(217,196,156,.45)}}
 .env-bg{position:absolute;inset:0;overflow:hidden}.env-bg img{width:100%;height:100%;object-fit:cover;object-position:center;opacity:.32;filter:blur(2px) saturate(1.1);transform:scale(1.08)}.env-bg:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 18%,rgba(217,196,156,.38),transparent 42%),linear-gradient(180deg,rgba(15,61,46,.78) 0%,rgba(15,61,46,.68) 45%,rgba(8,32,23,.92) 100%)}
-.env-inner{position:relative;z-index:1;max-width:420px;width:100%;background:rgba(10,35,26,.82);backdrop-filter:blur(8px);border:1px solid rgba(217,196,156,.75);outline:1px solid rgba(217,196,156,.35);outline-offset:7px;border-radius:26px;padding:28px 22px 24px;box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.06)}
+.env-inner{position:relative;z-index:2;max-width:420px;width:100%;margin:auto;background:rgba(10,35,26,.82);backdrop-filter:blur(8px);border:1px solid rgba(217,196,156,.75);outline:1px solid rgba(217,196,156,.35);outline-offset:7px;border-radius:26px;padding:20px 18px 18px;box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.06)}
 .env-monogram{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;border:1px solid var(--gold2);display:grid;place-items:center;font-family:"Playfair Display",serif;font-size:15px;letter-spacing:1px;color:var(--gold2);background:rgba(217,196,156,.12);box-shadow:0 0 0 5px rgba(217,196,156,.08)}
 .env-eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold2)}.env-eyebrow2{font-family:"Great Vibes",cursive;font-size:26px;color:#fff;line-height:1;margin:6px 0 0}
-.env-names{font-family:"Great Vibes",cursive;font-size:58px;line-height:1.05;margin:10px 0 4px;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+.env-names{font-family:"Great Vibes",cursive;font-size:44px;line-height:1;margin:8px 0 2px;text-shadow:0 2px 20px rgba(0,0,0,.4)}
 .env-divider{display:flex;align-items:center;gap:10px;justify-content:center;margin:12px 0}.env-divider i{display:block;height:1px;width:58px;background:linear-gradient(90deg,transparent,var(--gold2))}.env-divider i:last-child{background:linear-gradient(90deg,var(--gold2),transparent)}.env-divider b{color:var(--gold2);font-size:13px}
 .env-date{font-family:"Playfair Display",serif;letter-spacing:2px;font-size:13px}.env-date-pill{display:inline-block;margin-top:8px;font-size:10px;letter-spacing:2.5px;padding:7px 14px;border:1px solid rgba(217,196,156,.7);border-radius:999px;color:var(--gold2);background:rgba(255,255,255,.06)}
-.env-to{margin:18px 0 4px;font-size:11px;letter-spacing:1px;color:rgba(255,255,255,.72)}.env-guest{font-family:"Playfair Display",serif;font-size:22px;background:rgba(255,255,255,.08);border:1px solid rgba(217,196,156,.35);border-radius:12px;padding:10px 12px}
-.env-photo{width:152px;height:196px;border-radius:76px 76px 14px 14px;object-fit:cover;object-position:center top;margin:16px auto 4px;border:2px solid var(--gold2);box-shadow:0 0 0 5px rgba(217,196,156,.14),0 16px 32px rgba(0,0,0,.45)}
-.btn-open{position:relative;overflow:hidden;margin-top:20px;background:linear-gradient(135deg,#E8D9B8 0%,#D9C49C 35%,#B89A68 100%);color:#0F3D2E;border:0;padding:15px 32px;border-radius:999px;font-weight:700;cursor:pointer;font-size:14px;letter-spacing:.5px;box-shadow:0 12px 28px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.25) inset}.btn-open:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);animation:shine 2.8s infinite}@keyframes shine{0%{left:-80%}55%,100%{left:130%}}.btn-open:hover{filter:brightness(1.06)}
+.env-to{margin:12px 0 4px;font-size:11px;letter-spacing:1px;color:rgba(255,255,255,.72)}.env-guest{font-family:"Playfair Display",serif;font-size:22px;background:rgba(255,255,255,.08);border:1px solid rgba(217,196,156,.35);border-radius:12px;padding:10px 12px}
+.env-photo{width:128px;height:164px;border-radius:64px 64px 12px 12px;object-fit:cover;object-position:center top;margin:10px auto 2px;border:2px solid var(--gold2);box-shadow:0 0 0 5px rgba(217,196,156,.14),0 16px 32px rgba(0,0,0,.45)}
+.btn-open{position:relative;overflow:hidden;margin-top:14px;background:linear-gradient(135deg,#E8D9B8 0%,#D9C49C 35%,#B89A68 100%);color:#0F3D2E;border:0;padding:15px 32px;border-radius:999px;font-weight:700;cursor:pointer;font-size:14px;letter-spacing:.5px;box-shadow:0 12px 28px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.25) inset}.btn-open:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);animation:shine 2.8s infinite}@keyframes shine{0%{left:-80%}55%,100%{left:130%}}.btn-open:hover{filter:brightness(1.06)}
 .env-foot{font-size:10px;letter-spacing:2.5px;color:rgba(255,255,255,.6);margin-top:16px}
 .hero{position:relative;overflow:hidden;padding:108px 20px 62px;text-align:center;background:linear-gradient(180deg,#0F3D2E 0%,#1A5C3F 55%,#2A6B4A 100%);color:#fff}
 .hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:.38;transform:scale(1.05)}.hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,61,46,.72) 0%,rgba(15,61,46,.55) 45%,rgba(15,61,46,.88) 100%)}
@@ -88,8 +88,8 @@ section{padding:52px 20px;max-width:720px;margin:auto;overflow:hidden;position:r
 @keyframes excParallaxHint{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 /* Amplop: bg zoom pelan terus, kayak video */
 .envelope .env-bg img#envBgImg{animation:excKenBurnsA 24s ease-in-out infinite alternate;will-change:transform}
-.envelope .env-inner{animation:excFloatY 7s ease-in-out infinite}
-.envelope .env-photo{animation:excFloatY 6s ease-in-out infinite}
+.envelope .env-inner{animation:envIn .85s cubic-bezier(.2,.9,.25,1) both}
+.envelope .env-photo{animation:envPhotoIn .9s .25s cubic-bezier(.2,.9,.25,1) both}
 /* Hero: slideshow 3 foto ganti scene halus kayak video + Ken Burns */
 .hero-slideshow{position:absolute;inset:0;overflow:hidden}
 .hero-slideshow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:excSlideFade 18s ease-in-out infinite}
@@ -126,8 +126,8 @@ section{padding:52px 20px;max-width:720px;margin:auto;overflow:hidden;position:r
 .env-corners img:nth-child(2){top:10px;right:10px;transform:scaleX(-1)}
 .env-corners img:nth-child(3){bottom:10px;left:10px;transform:scaleY(-1)}
 .env-corners img:nth-child(4){bottom:10px;right:10px;transform:scale(-1,-1)}
-.env-arch{width:210px;max-width:72%;margin:0 auto 6px;display:block;filter:drop-shadow(0 10px 22px rgba(0,0,0,.35));animation:excFloatY 6s ease-in-out infinite}
-.env-merak{width:110px;margin:6px auto 0;display:block;opacity:.95;animation:excFloatY 7s ease-in-out infinite}
+.env-arch{width:128px;max-width:52%;max-height:86px;object-fit:contain;margin:0 auto 2px;display:block;filter:drop-shadow(0 10px 22px rgba(0,0,0,.35))}
+.env-merak{width:64px;margin:4px auto 0;display:block;opacity:.95}
 .hero-merak{width:96px;margin:10px auto 0;display:block;opacity:.95;animation:excFloatY 7s ease-in-out infinite}
 .person-wrap{position:relative;display:block;width:100%;aspect-ratio:3/4;overflow:hidden;border-radius:12px}
 .person-wrap .frame-overlay{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;object-fit:fill;z-index:2}
@@ -141,6 +141,10 @@ section{padding:52px 20px;max-width:720px;margin:auto;overflow:hidden;position:r
 .envelope .env-corners{position:absolute;inset:0;z-index:1}
 .envelope .env-inner{position:relative;z-index:2}
 .person-wrap{overflow:hidden}
+
+/* === FIX TOMBOL BUKA 06-Des: amplop bisa scroll, tombol sticky selalu keliatan === */
+.envelope .btn-open{position:sticky;bottom:0;z-index:5;width:100%;max-width:320px}
+@media(max-width:640px){.env-names{font-size:40px}.env-arch{width:110px;max-height:74px}.env-photo{width:120px;height:154px}}
 </style>
 </head>
 <!-- 
