@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E1A2E">
+<meta name="description" content="Undangan pernikahan digital SAHDONG — PRM-10 Luna. Midnight navy yang tenang, silver yang lembut, dan cahaya bulan untuk malam yang paling romantis.">
+<title>Undangan Pernikahan | SAHDONG — PRM-10 Luna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0E1A2E;--deep:#0E1A2E;--gold:#C8A96A;--gold2:#E8C98F;--paper:#F4F2EF;--paper2:#E6E9F0;--muted:#6B7280;--line:#E0DFE8;--card:#fffdf9}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--paper);color:#2b2b2b;font-family:"Jost",sans-serif;-webkit-font-smoothing:antialiased}body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:90;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:rgba(255,253,249,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);transform:translateY(-100%);transition:transform .4s ease}.topbar.show{transform:none}.topbar b{font-family:"Playfair Display",serif;letter-spacing:3px;font-size:20px;color:var(--ink)}.topbar .acts{display:flex;gap:8px}.iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:16px;cursor:pointer}
+.envelope{position:fixed;inset:0;z-index:200;background:var(--deep);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;transition:opacity .6s ease,visibility .6s}.envelope.gone{opacity:0;visibility:hidden;pointer-events:none}.env-inner{max-width:420px;width:100%}.env-eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold2)}.env-names{font-family:"Great Vibes",cursive;font-size:54px;line-height:1.1;margin:14px 0 6px}.env-date{font-family:"Playfair Display",serif;letter-spacing:2px;font-size:14px}.env-to{margin:18px 0 4px;font-size:12px;color:rgba(255,255,255,.75)}.env-guest{font-family:"Playfair Display",serif;font-size:22px}.env-photo{width:132px;height:132px;border-radius:50%;object-fit:cover;margin:18px auto;border:3px solid var(--gold);box-shadow:0 0 0 6px rgba(255,255,255,.12)}.btn-open{margin-top:20px;background:var(--gold);color:#fff;border:0;padding:14px 28px;border-radius:999px;font-weight:600;cursor:pointer;font-size:14px;box-shadow:0 10px 24px rgba(0,0,0,.25)}.btn-open:hover{background:var(--ink)}
+.hero{position:relative;overflow:hidden;padding:108px 20px 62px;text-align:center;background:linear-gradient(180deg,#0E1A2E 0%,#16263F 55%,#223A5A 100%);color:#fff}.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 18%, rgba(232,201,143,.45), transparent 22%), radial-gradient(circle at 20% 70%, rgba(255,255,255,.14), transparent 35%);opacity:.5;pointer-events:none}.hero-inner{position:relative;z-index:1;max-width:640px;margin:auto}.hero .eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold2)}.hero h1{font-family:"Great Vibes",cursive;font-size:clamp(48px,11vw,72px);font-weight:400;margin:14px 0 4px;line-height:1}.hero .and{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:28px;color:var(--gold2)}.hero .date{font-family:"Playfair Display",serif;letter-spacing:2px;font-size:14px;margin-top:12px}.countdown{display:flex;gap:10px;justify-content:center;margin:26px 0 8px}.cd{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);border-radius:14px;min-width:68px;padding:12px 8px}.cd b{font-family:"Playfair Display",serif;font-size:26px;display:block}.cd span{font-size:10px;letter-spacing:2px}.hero p{max-width:480px;margin:16px auto 0;font-size:13px;line-height:1.8;color:rgba(255,255,255,.82)}
+section{padding:52px 20px;max-width:720px;margin:auto}.sec-eyebrow{text-align:center;font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:600}.sec-title{font-family:"Playfair Display",serif;font-size:32px;text-align:center;margin:8px 0 6px;color:var(--ink);font-weight:600}.sec-sub{text-align:center;font-size:13px;color:var(--muted);line-height:1.8;max-width:480px;margin:0 auto}
+.couple{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}.person{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.05)}.person img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}.person h3{font-family:"Playfair Display",serif;font-size:22px;margin:14px 0 4px;color:var(--ink)}.person p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}.person .parents{margin-top:10px;font-size:12px;color:#555}
+.event-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}.event-card{background:var(--deep);color:#fff;border-radius:18px;padding:22px;text-align:center}.event-card h4{font-family:"Playfair Display",serif;font-size:20px;margin:0 0 8px}.event-card .d{font-size:13px;line-height:1.7;color:rgba(255,255,255,.85)}.event-card .btn{display:inline-block;margin-top:14px;background:var(--gold);color:#fff;padding:10px 18px;border-radius:999px;font-size:12px;font-weight:600}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}.gallery-grid figure{margin:0;border-radius:12px;overflow:hidden;aspect-ratio:3/4;background:#eee}.gallery-grid img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.gallery-grid figure:hover img{transform:scale(1.06)}
+.timeline{position:relative;padding-left:28px;margin-top:28px}.timeline:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),var(--gold2))}.tl{position:relative;padding-bottom:26px}.tl:last-child{padding-bottom:0}.tl:before{content:"☾";position:absolute;left:-27px;top:0;width:20px;height:20px;border-radius:50%;background:#fff;border:1px solid var(--gold);display:grid;place-items:center;font-size:11px;box-shadow:0 0 0 3px var(--paper2)}.tl .chapter{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600}.tl h3{font-family:"Playfair Display",serif;font-size:24px;margin:6px 0 8px;color:var(--ink)}.tl p{margin:0;line-height:1.75;font-size:13px;color:#444}.story-sign{font-family:"Great Vibes",cursive;font-size:38px;text-align:center;margin-top:26px;color:var(--ink)}
+.rsvp-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:24px}.rsvp-card label{display:block;font-size:12px;font-weight:600;margin:12px 0 6px}.rsvp-card input,.rsvp-card select,.rsvp-card textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff}.rsvp-card textarea{min-height:90px}.btn-send{width:100%;margin-top:16px;background:var(--deep);color:#fff;border:0;padding:13px;border-radius:999px;font-weight:600;cursor:pointer}.rsvp-list{margin-top:18px;display:grid;gap:10px}.rsvp-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px}
+.gift-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}.gift-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}.gift-card b{font-size:16px;color:var(--ink)}.gift-card p{font-size:12px;color:var(--muted);margin:6px 0}.btn-copy{background:var(--gold);color:#fff;border:0;padding:9px 16px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer}
+.footer{background:var(--deep);color:rgba(255,255,255,.8);text-align:center;padding:44px 20px 110px}.footer .f-names{font-family:"Great Vibes",cursive;font-size:44px;color:#fff}.footer p{font-size:12px;line-height:1.8;max-width:420px;margin:10px auto 0}.footer .brand{font-family:"Playfair Display",serif;letter-spacing:3px;color:var(--gold2);margin-top:18px}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:95;background:rgba(255,253,249,.97);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 6px 10px;backdrop-filter:blur(10px)}.bottomnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:#666;padding:4px 8px;border-radius:10px}.bottomnav a.active{color:var(--deep);font-weight:700}.bottomnav span{font-size:18px}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:12px;opacity:0;pointer-events:none;transition:.3s;z-index:120}.toast.show{opacity:1;transform:translateX(-50%)}
+@media(max-width:640px){.couple,.event-grid,.gift-grid{grid-template-columns:1fr}.gallery-grid{grid-template-columns:repeat(2,1fr)}section{padding:42px 16px}.sec-title{font-size:28px}.env-names{font-size:46px}}
+</style>
+</head>
+<body class="lock">
+<header class="topbar" id="topbar"><b>SAHDONG</b><div class="acts"><button class="iconbtn" id="musicToggle" type="button" aria-label="Musik" hidden>♫</button><button class="iconbtn" id="shareButton" type="button" aria-label="Bagikan">↗</button></div></header>
+<div class="envelope" id="envelope"><div class="env-inner">
+<div class="env-eyebrow">UNDANGAN PERNIKAHAN</div>
+<img class="env-photo" id="envelopePhoto" src="https://media.sahdong.my.id/demo/gallery/foto-01.jpg" alt="Foto mempelai">
+<div class="env-names" id="envNames">Rizky &amp; Aulia</div>
+<div class="env-date" id="envDate">Minggu, 15 Februari 2027</div>
+<div class="env-to">Kepada Yth. Bapak / Ibu / Saudara/i</div>
+<div class="env-guest" id="guestName">Tamu Undangan</div>
+<button class="btn-open" id="openBtn">✦ Buka Undangan</button>
+<p style="font-size:11px;color:rgba(255,255,255,.65);margin-top:14px">Luna — ketuk untuk membuka undangan di bawah cahaya bulan</p>
+</div></div>
+<main>
+<section class="hero" id="sec-home"><div class="hero-inner">
+<div class="eyebrow">LUNA • MIDNIGHT SERENADE</div>
+<h1 id="heroNames">Rizky<br><span class="and">&amp;</span><br>Aulia</h1>
+<div class="date" id="heroDate">Minggu, 15 Februari 2027 • Jakarta</div>
+<div class="countdown" id="countdown"><div class="cd"><b id="cdD">00</b><span>HARI</span></div><div class="cd"><b id="cdH">00</b><span>JAM</span></div><div class="cd"><b id="cdM">00</b><span>MENIT</span></div><div class="cd"><b id="cdS">00</b><span>DETIK</span></div></div>
+<p id="heroQuote">Di bawah langit yang sama, bulan menjadi saksi — bahwa dua hati yang jauh, akhirnya menemukan pulangnya.</p>
+</div></section>
+<section id="sec-couple"><div class="sec-eyebrow">MEMPELAI</div><h2 class="sec-title">Dua Hati, Satu Tujuan</h2><p class="sec-sub">Dengan penuh syukur, kami mengundang Anda untuk menjadi saksi di hari bahagia kami.</p>
+<div class="couple">
+<div class="person"><img src="https://media.sahdong.my.id/demo/mempelai/pria.jpg" alt="Mempelai pria"><h3>Rizky Pratama</h3><p>Putra pertama dari</p><p class="parents">Bapak Ahmad &amp; Ibu Siti</p></div>
+<div class="person"><img src="https://media.sahdong.my.id/demo/mempelai/wanita.jpg" alt="Mempelai wanita"><h3>Aulia Putri</h3><p>Putri pertama dari</p><p class="parents">Bapak Hendra &amp; Ibu Rina</p></div>
+</div></section>
+<section id="sec-acara"><div class="sec-eyebrow">WAKTU &amp; TEMPAT</div><h2 class="sec-title">Akad &amp; Resepsi</h2><p class="sec-sub">Kami menantikan kehadiran Anda di momen yang telah kami persiapkan dengan sepenuh hati.</p>
+<div class="event-grid">
+<div class="event-card"><h4>Akad Nikah</h4><div class="d">Minggu, 15 Februari 2027<br>09.00 — 11.00 WIB<br>Luna Hall & Rooftop, Jakarta</div><a class="btn" href="https://maps.google.com/?q=Jakarta" target="_blank" rel="noopener">Lihat Google Maps</a></div>
+<div class="event-card"><h4>Resepsi</h4><div class="d">Minggu, 15 Februari 2027<br>12.00 — 14.00 WIB<br>Luna Hall & Rooftop, Jakarta</div><a class="btn" href="https://maps.google.com/?q=Jakarta" target="_blank" rel="noopener">Lihat Google Maps</a></div>
+</div></section>
+<section id="sec-story"><div class="sec-eyebrow">LOVE STORY</div><h2 class="sec-title">Kisah Kami</h2><p class="sec-sub">Setiap bab membawa kami semakin dekat — hingga akhirnya kami memilih untuk selamanya.</p>
+<div class="timeline">
+<div class="tl"><div class="chapter">2022</div><h3>Pertemuan di Bawah Bulan</h3><p>Kami pertama kali bertemu di sebuah acara malam di rooftop. Langit dipenuhi bintang, bulan purnama menggantung rendah, dan obrolan kami mengalir begitu saja — tentang mimpi, tentang pulang, tentang seseorang yang ternyata sudah lama kami cari.</p></div>
+<div class="tl"><div class="chapter">2024</div><h3>Janji di Malam yang Tenang</h3><p>Di malam yang sama setahun kemudian, Rizky mengajak Aulia kembali ke rooftop itu. Dengan cahaya bulan sebagai satu-satunya saksi, ia mengucapkan janji sederhana yang mengubah segalanya. Aulia menjawab dengan air mata bahagia dan satu kata yang tidak akan pernah kami lupakan.</p></div>
+<div class="tl"><div class="chapter">2027</div><h3>Menuju Selamanya</h3><p>Kini, di bawah langit yang sama, kami akan mengikat janji di hadapan orang-orang yang kami cintai. Bukan sekadar pernikahan — tapi awal dari perjalanan panjang, di mana setiap malam akan terasa lebih hangat karena kami menjalaninya bersama.</p></div>
+</div><div class="story-sign">Rizky &amp; Aulia</div></section>
+<section id="sec-gallery"><div class="sec-eyebrow">GALERI</div><h2 class="sec-title">Momen Indah Kami</h2><p class="sec-sub">Kumpulan foto yang kami abadikan — dari tawa sederhana hingga janji yang sakral.</p>
+<div class="gallery-grid" id="galleryGrid"></div></section>
+<section id="sec-rsvp"><div class="sec-eyebrow">RSVP</div><h2 class="sec-title">Konfirmasi Kehadiran</h2><p class="sec-sub">Mohon konfirmasi kehadiran Anda, agar kami dapat menyambut Anda dengan sebaik-baiknya.</p>
+<div class="rsvp-card"><label>Nama Anda</label><input id="rsvpName" placeholder="Nama lengkap"><label>Kehadiran</label><select id="rsvpAttend"><option value="Hadir">Hadir</option><option value="Berhalangan">Berhalangan</option></select><label>Ucapan / Pesan</label><textarea id="rsvpMsg" placeholder="Tulis ucapan untuk mempelai..."></textarea><button class="btn-send" id="rsvpBtn">Kirim RSVP</button><div class="rsvp-list" id="rsvpList"></div></div></section>
+<section id="sec-gift"><div class="sec-eyebrow">AMPLOP DIGITAL</div><h2 class="sec-title">Tanda Kasih</h2><p class="sec-sub">Kehadiran Anda adalah hadiah terindah. Namun jika berkenan memberi tanda kasih, kami sediakan di bawah ini.</p>
+<div class="gift-grid">
+<div class="gift-card"><b>BCA</b><p>123 456 7890<br>a.n. Rizky Pratama</p><button class="btn-copy" data-copy="1234567890">Salin Nomor</button></div>
+<div class="gift-card"><b>Mandiri</b><p>987 654 3210<br>a.n. Aulia Putri</p><button class="btn-copy" data-copy="9876543210">Salin Nomor</button></div>
+</div></section>
+</main>
+<footer class="footer"><div class="f-names">Rizky &amp; Aulia</div><p>Terima kasih atas doa dan kehadiran Anda. Sampai jumpa di hari bahagia kami.</p><div class="brand">SAHDONG</div><p style="font-size:11px;color:rgba(255,255,255,.55)">Undangan Pernikahan Digital</p></footer>
+<nav class="bottomnav" id="bottomNav">
+<a href="#sec-home" data-nav="sec-home" class="active"><span>⌂</span>Beranda</a>
+<a href="#sec-couple" data-nav="sec-couple"><span>♥</span>Mempelai</a>
+<a href="#sec-acara" data-nav="sec-acara"><span>◷</span>Acara</a>
+<a href="#sec-gallery" data-nav="sec-gallery"><span>▦</span>Galeri</a>
+<a href="#sec-rsvp" data-nav="sec-rsvp"><span>✉</span>RSVP</a>
+</nav>
+<audio id="audioPlayer" preload="none" loop></audio>
+<div class="toast" id="toast"></div>
+<script>
+function $(id){return document.getElementById(id)}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2200)}
+var demoData={music:{mode:"catalog",key:"catalog/04-nothings-gonna-changes-my-love-for-you.mp3"},groom:"Rizky Pratama",bride:"Aulia Putri",akadDate:"2027-02-15T09:00:00+07:00"};
+demoData.gallery=Array.from({length:12},function(_,i){return {url:"https://media.sahdong.my.id/demo/gallery/foto-"+String(i+1).padStart(2,"0")+".jpg"}});
+demoData.portraits={groom:{url:"https://media.sahdong.my.id/demo/mempelai/pria.jpg"},bride:{url:"https://media.sahdong.my.id/demo/mempelai/wanita.jpg"}};
+function renderGallery(){var g=$("galleryGrid");g.innerHTML="";demoData.gallery.forEach(function(it,i){var f=document.createElement("figure");var im=document.createElement("img");im.src=it.url;im.alt="Galeri foto "+(i+1);im.loading="lazy";f.appendChild(im);g.appendChild(f)})}
+function updateCountdown(){var target=new Date(demoData.akadDate).getTime();var now=Date.now();var diff=Math.max(0,target-now);var d=Math.floor(diff/86400000);var h=Math.floor(diff%86400000/3600000);var m=Math.floor(diff%3600000/60000);var s=Math.floor(diff%60000/1000);$("cdD").textContent=String(d).padStart(2,"0");$("cdH").textContent=String(h).padStart(2,"0");$("cdM").textContent=String(m).padStart(2,"0");$("cdS").textContent=String(s).padStart(2,"0")}
+function configureMusic(){var a=$("audioPlayer"),t=$("musicToggle");a.pause();a.removeAttribute("src");a.load();t.hidden=true;var mu=demoData.music;if(!mu||mu.mode==="none")return;var k=String(mu.key||"");if(!(mu.mode==="catalog"&&k.indexOf("catalog/")===0))return;a.src="/api/music-file?key="+encodeURIComponent(k);a.load();t.hidden=false;t.textContent="♫"}
+function updateMusicButton(){var a=$("audioPlayer"),t=$("musicToggle");if(!t||t.hidden)return;t.textContent=a.paused?"♫":"❚❚"}
+$("musicToggle").addEventListener("click",function(){var a=$("audioPlayer");if(!a.src){toast("Musik belum tersedia.");return}if(a.paused){a.play().catch(function(){})}else{a.pause()}updateMusicButton()});
+$("shareButton").addEventListener("click",function(){var url=location.href;if(navigator.share){navigator.share({title:document.title,url:url}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){toast("Link undangan tersalin.")})}else{toast("Salin link dari address bar.")}});
+$("openBtn").addEventListener("click",function(){var s=$("envelope");s.classList.add("gone");document.body.classList.remove("lock");$("topbar").classList.add("show");var a=$("audioPlayer");if(a.src){a.play().then(function(){updateMusicButton()}).catch(function(){})}setTimeout(function(){document.getElementById("sec-home").scrollIntoView({behavior:"smooth"})},300)});
+document.querySelectorAll(".btn-copy").forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-copy");if(navigator.clipboard){navigator.clipboard.writeText(v).then(function(){toast("Nomor rekening tersalin.")})}else{toast(v)}})});
+$("rsvpBtn").addEventListener("click",function(){var n=$("rsvpName").value.trim();var at=$("rsvpAttend").value;var msg=$("rsvpMsg").value.trim();if(!n){toast("Isi nama dulu ya.");return}var div=document.createElement("div");div.className="rsvp-item";div.innerHTML="<b>"+n.replace(/</g,"&lt;")+"</b> • "+at+"<br>"+(msg?msg.replace(/</g,"&lt;"):"—");$("rsvpList").prepend(div);$("rsvpName").value="";$("rsvpMsg").value="";toast("Terima kasih, RSVP terkirim.")});
+(function(){var p=new URLSearchParams(location.search);var to=p.get("to")||p.get("tamu");if(to){$("guestName").textContent=decodeURIComponent(to)}renderGallery();updateCountdown();setInterval(updateCountdown,1000);configureMusic();
+var navLinks=document.querySelectorAll("[data-nav]");var secs=["sec-home","sec-couple","sec-acara","sec-gallery","sec-rsvp"];function onScroll(){var y=window.scrollY+120;var cur="sec-home";secs.forEach(function(id){var el=document.getElementById(id);if(el&&el.offsetTop<=y)cur=id});navLinks.forEach(function(a){a.classList.toggle("active",a.getAttribute("data-nav")===cur)})}window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.style.opacity=1;e.target.style.transform="none";io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll("section").forEach(function(s){s.style.opacity=0;s.style.transform="translateY(18px)";s.style.transition="opacity .7s ease, transform .7s ease";io.observe(s)});
+})();
+</script>
+</body></html>
