@@ -193,9 +193,7 @@ footer{padding:16px 0 22px;text-align:center;font-size:10px;letter-spacing:.28em
   <section><div class="wrap">
     <div style="text-align:center"><span class="eyebrow gold">Cerita Kami</span><h2 class="sec">Kisah Cinta Kami<span class="dot">.</span></h2><p class="sec-sub">Dari takdir pertama, sampai janji suci</p></div>
     <div class="timeline">
-      <div class="tl"><div class="chapter">Bab I · Pertemuan</div><h3>Ditakdirkan Bertemu</h3><p>Dari ribuan kemungkinan di dunia ini, Tuhan memilih mempertemukan dua hati pada waktu yang paling tepat — bukan kebetulan, tapi takdir yang ditulis dengan indah.</p></div>
-      <div class="tl"><div class="chapter">Bab II · Perjalanan</div><h3>Cerita Yang Kami Tulis</h3><p id="loveStoryText"></p></div>
-      <div class="tl"><div class="chapter">Bab III · Selamanya</div><h3>Menuju Halal</h3><p>Dan kini, di hadapan keluarga dan sahabat tercinta, kami siap mengucapkan janji suci — untuk berjalan bersama, dalam suka dan duka, sampai akhir hayat.</p></div>
+      <div class="tl"><div class="chapter">Bab I · Cerita Kami</div><h3>Cerita Yang Kami Tulis</h3><p id="loveStoryText"></p></div>
     </div>
     <div class="story-sign" id="loveStorySign"></div>
   </div></section>
@@ -257,7 +255,7 @@ function applyCoupleOrder(data){ const grid = document.querySelector(".couple-gr
 const galIO = new IntersectionObserver(entries => { entries.forEach(e => { e.target.classList.toggle("in", e.isIntersecting); }); }, { threshold: 0.15 });
 function updateGalleryCount(){ text("galleryCount", galleryPhotos.length ? galleryPhotos.length + " FOTO" : ""); text("lightboxCount", galleryPhotos.length ? (galleryIndex+1) + " / " + galleryPhotos.length : ""); }
 function renderGallery(gallery){
-   const urls = (Array.isArray(gallery)?gallery:[]).map(getPhotoUrl).filter(Boolean).slice(0,12);
+   const urls = (Array.isArray(gallery)?gallery:[]).map(getPhotoUrl).filter(Boolean).slice(0,6);
    galleryPhotos = urls; galleryIndex = 0;
    const grid = $("galleryGrid");
    if(!urls.length){ grid.replaceChildren(); grid.hidden = true; $("galleryEmpty").hidden = false; updateGalleryCount(); return; }
@@ -403,7 +401,7 @@ async function loadInvitation(){
    }
    if(!slug){
      const demoData = {music:{mode:"catalog",key:"catalog/01-cinta-terakhir.mp3"}, groom:"Rizky Pratama", bride:"Aulia Putri", coupleOrder:"groom_first", groomFather:"Bapak Ahmad", groomMother:"Ibu Siti", brideFather:"Bapak Hendra", brideMother:"Ibu Rina", akadDate:"2027-06-20", akadTime:"08:00", akadVenue:"Masjid Agung Al-Ikhlas", akadAddress:"Jl. Melati No. 12, Bandung", akadMapsUrl:"", receptionDate:"2027-06-20", receptionTime:"11:00", receptionVenue:"Gedung Sasono Utomo", receptionAddress:"Jl. Kenanga No. 8, Bandung", receptionMapsUrl:"", loveStory:"Dari sebuah perkenalan yang sederhana, Tuhan menulis cerita yang indah. Hari ini, kami siap menulis bab berikutnya — bersama, selamanya.", bankName:"Bank BCA", accountNumber:"123 456 7890", accountOwner:"a.n. Rizky Pratama"};
-     demoData.gallery = [{url:"https://media.sahdong.my.id/demo/gallery/foto-01.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-02.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-03.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-04.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-05.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-06.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-07.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-08.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-09.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-10.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-11.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-12.jpg"}];
+     demoData.gallery = [{url:"https://media.sahdong.my.id/demo/gallery/foto-01.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-02.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-03.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-04.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-05.jpg"},{url:"https://media.sahdong.my.id/demo/gallery/foto-06.jpg"}];
      demoData.portraits = {groom:{url:"https://media.sahdong.my.id/demo/mempelai/pria.jpg"}, bride:{url:"https://media.sahdong.my.id/demo/mempelai/wanita.jpg"}};
      renderInvitation(null, demoData, demoData.groom, demoData.bride, true); renderGuestbook(); return;
    }
