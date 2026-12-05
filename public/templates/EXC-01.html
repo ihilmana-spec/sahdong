@@ -1,3 +1,17 @@
+<!-- ============================================
+EXC-01 Royal Emerald PEAK — HUBUNG KE images/ R2
+NAMA FILE ASLI DI R2 (sesuai screenshot bucket lu):
+  images/exc01-arch-merak.png
+  images/exc01-bg-taman-emerald.jpg
+  images/exc01-frame-emas.png
+  images/exc01-ornamen-corner.png
+  images/exc01-ornamen-divider.png
+  images/exc01-ornamen-merak.png
+URL CDN: https://media.sahdong.my.id/images/<nama-file>
+LOCAL: image/exc/<nama-file> — copy file yang sama ke sini
+Template pakai CDN dulu (paling aman), fallback ke image/exc/
+kalau CDN gagal. Tinggal upload / pastikan nama file persis.
+============================================ -->
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>The Wedding of Rizky & Aulia — EXC-01 Royal Emerald PEAK FIXED — Bisa Dibuka + Animasi</title>
@@ -83,23 +97,28 @@ footer{padding:22px 20px 92px;text-align:center;font-size:11px;color:#888;backgr
 .envelope.opening{animation:peakEnvelopeOut .55s ease forwards}
 .envelope.opening .env-frame{animation:peakEnvelopeOut .55s ease forwards}
 
-</style></head>
+</style><script>
+/* SATU TEMPAT BUAT GANTI PATH EXC — ganti di sini aja, semua gambar ikut */
+window.EXC_IMG = "https://media.sahdong.my.id/images/";
+window.EXC_IMG_FALLBACK = "image/exc/";
+</script>
+</head>
 <body>
 <div class="peak-petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="envelope" id="envelope">
-  <img class="bg" src="https://media.sahdong.my.id/images/exc-01/exc01-06-bg-taman-emerald.webp" alt="" onerror="this.style.display='none'">
+  <img class="bg" src="https://media.sahdong.my.id/images/exc01-bg-taman-emerald.jpg" alt="" onerror="this.onerror=null; this.src='image/exc/exc01-bg-taman-emerald.jpg'; this.onerror=function(){this.style.display='none'};">
   <div class="scrim"></div>
   <div class="env-frame">
-    <img class="env-corner tl" src="https://media.sahdong.my.id/images/exc-01/exc01-02-corner-emas-royal.png" alt="" onerror="this.style.display='none'">
-    <img class="env-corner tr" src="https://media.sahdong.my.id/images/exc-01/exc01-02-corner-emas-royal.png" alt="" onerror="this.style.display='none'">
-    <img class="env-corner bl" src="https://media.sahdong.my.id/images/exc-01/exc01-02-corner-emas-royal.png" alt="" onerror="this.style.display='none'">
-    <img class="env-corner br" src="https://media.sahdong.my.id/images/exc-01/exc01-02-corner-emas-royal.png" alt="" onerror="this.style.display='none'">
+    <img class="env-corner tl" src="https://media.sahdong.my.id/images/exc01-ornamen-corner.png" alt="" onerror="this.onerror=null; this.src='image/exc/exc01-ornamen-corner.png'; this.onerror=function(){this.style.display='none'};">
+    <img class="env-corner tr" src="https://media.sahdong.my.id/images/exc01-ornamen-corner.png" alt="" onerror="this.onerror=null; this.src='image/exc/exc01-ornamen-corner.png'; this.onerror=function(){this.style.display='none'};">
+    <img class="env-corner bl" src="https://media.sahdong.my.id/images/exc01-ornamen-corner.png" alt="" onerror="this.onerror=null; this.src='image/exc/exc01-ornamen-corner.png'; this.onerror=function(){this.style.display='none'};">
+    <img class="env-corner br" src="https://media.sahdong.my.id/images/exc01-ornamen-corner.png" alt="" onerror="this.onerror=null; this.src='image/exc/exc01-ornamen-corner.png'; this.onerror=function(){this.style.display='none'};">
     <div class="env-mono">R &amp; A</div>
     <div class="env-kicker">UNDANGAN PERNIKAHAN</div>
     <div class="env-wed">The Wedding of</div>
     <div class="env-photo-wrap">
       <img class="ph" src="https://media.sahdong.my.id/demo/gallery/foto-01.jpg" alt="Rizky & Aulia">
-      <img class="fr" src="https://media.sahdong.my.id/images/exc-01/exc01-04-bingkai-emas-mempelai.png" alt="" onerror="this.style.display='none'">
+      <img class="fr" src="https://media.sahdong.my.id/images/exc01-frame-emas.png" alt="" onerror="this.onerror=null; this.src='image/exc/exc01-frame-emas.png'; this.onerror=function(){this.style.display='none'};">
     </div>
     <div class="env-names">Rizky Pratama<span>&amp;</span>Aulia Putri</div>
     <div class="env-date">15 . 02 . 2027 &nbsp;•&nbsp; JAKARTA</div>
@@ -111,7 +130,7 @@ footer{padding:22px 20px 92px;text-align:center;font-size:11px;color:#888;backgr
 
 <div class="main" id="main">
   <section class="hero">
-    <img class="hero-bg" src="https://media.sahdong.my.id/images/exc-01/exc01-06-bg-taman-emerald.webp" alt="" onerror="this.style.display='none'"><div class="hero-scrim"></div>
+    <img class="hero-bg" src="https://media.sahdong.my.id/images/exc01-bg-taman-emerald.jpg" alt="" onerror="this.onerror=null; this.src='image/exc/exc01-bg-taman-emerald.jpg'; this.onerror=function(){this.style.display='none'};"><div class="hero-scrim"></div>
     <div class="hero-in">
       <div class="kicker" style="color:var(--gold)">THE WEDDING OF</div>
       <img class="hero-photo" src="https://media.sahdong.my.id/demo/gallery/foto-01.jpg" alt="Rizky & Aulia">
@@ -121,7 +140,7 @@ footer{padding:22px 20px 92px;text-align:center;font-size:11px;color:#888;backgr
     </div>
   </section>
 
-  <section id="mempelai"><div class="kicker">MEMPELAI</div><div class="title">Pengantin</div><img class="divider" src="https://media.sahdong.my.id/images/exc-01/exc01-01-divider-emas-royal.png" alt="" onerror="this.style.display='none'">
+  <section id="mempelai"><div class="kicker">MEMPELAI</div><div class="title">Pengantin</div><img class="divider" src="https://media.sahdong.my.id/images/exc01-ornamen-divider.png" alt="" onerror="this.onerror=null; this.src='image/exc/exc01-ornamen-divider.png'; this.onerror=function(){this.style.display='none'};">
     <div class="card"><img class="person-photo" src="https://media.sahdong.my.id/demo/gallery/foto-01.jpg" alt="Rizky"><div class="person-name">Rizky Pratama</div><p class="sub">Putra dari pasangan<br><b style="color:#333">Bapak Ahmad &amp; Ibu Siti</b></p></div>
     <div class="card"><img class="person-photo" src="https://media.sahdong.my.id/demo/gallery/foto-02.jpg" alt="Aulia"><div class="person-name">Aulia Putri</div><p class="sub">Putri dari pasangan<br><b style="color:#333">Bapak Hendra &amp; Ibu Rina</b></p></div>
   </section>
