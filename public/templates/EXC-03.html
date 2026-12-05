@@ -39,8 +39,10 @@ Konsep BARU, BUKAN full-foto sinematik lagi:
 .topbar{position:fixed;top:0;left:0;right:0;z-index:60;display:none;justify-content:space-between;align-items:center;padding:12px 18px;background:rgba(253,246,233,.92);backdrop-filter:blur(6px);border-bottom:1px solid rgba(43,33,24,.12)}
 .topbar.show{display:flex}.topbar .brand{font-family:var(--royal);font-size:16px;letter-spacing:.3em;color:#1a1a1a}.topbar .brand b{color:var(--gold)}
 .iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(43,33,24,.4);background:#fff;color:#1a1a1a;display:grid;place-items:center;font-size:16px;transition:.3s}.iconbtn.playing{background:var(--gold);color:#fff;border-color:var(--gold);box-shadow:0 0 0 4px rgba(160,125,46,.22)}
-.cover{position:fixed;inset:0;z-index:100;transition:opacity .8s,visibility .8s;background:#f3e8d2;overflow-y:auto}.cover.gone{opacity:0;visibility:hidden}
-.cover .page{padding-top:42px;padding-bottom:30px;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.cover{position:fixed;inset:0;z-index:100;transition:opacity .8s,visibility .8s;background:#f3e8d2;overflow:hidden}.cover.gone{opacity:0;visibility:hidden}
+.cover .page{padding-top:16px;padding-bottom:10px;height:100svh;height:100dvh;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.cover-footer{text-align:center;font-size:11px;letter-spacing:.22em;color:var(--soft);padding-top:8px;border-top:1px solid rgba(43,33,24,.12);margin-top:8px}
+.cover .polaroid{max-width:248px}.cover .polaroid img{aspect-ratio:1/1}
 .sticky-note{background:#fff6b8;border:1px solid rgba(43,33,24,.12);padding:14px;transform:rotate(-1.5deg);box-shadow:0 8px 18px rgba(0,0,0,.1);text-align:center}.sticky-note small{letter-spacing:.2em;text-transform:uppercase;font-size:11px;color:var(--soft)}.sticky-note b{font-family:var(--royal);font-size:22px;display:block;margin-top:6px}
 .open-btn{margin-top:16px;background:#2b2118;color:#fdf6e9;border:0;padding:14px 28px;border-radius:100px;font-family:var(--royal);letter-spacing:.16em;font-size:12px;box-shadow:0 10px 22px rgba(0,0,0,.25);animation:pulse 2.2s infinite}
 @keyframes pulse{0%,100%{box-shadow:0 10px 22px rgba(0,0,0,.25)}50%{box-shadow:0 10px 22px rgba(0,0,0,.25),0 0 0 8px rgba(160,125,46,.22)}}
@@ -69,19 +71,20 @@ Konsep BARU, BUKAN full-foto sinematik lagi:
 <body class="lock">
 <div class="preview-bar" id="previewBar"><span>Mode Pratinjau</span><a id="backToEditor" href="#">Kembali ke Editor</a></div>
 
-<!-- SAMPUL — buku harian -->
+<!-- SAMPUL — buku harian, PAS LAYAR tanpa scroll -->
 <div class="cover" id="coverScreen"><div class="page paper-bg">
   <div style="text-align:center">
-    <span class="sticker">Buku Harian Kami ✿</span>
-    <div class="polaroid r1" style="margin-top:18px"><img id="coverBg" src="https://media.sahdong.my.id/demo/gallery/foto-01.jpg" alt=""><div class="cap">Hari yang paling kami tunggu ♥</div></div>
-    <div class="eyebrow" style="margin-top:18px">Pernikahan</div>
-    <div class="big-script" id="coverCouple" style="font-size:56px">Rizky &amp; Aulia</div>
+    <span class="sticker" style="font-size:18px;padding:4px 10px">Buku Harian Kami ✿</span>
+    <div class="polaroid r1" style="margin-top:10px"><img id="coverBg" src="https://media.sahdong.my.id/demo/gallery/foto-01.jpg" alt=""><div class="cap" style="font-size:19px;margin-top:5px">Hari yang paling kami tunggu ♥</div></div>
+    <div class="eyebrow" style="margin-top:10px">Pernikahan</div>
+    <div class="big-script" id="coverCouple" style="font-size:44px;margin:4px 0">Rizky &amp; Aulia</div>
     <div class="eyebrow" id="coverDate"></div>
-    <p class="hand" style="margin:12px 0 0">ini cerita kita, yang akhirnya jadi selamanya…</p>
-    <div class="sticky-note" style="margin-top:16px"><small>Kepada Yth Bapak / Ibu / Saudara/i</small><b id="guestRecipient">Nama Tamu</b></div>
-    <button class="open-btn" id="openInvitation" type="button">BUKA BUKU HARIAN →</button>
-    <p class="small" style="margin-top:12px">✎ ditulis dengan cinta, untuk kamu yang kami undang</p>
+    <p class="hand" style="margin:6px 0 0;font-size:20px">ini cerita kita, yang akhirnya jadi selamanya…</p>
+    <div class="sticky-note" style="margin-top:10px;padding:10px"><small>Kepada Yth Bapak / Ibu / Saudara/i</small><b id="guestRecipient" style="font-size:19px;margin-top:3px">Nama Tamu</b></div>
+    <button class="open-btn" id="openInvitation" type="button" style="margin-top:10px;padding:12px 24px">BUKA BUKU HARIAN →</button>
+    <p class="small" style="margin-top:8px;font-size:12px">✎ ditulis dengan cinta, untuk kamu yang kami undang</p>
   </div>
+  <div class="cover-footer">SAHDONG · © HILMANA DESIGN</div>
 </div></div>
 
 <header class="topbar" id="topbar"><a class="brand" href="https://sahdong.my.id" target="_blank">SAH<b>DONG</b></a><div style="display:flex;gap:8px"><button class="iconbtn" id="musicToggle" type="button" hidden>♫</button><button class="iconbtn" id="shareButton" type="button">↗</button></div></header>
