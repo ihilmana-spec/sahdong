@@ -34,7 +34,7 @@ BUKAN copy attari/groove. Rebuild SAHDONG single-file:
 /* topbar + music */
 .topbar{position:fixed;top:0;left:0;right:0;z-index:60;display:none;justify-content:space-between;align-items:center;padding:12px 18px;background:linear-gradient(180deg,rgba(0,0,0,.65),transparent);backdrop-filter:blur(2px)}
 .topbar.show{display:flex}.topbar .brand{font-family:var(--royal);font-size:16px;letter-spacing:.3em;color:#fff}.topbar .brand b{color:var(--gold)}
-.iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center;font-size:16px}
+.iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center;font-size:16px;transition:.3s}.iconbtn.playing{background:var(--gold);color:#0a0a0a;border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,184,120,.25)}
 /* cover */
 .cover{position:fixed;inset:0;z-index:100;transition:opacity .8s,visibility .8s;background:#000}.cover.gone{opacity:0;visibility:hidden}
 .cover .cine{height:100svh;padding-bottom:30px}
@@ -50,7 +50,7 @@ BUKAN copy attari/groove. Rebuild SAHDONG single-file:
 /* mempelai — full foto, nama di gradient */
 .couple-in{text-align:left}.couple-in .label{font-family:var(--royal);font-size:11px;letter-spacing:.38em;color:var(--gold2)}
 /* gallery */
-.g-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.g-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;cursor:zoom-in;border-radius:4px}
+.g-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.g-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;cursor:zoom-in;border-radius:4px;opacity:0;transform:translateY(18px) scale(.94);filter:blur(6px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1),filter .7s ease}.g-grid img.show{opacity:1;transform:none;filter:blur(0)}
 /* form di dalam gradient */
 .field{margin-bottom:12px;text-align:left}.field label{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
 .field input,.field select,.field textarea{width:100%;border:1px solid rgba(255,255,255,.45);border-radius:8px;padding:12px;background:rgba(0,0,0,.45);color:#fff;outline:none;backdrop-filter:blur(6px)}
@@ -75,8 +75,6 @@ BUKAN copy attari/groove. Rebuild SAHDONG single-file:
     <div class="eyebrow rv">The Wedding Of</div>
     <div class="big-script rv" id="coverCouple" style="font-size:58px">Rizky &amp; Aulia</div>
     <div class="eyebrow rv" id="coverDate"></div>
-    <div class="divider rv"></div>
-    <p class="small rv">“Dan di antara tanda-tanda kebesaran-Nya, Dia menciptakan pasangan-pasangan untukmu agar kamu merasa tenteram.”<br>— QS. Ar-Rūm: 21</p>
     <div class="guest-box rv"><small>Kepada Yth Bapak / Ibu / Saudara/i</small><b id="guestRecipient">Nama Tamu</b></div>
     <button class="open-btn rv" id="openInvitation" type="button">OPEN INVITATION →</button>
   </div>
@@ -214,10 +212,12 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.targe
 function bindReveal(){document.querySelectorAll(".rv:not(.bound)").forEach((el,i)=>{el.classList.add("bound");el.style.setProperty("--rd",i%4);io.observe(el)})}
 bindReveal();
 /* musik */
-function configureMusic(data){const audio=$("audioPlayer"),toggle=$("musicToggle");audio.pause();audio.removeAttribute("src");audio.load();toggle.hidden=true;const music=data&&data.music;if(!music||music.mode==="none")return;const key=String(music.key||"");const ok=music.mode==="catalog"&&key.startsWith("catalog/")||music.mode==="upload"&&(/^customer-music\/[a-zA-Z0-9_-]+\/[a-fA-F0-9-]+\.mp3$/.test(key)||/^invitations\/[a-fA-F0-9-]+\/music\/[a-fA-F0-9-]+\.mp3$/.test(key));if(!ok)return;audio.src="/api/music-file?key="+encodeURIComponent(key);audio.load();toggle.hidden=false}
-$("musicToggle").addEventListener("click",()=>{const a=$("audioPlayer");if(!a.src)return;if(a.paused)a.play().catch(()=>{});else a.pause()});
+function updateMusicButton(){const a=$("audioPlayer"),t=$("musicToggle");if(!t)return;const playing=!!a.src&&!a.paused;t.textContent=playing?"❚❚":"♫";t.classList.toggle("playing",playing);t.title=playing?"Jeda musik":"Putar musik";t.setAttribute("aria-label",playing?"Jeda musik":"Putar musik")}
+function configureMusic(data){const audio=$("audioPlayer"),toggle=$("musicToggle");audio.pause();audio.removeAttribute("src");audio.load();toggle.hidden=true;updateMusicButton();const music=data&&data.music;if(!music||music.mode==="none")return;const key=String(music.key||"");const ok=music.mode==="catalog"&&key.startsWith("catalog/")||music.mode==="upload"&&(/^customer-music\/[a-zA-Z0-9_-]+\/[a-fA-F0-9-]+\.mp3$/.test(key)||/^invitations\/[a-fA-F0-9-]+\/music\/[a-fA-F0-9-]+\.mp3$/.test(key));if(!ok)return;audio.src="/api/music-file?key="+encodeURIComponent(key);audio.load();toggle.hidden=false;updateMusicButton()}
+$("audioPlayer").addEventListener("play",updateMusicButton);$("audioPlayer").addEventListener("pause",updateMusicButton);$("audioPlayer").addEventListener("ended",updateMusicButton);
+$("musicToggle").addEventListener("click",()=>{const a=$("audioPlayer");if(!a.src)return;if(a.paused)a.play().catch(()=>{});else a.pause();updateMusicButton()});
 /* galeri */
-function renderGallery(){const grid=$("galleryGrid");grid.replaceChildren();if(!galleryPhotos.length){grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:14px">Belum ada foto galeri.</div>';return}galleryPhotos.forEach((src,i)=>{const img=document.createElement("img");img.src=src;img.alt="Momen "+(i+1);img.loading="lazy";img.addEventListener("click",()=>openLightbox(i));grid.appendChild(img)})}
+function renderGallery(){const grid=$("galleryGrid");grid.replaceChildren();if(!galleryPhotos.length){grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:14px">Belum ada foto galeri.</div>';return}galleryPhotos.forEach((src,i)=>{const img=document.createElement("img");img.src=src;img.alt="Momen "+(i+1);img.loading="lazy";img.style.transitionDelay=(i%2*90)+"ms";img.addEventListener("click",()=>openLightbox(i));grid.appendChild(img)});/* efek kemunculan galeri: fade + naik + blur hilang, satu-satu */const gio=new IntersectionObserver(es=>es.forEach((en,idx)=>{if(en.isIntersecting){setTimeout(()=>en.target.classList.add("show"),idx*70);gio.unobserve(en.target)}}),{threshold:.15});grid.querySelectorAll("img").forEach(im=>gio.observe(im))}
 function openLightbox(i){if(!galleryPhotos.length)return;galleryIndex=i;$("lightboxImg").src=galleryPhotos[i];$("lightbox").classList.add("show")}
 $("lightboxClose").addEventListener("click",()=>$("lightbox").classList.remove("show"));$("lightbox").addEventListener("click",e=>{if(e.target===$("lightbox"))$("lightbox").classList.remove("show")});
 function renderInvitation(invitation,data,groom,bride,isDemo=false){
@@ -249,7 +249,7 @@ function renderInvitation(invitation,data,groom,bride,isDemo=false){
 }
 function startCountdown(d,t){if(!d){["day","hour","minute","second","daysLeft"].forEach(id=>text(id,"0"));return}const target=new Date(d+"T"+(t||"08:00")+":00+07:00").getTime();if(!Number.isFinite(target))return;function update(){const diff=Math.max(0,target-Date.now());const v={day:Math.floor(diff/86400000),hour:Math.floor(diff%86400000/3600000),minute:Math.floor(diff%3600000/60000),second:Math.floor(diff%60000/1000)};text("daysLeft",String(v.day));text("day",String(v.day).padStart(2,"0"));text("hour",String(v.hour).padStart(2,"0"));text("minute",String(v.minute).padStart(2,"0"));text("second",String(v.second).padStart(2,"0"))}update();setInterval(update,1000)}
 function showUnavailable(m){$("coverScreen").innerHTML="";const c=document.createElement("div");c.style.cssText="text-align:center;padding:40px 22px;color:#fff";const h=document.createElement("h2");h.textContent="Undangan Belum Tersedia";const p=document.createElement("p");p.textContent=m||"Undangan tidak dapat dimuat.";c.append(h,p);$("coverScreen").append(c)}
-function openCover(){const s=$("coverScreen");if(s.classList.contains("opening"))return;s.classList.add("opening");const btn=$("openInvitation");if(btn)btn.disabled=true;const a=$("audioPlayer");if(a.src)a.play().catch(()=>{});setTimeout(()=>{s.classList.add("gone");document.body.classList.remove("lock");$("topbar").classList.add("show");$("bottomNav").classList.add("show");bindReveal()},1500)}
+function openCover(){const s=$("coverScreen");if(s.classList.contains("opening"))return;s.classList.add("opening");const btn=$("openInvitation");if(btn)btn.disabled=true;const a=$("audioPlayer");if(a.src)a.play().catch(()=>{});updateMusicButton();setTimeout(()=>{s.classList.add("gone");document.body.classList.remove("lock");$("topbar").classList.add("show");$("bottomNav").classList.add("show");bindReveal()},1500)}
 $("openInvitation").addEventListener("click",openCover);
 $("shareButton").addEventListener("click",async()=>{const url=location.href,title=document.title;try{if(navigator.share){await navigator.share({title,url});return}throw new Error("no-share")}catch{try{await navigator.clipboard.writeText(url);toast("Link undangan disalin.")}catch{toast("Salin link dari address bar ya.")}}});
 $("copyAccount").addEventListener("click",async()=>{const num=$("accountNumber").textContent.trim();if(!num)return;try{await navigator.clipboard.writeText(num);toast("Nomor rekening disalin.")}catch{toast("Nomor: "+num)}});
