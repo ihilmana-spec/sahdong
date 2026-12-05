@@ -66,6 +66,8 @@ Konsep BARU, BUKAN full-foto sinematik lagi:
 .toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,20px);background:#1a1a1a;color:#fff;padding:11px 18px;border-radius:100px;font-size:13px;opacity:0;pointer-events:none;transition:.3s;z-index:130}.toast.show{opacity:1;transform:translate(-50%,0)}
 .lightbox{position:fixed;inset:0;z-index:140;background:rgba(43,33,24,.92);display:none;place-items:center;padding:20px}.lightbox.show{display:grid}.lightbox img{max-width:100%;max-height:82vh;object-fit:contain;border:8px solid #fff;box-shadow:0 12px 30px rgba(0,0,0,.4)}.lightbox button{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:1px solid #fff;background:transparent;color:#fff;font-size:20px}
 .site-footer{text-align:center;font-size:13px;letter-spacing:.18em;color:var(--soft);padding:18px 0 4px}
+.locked-footer{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:55;background:#fdf6e9;border-top:1px solid rgba(43,33,24,.15);text-align:center;font-size:12px;letter-spacing:.22em;color:var(--soft);padding:11px 0 11px;display:none}
+body.footer-on .locked-footer{display:block}
 .preview-bar{display:none;gap:8px;justify-content:center;padding:10px;background:#1a1a1a;color:#fff;font-size:12px;position:relative;z-index:70}.preview-bar.show{display:flex}.preview-bar a{color:#fff;text-decoration:underline}
 </style></head>
 <body class="lock">
@@ -196,17 +198,16 @@ Konsep BARU, BUKAN full-foto sinematik lagi:
   </div></section>
 
   <!-- PENUTUP — halaman terakhir diary -->
-  <section class="page" style="padding-bottom:118px"><div class="paper-card rv" style="text-align:center">
+  <section class="page" style="padding-bottom:132px"><div class="paper-card rv" style="text-align:center">
     <div class="eyebrow">Terima Kasih</div>
     <div class="big-script" id="closingNames" style="font-size:50px"></div>
     <p class="small" id="closingText"></p>
     <p class="hand" style="margin-top:14px">— akhir dari buku harian ini, awal dari cerita selamanya kami ♥</p>
   </div>
-  <!-- FOOTER — di luar kartu, di atas kertas -->
-  <div style="text-align:center;font-size:13px;letter-spacing:.18em;color:var(--soft);padding:18px 0 4px">SAHDONG · © HILMANA DESIGN</div>
   </section>
 </main>
 
+<div class="locked-footer" id="lockedFooter">SAHDONG · © HILMANA DESIGN</div>
 <nav class="bottom-nav" id="bottomNav"><a href="#home" class="on"><span>⌂</span>Beranda</a><a href="#story"><span>♥</span>Kisah</a><a href="#galleryGrid"><span>▦</span>Galeri</a><a href="#rsvpForm"><span>✉</span>RSVP</a></nav>
 <div class="toast" id="toast"></div>
 <div class="lightbox" id="lightbox"><button type="button" id="lightboxClose">×</button><img id="lightboxImg" alt="Foto galeri"></div>
@@ -266,7 +267,7 @@ function autoScrollLoop(){if(!autoScrollOn)return;const max=document.documentEle
 function startAutoScroll(){if(autoScrollOn)return;const max=document.documentElement.scrollHeight-window.innerHeight;if(max<=10)return;autoScrollOn=true;if(autoScrollRaf)cancelAnimationFrame(autoScrollRaf);autoScrollRaf=requestAnimationFrame(autoScrollLoop)}
 function pauseAutoScrollTemp(){if(!autoScrollOn)return;autoScrollOn=false;if(autoScrollRaf)cancelAnimationFrame(autoScrollRaf);autoScrollRaf=null;clearTimeout(autoScrollResumeTimer);autoScrollResumeTimer=setTimeout(()=>startAutoScroll(),4500)}
 ["wheel","touchstart","mousedown","keydown"].forEach(ev=>{window.addEventListener(ev,pauseAutoScrollTemp,{passive:true})});
-function openCover(){const s=$("coverScreen");if(s.classList.contains("opening"))return;s.classList.add("opening");const btn=$("openInvitation");if(btn)btn.disabled=true;const a=$("audioPlayer");if(a.src)a.play().catch(()=>{});updateMusicButton();setTimeout(()=>{s.classList.add("gone");document.body.classList.remove("lock");$("topbar").classList.add("show");$("bottomNav").classList.add("show");bindReveal();setTimeout(()=>startAutoScroll(),1400)},1500)}
+function openCover(){const s=$("coverScreen");if(s.classList.contains("opening"))return;s.classList.add("opening");const btn=$("openInvitation");if(btn)btn.disabled=true;const a=$("audioPlayer");if(a.src)a.play().catch(()=>{});updateMusicButton();setTimeout(()=>{s.classList.add("gone");document.body.classList.remove("lock");$("topbar").classList.add("show");$("bottomNav").classList.add("show");document.body.classList.add("footer-on");bindReveal();setTimeout(()=>startAutoScroll(),1400)},1500)}
 $("openInvitation").addEventListener("click",openCover);
 $("shareButton").addEventListener("click",async()=>{const url=location.href,title=document.title;try{if(navigator.share){await navigator.share({title,url});return}throw new Error("no-share")}catch{try{await navigator.clipboard.writeText(url);toast("Link undangan disalin.")}catch{toast("Salin link dari address bar ya.")}}});
 $("copyAccount").addEventListener("click",async()=>{const num=$("accountNumber").textContent.trim();if(!num)return;try{await navigator.clipboard.writeText(num);toast("Nomor rekening disalin.")}catch{toast("Nomor: "+num)}});
