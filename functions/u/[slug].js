@@ -10,15 +10,15 @@
 // CARA PASANG:
 // 1. File ini jadi functions/u/[slug].js — TIMPA file lama.
 // 2. Pastikan file template sudah ter-deploy di /templates/<CODE>.html.
-// 3. Deploy ulang, selesai. BSC-09 / PRM-01 / EXC-01 dst langsung jalan
+// 3. Deploy ulang, selesai. BSC-12 / PRM-09 / EXC-01 dst langsung jalan
 //    tanpa edit router lagi.
 
 const FALLBACK = "/templates/BSC-01.html";
 
-// Template valid: BSC-01..BSC-10, PRM-01..PRM-10, EXC-01..EXC-10
+// Template valid: BSC-01..BSC-99, PRM-01..PRM-99, EXC-01..EXC-99 (01-99, tolak 00)
 // Kalau kode di luar ini (misal iseng / data rusak), pakai FALLBACK biar aman.
 function isValidTemplateCode(code) {
-  return /^(BSC|PRM|EXC)-(0[1-9]|10)$/.test(code);
+  return /^(BSC|PRM|EXC)-(0[1-9]|[1-9][0-9])$/.test(code);
 }
 
 function templatePathFor(code) {
