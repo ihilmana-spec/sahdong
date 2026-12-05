@@ -11,7 +11,11 @@ JALUR GAMBAR (jangan diubah):
   https://media.sahdong.my.id/images/exc-01/exc01-ornamen-divider.png
   https://media.sahdong.my.id/images/exc-01/exc01-ornamen-merak.png
 Fallback lokal: image/exc-01/<nama-file>
-Gallery: 20 foto | Aktif: 12 bulan | Envelope & Hero: foto mempelai (bukan gallery)
+Gallery: 20 foto DEMO (demo/gallery/foto-01..20.jpg) | Aktif: 12 bulan
+ATURAN FOTO — JANGAN DIBALIK LAGI:
+  ASSET images/exc-01/ = DEKORASI DOANG (bg, frame, divider, corner, merak, arch, wax seal)
+  FOTO DEMO demo/ = FOTO ORANG (mempelai, couple, story, gallery, thank you) — nanti diganti foto pelanggan via editor
+  Asset TIDAK BOLEH jadi src foto orang. Fallback foto orang harus ke foto demo lain, bukan ke asset.
 ============================================ -->
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -75,7 +79,7 @@ section{position:relative;padding:56px 20px}
 .couple-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
 .couple-card{background:#fff;padding:10px 10px 12px;box-shadow:0 12px 30px rgba(0,0,0,.14);text-align:center}
 .couple-card:nth-child(1){transform:rotate(-2deg)}.couple-card:nth-child(2){transform:rotate(2deg);margin-top:14px}
-.couple-card img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.couple-card img{width:100%;aspect-ratio:3/4;object-fit:cover;border:3px solid #C9A86A;outline:1px solid rgba(201,168,106,.5);outline-offset:4px} /* frame emas = border, bukan foto */
 .couple-card h3{font-family:'Great Vibes',cursive;font-size:26px;color:var(--em);margin:8px 0 2px}
 .couple-card p{font-family:'Special Elite',monospace;font-size:11px;line-height:1.6;color:#6B5E4E}
 .and{font-family:'Great Vibes',cursive;font-size:48px;color:var(--gold);text-align:center;margin:-6px 0}
@@ -153,8 +157,8 @@ footer{padding:22px 20px 92px;text-align:center;font-size:11px;color:#8A7A60;bac
     <div class="env-wrap">
       <div class="env-photos">
         <div class="tape t1"></div><div class="tape t2"></div>
-        <div class="pol a"><img src="gallery/foto-01.jpg" onerror="this.src='https://media.sahdong.my.id/images/exc-01/exc01-arch-merak.png'" alt=""><small>us, always</small></div>
-        <div class="pol b"><img src="gallery/foto-02.jpg" onerror="this.src='https://media.sahdong.my.id/images/exc-01/exc01-frame-emas.png'" alt=""><small>the two of us</small></div>
+        <div class="pol a"><img src="https://media.sahdong.my.id/demo/gallery/foto-01.jpg" onerror="this.onerror=null;this.src='https://media.sahdong.my.id/demo/mempelai/wanita.jpg'" alt=""><small>us, always</small></div>
+        <div class="pol b"><img src="https://media.sahdong.my.id/demo/gallery/foto-02.jpg" onerror="this.onerror=null;this.src='https://media.sahdong.my.id/demo/mempelai/pria.jpg'" alt=""><small>the two of us</small></div>
       </div>
       <div class="envelope-card">
         <div class="wax"><img src="https://media.sahdong.my.id/images/exc-01/exc01-ornamen-merak.png" onerror="this.onerror=null;this.src='image/exc-01/exc01-ornamen-merak.png'" alt=""></div>
@@ -172,7 +176,7 @@ footer{padding:22px 20px 92px;text-align:center;font-size:11px;color:#8A7A60;bac
   <section class="sec-cream" id="home"><div class="torn-top"></div>
     <div class="kicker">with all our love,</div><div class="h2">For You</div>
     <img class="divider-img" src="https://media.sahdong.my.id/images/exc-01/exc01-ornamen-divider.png" onerror="this.src='image/exc-01/exc01-ornamen-divider.png'" alt="">
-    <div class="polaroid-big"><div class="stamp">ROYAL<br>EMERALD<br>12.06.27</div><img src="gallery/foto-03.jpg" onerror="this.src='https://media.sahdong.my.id/images/exc-01/exc01-bg-taman-emerald.jpg'" alt=""><span>the two of us</span></div>
+    <div class="polaroid-big"><div class="stamp">ROYAL<br>EMERALD<br>12.06.27</div><img src="https://media.sahdong.my.id/demo/gallery/foto-03.jpg" onerror="this.onerror=null;this.src='https://media.sahdong.my.id/demo/gallery/foto-01.jpg'" alt=""><span>the two of us</span></div>
     <p class="p-type">Assalamu'alaikum Wr. Wb.<br>Seeking the grace and blessings of Allah SWT, we are getting married and would love for you to join us and give your blessings.</p>
     <p class="p-type" style="font-style:italic">“And among His signs is that He created for you spouses from among yourselves, so that you may find tranquillity in them.”</p>
   </section>
@@ -182,8 +186,8 @@ footer{padding:22px 20px 92px;text-align:center;font-size:11px;color:#8A7A60;bac
     <div class="kicker">two hearts, one story</div><div class="h2">The Couple</div>
     <img class="divider-img" src="https://media.sahdong.my.id/images/exc-01/exc01-ornamen-divider.png" onerror="this.src='image/exc-01/exc01-ornamen-divider.png'" alt="">
     <div class="couple-grid">
-      <div class="couple-card"><img src="gallery/foto-04.jpg" onerror="this.src='https://media.sahdong.my.id/images/exc-01/exc01-frame-emas.png'"><h3>Aulia</h3><p>the beloved<br>bride<br><br>Putri dari<br>Bapak Hendra &amp;<br>Ibu Ratna Sari</p></div>
-      <div class="couple-card"><img src="gallery/foto-05.jpg" onerror="this.src='https://media.sahdong.my.id/images/exc-01/exc01-arch-merak.png'"><h3>Rizky</h3><p>the beloved<br>groom<br><br>Putra dari<br>Bapak Bambang &amp;<br>Ibu Dewi Lestari</p></div>
+      <div class="couple-card"><img src="https://media.sahdong.my.id/demo/mempelai/wanita.jpg" onerror="this.onerror=null;this.src='https://media.sahdong.my.id/demo/gallery/foto-04.jpg'"><h3>Aulia</h3><p>the beloved<br>bride<br><br>Putri dari<br>Bapak Hendra &amp;<br>Ibu Ratna Sari</p></div>
+      <div class="couple-card"><img src="https://media.sahdong.my.id/demo/mempelai/pria.jpg" onerror="this.onerror=null;this.src='https://media.sahdong.my.id/demo/gallery/foto-05.jpg'"><h3>Rizky</h3><p>the beloved<br>groom<br><br>Putra dari<br>Bapak Bambang &amp;<br>Ibu Dewi Lestari</p></div>
     </div>
     <div class="and">&amp;</div>
     <p class="p-type">Rizky &amp; Aulia —<br>dua orang yang ketemu di tempat yang nggak disangka, lalu memutuskan pulang ke rumah yang sama.</p>
@@ -194,9 +198,9 @@ footer{padding:22px 20px 92px;text-align:center;font-size:11px;color:#8A7A60;bac
   <section class="sec-cream" id="story">
     <div class="kicker">our little story</div><div class="h2">Our Story</div>
     <div class="story">
-      <div class="story-item"><div class="ph"><img src="gallery/foto-06.jpg"><span class="type" style="font-size:10px">first met</span></div><div><h4>First met</h4><p>We met at a record shop, both reaching for the same album, then agreed to listen to it together.</p></div></div>
-      <div class="story-item"><div class="ph"><img src="gallery/foto-07.jpg"></div><div><h4>Hanging out</h4><p>Sore-sore keliling kota naik skuter tua. Tujuannya tak pernah jelas, pulangnya selalu kemalaman.</p></div></div>
-      <div class="story-item"><div class="ph"><img src="gallery/foto-08.jpg"></div><div><h4>Engagement</h4><p>In the living room at home, one ring box and one question. The answer came before the question was finished.</p></div></div>
+      <div class="story-item"><div class="ph"><img src="https://media.sahdong.my.id/demo/gallery/foto-06.jpg" onerror="this.onerror=null;this.src='https://media.sahdong.my.id/demo/gallery/foto-01.jpg'"><span class="type" style="font-size:10px">first met</span></div><div><h4>First met</h4><p>We met at a record shop, both reaching for the same album, then agreed to listen to it together.</p></div></div>
+      <div class="story-item"><div class="ph"><img src="https://media.sahdong.my.id/demo/gallery/foto-07.jpg" onerror="this.onerror=null;this.src='https://media.sahdong.my.id/demo/gallery/foto-02.jpg'"></div><div><h4>Hanging out</h4><p>Sore-sore keliling kota naik skuter tua. Tujuannya tak pernah jelas, pulangnya selalu kemalaman.</p></div></div>
+      <div class="story-item"><div class="ph"><img src="https://media.sahdong.my.id/demo/gallery/foto-08.jpg" onerror="this.onerror=null;this.src='https://media.sahdong.my.id/demo/gallery/foto-03.jpg'"></div><div><h4>Engagement</h4><p>In the living room at home, one ring box and one question. The answer came before the question was finished.</p></div></div>
     </div>
   </section>
 
@@ -257,7 +261,7 @@ footer{padding:22px 20px 92px;text-align:center;font-size:11px;color:#8A7A60;bac
 
   <!-- THANK YOU -->
   <section class="sec-em" style="text-align:center"><div class="torn-top"></div>
-    <div class="thank-photo"><img src="gallery/foto-09.jpg" onerror="this.src='https://media.sahdong.my.id/images/exc-01/exc01-bg-taman-emerald.jpg'"><span>today, forever</span></div>
+    <div class="thank-photo"><img src="https://media.sahdong.my.id/demo/gallery/foto-09.jpg" onerror="this.onerror=null;this.src='https://media.sahdong.my.id/demo/gallery/foto-01.jpg'"><span>today, forever</span></div>
     <div class="kicker">thank you</div><div class="h2" style="color:#fff">Laras &amp; Bima</div>
     <p class="p-type">It would make us so happy if you could come and give us your blessings.<br>Wassalamu'alaikum Wr. Wb.</p>
     <div style="font-family:'Great Vibes',cursive;font-size:36px;color:var(--gold2);margin-top:10px">Rizky &amp; Aulia</div>
@@ -278,7 +282,7 @@ let to=new URLSearchParams(location.search).get('to');if(to){document.getElement
 let target=new Date('2027-06-12T09:00:00+07:00').getTime();function tick(){let d=target-Date.now();if(d<0)d=0;let dd=Math.floor(d/86400000),hh=Math.floor(d%86400000/3600000),mm=Math.floor(d%3600000/60000),ss=Math.floor(d%60000/1000);document.getElementById('cdD').textContent=dd;document.getElementById('cdH').textContent=String(hh).padStart(2,'0');document.getElementById('cdM').textContent=String(mm).padStart(2,'0');document.getElementById('cdS').textContent=String(ss).padStart(2,'0')}setInterval(tick,1000);tick();
 // Gallery 20 - scrapbook
 let g=document.getElementById('galleryGrid');let caps=['first date','our song','sore itu','di pasar','naik skuter','hujan','ketawa','pulang','lamaran','janji','pagi','senja','kota','taman','kopi','foto','kita','selalu','today','forever'];
-for(let i=1;i<=20;i++){let d=document.createElement('div');d.className='g';let n=String(i).padStart(2,'0');d.innerHTML='<img src="gallery/foto-'+n+'.jpg" onerror="this.onerror=null;this.src=\'https://media.sahdong.my.id/images/exc-01/exc01-bg-taman-emerald.jpg\'"><span>'+caps[i-1]+'</span>';g.appendChild(d)}
+for(let i=1;i<=20;i++){let d=document.createElement('div');d.className='g';let n=String(i).padStart(2,'0');d.innerHTML='<img src="https://media.sahdong.my.id/demo/gallery/foto-'+n+'.jpg" onerror="this.onerror=null;this.src=\'https://media.sahdong.my.id/demo/gallery/foto-01.jpg\'"><span>'+caps[i-1]+'</span>';g.appendChild(d)}
 // Open invitation
 document.getElementById('openBtn').addEventListener('click',e=>{e.preventDefault();document.getElementById('envelope').classList.add('hide');document.getElementById('main').scrollIntoView({behavior:'smooth'});let s=document.getElementById('song');let songs=['https://media.sahdong.my.id/audio/01-cinta-terakhir.mp3','https://media.sahdong.my.id/audio/02-masih.mp3','https://media.sahdong.my.id/audio/03-my-love.mp3','https://media.sahdong.my.id/audio/04-nothings-gonna-changes-my-love-for-you.mp3'];s.src=songs[Math.floor(Math.random()*songs.length)];s.play().catch(()=>{})});
 let playing=false;document.getElementById('musicBtn').addEventListener('click',()=>{let s=document.getElementById('song');if(!s.src){s.src='https://media.sahdong.my.id/audio/03-my-love.mp3'}if(playing){s.pause();playing=false;document.getElementById('musicBtn').textContent='♪'}else{s.play().catch(()=>{});playing=true;document.getElementById('musicBtn').textContent='❚❚'}});
