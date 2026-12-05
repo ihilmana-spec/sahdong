@@ -1,249 +1,286 @@
 <!-- ============================================
-EXC-01 Royal Emerald PEAK — MAHAL EDITION — JALUR BENAR
-R2: https://media.sahdong.my.id/images/exc-01/<nama-file>
-LOCAL: image/exc-01/<nama-file>  (mirror dari R2)
-FILE (6 file di dalam folder exc-01):
-  images/exc-01/exc01-arch-merak.png
-  images/exc-01/exc01-bg-taman-emerald.jpg
-  images/exc-01/exc01-frame-emas.png
-  images/exc-01/exc01-ornamen-corner.png
-  images/exc-01/exc01-ornamen-divider.png
-  images/exc-01/exc01-ornamen-merak.png
-Jangan rename lagi — nama file udah persis sama screenshot.
-Template: CDN dulu, fallback ke image/exc-01/ kalau CDN gagal.
-MAHAL UPGRADE: gold foil, emerald deep #061F16, spacing lega, shadow dalam, tombol gold gradient.
+EXC-01 Royal Emerald — SCRAPBOOK EXC (Rebuild dari referensi Our Wedding Link)
+Vibes yang dicuri dari referensi: kertas sobek, polaroid, selotip, amplop + wax seal,
+font mesin ketik, film strip, tiket acara — bukan gradient emas doang.
+Warna: Emerald Royal + Cream Kertas + Gold Champagne
+JALUR GAMBAR (jangan diubah):
+  https://media.sahdong.my.id/images/exc-01/exc01-arch-merak.png
+  https://media.sahdong.my.id/images/exc-01/exc01-bg-taman-emerald.jpg
+  https://media.sahdong.my.id/images/exc-01/exc01-frame-emas.png
+  https://media.sahdong.my.id/images/exc-01/exc01-ornamen-corner.png
+  https://media.sahdong.my.id/images/exc-01/exc01-ornamen-divider.png
+  https://media.sahdong.my.id/images/exc-01/exc01-ornamen-merak.png
+Fallback lokal: image/exc-01/<nama-file>
+Gallery: 20 foto | Aktif: 12 bulan | Envelope & Hero: foto mempelai (bukan gallery)
 ============================================ -->
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>The Wedding of Rizky & Aulia — EXC-01 Royal Emerald PEAK FIXED — Bisa Dibuka + Animasi</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;600&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>The Wedding of Rizky & Aulia — EXC-01 Royal Emerald Scrapbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Special+Elite&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--em:#0F3D2E;--em2:#0A2E22;--gold:#D9C49C;--gold2:#B89A68;--cream:#F7F3EB;--ink:#2b2b2b}
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{width:100%;overflow-x:hidden}
-body{display:block!important;font-family:'Poppins',sans-serif;background:var(--em);color:var(--ink)}
-img{max-width:100%;display:block}
-/* ===== AMPLOP — FIXED, 1 KOLOM, 1 LAYAR, TIDAK BISA SEBELAHAN ===== */
-.envelope{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;z-index:9999!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;background:var(--em);overflow:hidden!important}
-.envelope .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-.envelope .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,61,46,.55),rgba(15,61,46,.25) 45%,rgba(5,22,16,.78))}
-.env-frame{position:relative;z-index:2;width:min(92vw,380px);height:min(88dvh,640px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;background:rgba(8,32,23,.42);border:1.5px solid rgba(217,196,156,.95);outline:1px solid rgba(217,196,156,.35);outline-offset:7px;border-radius:20px;padding:18px 16px 14px;backdrop-filter:blur(2px)}
-.env-corner{position:absolute;width:42px;opacity:.95}
-.env-corner.tl{top:8px;left:8px}.env-corner.tr{top:8px;right:8px;transform:scaleX(-1)}.env-corner.bl{bottom:8px;left:8px;transform:scaleY(-1)}.env-corner.br{bottom:8px;right:8px;transform:scale(-1,-1)}
-.env-mono{width:58px;height:58px;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:15px;letter-spacing:1px;color:#F5EAD0;background:rgba(217,196,156,.14)}
-.env-kicker{font-size:10px;letter-spacing:4px;color:var(--gold)}
-.env-wed{font-family:'Great Vibes',cursive;font-size:33px;color:#fff;line-height:1}
-.env-photo-wrap{position:relative;width:124px;height:158px;margin:4px 0}
-.env-photo-wrap img.ph{width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:62px 62px 12px 12px;border:2.5px solid var(--gold)}
-.env-photo-wrap img.fr{position:absolute;inset:-10px;width:calc(100% + 20px);height:calc(100% + 20px);object-fit:contain;pointer-events:none}
-.env-names{font-family:'Great Vibes',cursive;font-size:31px;color:#fff;line-height:1.05}
-.env-names span{font-size:19px;display:block;line-height:1}
-.env-date{font-size:10px;letter-spacing:2px;color:var(--gold);border:1px solid rgba(217,196,156,.6);padding:6px 10px;border-radius:20px}
-.env-to{width:100%;background:rgba(0,0,0,.30);border:1px solid rgba(217,196,156,.35);border-radius:10px;padding:7px 10px}
-.env-to small{font-size:9px;letter-spacing:2.5px;color:var(--gold)}.env-to b{display:block;font-size:14px;color:#fff;font-weight:500}
-.btn-open{width:100%;padding:13px;border:none;border-radius:30px;background:#E8D9B0;color:#0F3D2E;font-weight:600;font-size:14px;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.45)}
-.env-foot{font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.6)}
-/* ===== MAIN — DISPLAY NONE SAMPE DIBUKA, 1 KOLOM MAX 480 ===== */
-.main{display:none;width:100%;max-width:480px;margin:0 auto;background:var(--cream);overflow-x:hidden}
-.main.show{display:block}
-section{width:100%;max-width:480px;margin:0 auto;padding:40px 20px;text-align:center}
-.kicker{font-size:10px;letter-spacing:4px;color:var(--gold2)}.title{font-family:'Playfair Display',serif;font-size:27px;color:var(--em);margin:6px 0 8px}.sub{font-size:13px;line-height:1.7;color:#6a6a6a;max-width:360px;margin:0 auto}
-.hero{position:relative;padding:0;color:#fff;background:var(--em);overflow:hidden}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,61,46,.55),rgba(15,61,46,.25) 55%,rgba(8,32,23,.78))}
-.hero-in{position:relative;z-index:2;padding:72px 20px 44px;display:flex;flex-direction:column;align-items:center}
-.hero-photo{width:180px;height:228px;object-fit:cover;object-position:center top;border-radius:90px 90px 14px 14px;border:3px solid var(--gold);margin:14px 0}
-.hero h1{font-family:'Great Vibes',cursive;font-size:42px;line-height:1.05;font-weight:400}.hero h1 span{font-size:24px;display:block}
-.hero-date{margin-top:10px;font-size:11px;letter-spacing:2px;border:1px solid rgba(217,196,156,.7);padding:7px 12px;border-radius:20px;color:#F5EAD0}
-.count{display:flex;gap:8px;margin-top:16px}.count div{min-width:56px;background:rgba(0,0,0,.35);border:1px solid rgba(217,196,156,.4);border-radius:10px;padding:8px 6px}.count b{display:block;font-size:18px}.count small{font-size:9px;letter-spacing:1.5px;color:var(--gold)}
-.card{background:#fff;border:1px solid rgba(184,154,104,.4);border-radius:16px;padding:18px;margin:14px auto;max-width:400px;box-shadow:0 10px 26px rgba(0,0,0,.06)}
-.person-photo{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;border-radius:12px;border:3px solid var(--gold)}
-.person-name{font-family:'Great Vibes',cursive;font-size:32px;color:var(--em);margin-top:10px}
-.divider{width:120px;margin:14px auto;opacity:.9}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:400px;margin:16px auto}
-.gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;border:1px solid rgba(184,154,104,.5)}
-.btn{display:inline-block;padding:11px 18px;border-radius:30px;background:var(--em);color:#fff;text-decoration:none;font-size:13px;font-weight:500}
-input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;font-family:inherit;font-size:14px;margin:6px 0}
-.timeline{max-width:400px;margin:16px auto;text-align:left}.tl{display:flex;gap:12px;margin:12px 0}.tl b{min-width:36px;height:36px;border-radius:50%;background:var(--em);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}.tl p{font-size:13px;line-height:1.6;color:#555;padding-top:6px}
-.bottomnav{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;background:#fff;border-top:1px solid #eee;display:flex;z-index:100;padding:8px 0 12px}
-.bottomnav a{flex:1;text-align:center;text-decoration:none;color:#888;font-size:11px}.bottomnav a.active{color:var(--em);font-weight:600}
-footer{padding:22px 20px 92px;text-align:center;font-size:11px;color:#888;background:var(--cream)}
-
-/* ===== PEAK ANIMASI + EFEK — balik lagi tapi aman, CSS doang, nggak bikin layout kacau ===== */
-@keyframes peakKenBurns{0%{transform:scale(1)}100%{transform:scale(1.12)}}
-@keyframes peakFloatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes peakFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-@keyframes peakShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-@keyframes peakBtnGlow{0%,100%{box-shadow:0 10px 24px rgba(0,0,0,.45),0 0 14px rgba(217,196,156,.35)}50%{box-shadow:0 10px 24px rgba(0,0,0,.45),0 0 32px rgba(217,196,156,.85)}}
-@keyframes peakPetalFall{0%{transform:translateY(-10px) rotate(0deg);opacity:0}10%{opacity:.9}100%{transform:translateY(105vh) rotate(340deg);opacity:0}}
-@keyframes peakEnvelopeIn{from{opacity:0;transform:scale(.96) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
-@keyframes peakEnvelopeOut{to{opacity:0;transform:scale(1.04) translateY(-14px);visibility:hidden}}
-.envelope .bg{animation:peakKenBurns 18s ease-in-out infinite alternate}
-.env-frame{animation:peakEnvelopeIn .7s ease both}
-.env-photo-wrap{animation:peakFloatY 5s ease-in-out infinite}
-.env-names{background:linear-gradient(100deg,#fff 30%,#F5EAD0 45%,#D9C49C 50%,#F5EAD0 55%,#fff 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:peakShimmer 4.5s linear infinite}
-.btn-open{animation:peakBtnGlow 2.4s ease-in-out infinite}
-.main.show section{animation:peakFadeUp .7s ease both}
-.main.show section:nth-child(2){animation-delay:.08s}.main.show section:nth-child(3){animation-delay:.16s}
-/* Kelopak + debu emas — posisi fixed, pointer-events none, nggak ganggu klik */
-.peak-petals{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
-.peak-petals i{position:absolute;top:-12px;width:9px;height:9px;border-radius:50% 0 50% 50%;background:linear-gradient(135deg,#F5EAD0,#D9C49C);opacity:0;animation:peakPetalFall linear infinite}
-.peak-petals i:nth-child(1){left:8%;animation-duration:11s;animation-delay:0s}
-.peak-petals i:nth-child(2){left:22%;animation-duration:14s;animation-delay:2s}
-.peak-petals i:nth-child(3){left:38%;animation-duration:12s;animation-delay:4s}
-.peak-petals i:nth-child(4){left:55%;animation-duration:15s;animation-delay:1s}
-.peak-petals i:nth-child(5){left:70%;animation-duration:13s;animation-delay:3s}
-.peak-petals i:nth-child(6){left:84%;animation-duration:16s;animation-delay:5s}
-.peak-petals i:nth-child(7){left:94%;animation-duration:12s;animation-delay:2.5s}
-/* Envelope pas dibuka: animasi keluar dulu baru hilang, biar berasa kebuka bukan langsung ilang */
-.envelope.opening{animation:peakEnvelopeOut .55s ease forwards}
-.envelope.opening .env-frame{animation:peakEnvelopeOut .55s ease forwards}
-
-</style><script>
-/* SATU TEMPAT BUAT GANTI PATH EXC — ganti di sini aja, semua gambar ikut */
-window.EXC_IMG = "https://media.sahdong.my.id/images/exc-01/";
-window.EXC_IMG_FALLBACK = "image/exc-01/";
-</script>
-
-<!-- ===== UPGRADE MAHAL — override doang, struktur & jalur images/exc-01/ tidak diubah ===== -->
-<style>
-:root{--em:#061F16;--em2:#04150F;--gold:#EED9A4;--gold2:#C9A86A;--gold-deep:#8A6D2B;--cream:#FAF6EC;--ink:#1A1A1A}
-body{background:#04150F}
-/* Emas jadi FOIL, bukan kuning flat */
-.gold-foil,.env-wed,.env-mono{color:transparent!important;background:linear-gradient(105deg,#F9EDC2 0%,#EED9A4 22%,#C9A86A 42%,#8A6D2B 52%,#F9EDC2 68%,#C9A86A 88%)!important;background-size:200% auto!important;-webkit-background-clip:text!important;background-clip:text!important;animation:foilShine 4.5s linear infinite}
-@keyframes foilShine{to{background-position:200% center}}
-/* Frame amplop: lebih lega, lebih dalam, bayangan mahal */
-.env-frame{width:min(92vw,390px)!important;height:min(90dvh,660px)!important;padding:30px 22px 22px!important;gap:10px!important;background:linear-gradient(180deg,rgba(6,31,22,.68),rgba(4,21,15,.82))!important;border:1px solid rgba(238,217,164,.95)!important;outline:1px solid rgba(238,217,164,.35)!important;outline-offset:10px!important;border-radius:26px!important;box-shadow:0 30px 80px rgba(0,0,0,.65), inset 0 0 0 1px rgba(255,255,255,.06)!important;backdrop-filter:blur(6px)}
-.env-frame::before{content:"";position:absolute;inset:10px;border:1px solid rgba(238,217,164,.32);border-radius:18px;pointer-events:none}
-.env-mono{width:72px!important;height:72px!important;font-size:19px!important;letter-spacing:2px!important;border:1.5px solid #EED9A4!important;box-shadow:0 0 0 4px rgba(238,217,164,.14), 0 10px 30px rgba(0,0,0,.4)}
-.env-kicker{font-size:10px!important;letter-spacing:5.5px!important;color:#EED9A4!important}
-.env-wed{font-size:42px!important;line-height:.95!important;letter-spacing:.5px}
-.env-photo-wrap{box-shadow:0 18px 50px rgba(0,0,0,.55)!important}
-.env-photo-wrap::after{content:"";position:absolute;inset:-7px;border:1px solid rgba(238,217,164,.7);border-radius:50%;pointer-events:none}
-/* Tombol: gold beneran, bukan coklat */
-.env-btn,.btn-gold,.open-btn{ background:linear-gradient(135deg,#F9EDC2,#EED9A4 35%,#C9A86A 65%,#8A6D2B)!important;color:#1A1405!important;font-weight:600!important;letter-spacing:1.8px!important;text-transform:uppercase!important;font-size:12px!important;padding:14px 28px!important;border-radius:999px!important;box-shadow:0 12px 30px rgba(201,168,106,.45), inset 0 1px 0 rgba(255,255,255,.8)!important;border:none!important}
-/* Scrim lebih gelap di bawah biar teks kebaca mahal */
-.envelope .scrim{background:linear-gradient(180deg,rgba(4,21,15,.62),rgba(4,21,15,.18) 42%,rgba(2,10,7,.88))!important}
-/* Semua heading di dalam: serif gede, spacing lega */
-h1,h2,h3{letter-spacing:.5px}
-.section{padding:64px 20px!important}
-.section h2{font-size:30px!important;line-height:1.15!important}
-.kicker,.label{letter-spacing:4px!important}
-/* Card / foto: border emas tipis + shadow dalam, bukan border tebal */
-.card,.photo-card,.gallery-item{border:1px solid rgba(238,217,164,.55)!important;box-shadow:0 14px 40px rgba(0,0,0,.28)!important}
-/* Harga / label jangan keliatan murahan: hilangkan warna mencolok */
-</style>
-
-</head>
+:root{--em:#0B2E22;--em2:#061F16;--em3:#123F30;--cream:#FAF3E3;--paper:#FFFDF5;--gold:#C9A86A;--gold2:#EED9A4;--ink:#2B2118;--muted:#7A6F5E}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:100%;overflow-x:hidden}body{font-family:'Poppins',sans-serif;background:var(--em2);color:var(--ink)}
+img{max-width:100%;display:block}.serif{font-family:'Playfair Display',serif}.script{font-family:'Great Vibes',cursive}.type{font-family:'Special Elite',monospace}.corm{font-family:'Cormorant Garamond',serif}
+.wrap{max-width:480px;margin:0 auto;position:relative;background:var(--cream)}
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:99999;background:#FFFDF5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:opacity .6s,visibility .6s}
+#loader.hide{opacity:0;visibility:hidden}
+.loader-mono{width:72px;height:72px;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:22px;color:var(--em)}
+.loader-bar{width:150px;height:3px;background:#EEE6D0;border-radius:99px;overflow:hidden}.loader-bar i{display:block;height:100%;width:0%;background:var(--gold);transition:width .2s}
+.loader-p{font-family:'Special Elite',monospace;font-size:12px;color:var(--muted)}
+/* ENVELOPE COVER - 1 layar, tombol kelihatan tanpa scroll */
+.envelope{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--em2);overflow:hidden;transition:opacity .7s,visibility .7s}
+.envelope.hide{opacity:0;visibility:hidden;pointer-events:none}
+.envelope .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.envelope .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,31,22,.72),rgba(6,31,22,.28) 45%,rgba(3,15,10,.88))}
+.env-in{position:relative;z-index:2;width:min(92vw,390px);display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 0 12px}
+.env-kicker{font-family:'Special Elite',monospace;font-size:11px;letter-spacing:4px;color:var(--gold2)}
+.env-names{font-family:'Great Vibes',cursive;font-size:46px;line-height:.95;color:#FFFEF8;margin:6px 0 2px;text-shadow:0 4px 20px rgba(0,0,0,.4)}
+.env-date{font-family:'Special Elite',monospace;font-size:12px;letter-spacing:5px;color:#F5EAD0}
+/* Amplop + foto nyembul */
+.env-wrap{position:relative;width:100%;margin:14px 0 6px}
+.env-photos{position:relative;height:210px}
+.pol{position:absolute;background:#fff;padding:8px 8px 26px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.pol img{width:100%;height:100%;object-fit:cover}
+.pol small{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-family:'Great Vibes',cursive;font-size:18px;color:#4A3B2A}
+.pol.a{left:4%;top:8px;width:132px;height:170px;transform:rotate(-7deg);z-index:1}
+.pol.b{right:4%;top:22px;width:158px;height:192px;transform:rotate(5deg);z-index:2}
+.tape{position:absolute;width:74px;height:22px;background:rgba(238,217,164,.75);box-shadow:0 1px 3px rgba(0,0,0,.15);z-index:5}
+.tape.t1{top:-8px;left:22%;transform:rotate(-6deg)}.tape.t2{top:-6px;right:18%;transform:rotate(5deg)}
+.envelope-card{position:relative;background:#FFFDF5;border-radius:6px 6px 14px 14px;padding:22px 16px 16px;box-shadow:0 22px 50px rgba(0,0,0,.5);margin-top:-38px;z-index:3}
+.envelope-card:before{content:"";position:absolute;top:-26px;left:0;right:0;height:28px;background:#E8DCC2;clip-path:polygon(0 100%,50% 0,100% 100%)}
+.wax{width:58px;height:58px;margin:-34px auto 6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#EED9A4,#C9A86A 55%,#8A6D2B);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.35);position:relative;z-index:4}
+.wax img{width:34px;height:34px;object-fit:contain}
+.env-guest{font-size:10px;letter-spacing:3px;color:var(--muted);margin:8px 0 4px}
+.env-guest b{display:block;font-family:'Playfair Display',serif;font-size:17px;letter-spacing:.5px;color:var(--em);margin-top:4px}
+.btn-gold{display:inline-block;background:linear-gradient(135deg,#F9EDC2,#EED9A4 40%,#C9A86A);color:#1A1405;text-decoration:none;font-weight:600;font-size:12px;letter-spacing:1.6px;padding:14px 28px;border-radius:999px;box-shadow:0 12px 28px rgba(201,168,106,.5);margin-top:10px}
+.env-foot{font-family:'Special Elite',monospace;font-size:10px;color:rgba(255,255,255,.65);margin-top:10px}
+/* SECTION BASE - kertas */
+section{position:relative;padding:56px 20px}
+.sec-cream{background:var(--cream)} .sec-paper{background:var(--paper)} .sec-em{background:var(--em);color:#F7F3EB}
+.torn-top{position:absolute;top:-1px;left:0;right:0;height:22px;background:var(--cream);clip-path:polygon(0 100%,3% 60%,6% 95%,9% 45%,13% 85%,17% 55%,21% 95%,25% 50%,29% 90%,34% 60%,38% 95%,43% 45%,48% 85%,52% 60%,57% 95%,62% 50%,67% 90%,72% 60%,77% 95%,82% 45%,87% 85%,92% 60%,96% 95%,100% 100%)}
+.torn-bot{position:absolute;bottom:-1px;left:0;right:0;height:22px;background:var(--cream);clip-path:polygon(0 0,3% 40%,6% 5%,9% 55%,13% 15%,17% 45%,21% 5%,25% 50%,29% 10%,34% 40%,38% 5%,43% 55%,48% 15%,52% 40%,57% 5%,62% 50%,67% 10%,72% 40%,77% 5%,82% 55%,87% 15%,92% 40%,96% 5%,100% 0)}
+.kicker{font-family:'Great Vibes',cursive;font-size:26px;color:#B28A4A;text-align:center}
+.h2{font-family:'Playfair Display',serif;font-size:32px;line-height:1.1;text-align:center;color:var(--em)}
+.sec-em .h2{color:#FFFEF8}.sec-em .kicker{color:var(--gold2)}
+.divider-img{width:150px;margin:12px auto;display:block;opacity:.9}
+.p-type{font-family:'Special Elite',monospace;font-size:13.5px;line-height:1.85;color:#4A4035;text-align:center;max-width:360px;margin:12px auto}
+.sec-em .p-type{color:#E8DCC2}
+/* POLAROID BESAR */
+.polaroid-big{background:#fff;padding:12px 12px 42px;box-shadow:0 18px 40px rgba(0,0,0,.18);transform:rotate(-1.5deg);position:relative;max-width:340px;margin:16px auto}
+.polaroid-big img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.polaroid-big span{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-family:'Great Vibes',cursive;font-size:24px;color:#4A3B2A}
+.stamp{position:absolute;top:12px;right:12px;width:56px;height:66px;border:1.5px dashed #B28A4A;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;transform:rotate(6deg);font-family:'Special Elite',monospace;font-size:9px;text-align:center;line-height:1.3;padding:4px}
+/* COUPLE */
+.couple-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.couple-card{background:#fff;padding:10px 10px 12px;box-shadow:0 12px 30px rgba(0,0,0,.14);text-align:center}
+.couple-card:nth-child(1){transform:rotate(-2deg)}.couple-card:nth-child(2){transform:rotate(2deg);margin-top:14px}
+.couple-card img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.couple-card h3{font-family:'Great Vibes',cursive;font-size:26px;color:var(--em);margin:8px 0 2px}
+.couple-card p{font-family:'Special Elite',monospace;font-size:11px;line-height:1.6;color:#6B5E4E}
+.and{font-family:'Great Vibes',cursive;font-size:48px;color:var(--gold);text-align:center;margin:-6px 0}
+/* STORY */
+.story{max-width:380px;margin:0 auto}
+.story-item{display:flex;gap:12px;margin:20px 0;align-items:flex-start}
+.story-item .ph{flex:0 0 110px;background:#fff;padding:6px 6px 18px;box-shadow:0 10px 24px rgba(0,0,0,.15)}
+.story-item .ph img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.story-item:nth-child(even){flex-direction:row-reverse;text-align:right}
+.story-item h4{font-family:'Great Vibes',cursive;font-size:26px;color:#9A6B2E}
+.story-item p{font-family:'Special Elite',monospace;font-size:12.5px;line-height:1.7;color:#4A4035}
+/* SAVE THE DATE - FILM STRIP */
+.film{background:#111;padding:16px 10px;position:relative;overflow:hidden}
+.film:before,.film:after{content:"";position:absolute;left:0;right:0;height:10px;background:radial-gradient(circle,transparent 5px,#111 6px);background-size:20px 10px}
+.film:before{top:0}.film:after{bottom:0}
+.film-row{display:flex;gap:8px;justify-content:center}
+.film-box{background:#FFFDF5;padding:12px 10px;text-align:center;flex:1;max-width:110px}
+.film-box small{font-family:'Special Elite',monospace;font-size:10px;letter-spacing:2px}
+.film-box b{font-family:'Playfair Display',serif;font-size:36px;display:block;line-height:1}
+.film-box span{font-family:'Special Elite',monospace;font-size:11px}
+.countdown{display:flex;gap:8px;justify-content:center;margin:16px 0}
+.countdown div{background:rgba(255,255,255,.08);border:1px solid rgba(238,217,164,.4);border-radius:10px;padding:10px 8px;min-width:62px;text-align:center}
+.countdown b{font-size:22px;color:#fff;display:block}.countdown small{font-size:9px;letter-spacing:2px;color:var(--gold2)}
+/* TICKET EVENTS */
+.ticket{background:#FFFDF5;border:1.5px dashed #C9A86A;border-radius:12px;padding:18px;margin:14px 0;position:relative}
+.ticket:before{content:"NO. 01";position:absolute;top:10px;right:12px;font-family:'Special Elite',monospace;font-size:10px;letter-spacing:2px;color:#B28A4A;transform:rotate(3deg)}
+.ticket h3{font-family:'Playfair Display',serif;font-size:22px;color:var(--em)}
+.ticket p{font-family:'Special Elite',monospace;font-size:12.5px;line-height:1.7;color:#4A4035;margin-top:6px}
+.btn-line{display:inline-block;margin-top:10px;padding:10px 18px;border:1.5px solid var(--em);border-radius:999px;text-decoration:none;color:var(--em);font-size:11px;letter-spacing:1.5px;font-weight:600}
+/* GALLERY - scrapbook collage 20 */
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.gal .g{background:#fff;padding:7px 7px 22px;box-shadow:0 10px 24px rgba(0,0,0,.15)}
+.gal .g:nth-child(3n){transform:rotate(1.8deg)}.gal .g:nth-child(3n+1){transform:rotate(-1.6deg)}.gal .g:nth-child(3n+2){transform:rotate(.8deg)}
+.gal .g img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.gal .g span{display:block;text-align:center;font-family:'Great Vibes',cursive;font-size:16px;color:#6B5E4E;margin-top:4px}
+/* RSVP */
+.rsvp-env{background:#FFFDF5;border-radius:12px;padding:18px;box-shadow:0 14px 36px rgba(0,0,0,.18)}
+.rsvp-env h3{font-family:'Playfair Display',serif;text-align:center;font-size:24px;color:var(--em)}
+input,select,textarea{width:100%;padding:12px;border:1px solid #D9C9A8;border-radius:10px;font-family:'Poppins',sans-serif;font-size:13px;margin:6px 0;background:#FFFDF5}
+label{font-size:11px;letter-spacing:1px;color:#7A6F5E}
+.radio{display:flex;gap:8px}.radio label{flex:1;border:1px solid #D9C9A8;border-radius:10px;padding:10px;text-align:center;font-size:12px;cursor:pointer}
+.radio input{display:none}.radio input:checked+span{font-weight:600;color:var(--em)}
+/* GIFT */
+.gift-card{background:#fff;border:1px solid #E8DCC2;border-radius:12px;padding:16px;margin:12px 0}
+.gift-card b{font-family:'Playfair Display',serif;font-size:16px}
+.gift-card p{font-family:'Special Elite',monospace;font-size:13px;margin:4px 0}
+.copy{padding:8px 12px;border:1px dashed #C9A86A;border-radius:999px;background:#FAF3E3;font-size:11px;letter-spacing:1px;cursor:pointer}
+/* WISHES */
+.wish{background:#fff;padding:12px;border-left:3px solid var(--gold);margin:10px 0;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.wish b{font-family:'Playfair Display',serif}.wish small{font-family:'Special Elite',monospace;font-size:11px;color:#8A7A60}
+/* THANK YOU */
+.thank-photo{max-width:300px;margin:16px auto;background:#fff;padding:10px 10px 36px;box-shadow:0 16px 36px rgba(0,0,0,.25);transform:rotate(1deg);position:relative}
+.thank-photo img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.thank-photo span{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-family:'Great Vibes',cursive;font-size:22px}
+/* BOTTOM NAV + MUSIC */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;background:#FFFDF5;border-top:1px solid #E8DCC2;display:flex;z-index:100;padding:8px 0 10px}
+.bottomnav a{flex:1;text-align:center;text-decoration:none;color:#8A7A60;font-size:11px}
+.bottomnav a.active{color:var(--em);font-weight:600}
+.music{position:fixed;right:14px;bottom:74px;z-index:200;width:44px;height:44px;border-radius:50%;background:var(--em);color:#fff;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 10px 24px rgba(0,0,0,.3);cursor:pointer}
+footer{padding:22px 20px 92px;text-align:center;font-size:11px;color:#8A7A60;background:var(--cream)}
+.orn{width:90px;margin:8px auto;display:block;opacity:.85}
+</style></head>
 <body>
-<div class="peak-petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<!-- LOADER -->
+<div id="loader"><div class="loader-mono">R &amp; A</div><div style="font-family:'Great Vibes',cursive;font-size:28px;color:var(--em)">Royal Emerald</div><div class="loader-bar"><i id="loadBar"></i></div><div class="loader-p" id="loadTxt">preparing invitation... 0%</div></div>
+
+<!-- ENVELOPE -->
 <div class="envelope" id="envelope">
-  <img class="bg" src="https://media.sahdong.my.id/images/exc-01/exc01-bg-taman-emerald.jpg" alt="" onerror="this.onerror=null; this.src='image/exc-01/exc01-bg-taman-emerald.jpg'; this.onerror=function(){this.style.display='none'};">
+  <img class="bg" src="https://media.sahdong.my.id/images/exc-01/exc01-bg-taman-emerald.jpg" onerror="this.onerror=null;this.src='image/exc-01/exc01-bg-taman-emerald.jpg'" alt="">
   <div class="scrim"></div>
-  <div class="env-frame">
-    <img class="env-corner tl" src="https://media.sahdong.my.id/images/exc-01/exc01-ornamen-corner.png" alt="" onerror="this.onerror=null; this.src='image/exc-01/exc01-ornamen-corner.png'; this.onerror=function(){this.style.display='none'};">
-    <img class="env-corner tr" src="https://media.sahdong.my.id/images/exc-01/exc01-ornamen-corner.png" alt="" onerror="this.onerror=null; this.src='image/exc-01/exc01-ornamen-corner.png'; this.onerror=function(){this.style.display='none'};">
-    <img class="env-corner bl" src="https://media.sahdong.my.id/images/exc-01/exc01-ornamen-corner.png" alt="" onerror="this.onerror=null; this.src='image/exc-01/exc01-ornamen-corner.png'; this.onerror=function(){this.style.display='none'};">
-    <img class="env-corner br" src="https://media.sahdong.my.id/images/exc-01/exc01-ornamen-corner.png" alt="" onerror="this.onerror=null; this.src='image/exc-01/exc01-ornamen-corner.png'; this.onerror=function(){this.style.display='none'};">
-    <div class="env-mono">R &amp; A</div>
-    <div class="env-kicker">UNDANGAN PERNIKAHAN</div>
-    <div class="env-wed">The Wedding of</div>
-    <div class="env-photo-wrap">
-      <img class="ph" src="https://media.sahdong.my.id/demo/gallery/foto-01.jpg" alt="Rizky & Aulia">
-      <img class="fr" src="https://media.sahdong.my.id/images/exc-01/exc01-frame-emas.png" alt="" onerror="this.onerror=null; this.src='image/exc-01/exc01-frame-emas.png'; this.onerror=function(){this.style.display='none'};">
+  <div class="env-in">
+    <div class="env-kicker">THE WEDDING OF</div>
+    <div class="env-names">Rizky &amp; Aulia</div>
+    <div class="env-date">12 . 06 . 27</div>
+    <div class="env-wrap">
+      <div class="env-photos">
+        <div class="tape t1"></div><div class="tape t2"></div>
+        <div class="pol a"><img src="gallery/foto-01.jpg" onerror="this.src='https://media.sahdong.my.id/images/exc-01/exc01-arch-merak.png'" alt=""><small>us, always</small></div>
+        <div class="pol b"><img src="gallery/foto-02.jpg" onerror="this.src='https://media.sahdong.my.id/images/exc-01/exc01-frame-emas.png'" alt=""><small>the two of us</small></div>
+      </div>
+      <div class="envelope-card">
+        <div class="wax"><img src="https://media.sahdong.my.id/images/exc-01/exc01-ornamen-merak.png" onerror="this.onerror=null;this.src='image/exc-01/exc01-ornamen-merak.png'" alt=""></div>
+        <div class="env-guest">DEAR HONOURED GUEST<b id="guestName">Tamu Undangan</b></div>
+        <p class="type" style="font-size:11px;line-height:1.6;color:#6B5E4E">We saved you a seat.<br>Open this little envelope, please.</p>
+      </div>
     </div>
-    <div class="env-names">Rizky Pratama<span>&amp;</span>Aulia Putri</div>
-    <div class="env-date">15 . 02 . 2027 &nbsp;•&nbsp; JAKARTA</div>
-    <div class="env-to"><small>KEPADA YTH</small><b id="guestName">Tamu Undangan</b></div>
-    <button class="btn-open" id="openBtn" type="button">✉️ &nbsp;Buka Undangan</button>
-    <div class="env-foot">ROYAL EMERALD • EXCLUSIVE • SAHDONG</div>
+    <a href="#" class="btn-gold" id="openBtn">✉ OPEN INVITATION</a>
+    <div class="env-foot">Royal Emerald • EXC-01 • Scrapbook Edition</div>
   </div>
 </div>
 
-<div class="main" id="main">
-  <section class="hero">
-    <img class="hero-bg" src="https://media.sahdong.my.id/images/exc-01/exc01-bg-taman-emerald.jpg" alt="" onerror="this.onerror=null; this.src='image/exc-01/exc01-bg-taman-emerald.jpg'; this.onerror=function(){this.style.display='none'};"><div class="hero-scrim"></div>
-    <div class="hero-in">
-      <div class="kicker" style="color:var(--gold)">THE WEDDING OF</div>
-      <img class="hero-photo" src="https://media.sahdong.my.id/demo/gallery/foto-01.jpg" alt="Rizky & Aulia">
-      <h1>Rizky Pratama<span>&amp;</span>Aulia Putri</h1>
-      <div class="hero-date">15 FEBRUARI 2027 • JAKARTA</div>
-      <div class="count"><div><b id="d">00</b><small>HARI</small></div><div><b id="h">00</b><small>JAM</small></div><div><b id="m">00</b><small>MENIT</small></div><div><b id="s">00</b><small>DETIK</small></div></div>
+<div class="wrap" id="main">
+  <!-- FOR YOU -->
+  <section class="sec-cream" id="home"><div class="torn-top"></div>
+    <div class="kicker">with all our love,</div><div class="h2">For You</div>
+    <img class="divider-img" src="https://media.sahdong.my.id/images/exc-01/exc01-ornamen-divider.png" onerror="this.src='image/exc-01/exc01-ornamen-divider.png'" alt="">
+    <div class="polaroid-big"><div class="stamp">ROYAL<br>EMERALD<br>12.06.27</div><img src="gallery/foto-03.jpg" onerror="this.src='https://media.sahdong.my.id/images/exc-01/exc01-bg-taman-emerald.jpg'" alt=""><span>the two of us</span></div>
+    <p class="p-type">Assalamu'alaikum Wr. Wb.<br>Seeking the grace and blessings of Allah SWT, we are getting married and would love for you to join us and give your blessings.</p>
+    <p class="p-type" style="font-style:italic">“And among His signs is that He created for you spouses from among yourselves, so that you may find tranquillity in them.”</p>
+  </section>
+
+  <!-- COUPLE -->
+  <section class="sec-paper" id="couple"><div class="torn-top"></div>
+    <div class="kicker">two hearts, one story</div><div class="h2">The Couple</div>
+    <img class="divider-img" src="https://media.sahdong.my.id/images/exc-01/exc01-ornamen-divider.png" onerror="this.src='image/exc-01/exc01-ornamen-divider.png'" alt="">
+    <div class="couple-grid">
+      <div class="couple-card"><img src="gallery/foto-04.jpg" onerror="this.src='https://media.sahdong.my.id/images/exc-01/exc01-frame-emas.png'"><h3>Aulia</h3><p>the beloved<br>bride<br><br>Putri dari<br>Bapak Hendra &amp;<br>Ibu Ratna Sari</p></div>
+      <div class="couple-card"><img src="gallery/foto-05.jpg" onerror="this.src='https://media.sahdong.my.id/images/exc-01/exc01-arch-merak.png'"><h3>Rizky</h3><p>the beloved<br>groom<br><br>Putra dari<br>Bapak Bambang &amp;<br>Ibu Dewi Lestari</p></div>
+    </div>
+    <div class="and">&amp;</div>
+    <p class="p-type">Rizky &amp; Aulia —<br>dua orang yang ketemu di tempat yang nggak disangka, lalu memutuskan pulang ke rumah yang sama.</p>
+    <img class="orn" src="https://media.sahdong.my.id/images/exc-01/exc01-ornamen-corner.png" onerror="this.src='image/exc-01/exc01-ornamen-corner.png'" alt="">
+  </section>
+
+  <!-- STORY -->
+  <section class="sec-cream" id="story">
+    <div class="kicker">our little story</div><div class="h2">Our Story</div>
+    <div class="story">
+      <div class="story-item"><div class="ph"><img src="gallery/foto-06.jpg"><span class="type" style="font-size:10px">first met</span></div><div><h4>First met</h4><p>We met at a record shop, both reaching for the same album, then agreed to listen to it together.</p></div></div>
+      <div class="story-item"><div class="ph"><img src="gallery/foto-07.jpg"></div><div><h4>Hanging out</h4><p>Sore-sore keliling kota naik skuter tua. Tujuannya tak pernah jelas, pulangnya selalu kemalaman.</p></div></div>
+      <div class="story-item"><div class="ph"><img src="gallery/foto-08.jpg"></div><div><h4>Engagement</h4><p>In the living room at home, one ring box and one question. The answer came before the question was finished.</p></div></div>
     </div>
   </section>
 
-  <section id="mempelai"><div class="kicker">MEMPELAI</div><div class="title">Pengantin</div><img class="divider" src="https://media.sahdong.my.id/images/exc-01/exc01-ornamen-divider.png" alt="" onerror="this.onerror=null; this.src='image/exc-01/exc01-ornamen-divider.png'; this.onerror=function(){this.style.display='none'};">
-    <div class="card"><img class="person-photo" src="https://media.sahdong.my.id/demo/gallery/foto-01.jpg" alt="Rizky"><div class="person-name">Rizky Pratama</div><p class="sub">Putra dari pasangan<br><b style="color:#333">Bapak Ahmad &amp; Ibu Siti</b></p></div>
-    <div class="card"><img class="person-photo" src="https://media.sahdong.my.id/demo/gallery/foto-02.jpg" alt="Aulia"><div class="person-name">Aulia Putri</div><p class="sub">Putri dari pasangan<br><b style="color:#333">Bapak Hendra &amp; Ibu Rina</b></p></div>
+  <!-- SAVE THE DATE -->
+  <section class="sec-em" id="date"><div class="torn-top"></div>
+    <div class="kicker" style="color:var(--gold2)">mark the date,</div><div class="h2">Save The Date</div>
+    <div class="film" style="margin:18px 0"><div class="film-row"><div class="film-box"><small>SATURDAY</small><b>12</b><span>JUNE 2027</span></div></div></div>
+    <div class="countdown"><div><b id="cdD">188</b><small>DAYS</small></div><div><b id="cdH">17</b><small>HOURS</small></div><div><b id="cdM">06</b><small>MINUTES</small></div><div><b id="cdS">58</b><small>SECONDS</small></div></div>
+    <div style="text-align:center"><a href="#" class="btn-gold" onclick="alert('Tanggal disimpan! Sampai ketemu 12 Juni 2027');return false">SAVE THE DATE</a></div>
+    <div class="torn-bot"></div>
   </section>
 
-  <section id="acara" style="background:var(--em);color:#fff"><div class="kicker" style="color:var(--gold)">ACARA</div><div class="title" style="color:#fff">Akad &amp; Resepsi</div>
-    <div class="card"><b>AKAD NIKAH</b><p style="font-size:13px;margin-top:6px;line-height:1.6">Minggu, 15 Februari 2027<br>09.00 WIB • Jakarta</p></div>
-    <div class="card"><b>RESEPSI</b><p style="font-size:13px;margin-top:6px;line-height:1.6">Minggu, 15 Februari 2027<br>11.00 WIB • Jakarta</p></div>
-    <p><a class="btn" href="https://maps.google.com/?q=Jakarta" target="_blank">📍 Lihat Lokasi</a></p>
+  <!-- EVENTS -->
+  <section class="sec-cream" id="events">
+    <div class="kicker">our big day</div><div class="h2">Order of Events</div>
+    <div class="ticket"><h3>Solemnisation / Akad</h3><p>Saturday, June 12th, 2027<br>At 09:00 — 10:30 WIB<br>Masjid Raya Bandung<br>Jl. Asia Afrika No. 65, Bandung</p><a class="btn-line" href="https://maps.google.com/?q=Masjid+Raya+Bandung" target="_blank">VIEW LOCATION →</a></div>
+    <div class="ticket" style="transform:rotate(-.5deg)"><h3>Reception</h3><p>Saturday, June 12th, 2027<br>At 11:00 — 14:00 WIB<br>Gedung Merdeka<br>Jl. Asia Afrika No. 65, Bandung</p><a class="btn-line" href="https://maps.google.com/?q=Gedung+Merdeka+Bandung" target="_blank">VIEW LOCATION →</a></div>
+    <div style="text-align:center;margin-top:14px"><a href="#rsvp" class="btn-gold">RSVP →</a></div>
   </section>
 
-  <section id="galeri"><div class="kicker">GALERI</div><div class="title">Momen Kami</div><div class="gallery" id="gallery"></div></section>
+  <!-- GALLERY 20 -->
+  <section class="sec-em" id="gallery"><div class="torn-top"></div>
+    <div class="kicker">snippets of our moments</div><div class="h2" style="color:#fff">Gallery</div>
+    <p class="p-type">20 potret kecil — bukan galeri kaku, tapi scrapbook yang kami tempel satu-satu.</p>
+    <div class="gal" id="galleryGrid"></div>
+    <div class="torn-bot"></div>
+  </section>
 
-  <section id="love"><div class="kicker">LOVE STORY</div><div class="title">Perjalanan Kami</div>
-    <div class="timeline">
-      <div class="tl"><b>01</b><p><b>Pertemuan Pertama</b><br>Dari pertemuan yang tak disengaja, kami menemukan alasan untuk terus dekat.</p></div>
-      <div class="tl"><b>02</b><p><b>Menjalin Kasih</b><br>Hari-hari sederhana berubah menjadi cerita yang ingin kami jaga selamanya.</p></div>
-      <div class="tl"><b>03</b><p><b>Menuju Selamanya</b><br>Dan kini kami memilih melangkah bersama, di hadapan keluarga dan orang-orang tercinta.</p></div>
+  <!-- RSVP -->
+  <section class="sec-cream" id="rsvp">
+    <div class="kicker">do let us know</div><div class="h2">RSVP</div>
+    <div class="rsvp-env" style="margin-top:16px">
+      <div style="text-align:center"><div class="wax" style="margin:-10px auto 8px"><img src="https://media.sahdong.my.id/images/exc-01/exc01-ornamen-merak.png" onerror="this.src='image/exc-01/exc01-ornamen-merak.png'"></div></div>
+      <h3>Please confirm</h3><p class="type" style="font-size:12px;text-align:center;line-height:1.6">Please confirm your attendance using the form below.</p>
+      <label>Your full name</label><input placeholder="Nama lengkap">
+      <label>Whatsapp number ex: 6289xxxx</label><input placeholder="6289xxxx">
+      <label>Address / Company</label><input placeholder="Alamat / Perusahaan">
+      <label>Your Positions</label><select><option>Teman Mempelai</option><option>Keluarga</option><option>Rekan Kerja</option></select>
+      <label>Your Response</label><div class="radio"><label><input type="radio" name="rsvp" checked><span>Yes, I'll be there</span></label><label><input type="radio" name="rsvp"><span>Sorry, I can't</span></label></div>
+      <a href="#" class="btn-gold" style="display:block;text-align:center" onclick="alert('Terima kasih! RSVP kamu sudah terkirim.');return false">SUBMIT CONFIRMATION</a>
     </div>
   </section>
 
-  <section id="rsvp" style="background:#fff"><div class="kicker">RSVP</div><div class="title">Konfirmasi Kehadiran</div>
-    <div class="card"><input placeholder="Nama lengkap"><select><option>Hadir</option><option>Berhalangan</option></select><textarea rows="3" placeholder="Ucapan / pesan"></textarea><button class="btn" style="width:100%" onclick="alert('Terima kasih! RSVP terkirim.')">Kirim RSVP</button></div>
+  <!-- WISHES -->
+  <section class="sec-paper"><div class="kicker">write something for us</div><div class="h2">Wishes &amp; Prayers</div>
+    <div class="wish"><b>Dee</b> <small>• at Bogor</small><p class="type" style="font-size:12px;line-height:1.7">“Beautiful ♡ Selamat ya, langgeng sampai kakek nenek!”</p></div>
+    <div class="wish"><b>Our Wedding Link</b> <small>• Team</small><p class="type" style="font-size:12px;line-height:1.7">“Your blessings are more than enough. But if you'd like to give a token of love, you can do so via...”</p></div>
+    <input placeholder="Your full name"><input placeholder="Your address"><textarea rows="3" placeholder="Write your wish..."></textarea>
+    <a href="#" class="btn-gold" style="display:block;text-align:center" onclick="alert('Wish terkirim, makasih!');return false">SEND PRAYERS &amp; WISHES</a>
   </section>
 
-  <footer>© Hilmana Design || Dibuat Oleh Sahdong<br>EXC-01 Royal Emerald • PEAK • Masa aktif 12 bulan</footer>
+  <!-- GIFT -->
+  <section class="sec-cream"><div class="kicker">if you'd like</div><div class="h2">Wedding Gift</div>
+    <p class="p-type">Your presence is more than enough. But if you'd like to give a token of love, you can do so via:</p>
+    <div class="gift-card"><b>Bank Central Asia (BCA)</b><p>12132131231<br>a/n Our Wedding</p><button class="copy" onclick="navigator.clipboard&&navigator.clipboard.writeText('12132131231');this.textContent='COPIED ✓'">COPY NUMBER</button></div>
+    <div class="gift-card"><b>BCA — Eka Syafitri Dewi</b><p>0660580697<br>a/n Eka Syafitri Dewi</p><button class="copy" onclick="navigator.clipboard&&navigator.clipboard.writeText('0660580697');this.textContent='COPIED ✓'">COPY NUMBER</button></div>
+  </section>
+
+  <!-- THANK YOU -->
+  <section class="sec-em" style="text-align:center"><div class="torn-top"></div>
+    <div class="thank-photo"><img src="gallery/foto-09.jpg" onerror="this.src='https://media.sahdong.my.id/images/exc-01/exc01-bg-taman-emerald.jpg'"><span>today, forever</span></div>
+    <div class="kicker">thank you</div><div class="h2" style="color:#fff">Laras &amp; Bima</div>
+    <p class="p-type">It would make us so happy if you could come and give us your blessings.<br>Wassalamu'alaikum Wr. Wb.</p>
+    <div style="font-family:'Great Vibes',cursive;font-size:36px;color:var(--gold2);margin-top:10px">Rizky &amp; Aulia</div>
+  </section>
+  <footer>powered by<br><b style="font-family:'Playfair Display',serif;font-size:16px;color:var(--em)">SAHDONG</b> • EXC-01 Royal Emerald Scrapbook<br>Gallery 20 • Aktif 12 bulan</footer>
 </div>
 
-<nav class="bottomnav" id="bottomnav" style="display:none">
-  <a href="#mempelai" class="active">🏠<br>Beranda</a><a href="#mempelai">♥<br>Mempelai</a><a href="#acara">🕐<br>Acara</a><a href="#galeri">▦<br>Galeri</a><a href="#rsvp">✉<br>RSVP</a>
-</nav>
+<div class="bottomnav"><a href="#home" class="active">⌂<br>Home</a><a href="#couple">♡<br>Couple</a><a href="#story">✎<br>Story</a><a href="#gallery">▦<br>Gallery</a><a href="#rsvp">✉<br>RSVP</a></div>
+<div class="music" id="musicBtn" title="Music">♪</div>
+<audio id="song" loop></audio>
 
 <script>
-(function(){
-  // Guest name
-  try{
-    var p=new URLSearchParams(location.search); var to=p.get('to')||p.get('tamu');
-    if(to) document.getElementById('guestName').textContent=decodeURIComponent(to);
-  }catch(e){}
-  // Gallery 20
-  var g=document.getElementById('gallery');
-  for(var i=1;i<=20;i++){var im=document.createElement('img'); im.src='https://media.sahdong.my.id/demo/gallery/foto-'+String(i).padStart(2,'0')+'.jpg'; im.alt='Galeri '+i; g.appendChild(im);}
-  // Countdown
-  var target=new Date('2027-02-15T09:00:00+07:00').getTime();
-  function tick(){var n=new Date().getTime(),diff=Math.max(0,target-n);var el=function(id){return document.getElementById(id)}; if(el('d')) el('d').textContent=String(Math.floor(diff/86400000)).padStart(2,'0'); if(el('h')) el('h').textContent=String(Math.floor(diff%86400000/3600000)).padStart(2,'0'); if(el('m')) el('m').textContent=String(Math.floor(diff%3600000/60000)).padStart(2,'0'); if(el('s')) el('s').textContent=String(Math.floor(diff%60000/1000)).padStart(2,'0');}
-  setInterval(tick,1000); tick();
-  // ===== BUKA UNDANGAN — pakai addEventListener, BUKAN onclick inline (biar nggak ke-strip) =====
-  function openInvite(){
-    var env=document.getElementById('envelope');
-    if(!env) return;
-    if(env.classList.contains('opening')) return;
-    env.classList.add('opening');
-    setTimeout(function(){
-      env.style.display='none';
-      var m=document.getElementById('main'); if(m) m.classList.add('show');
-      var nav=document.getElementById('bottomnav'); if(nav) nav.style.display='flex';
-      document.body.classList.remove('lock');
-      window.scrollTo(0,0);
-    }, 550);
-  }
-  window.openInvite = openInvite; // fallback kalau ada yang manggil inline
-  document.addEventListener('DOMContentLoaded', function(){
-    var btn=document.getElementById('openBtn');
-    if(btn) btn.addEventListener('click', openInvite);
-    var env=document.getElementById('envelope');
-    if(env){ env.style.display='flex'; env.classList.remove('opening'); }
-    document.body.classList.add('lock');
-  });
-  // Fallback: kalau DOMContentLoaded sudah lewat, langsung pasang
-  var btn2=document.getElementById('openBtn');
-  if(btn2 && !btn2.dataset.bound){ btn2.dataset.bound='1'; btn2.addEventListener('click', openInvite); }
-  var env2=document.getElementById('envelope');
-  if(env2) env2.style.display='flex';
-})();
+// Loader
+let p=0;let li=setInterval(()=>{p=Math.min(100,p+Math.random()*18);document.getElementById('loadBar').style.width=p+'%';document.getElementById('loadTxt').textContent='preparing invitation... '+Math.floor(p)+'%';if(p>=100){clearInterval(li);setTimeout(()=>document.getElementById('loader').classList.add('hide'),350)}},180);
+// Guest name dari URL ?to=
+let to=new URLSearchParams(location.search).get('to');if(to){document.getElementById('guestName').textContent=decodeURIComponent(to)}
+// Countdown ke 12 Juni 2027
+let target=new Date('2027-06-12T09:00:00+07:00').getTime();function tick(){let d=target-Date.now();if(d<0)d=0;let dd=Math.floor(d/86400000),hh=Math.floor(d%86400000/3600000),mm=Math.floor(d%3600000/60000),ss=Math.floor(d%60000/1000);document.getElementById('cdD').textContent=dd;document.getElementById('cdH').textContent=String(hh).padStart(2,'0');document.getElementById('cdM').textContent=String(mm).padStart(2,'0');document.getElementById('cdS').textContent=String(ss).padStart(2,'0')}setInterval(tick,1000);tick();
+// Gallery 20 - scrapbook
+let g=document.getElementById('galleryGrid');let caps=['first date','our song','sore itu','di pasar','naik skuter','hujan','ketawa','pulang','lamaran','janji','pagi','senja','kota','taman','kopi','foto','kita','selalu','today','forever'];
+for(let i=1;i<=20;i++){let d=document.createElement('div');d.className='g';let n=String(i).padStart(2,'0');d.innerHTML='<img src="gallery/foto-'+n+'.jpg" onerror="this.onerror=null;this.src=\'https://media.sahdong.my.id/images/exc-01/exc01-bg-taman-emerald.jpg\'"><span>'+caps[i-1]+'</span>';g.appendChild(d)}
+// Open invitation
+document.getElementById('openBtn').addEventListener('click',e=>{e.preventDefault();document.getElementById('envelope').classList.add('hide');document.getElementById('main').scrollIntoView({behavior:'smooth'});let s=document.getElementById('song');let songs=['https://media.sahdong.my.id/audio/01-cinta-terakhir.mp3','https://media.sahdong.my.id/audio/02-masih.mp3','https://media.sahdong.my.id/audio/03-my-love.mp3','https://media.sahdong.my.id/audio/04-nothings-gonna-changes-my-love-for-you.mp3'];s.src=songs[Math.floor(Math.random()*songs.length)];s.play().catch(()=>{})});
+let playing=false;document.getElementById('musicBtn').addEventListener('click',()=>{let s=document.getElementById('song');if(!s.src){s.src='https://media.sahdong.my.id/audio/03-my-love.mp3'}if(playing){s.pause();playing=false;document.getElementById('musicBtn').textContent='♪'}else{s.play().catch(()=>{});playing=true;document.getElementById('musicBtn').textContent='❚❚'}});
 </script>
 </body></html>
