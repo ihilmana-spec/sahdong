@@ -1,4 +1,3 @@
-
 async function hashToken(token) {
   const hash = await crypto.subtle.digest(
     "SHA-256",
@@ -151,7 +150,7 @@ export async function onRequestPost({ request, env }) {
     ).trim().toUpperCase();
 
     const templateMatch = templateCode.match(
-      /^(BSC|PRM|EXC)-(0[1-9]|10)$/
+      /^(BSC|PRM|EXC)-(0[1-9]|[1-9][0-9])$/
     );
 
     if (!templateMatch) {
@@ -170,20 +169,51 @@ export async function onRequestPost({ request, env }) {
       );
     }
 
-    // Cegah pembuatan pesanan ganda untuk undangan yang sama.
+    // FIX DOKU 1: Kalau order pending sudah ada, jangan 409.
+    // Kembalikan order lama supaya frontend bisa lanjut panggil
+    // /api/doku/create-payment dengan order_id yang sama (retry bayar).
+    // Kalau dibikin 409, user yang gagal bayar / tutup QRIS jadi ke-lock, nggak bisa bayar lagi.
     const existingOrder = await env.DB.prepare(`
-      SELECT id, order_number, status
-      FROM orders
-      WHERE invitation_id = ?
-        AND user_id = ?
+      SELECT
+        o.id, o.order_number, o.status, o.amount, o.package_name, o.created_at,
+        p.id AS payment_id, p.status AS payment_status
+      FROM orders o
+      LEFT JOIN payments p ON p.order_id = o.id
+      WHERE o.invitation_id = ?
+        AND o.user_id = ?
       LIMIT 1
     `).bind(invitationId, auth.user.id).first();
 
     if (existingOrder) {
-      return jsonError(
-        "Undangan ini sudah memiliki pesanan. Silakan buka detail pesanan Anda.",
-        409
-      );
+      // Order sudah paid / sudah diproses -> tetap tolak bikin baru
+      if (existingOrder.status === "paid" || existingOrder.payment_status === "paid" || existingOrder.status === "processing") {
+        return jsonError(
+          "Undangan ini sudah memiliki pesanan. Silakan buka detail pesanan Anda.",
+          409
+        );
+      }
+      // Order masih pending -> kembalikan order lama untuk retry DOKU
+      return Response.json({
+        success: true,
+        message: "Pesanan masih menunggu pembayaran. Melanjutkan ke pembayaran.",
+        is_existing: true,
+        order: {
+          id: existingOrder.id,
+          order_number: existingOrder.order_number,
+          invitation_id: invitationId,
+          invitation_title: invitation.title,
+          template_code: templateCode,
+          package: existingOrder.package_name,
+          amount: existingOrder.amount,
+          duration_months: selectedPackage.duration_months,
+          activation_date: null,
+          status: existingOrder.status,
+          payment: {
+            id: existingOrder.payment_id,
+            status: existingOrder.payment_status || "pending"
+          }
+        }
+      }, { status: 200 });
     }
 
     const orderId = crypto.randomUUID();
