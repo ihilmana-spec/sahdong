@@ -64,7 +64,7 @@ async function findUniqueSlug(env, baseSlug, excludeId) {
 }
 
 function isValidTemplate(code) {
-  return /^(BSC|PRM|EXC)-(0[1-9]|10)$/.test(code);
+  return /^(BSC|PRM|EXC)-(0[1-9]|[1-9][0-9])$/.test(code);
 }
 
 async function authenticateCustomer(request, env) {
