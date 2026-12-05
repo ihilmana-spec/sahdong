@@ -251,9 +251,9 @@ footer{padding:12px 12px calc(78px + env(safe-area-inset-bottom));text-align:cen
     <div class="glass">
       <div style="text-align:center"><span class="eyebrow">Cerita Kami</span><h2 class="sec">Kisah Cinta Kami<span class="dot">.</span></h2><p class="sec-sub">Dari takdir pertama, sampai janji suci</p></div>
       <div class="timeline">
-        <div class="tl"><div class="chapter">Bab I · Pertemuan</div><h3>Ditakdirkan Bertemu</h3><p>Dari ribuan kemungkinan di dunia ini, Tuhan memilih mempertemukan dua hati pada waktu yang paling tepat — bukan kebetulan, tapi takdir yang ditulis dengan indah.</p></div>
-        <div class="tl"><div class="chapter">Bab II · Perjalanan</div><h3>Cerita Yang Kami Tulis</h3><p id="loveStoryText"></p></div>
-        <div class="tl"><div class="chapter">Bab III · Selamanya</div><h3>Menuju Halal</h3><p>Dan kini, di hadapan keluarga dan sahabat tercinta, kami siap mengucapkan janji suci — untuk berjalan bersama, dalam suka dan duka, sampai akhir hayat.</p></div>
+        <div class="tl"><div class="chapter">Bab I · Pertemuan</div><h3 id="loveStoryTitle1">Ditakdirkan Bertemu</h3><p id="loveStoryText1">Dari ribuan kemungkinan di dunia ini, Tuhan memilih mempertemukan dua hati pada waktu yang paling tepat — bukan kebetulan, tapi takdir yang ditulis dengan indah.</p></div>
+        <div class="tl"><div class="chapter">Bab II · Perjalanan</div><h3 id="loveStoryTitle2">Cerita Yang Kami Tulis</h3><p id="loveStoryText2"></p></div>
+        <div class="tl"><div class="chapter">Bab III · Selamanya</div><h3 id="loveStoryTitle3">Menuju Halal</h3><p id="loveStoryText3">Dan kini, di hadapan keluarga dan sahabat tercinta, kami siap mengucapkan janji suci — untuk berjalan bersama, dalam suka dan duka, sampai akhir hayat.</p></div>
       </div>
       <div class="story-sign" id="loveStorySign"></div>
     </div>
@@ -412,8 +412,17 @@ function renderInvitation(invitation, data, groom, bride, isDemo=false){
    text("receptionInfo", formatDate(data.receptionDate || data.akadDate)); text("receptionTime", formatTime(data.receptionTime || data.akadTime));
    text("receptionVenue", rec.venue); text("receptionAddress", rec.address);
    [["akadMapsButton", data.akadMapsUrl, akad],["receptionMapsButton", data.receptionMapsUrl, rec]].forEach(([id,url,loc])=>{ const el = $(id); if(!el) return; const q = [loc && loc.venue, loc && loc.address].filter(Boolean).join(", "); const fallback = q ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q) : ""; const finalUrl = validMapUrl(url) ? url : fallback; if(finalUrl){ el.href = finalUrl; el.hidden = false; } });
-   const story = data.loveStoryMode === "custom" ? (data.loveStory||"") : (data.loveStory || "Dari sebuah perkenalan yang sederhana, Tuhan menulis cerita yang indah. Hari ini, kami siap menulis bab berikutnya — bersama, selamanya.");
-   text("loveStoryText", story); text("loveStorySign", first + " & " + second);
+   // LOVE STORY 3 BAB — 6 kolom: Title1/Content1, Title2/Content2, Title3/Content3.
+   // Fallback: data lama yang cuma punya loveStory tunggal tetap tampil di Bab II.
+   // Kalau kolom kosong, pakai teks default bawaan template (nggak pernah blank).
+   const pickStory = (v, fallback) => { const s = String(v == null ? "" : v).trim(); return s || fallback; };
+   text("loveStoryTitle1", pickStory(data.loveStoryTitle1 || data.loveStory1Title, "Ditakdirkan Bertemu"));
+   text("loveStoryText1", pickStory(data.loveStoryContent1 || data.loveStory1 || data.loveStoryText1, "Dari ribuan kemungkinan di dunia ini, Tuhan memilih mempertemukan dua hati pada waktu yang paling tepat — bukan kebetulan, tapi takdir yang ditulis dengan indah."));
+   text("loveStoryTitle2", pickStory(data.loveStoryTitle2 || data.loveStory2Title, "Cerita Yang Kami Tulis"));
+   text("loveStoryText2", pickStory(data.loveStoryContent2 || data.loveStory2 || data.loveStoryText2 || data.loveStory, "Dari sebuah perkenalan yang sederhana, Tuhan menulis cerita yang indah. Hari ini, kami siap menulis bab berikutnya — bersama, selamanya."));
+   text("loveStoryTitle3", pickStory(data.loveStoryTitle3 || data.loveStory3Title, "Menuju Halal"));
+   text("loveStoryText3", pickStory(data.loveStoryContent3 || data.loveStory3 || data.loveStoryText3, "Dan kini, di hadapan keluarga dan sahabat tercinta, kami siap mengucapkan janji suci — untuk berjalan bersama, dalam suka dan duka, sampai akhir hayat."));
+   text("loveStorySign", first + " & " + second);
    text("bankName", data.bankName || "Informasi Rekening"); text("accountNumber", data.accountNumber || "Informasi rekening belum tersedia"); text("accountOwner", data.accountOwner ? (String(data.accountOwner).trim().toLowerCase().startsWith("a.n.") ? data.accountOwner : "a.n. " + data.accountOwner) : "");
    const closing = $("closingNames"); closing.innerHTML = ""; const ce = document.createElement("em"); ce.textContent = first; closing.append(ce, document.createTextNode(" & " + second));
    text("closingNames2", first + " & " + second);
