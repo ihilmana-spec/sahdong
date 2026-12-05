@@ -346,10 +346,17 @@
 
     function validateTemplate() {
       const match = templateCode.match(
-        /^(BSC|PRM|EXC)-(0[1-9]|10)$/
+        /^(BSC|PRM|EXC)-(\d{2})$/
       );
 
-      if (!match) {
+      // BSC ada 01-12, PRM/EXC ada 01-10.
+      // Regex lama (0[1-9]|10) bikin BSC-11 & BSC-12
+      // mental jadi "Template tidak ditemukan" di halaman pesan,
+      // padahal server invitations/orders udah nerima 01-99.
+      const num = match ? parseInt(match[2], 10) : 0;
+      const max = match && match[1] === "BSC" ? 12 : 10;
+
+      if (!match || num < 1 || num > max) {
         templateElement.textContent = "Tidak valid";
         packageNameElement.textContent = "Template tidak ditemukan";
         packagePriceElement.textContent = "-";
