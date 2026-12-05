@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>The Wedding of Rizky & Aulia — EXC-01 Royal Emerald PEAK</title>
+<title>The Wedding of Rizky & Aulia — EXC-01 Royal Emerald PEAK FIXED — Bisa Dibuka + Animasi</title>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;600&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--em:#0F3D2E;--em2:#0A2E22;--gold:#D9C49C;--gold2:#B89A68;--cream:#F7F3EB;--ink:#2b2b2b}
@@ -52,8 +52,40 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radiu
 .bottomnav{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;background:#fff;border-top:1px solid #eee;display:flex;z-index:100;padding:8px 0 12px}
 .bottomnav a{flex:1;text-align:center;text-decoration:none;color:#888;font-size:11px}.bottomnav a.active{color:var(--em);font-weight:600}
 footer{padding:22px 20px 92px;text-align:center;font-size:11px;color:#888;background:var(--cream)}
+
+/* ===== PEAK ANIMASI + EFEK — balik lagi tapi aman, CSS doang, nggak bikin layout kacau ===== */
+@keyframes peakKenBurns{0%{transform:scale(1)}100%{transform:scale(1.12)}}
+@keyframes peakFloatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes peakFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes peakShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes peakBtnGlow{0%,100%{box-shadow:0 10px 24px rgba(0,0,0,.45),0 0 14px rgba(217,196,156,.35)}50%{box-shadow:0 10px 24px rgba(0,0,0,.45),0 0 32px rgba(217,196,156,.85)}}
+@keyframes peakPetalFall{0%{transform:translateY(-10px) rotate(0deg);opacity:0}10%{opacity:.9}100%{transform:translateY(105vh) rotate(340deg);opacity:0}}
+@keyframes peakEnvelopeIn{from{opacity:0;transform:scale(.96) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes peakEnvelopeOut{to{opacity:0;transform:scale(1.04) translateY(-14px);visibility:hidden}}
+.envelope .bg{animation:peakKenBurns 18s ease-in-out infinite alternate}
+.env-frame{animation:peakEnvelopeIn .7s ease both}
+.env-photo-wrap{animation:peakFloatY 5s ease-in-out infinite}
+.env-names{background:linear-gradient(100deg,#fff 30%,#F5EAD0 45%,#D9C49C 50%,#F5EAD0 55%,#fff 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:peakShimmer 4.5s linear infinite}
+.btn-open{animation:peakBtnGlow 2.4s ease-in-out infinite}
+.main.show section{animation:peakFadeUp .7s ease both}
+.main.show section:nth-child(2){animation-delay:.08s}.main.show section:nth-child(3){animation-delay:.16s}
+/* Kelopak + debu emas — posisi fixed, pointer-events none, nggak ganggu klik */
+.peak-petals{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+.peak-petals i{position:absolute;top:-12px;width:9px;height:9px;border-radius:50% 0 50% 50%;background:linear-gradient(135deg,#F5EAD0,#D9C49C);opacity:0;animation:peakPetalFall linear infinite}
+.peak-petals i:nth-child(1){left:8%;animation-duration:11s;animation-delay:0s}
+.peak-petals i:nth-child(2){left:22%;animation-duration:14s;animation-delay:2s}
+.peak-petals i:nth-child(3){left:38%;animation-duration:12s;animation-delay:4s}
+.peak-petals i:nth-child(4){left:55%;animation-duration:15s;animation-delay:1s}
+.peak-petals i:nth-child(5){left:70%;animation-duration:13s;animation-delay:3s}
+.peak-petals i:nth-child(6){left:84%;animation-duration:16s;animation-delay:5s}
+.peak-petals i:nth-child(7){left:94%;animation-duration:12s;animation-delay:2.5s}
+/* Envelope pas dibuka: animasi keluar dulu baru hilang, biar berasa kebuka bukan langsung ilang */
+.envelope.opening{animation:peakEnvelopeOut .55s ease forwards}
+.envelope.opening .env-frame{animation:peakEnvelopeOut .55s ease forwards}
+
 </style></head>
 <body>
+<div class="peak-petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="envelope" id="envelope">
   <img class="bg" src="https://media.sahdong.my.id/images/exc-01/exc01-06-bg-taman-emerald.webp" alt="" onerror="this.style.display='none'">
   <div class="scrim"></div>
@@ -72,7 +104,7 @@ footer{padding:22px 20px 92px;text-align:center;font-size:11px;color:#888;backgr
     <div class="env-names">Rizky Pratama<span>&amp;</span>Aulia Putri</div>
     <div class="env-date">15 . 02 . 2027 &nbsp;•&nbsp; JAKARTA</div>
     <div class="env-to"><small>KEPADA YTH</small><b id="guestName">Tamu Undangan</b></div>
-    <button class="btn-open" onclick="openInvite()">✉️ &nbsp;Buka Undangan</button>
+    <button class="btn-open" id="openBtn" type="button">✉️ &nbsp;Buka Undangan</button>
     <div class="env-foot">ROYAL EMERALD • EXCLUSIVE • SAHDONG</div>
   </div>
 </div>
@@ -122,14 +154,46 @@ footer{padding:22px 20px 92px;text-align:center;font-size:11px;color:#888;backgr
 </nav>
 
 <script>
-var p=new URLSearchParams(location.search); var to=p.get('to')||p.get('tamu');
-if(to) document.getElementById('guestName').textContent=decodeURIComponent(to);
-var g=document.getElementById('gallery');
-for(var i=1;i<=20;i++){var im=document.createElement('img'); im.src='https://media.sahdong.my.id/demo/gallery/foto-'+String(i).padStart(2,'0')+'.jpg'; im.alt='Galeri '+i; g.appendChild(im);}
-function openInvite(){document.getElementById('envelope').style.display='none';document.getElementById('main').classList.add('show');document.getElementById('bottomnav').style.display='flex';window.scrollTo(0,0);}
-var target=new Date('2027-02-15T09:00:00+07:00').getTime();
-function tick(){var n=new Date().getTime(),diff=Math.max(0,target-n);document.getElementById('d').textContent=String(Math.floor(diff/86400000)).padStart(2,'0');document.getElementById('h').textContent=String(Math.floor(diff%86400000/3600000)).padStart(2,'0');document.getElementById('m').textContent=String(Math.floor(diff%3600000/60000)).padStart(2,'0');document.getElementById('s').textContent=String(Math.floor(diff%60000/1000)).padStart(2,'0');}
-setInterval(tick,1000); tick();
-document.getElementById('envelope').style.display='flex';
+(function(){
+  // Guest name
+  try{
+    var p=new URLSearchParams(location.search); var to=p.get('to')||p.get('tamu');
+    if(to) document.getElementById('guestName').textContent=decodeURIComponent(to);
+  }catch(e){}
+  // Gallery 20
+  var g=document.getElementById('gallery');
+  for(var i=1;i<=20;i++){var im=document.createElement('img'); im.src='https://media.sahdong.my.id/demo/gallery/foto-'+String(i).padStart(2,'0')+'.jpg'; im.alt='Galeri '+i; g.appendChild(im);}
+  // Countdown
+  var target=new Date('2027-02-15T09:00:00+07:00').getTime();
+  function tick(){var n=new Date().getTime(),diff=Math.max(0,target-n);var el=function(id){return document.getElementById(id)}; if(el('d')) el('d').textContent=String(Math.floor(diff/86400000)).padStart(2,'0'); if(el('h')) el('h').textContent=String(Math.floor(diff%86400000/3600000)).padStart(2,'0'); if(el('m')) el('m').textContent=String(Math.floor(diff%3600000/60000)).padStart(2,'0'); if(el('s')) el('s').textContent=String(Math.floor(diff%60000/1000)).padStart(2,'0');}
+  setInterval(tick,1000); tick();
+  // ===== BUKA UNDANGAN — pakai addEventListener, BUKAN onclick inline (biar nggak ke-strip) =====
+  function openInvite(){
+    var env=document.getElementById('envelope');
+    if(!env) return;
+    if(env.classList.contains('opening')) return;
+    env.classList.add('opening');
+    setTimeout(function(){
+      env.style.display='none';
+      var m=document.getElementById('main'); if(m) m.classList.add('show');
+      var nav=document.getElementById('bottomnav'); if(nav) nav.style.display='flex';
+      document.body.classList.remove('lock');
+      window.scrollTo(0,0);
+    }, 550);
+  }
+  window.openInvite = openInvite; // fallback kalau ada yang manggil inline
+  document.addEventListener('DOMContentLoaded', function(){
+    var btn=document.getElementById('openBtn');
+    if(btn) btn.addEventListener('click', openInvite);
+    var env=document.getElementById('envelope');
+    if(env){ env.style.display='flex'; env.classList.remove('opening'); }
+    document.body.classList.add('lock');
+  });
+  // Fallback: kalau DOMContentLoaded sudah lewat, langsung pasang
+  var btn2=document.getElementById('openBtn');
+  if(btn2 && !btn2.dataset.bound){ btn2.dataset.bound='1'; btn2.addEventListener('click', openInvite); }
+  var env2=document.getElementById('envelope');
+  if(env2) env2.style.display='flex';
+})();
 </script>
 </body></html>
