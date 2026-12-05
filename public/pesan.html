@@ -290,7 +290,22 @@
 
   <script>
     const params = new URLSearchParams(window.location.search);
-    const templateCode = (params.get("template") || "").trim().toUpperCase();
+    // Toleran: katalog kirim ?template=, tapi ada link lama / manual
+    // yang kirim ?code= / ?template_code= / ?id=. Ambil yang ada.
+    const rawTemplateParam =
+      params.get("template") ||
+      params.get("code") ||
+      params.get("template_code") ||
+      params.get("id") ||
+      "";
+    // Normalisasi: buang spasi/underscore, uppercase,
+    // BSC12 / BSC_12 / bsc-12 -> BSC-12. Ambil pola pertama yang ketemu
+    // biar "?template=BSC-12-extra" atau "?template= BSC-12 " tetap lolos.
+    const cleanedParam = rawTemplateParam.trim().toUpperCase().replace(/[\s_]+/g, "");
+    const extracted = cleanedParam.match(/(BSC|PRM|EXC)-?(\d{1,2})/);
+    const templateCode = extracted
+      ? extracted[1] + "-" + extracted[2].padStart(2, "0")
+      : cleanedParam;
 
     const templateElement = document.getElementById("templateCode");
     const packageNameElement = document.getElementById("packageName");
@@ -363,7 +378,9 @@
         packageDurationElement.textContent = "-";
 
         showMessage(
-          "Kode template tidak valid. Silakan pilih template melalui katalog SAHDONG.",
+          "Kode template tidak valid (diterima: \"" +
+            (rawTemplateParam || "(kosong)") +
+            "\"). Silakan pilih template melalui katalog SAHDONG.",
           "error"
         );
 
