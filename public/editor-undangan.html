@@ -174,6 +174,9 @@ input:focus,textarea:focus,select:focus {
   font-size:13px;
   line-height:1.6;
 }
+.love-chapter{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fcfbf8;margin-bottom:14px}
+.love-chapter h3{font-size:14px;margin:0 0 12px;color:var(--gold)}
+.love-locked{display:none;margin-top:12px;padding:12px;background:#fff0ee;border:1px solid #f0c9c3;border-radius:8px;color:#a33225;font-size:13px;line-height:1.6}
 .gallery-intro,.section-help {
   color:var(--muted);
   font-size:13px;
@@ -497,22 +500,58 @@ input:focus,textarea:focus,select:focus {
       </div>
 
       <div class="section">
-        <h2>06. Cerita Cinta</h2>
+        <h2>06. Cerita Cinta — 3 Bab</h2>
         <p class="section-help">
-          Pilih cerita bawaan desain, tulis cerita sendiri, atau sembunyikan bagian cerita cinta.
+          Pilih cerita bawaan desain, tulis 3 bab cerita sendiri, atau sembunyikan bagian cerita cinta.
+          Setiap bab punya Judul + Isi sendiri.
         </p>
+        <div class="love-locked" id="loveStoryLockedNote">
+          🔒 Fitur Love Story terkunci untuk paket <strong>Basic</strong>.<br>
+          Pelanggan paket Basic memakai cerita bawaan template. Upgrade ke <strong>Premium / Exclusive</strong> untuk edit 3 bab cerita sendiri.
+        </div>
         <div class="field">
           <label for="loveStoryMode">Tampilan Cerita Cinta</label>
           <select id="loveStoryMode">
             <option value="template">Gunakan cerita bawaan template</option>
-            <option value="custom">Gunakan cerita buatan sendiri</option>
+            <option value="custom">Gunakan cerita buatan sendiri (3 Bab)</option>
             <option value="hidden">Sembunyikan cerita cinta</option>
           </select>
         </div>
-        <div class="field" id="loveStoryCustomField">
-          <label for="loveStory">Cerita Perjalanan Cinta</label>
-          <textarea id="loveStory" maxlength="5000" placeholder="Tuliskan cerita perjalanan cinta kalian..."></textarea>
-          <div class="gallery-help">Isi bagian ini hanya digunakan jika memilih cerita buatan sendiri.</div>
+        <div id="loveStoryCustomField">
+          <div class="love-chapter">
+            <h3>Bab 1</h3>
+            <div class="field">
+              <label for="loveStoryTitle1">Judul Bab 1</label>
+              <input id="loveStoryTitle1" maxlength="120" placeholder="Contoh: Pertemuan">
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="loveStory1">Isi Bab 1</label>
+              <textarea id="loveStory1" maxlength="5000" placeholder="Tuliskan cerita Bab 1..."></textarea>
+            </div>
+          </div>
+          <div class="love-chapter">
+            <h3>Bab 2</h3>
+            <div class="field">
+              <label for="loveStoryTitle2">Judul Bab 2</label>
+              <input id="loveStoryTitle2" maxlength="120" placeholder="Contoh: Perjalanan">
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="loveStory2">Isi Bab 2</label>
+              <textarea id="loveStory2" maxlength="5000" placeholder="Tuliskan cerita Bab 2..."></textarea>
+            </div>
+          </div>
+          <div class="love-chapter">
+            <h3>Bab 3</h3>
+            <div class="field">
+              <label for="loveStoryTitle3">Judul Bab 3</label>
+              <input id="loveStoryTitle3" maxlength="120" placeholder="Contoh: Menuju Halal">
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="loveStory3">Isi Bab 3</label>
+              <textarea id="loveStory3" maxlength="5000" placeholder="Tuliskan cerita Bab 3..."></textarea>
+            </div>
+          </div>
+          <div class="gallery-help">6 kolom ini hanya digunakan jika memilih cerita buatan sendiri (3 Bab).</div>
         </div>
       </div>
 
@@ -655,10 +694,15 @@ input:focus,textarea:focus,select:focus {
         <a id="publicInvitationLink" href="#" target="_blank" rel="noopener">Buka Undangan</a>
         <div class="guest-bulk" id="guestLinkBox">
           <h4>Daftar Tamu</h4>
-          <textarea id="bulkGuestNames" placeholder="Nama tamu, 1 per baris"></textarea>
+          <textarea id="bulkGuestNames" placeholder="Nama tamu, 1 per baris
+Contoh:
+Budi - 081234567890
+Sinta, 628123456789
+Andi (tanpa nomor juga bisa)"></textarea>
           <div class="guest-actions">
             <button type="button" class="btn-publish" id="bulkGuestButton" onclick="makeBulkGuestLinks()">Buat Daftar Tamu</button>
             <button type="button" class="btn-copy" id="copyAllInviteButton" onclick="copyAllInviteLinks()" style="display:none">Salin Semua Link Undangan</button>
+            <button type="button" class="btn-copy" id="copyAllWaButton" onclick="copyAllWaLinks()" style="display:none">Salin Semua Pesan WA</button>
           </div>
           <p id="guestLinkNote" style="font-size:12px;color:#5e695e;margin:8px 0 0"></p>
           <div class="guest-list" id="bulkGuestList"></div>
@@ -677,7 +721,8 @@ const fields = [
   "brideFather","brideMother","akadDate","akadTime",
   "akadVenue","akadAddress","akadLocation","akadMapsUrl","receptionDate","receptionTime",
   "receptionVenue","receptionAddress","receptionLocation","receptionMapsUrl","loveStoryMode",
-  "loveStory","bankName","accountNumber","accountOwner","closing"
+  "loveStoryTitle1","loveStory1","loveStoryTitle2","loveStory2","loveStoryTitle3","loveStory3",
+  "bankName","accountNumber","accountOwner","closing"
 ];
 
 const $ = id => document.getElementById(id);
@@ -728,6 +773,9 @@ function getFormData() {
   // kena efeknya karena mereka mengutamakan akadVenue / receptionVenue.
   data.akadLocation = data.akadVenue;
   data.receptionLocation = data.receptionVenue;
+  // Kompat template lama: template yang masih baca field tunggal loveStory
+  // tetap dapat isi Bab 1.
+  data.loveStory = data.loveStory1 || "";
   return data;
 }
 
@@ -748,17 +796,40 @@ function fillForm(data) {
   $("akadMapsUrl").value = data.akadMapsUrl || "";
   $("receptionMapsUrl").value = data.receptionMapsUrl || data.mapsUrl || "";
 
+  // Migrasi data lama: undangan yang dulu cuma punya 1 kolom loveStory,
+  // isinya dipindah ke Bab 1 biar nggak hilang.
+  if (!data.loveStory1 && data.loveStory) {
+    data.loveStory1 = data.loveStory;
+    $("loveStory1").value = data.loveStory;
+  }
+
+  const hasCustomStory = !!(data.loveStoryTitle1 || data.loveStory1 || data.loveStoryTitle2 || data.loveStory2 || data.loveStoryTitle3 || data.loveStory3 || data.loveStory);
   $("loveStoryMode").value =
-    data.loveStoryMode || (data.loveStory ? "custom" : "template");
+    data.loveStoryMode || (hasCustomStory ? "custom" : "template");
 
   updateLoveStoryMode();
 }
 
-function updateLoveStoryMode() {
-  const custom = $("loveStoryMode").value === "custom";
+function isBasicPackage() {
+  const tpl = String(window.__sahdongTemplate || "").toUpperCase();
+  if (tpl.startsWith("BSC-")) return true;
+  const pkg = String(galleryPackageName || "").toLowerCase();
+  if (pkg.includes("basic") || pkg.includes("bsc")) return true;
+  return false;
+}
 
-  $("loveStoryCustomField").style.display = custom ? "block" : "none";
-  $("loveStory").disabled = invitationPublished || !custom;
+function updateLoveStoryMode() {
+  const basic = isBasicPackage();
+  const custom = $("loveStoryMode").value === "custom";
+  const locked = invitationPublished || basic;
+
+  $("loveStoryLockedNote").style.display = basic ? "block" : "none";
+  $("loveStoryCustomField").style.display = (custom && !basic) ? "block" : "none";
+
+  $("loveStoryMode").disabled = locked;
+  ["loveStoryTitle1","loveStory1","loveStoryTitle2","loveStory2","loveStoryTitle3","loveStory3"].forEach(id => {
+    $(id).disabled = locked || !custom;
+  });
 }
 
 function formatDate(value) {
@@ -965,20 +1036,28 @@ function renderBulkGuests(guests) {
   const list = $("bulkGuestList");
   list.innerHTML = "";
   $("copyAllInviteButton").style.display = guests.length ? "" : "none";
+  $("copyAllWaButton").style.display = guests.length ? "" : "none";
   if (!guests.length) return;
   guests.forEach((guest, idx) => {
     const item = document.createElement("div");
     item.className = "guest-item";
     const nameEl = document.createElement("strong");
     nameEl.textContent = (idx + 1) + ". " + guest.name;
+    if (guest.phone) {
+      const phoneEl = document.createElement("small");
+      phoneEl.textContent = "+" + guest.phone;
+      item.appendChild(phoneEl);
+    }
     const waMsg = guestWaMessage(guest);
     const inviteUrl = guestInviteLink(guest.name);
     const btns = document.createElement("div");
     btns.className = "guest-row-btns";
     const waBtn = document.createElement("a");
-    waBtn.href = "https://wa.me/?text=" + encodeURIComponent(waMsg);
+    waBtn.href = guest.phone
+      ? "https://wa.me/" + guest.phone + "?text=" + encodeURIComponent(waMsg)
+      : "https://wa.me/?text=" + encodeURIComponent(waMsg);
     waBtn.target = "_blank"; waBtn.rel = "noopener noreferrer";
-    waBtn.className = "wa-link"; waBtn.textContent = "Bagikan ke WhatsApp";
+    waBtn.className = "wa-link"; waBtn.textContent = guest.phone ? "Kirim ke WhatsApp" : "Bagikan ke WhatsApp";
     const copyInviteBtn = document.createElement("button");
     copyInviteBtn.type = "button"; copyInviteBtn.className = "btn-copy"; copyInviteBtn.textContent = "Salin Link";
     copyInviteBtn.addEventListener("click", async () => { await copyText(inviteUrl); $("guestLinkNote").textContent = "Link disalin."; });
@@ -1006,7 +1085,7 @@ async function makeBulkGuestLinks() {
   if (!guests.length) { $("guestLinkNote").textContent = "Isi dulu 1 nama tamu."; $("bulkGuestNames").focus(); return; }
   renderBulkGuests(guests);
   const withWa = guests.filter(g => g.phone).length;
-  $("guestLinkNote").textContent = guests.length + " tamu.";
+  $("guestLinkNote").textContent = guests.length + " tamu" + (withWa ? " • " + withWa + " ada nomor WA (tombol langsung ke nomornya)" : " • belum ada nomor WA, tombol buka picker kontak");
 }
 async function copyAllWaLinks() {
   const guests = window.__sahdongBulkGuests || [];
@@ -1234,9 +1313,6 @@ async function uploadPortrait(role) {
     formData.append("portrait",role);
     formData.append("photo",compressedFile);
 
-    // DIAGNOSA SEMENTARA — hapus setelah ketemu penyebabnya.
-    alert("DIAGNOSA FOTO MEMPELAI\nFile dipilih: " + file.name + " (" + file.type + ", " + file.size + " byte)\nFile dikirim: " + compressedFile.name + " (" + compressedFile.type + ", " + compressedFile.size + " byte)\nField FormData: " + [...formData.keys()].join(", "));
-
     button.textContent = "Mengunggah foto...";
 
     const result = await apiJson(galleryApiUrl(),{
@@ -1293,7 +1369,8 @@ async function deletePortrait(role) {
       headers:{"Content-Type":"application/json"},
       body:JSON.stringify({
         key:portraits[role].key,
-        role
+        role:"portrait",
+        portrait:role
       })
     });
 
@@ -1331,6 +1408,7 @@ async function loadGallery() {
 
     renderGallery();
     renderPortraits();
+    updateLoveStoryMode();
 
   } catch (error) {
     $("galleryQuota").textContent = "Kuota galeri belum dapat dimuat.";
@@ -1473,70 +1551,56 @@ async function uploadPhoto() {
   renderGallery();
 
   const button = $("uploadPhotoButton");
-  const failed = [];
-  let uploaded = 0;
+  button.textContent = "Mengompres foto...";
 
   try {
-    // Kirim SATU PER SATU secara otomatis — user pilih banyak foto sekali,
-    // editor yang ngirim satu-satu ke server sampai semua ke-upload.
-    for (let index = 0; index < files.length; index++) {
-      const original = files[index];
+    const compressedFiles = [];
 
+    for (let index = 0; index < files.length; index++) {
       button.textContent =
         "Mengompres foto " + (index + 1) + "/" + files.length + "...";
 
-      let compressed;
-      try {
-        compressed = await compressImage(original);
-      } catch {
-        failed.push(original.name + " (gagal dikompres)");
-        continue;
-      }
+      const compressed = await compressImage(files[index]);
 
       if (compressed.size > 5 * 1024 * 1024) {
-        failed.push(original.name + " (melebihi 5 MB setelah dikompres)");
-        continue;
+        throw new Error(
+          "Foto " + files[index].name +
+          " masih melebihi 5 MB setelah dikompres."
+        );
       }
 
-      const formData = new FormData();
-      formData.append("role","gallery");
-      formData.append("photos",compressed);
-
-      button.textContent =
-        "Mengunggah foto " + (index + 1) + "/" + files.length + "...";
-
-      try {
-        const result = await apiJson(galleryApiUrl(),{
-          method:"POST",
-          body:formData
-        });
-
-        galleryItems = Array.isArray(result.gallery)
-          ? result.gallery
-          : galleryItems;
-
-        galleryLimit = Number(result.limit) || galleryLimit;
-        uploaded++;
-        renderGallery();
-      } catch (error) {
-        failed.push(original.name + " (" + (error.message || "gagal diunggah") + ")");
-      }
+      compressedFiles.push(compressed);
     }
+
+    const formData = new FormData();
+    formData.append("role","gallery");
+
+    compressedFiles.forEach(file => {
+      formData.append("photos",file);
+    });
+
+    button.textContent = "Mengunggah foto...";
+
+    const result = await apiJson(galleryApiUrl(),{
+      method:"POST",
+      body:formData
+    });
+
+    galleryItems = Array.isArray(result.gallery)
+      ? result.gallery
+      : galleryItems;
+
+    galleryLimit = Number(result.limit) || galleryLimit;
 
     $("galleryFile").value = "";
     $("gallerySelectionInfo").textContent = "Belum ada foto yang dipilih.";
 
     renderGallery();
 
-    if (failed.length) {
-      showStatus(
-        uploaded + " foto berhasil diunggah. " + failed.length +
-        " gagal: " + failed.join("; "),
-        "error"
-      );
-    } else {
-      showStatus(uploaded + " foto berhasil diunggah.","success");
-    }
+    showStatus(
+      result.message || "Foto berhasil diunggah.",
+      "success"
+    );
 
   } catch (error) {
     showStatus(error.message || "Gagal mengunggah foto.","error");
@@ -1951,7 +2015,7 @@ async function loadInvitation() {
     }
 
     // PERBAIKAN: simpan kode template pesanan — preview harus membuka
-    // desain yang dipesan (BSC-02..BSC-07), bukan selalu BSC-01.
+    // desain yang dipesan (BSC-02..BSC-07, PRM, EXC), bukan selalu BSC-01.
     // API harus mengembalikan salah satu field ini di objek invitation.
     window.__sahdongTemplate =
       invitation.template_code || invitation.template || invitation.templateCode ||
@@ -2196,7 +2260,7 @@ async function publishInvitation() {
 
   } finally {
     $("publishButton").disabled = false;
-    $("publishButton").textContent = "Tinjau & Terbitkan Undangan";
+    $("publishButton").textContent = "Terbitkan Undangan";
   }
 }
 
