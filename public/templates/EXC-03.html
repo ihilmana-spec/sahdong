@@ -40,8 +40,7 @@ Konsep BARU, BUKAN full-foto sinematik lagi:
 .topbar.show{display:flex}.topbar .brand{font-family:var(--royal);font-size:16px;letter-spacing:.3em;color:#1a1a1a}.topbar .brand b{color:var(--gold)}
 .iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(43,33,24,.4);background:#fff;color:#1a1a1a;display:grid;place-items:center;font-size:16px;transition:.3s}.iconbtn.playing{background:var(--gold);color:#fff;border-color:var(--gold);box-shadow:0 0 0 4px rgba(160,125,46,.22)}
 .cover{position:fixed;inset:0;z-index:100;transition:opacity .8s,visibility .8s;background:#f3e8d2;overflow:hidden}.cover.gone{opacity:0;visibility:hidden}
-.cover .page{padding-top:16px;padding-bottom:10px;height:100svh;height:100dvh;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-.cover-footer{text-align:center;font-size:11px;letter-spacing:.22em;color:var(--soft);padding-top:8px;border-top:1px solid rgba(43,33,24,.12);margin-top:8px}
+.cover .page{padding-top:16px;padding-bottom:16px;height:100svh;height:100dvh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .cover .polaroid{max-width:248px}.cover .polaroid img{aspect-ratio:1/1}
 .sticky-note{background:#fff6b8;border:1px solid rgba(43,33,24,.12);padding:14px;transform:rotate(-1.5deg);box-shadow:0 8px 18px rgba(0,0,0,.1);text-align:center}.sticky-note small{letter-spacing:.2em;text-transform:uppercase;font-size:11px;color:var(--soft)}.sticky-note b{font-family:var(--royal);font-size:22px;display:block;margin-top:6px}
 .open-btn{margin-top:16px;background:#2b2118;color:#fdf6e9;border:0;padding:14px 28px;border-radius:100px;font-family:var(--royal);letter-spacing:.16em;font-size:12px;box-shadow:0 10px 22px rgba(0,0,0,.25);animation:pulse 2.2s infinite}
@@ -66,6 +65,7 @@ Konsep BARU, BUKAN full-foto sinematik lagi:
 .bottom-nav.show{display:flex}.bottom-nav a{text-align:center;font-size:11px;color:rgba(43,33,24,.6);text-decoration:none}.bottom-nav a span{display:block;font-size:18px}.bottom-nav a.on{color:#1a1a1a;font-weight:600}
 .toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,20px);background:#1a1a1a;color:#fff;padding:11px 18px;border-radius:100px;font-size:13px;opacity:0;pointer-events:none;transition:.3s;z-index:130}.toast.show{opacity:1;transform:translate(-50%,0)}
 .lightbox{position:fixed;inset:0;z-index:140;background:rgba(43,33,24,.92);display:none;place-items:center;padding:20px}.lightbox.show{display:grid}.lightbox img{max-width:100%;max-height:82vh;object-fit:contain;border:8px solid #fff;box-shadow:0 12px 30px rgba(0,0,0,.4)}.lightbox button{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:1px solid #fff;background:transparent;color:#fff;font-size:20px}
+.site-footer{text-align:center;font-size:13px;letter-spacing:.18em;color:var(--soft);padding:18px 0 4px}
 .preview-bar{display:none;gap:8px;justify-content:center;padding:10px;background:#1a1a1a;color:#fff;font-size:12px;position:relative;z-index:70}.preview-bar.show{display:flex}.preview-bar a{color:#fff;text-decoration:underline}
 </style></head>
 <body class="lock">
@@ -84,7 +84,6 @@ Konsep BARU, BUKAN full-foto sinematik lagi:
     <button class="open-btn" id="openInvitation" type="button" style="margin-top:10px;padding:12px 24px">BUKA BUKU HARIAN →</button>
     <p class="small" style="margin-top:8px;font-size:12px">✎ ditulis dengan cinta, untuk kamu yang kami undang</p>
   </div>
-  <div class="cover-footer">SAHDONG · © HILMANA DESIGN</div>
 </div></div>
 
 <header class="topbar" id="topbar"><a class="brand" href="https://sahdong.my.id" target="_blank">SAH<b>DONG</b></a><div style="display:flex;gap:8px"><button class="iconbtn" id="musicToggle" type="button" hidden>♫</button><button class="iconbtn" id="shareButton" type="button">↗</button></div></header>
@@ -202,8 +201,10 @@ Konsep BARU, BUKAN full-foto sinematik lagi:
     <div class="big-script" id="closingNames" style="font-size:50px"></div>
     <p class="small" id="closingText"></p>
     <p class="hand" style="margin-top:14px">— akhir dari buku harian ini, awal dari cerita selamanya kami ♥</p>
-    <p class="small" style="margin-top:18px;margin-bottom:18px">SAHDONG · © HILMANA DESIGN</p>
-  </div></section>
+  </div>
+  <!-- FOOTER — di luar kartu, di atas kertas -->
+  <div style="text-align:center;font-size:13px;letter-spacing:.18em;color:var(--soft);padding:18px 0 4px">SAHDONG · © HILMANA DESIGN</div>
+  </section>
 </main>
 
 <nav class="bottom-nav" id="bottomNav"><a href="#home" class="on"><span>⌂</span>Beranda</a><a href="#story"><span>♥</span>Kisah</a><a href="#galleryGrid"><span>▦</span>Galeri</a><a href="#rsvpForm"><span>✉</span>RSVP</a></nav>
