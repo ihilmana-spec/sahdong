@@ -75,7 +75,7 @@ const PACKAGES = {
   },
   EXC: {
     name: "Exclusive",
-    amount: 92000,
+    amount: 74000,
     duration_months: 12
   }
 };
