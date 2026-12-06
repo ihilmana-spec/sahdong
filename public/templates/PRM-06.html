@@ -257,9 +257,9 @@ footer{padding:12px 12px calc(78px + env(safe-area-inset-bottom));text-align:cen
     <div class="glass">
       <div style="text-align:center"><span class="eyebrow">Cerita Kami</span><h2 class="sec">Kisah Cinta Kami<span class="dot">.</span></h2><p class="sec-sub">Dari takdir pertama, sampai janji suci</p></div>
       <div class="timeline">
-        <div class="tl"><div class="chapter">Bab I · Pertemuan</div><h3 id="loveStoryTitle1">Ditakdirkan Bertemu</h3><p id="loveStoryContent1">Dari ribuan kemungkinan di dunia ini, Tuhan memilih mempertemukan dua hati pada waktu yang paling tepat — bukan kebetulan, tapi takdir yang ditulis dengan indah.</p></div>
-        <div class="tl"><div class="chapter">Bab II · Perjalanan</div><h3 id="loveStoryTitle2">Cerita Yang Kami Tulis</h3><p id="loveStoryContent2"></p></div>
-        <div class="tl"><div class="chapter">Bab III · Selamanya</div><h3 id="loveStoryTitle3">Menuju Halal</h3><p id="loveStoryContent3">Dan kini, di hadapan keluarga dan sahabat tercinta, kami siap mengucapkan janji suci — untuk berjalan bersama, dalam suka dan duka, sampai akhir hayat.</p></div>
+        <div class="tl"><div class="chapter">Bab I</div><h3 id="loveStoryTitle1">Ditakdirkan Bertemu</h3><p id="loveStoryContent1">Dari ribuan kemungkinan di dunia ini, Tuhan memilih mempertemukan dua hati pada waktu yang paling tepat — bukan kebetulan, tapi takdir yang ditulis dengan indah.</p></div>
+        <div class="tl"><div class="chapter">Bab II</div><h3 id="loveStoryTitle2">Cerita Yang Kami Tulis</h3><p id="loveStoryContent2"></p></div>
+        <div class="tl"><div class="chapter">Bab III</div><h3 id="loveStoryTitle3">Menuju Halal</h3><p id="loveStoryContent3">Dan kini, di hadapan keluarga dan sahabat tercinta, kami siap mengucapkan janji suci — untuk berjalan bersama, dalam suka dan duka, sampai akhir hayat.</p></div>
       </div>
       <div class="story-sign" id="loveStorySign"></div>
     </div>
@@ -569,5 +569,8 @@ async function loadInvitation(){
 loadInvitation();
 })();
 </script>
+
+<!-- FALLBACK BUKA UNDANGAN — independen dari script utama. Kalau script utama gagal, tombol tetap bisa dibuka. Kalau script utama jalan, handler ini no-op karena cek class open/opening. -->
+<script>(function(){try{var btn=document.getElementById("openInvitation");var screen=document.getElementById("envelopeScreen");if(!btn||!screen)return;btn.addEventListener("click",function(){try{if(screen.classList.contains("open")||screen.classList.contains("opening"))return;screen.classList.add("open");screen.classList.add("opening");document.body.classList.remove("lock");var tb=document.getElementById("topbar");if(tb)tb.classList.add("show");var bn=document.getElementById("bottomNav");if(bn)bn.classList.add("show");var dw=document.getElementById("deckWrap");if(dw)dw.classList.add("show");var dn=document.getElementById("deckNav");if(dn)dn.classList.add("show");var a=document.getElementById("audioPlayer");if(a&&a.src){try{a.play().catch(function(){})}catch(e){}}setTimeout(function(){screen.classList.add("gone")},1200)}catch(e){}});}catch(e){}})();</script>
 </body>
 </html>
