@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Temukan 20 desain undangan digital pernikahan elegan di SAHDONG. Pilih paket Basic atau Premium.">
+  <meta name="description" content="Temukan 25 desain undangan digital pernikahan elegan di SAHDONG. Pilih paket Basic, Premium, atau Exclusive.">
   <meta name="theme-color" content="#f7f3eb">
   <title>Katalog Undangan Digital | SAHDONG</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,6 @@
   <style>
     :root{--catalog-ink:#26362f;--catalog-deep:#1d2d27;--catalog-gold:#b89a68;--catalog-gold-light:#d9c49c;--catalog-paper:#f7f3eb;--catalog-paper-deep:#eee8dc;--catalog-white:#fffdf9;--catalog-text:#4e554f;--catalog-muted:#85877f;--catalog-line:#e3dccf;--catalog-shadow:0 12px 32px rgba(38,54,47,.075)}
     *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}
-    /* LOCK CENTRAL - cegah geser kiri-kanan */
     html,body{overflow-x:hidden!important;width:100%;max-width:100%}
     body.catalog-page{margin:0 auto;min-width:320px;max-width:100%;overflow-x:hidden;background:var(--catalog-paper);color:var(--catalog-text);font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased;position:relative}
     .catalog-page a{color:inherit;text-decoration:none}.catalog-page button,.catalog-page input{font:inherit}
@@ -32,6 +31,13 @@
     .catalog-hero h1{margin:0;color:var(--catalog-white);font-family:"Playfair Display",serif;font-size:clamp(34px,5vw,53px);font-weight:500;line-height:1.2;letter-spacing:-.5px}
     .catalog-hero p{max-width:550px;margin:18px auto 0;color:rgba(255,253,249,.78);font-size:14px;line-height:1.9}
     .catalog-hero-line{width:55px;height:1px;margin:27px auto 0;background:var(--catalog-gold)}
+    .catalog-hero-promo{max-width:620px;margin:20px auto 0;padding:14px 16px;border:1px solid rgba(217,196,156,.45);border-radius:14px;background:rgba(255,253,249,.08)}
+    .catalog-hero-promo .chp-badge{display:inline-block;background:#C4554A;color:#fff;font-size:10px;font-weight:700;letter-spacing:1px;padding:4px 10px;border-radius:999px;margin-bottom:7px}
+    .catalog-hero-promo .chp-title{font-size:14px;font-weight:700;color:#fff}
+    .catalog-hero-promo .chp-title b{color:#e5c98f}
+    .catalog-hero-promo .chp-list{font-size:12.5px;line-height:1.8;color:rgba(255,253,249,.85);margin-top:4px}
+    .catalog-hero-promo .chp-list s{color:rgba(255,253,249,.55)}
+    .catalog-hero-promo .chp-list b{color:#fff}
     .catalog-container{width:100%;max-width:1200px;margin:0 auto;padding:64px 24px 85px}
     .catalog-intro{max-width:650px;margin:0 auto 55px;text-align:center}
     .catalog-intro h2{margin:0 0 10px;color:var(--catalog-ink);font-family:"Playfair Display",serif;font-size:29px;font-weight:500;line-height:1.35}
@@ -42,6 +48,11 @@
     .catalog-package-heading h2{margin:0;color:var(--catalog-ink);font-family:"Playfair Display",serif;font-size:30px;font-weight:500;line-height:1.3}
     .catalog-package-heading p{margin:7px 0 0;color:var(--catalog-muted);font-size:12px;line-height:1.7}
     .catalog-price{flex-shrink:0;color:var(--catalog-ink);font-family:"Playfair Display",serif;font-size:25px;font-weight:600;white-space:nowrap}
+    /* PROMO — HANYA DI HARGA (heading paket), JANGAN di kartu / hero / tempat lain */
+    .catalog-price-wrap{flex-shrink:0;text-align:right}
+    .catalog-promo-badge{display:inline-block;background:#C4554A;color:#fff;font-size:10px;font-weight:700;letter-spacing:1px;padding:4px 9px;border-radius:999px;margin-bottom:4px}
+    .catalog-price-old{font-family:"DM Sans",sans-serif;font-size:12px;font-weight:400;color:#9a917f;text-decoration:line-through;margin:0}
+    .catalog-price-new{color:var(--catalog-ink);font-family:"Playfair Display",serif;font-size:25px;font-weight:600;white-space:nowrap}
     .catalog-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;min-width:0}
     .catalog-card{min-width:0;overflow:hidden;background:var(--catalog-white);border:1px solid rgba(227,220,207,.8);border-radius:12px;box-shadow:0 5px 18px rgba(38,54,47,.045);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
     .catalog-card:hover{transform:translateY(-5px);border-color:rgba(184,154,104,.5);box-shadow:var(--catalog-shadow)}
@@ -66,8 +77,6 @@
     .catalog-footer p{max-width:440px;margin:0 auto;font-size:12px;line-height:1.9}
     .catalog-footer-divider{width:42px;height:1px;margin:23px auto;background:var(--catalog-gold)}
     .catalog-copyright{color:var(--catalog-gold-light);font-size:11px;letter-spacing:.5px}
-
-    /* FIX NAV KEPOTONG: nav jangan maksa 1 baris penuh di HP */
     .catalog-nav{flex-wrap:nowrap;min-width:0}
     .catalog-brand{min-width:0;flex-shrink:1}
     .catalog-nav-right{min-width:0;flex-shrink:0;flex-wrap:nowrap}
@@ -77,13 +86,12 @@
       .catalog-brand{font-size:19px;letter-spacing:1.5px}
       .catalog-nav-right{width:100%;justify-content:flex-end;gap:8px}
       .catalog-back{padding:8px 11px;font-size:11px}
-      /* Di HP, tombol kembali cukup panah + Beranda, biar nggak kepotong */
       .catalog-back .back-label{display:none}
       .catalog-back .back-short{display:inline!important}
     }
     @media (max-width:950px){.catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.catalog-container{padding-right:22px;padding-left:22px}}
-    @media (max-width:650px){html{scroll-padding-top:76px}.catalog-nav{min-height:61px;padding:10px 16px;gap:10px}.catalog-brand{gap:8px;font-size:21px;letter-spacing:2px}.catalog-brand-mark{width:31px;height:31px;font-size:16px}.catalog-back{min-height:36px;padding:8px 12px;font-size:10px}.catalog-hero{padding:57px 20px 54px}.catalog-eyebrow{margin-bottom:14px;font-size:9px;letter-spacing:3px}.catalog-hero h1{max-width:450px;margin:0 auto;font-size:clamp(30px,8vw,39px);line-height:1.23}.catalog-hero p{max-width:390px;margin-top:13px;font-size:12px;line-height:1.8}.catalog-hero-line{margin-top:22px}.catalog-container{padding:42px 15px 58px}.catalog-intro{margin-bottom:38px}.catalog-intro h2{font-size:24px}.catalog-intro p{font-size:11px;line-height:1.8}.catalog-package{margin-bottom:48px;scroll-margin-top:76px}.catalog-package-heading{align-items:center;gap:10px;padding-bottom:14px;margin-bottom:17px}.catalog-package-label{margin-bottom:5px;font-size:8px;letter-spacing:1.8px}.catalog-package-heading h2{font-size:22px;line-height:1.3}.catalog-package-heading p{margin-top:5px;font-size:10px;line-height:1.5}.catalog-price{font-size:17px}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.catalog-card{border-radius:9px}.catalog-info{min-height:206px;padding:11px}.catalog-code{margin-bottom:6px;font-size:8px;letter-spacing:1.3px}.catalog-info h3{min-height:36px;margin-bottom:5px;font-size:15px;line-height:1.35}.catalog-info p{margin-bottom:11px;font-size:10px;line-height:1.5}.catalog-demo,.catalog-order{min-height:38px;padding:8px 5px;font-size:10px}.catalog-image-fallback{font-size:17px}.catalog-footer{padding:35px 18px 23px}.catalog-footer-brand{font-size:24px}.catalog-footer p{font-size:11px}.catalog-floating-order{right:14px;bottom:16px;min-height:45px;padding:12px 17px;font-size:11px;max-width:calc(100vw - 28px)}}
-    @media (max-width:370px){.catalog-nav{padding-right:11px;padding-left:11px}.catalog-brand{font-size:19px;letter-spacing:1.5px}.catalog-back{padding:7px 9px;font-size:9px}.catalog-container{padding-right:11px;padding-left:11px}.catalog-grid{gap:9px}.catalog-info{min-height:201px;padding:9px}.catalog-info h3{font-size:14px}.catalog-price{font-size:15px}}
+    @media (max-width:650px){html{scroll-padding-top:76px}.catalog-nav{min-height:61px;padding:10px 16px;gap:10px}.catalog-brand{gap:8px;font-size:21px;letter-spacing:2px}.catalog-brand-mark{width:31px;height:31px;font-size:16px}.catalog-back{min-height:36px;padding:8px 12px;font-size:10px}.catalog-hero{padding:57px 20px 54px}.catalog-eyebrow{margin-bottom:14px;font-size:9px;letter-spacing:3px}.catalog-hero h1{max-width:450px;margin:0 auto;font-size:clamp(30px,8vw,39px);line-height:1.23}.catalog-hero p{max-width:390px;margin-top:13px;font-size:12px;line-height:1.8}.catalog-hero-line{margin-top:22px}.catalog-container{padding:42px 15px 58px}.catalog-intro{margin-bottom:38px}.catalog-intro h2{font-size:24px}.catalog-intro p{font-size:11px;line-height:1.8}.catalog-package{margin-bottom:48px;scroll-margin-top:76px}.catalog-package-heading{align-items:center;gap:10px;padding-bottom:14px;margin-bottom:17px}.catalog-package-label{margin-bottom:5px;font-size:8px;letter-spacing:1.8px}.catalog-package-heading h2{font-size:22px;line-height:1.3}.catalog-package-heading p{margin-top:5px;font-size:10px;line-height:1.5}.catalog-price{font-size:17px}.catalog-price-new{font-size:17px}.catalog-price-old{font-size:10px}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.catalog-card{border-radius:9px}.catalog-info{min-height:206px;padding:11px}.catalog-code{margin-bottom:6px;font-size:8px;letter-spacing:1.3px}.catalog-info h3{min-height:36px;margin-bottom:5px;font-size:15px;line-height:1.35}.catalog-info p{margin-bottom:11px;font-size:10px;line-height:1.5}.catalog-demo,.catalog-order{min-height:38px;padding:8px 5px;font-size:10px}.catalog-image-fallback{font-size:17px}.catalog-footer{padding:35px 18px 23px}.catalog-footer-brand{font-size:24px}.catalog-footer p{font-size:11px}.catalog-floating-order{right:14px;bottom:16px;min-height:45px;padding:12px 17px;font-size:11px;max-width:calc(100vw - 28px)}}
+    @media (max-width:370px){.catalog-nav{padding-right:11px;padding-left:11px}.catalog-brand{font-size:19px;letter-spacing:1.5px}.catalog-back{padding:7px 9px;font-size:9px}.catalog-container{padding-right:11px;padding-left:11px}.catalog-grid{gap:9px}.catalog-info{min-height:201px;padding:9px}.catalog-info h3{font-size:14px}.catalog-price{font-size:15px}.catalog-price-new{font-size:15px}}
     @media (prefers-reduced-motion:reduce){.catalog-page *,.catalog-page *::before,.catalog-page *::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
   </style>
 </head>
@@ -96,12 +104,14 @@
       <a class="catalog-back" href="/"><span aria-hidden="true">←</span><span class="back-label">Kembali ke Beranda</span><span class="back-short" style="display:none">Beranda</span></a>
     </div>
   </nav>
-  <header class="catalog-hero"><div class="catalog-hero-inner"><div class="catalog-eyebrow">Our Wedding Collection</div><h1>Pilihan Desain Undangan</h1><p>Setiap kisah cinta memiliki keindahannya sendiri. Temukan desain undangan yang mencerminkan cerita dan momen istimewa Anda.</p><div class="catalog-hero-line"></div></div></header>
+  <header class="catalog-hero"><div class="catalog-hero-inner"><div class="catalog-eyebrow">Our Wedding Collection</div><h1>Pilihan Desain Undangan</h1>
+<div class="catalog-hero-promo"><span class="chp-badge">PROMO</span><div class="chp-list">Basic: awalnya <s>Rp46.000</s> jadi <b>Rp25.000</b> &nbsp;·&nbsp; Premium: awalnya <s>Rp82.000</s> jadi <b>Rp45.000</b> &nbsp;·&nbsp; Exclusive: awalnya <s>Rp135.000</s> jadi <b>Rp74.000</b></div></div>
+<p>Setiap kisah cinta memiliki keindahannya sendiri. Temukan desain undangan yang mencerminkan cerita dan momen istimewa Anda.</p><div class="catalog-hero-line"></div></div></header>
   <main class="catalog-container">
     <div class="catalog-intro"><h2>Temukan Desain Favorit Anda</h2><p>Jelajahi koleksi desain SAHDONG dan pilih tampilan undangan digital yang paling sesuai dengan hari istimewa Anda.</p></div>
-    <section class="catalog-package" id="basic"><div class="catalog-package-heading"><div><span class="catalog-package-label">Essential Collection</span><h2>Basic Collection</h2><p>Simple, minimalis, dan elegan · 12 desain</p></div><div class="catalog-price">Rp25.000</div></div><div class="catalog-grid" id="basic-grid"></div></section>
-    <section class="catalog-package" id="premium"><div class="catalog-package-heading"><div><span class="catalog-package-label">Signature Collection</span><h2>Premium Collection</h2><p>Romantis, modern, dan personal · 8 desain</p></div><div class="catalog-price">Rp45.000</div></div><div class="catalog-grid" id="premium-grid"></div></section>
-    
+    <section class="catalog-package" id="basic"><div class="catalog-package-heading"><div><span class="catalog-package-label">Essential Collection</span><h2>Basic Collection</h2><p>Simple, minimalis, dan elegan · 12 desain</p></div><div class="catalog-price-wrap"><span class="catalog-promo-badge">PROMO</span><p class="catalog-price-old">awalnya Rp46.000</p><div class="catalog-price-new">Rp25.000</div></div></div><div class="catalog-grid" id="basic-grid"></div></section>
+    <section class="catalog-package" id="premium"><div class="catalog-package-heading"><div><span class="catalog-package-label">Signature Collection</span><h2>Premium Collection</h2><p>Romantis, modern, dan personal · 10 desain</p></div><div class="catalog-price-wrap"><span class="catalog-promo-badge">PROMO</span><p class="catalog-price-old">awalnya Rp82.000</p><div class="catalog-price-new">Rp45.000</div></div></div><div class="catalog-grid" id="premium-grid"></div></section>
+    <section class="catalog-package" id="exclusive"><div class="catalog-package-heading"><div><span class="catalog-package-label">Exclusive Collection</span><h2>Exclusive Collection</h2><p>Sinematik, premium, dan paling istimewa · 3 desain</p></div><div class="catalog-price-wrap"><span class="catalog-promo-badge">PROMO</span><p class="catalog-price-old">awalnya Rp135.000</p><div class="catalog-price-new">Rp74.000</div></div></div><div class="catalog-grid" id="exclusive-grid"></div></section>
   </main>
   <a href="#basic" class="catalog-floating-order">✦ Pilih Desain Undangan</a>
   <footer class="catalog-footer"><div class="catalog-footer-brand">SAHDONG</div><p>Undangan Digital Elegan untuk Mengabadikan Momen Istimewa dalam Hidup Anda.</p><div class="catalog-footer-divider"></div><div class="catalog-copyright">© 2026 Hilmana Design</div></footer>
@@ -126,11 +136,12 @@
     const fallbackPhotoIds = ["photo-1519741497674-611481863552","photo-1511285560929-80b456fea0bc"];
     const collections = [
       { id:"basic", prefix:"BSC", names:["Ivory Love","Classic Bloom","Pure Elegance","Soft Romance","Garden White","Simple Grace","Floral Dream","Golden Day","Timeless Love","Sweet Minimal","Royal Romance","Champagne Love"], images:["https://media.sahdong.my.id/catalog/BSC-01.jpg","https://media.sahdong.my.id/catalog/BSC-02.jpg","https://media.sahdong.my.id/catalog/BSC-03.jpg","https://media.sahdong.my.id/catalog/BSC-04.jpg","https://media.sahdong.my.id/catalog/BSC-05.jpg","https://media.sahdong.my.id/catalog/BSC-06.jpg","https://media.sahdong.my.id/catalog/BSC-07.jpg","https://media.sahdong.my.id/catalog/BSC-08.jpg","https://media.sahdong.my.id/catalog/BSC-09.jpg","https://media.sahdong.my.id/catalog/BSC-10.jpg","https://media.sahdong.my.id/catalog/BSC-11.jpg","https://media.sahdong.my.id/catalog/BSC-12.jpg"] },
-      { id:"premium", prefix:"PRM", names:["Grand Royal","Black Elegance","Majestic Love","The Wedding Times","The Premiere","Maroon Sweet","Aurora","Supernova"], images:["https://media.sahdong.my.id/catalog/PRM-01.jpg","https://media.sahdong.my.id/catalog/PRM-02.jpg","https://media.sahdong.my.id/catalog/PRM-03.jpg","https://media.sahdong.my.id/catalog/PRM-04.jpg","https://media.sahdong.my.id/catalog/PRM-05.jpg","https://media.sahdong.my.id/catalog/PRM-06.jpg","https://media.sahdong.my.id/catalog/PRM-07.jpg","https://media.sahdong.my.id/catalog/PRM-08.jpg"] }
-    ];;
+      { id:"premium", prefix:"PRM", names:["Grand Royal","Black Elegance","Majestic Love","The Wedding Times","The Premiere","Maroon Sweet","Aurora","Supernova","Emerald Garden","Luna"], images:["https://media.sahdong.my.id/catalog/PRM-01.jpg","https://media.sahdong.my.id/catalog/PRM-02.jpg","https://media.sahdong.my.id/catalog/PRM-03.jpg","https://media.sahdong.my.id/catalog/PRM-04.jpg","https://media.sahdong.my.id/catalog/PRM-05.jpg","https://media.sahdong.my.id/catalog/PRM-06.jpg","https://media.sahdong.my.id/catalog/PRM-07.jpg","https://media.sahdong.my.id/catalog/PRM-08.jpg","https://media.sahdong.my.id/catalog/PRM-09.jpg","https://media.sahdong.my.id/catalog/PRM-10.jpg"] },
+      { id:"exclusive", prefix:"EXC", names:["Cinematic","Lumiere","Buku Harian"], images:["https://media.sahdong.my.id/catalog/EXC-01.jpg","https://media.sahdong.my.id/catalog/EXC-02.jpg","https://media.sahdong.my.id/catalog/EXC-03.jpg"] }
+    ];
     function makeUnsplashUrl(id){ if(String(id).indexOf("http")===0) return id; return "https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=700&q=80"; }
     function makeFallbackPlaceholder(name){ const d=document.createElement("div"); d.className="catalog-image-fallback"; d.textContent=name; d.setAttribute("role","img"); d.setAttribute("aria-label","Pratinjau "+name); return d; }
-    const AVAILABLE_TEMPLATES = new Set(["BSC-01","BSC-02","BSC-03","BSC-04","BSC-05","BSC-06","BSC-07","BSC-08","BSC-09","BSC-10","BSC-11","BSC-12","PRM-01","PRM-02","PRM-03","PRM-04","PRM-05","PRM-06","PRM-07","PRM-08"]);
+    const AVAILABLE_TEMPLATES = new Set(["BSC-01","BSC-02","BSC-03","BSC-04","BSC-05","BSC-06","BSC-07","BSC-08","BSC-09","BSC-10","BSC-11","BSC-12","PRM-01","PRM-02","PRM-03","PRM-04","PRM-05","PRM-06","PRM-07","PRM-08","PRM-09","PRM-10","EXC-01","EXC-02","EXC-03"]);
     function createTemplateCard(collection,name,index){
       const code = collection.prefix+"-"+String(index+1).padStart(2,"0");
       const isAvailable = AVAILABLE_TEMPLATES.has(code);
@@ -158,7 +169,6 @@
       const grid=document.getElementById(collection.id+"-grid"); if(!grid) return;
       collection.names.forEach(function(name,index){ grid.appendChild(createTemplateCard(collection,name,index)); });
     });
-    // LOCK CENTRAL: cegah geser horizontal via touch / scroll
     document.addEventListener('touchmove', function(e){ if(e.touches.length>1) return; }, {passive:true});
   </script>
 </body>
