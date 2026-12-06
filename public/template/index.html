@@ -31,13 +31,6 @@
     .catalog-hero h1{margin:0;color:var(--catalog-white);font-family:"Playfair Display",serif;font-size:clamp(34px,5vw,53px);font-weight:500;line-height:1.2;letter-spacing:-.5px}
     .catalog-hero p{max-width:550px;margin:18px auto 0;color:rgba(255,253,249,.78);font-size:14px;line-height:1.9}
     .catalog-hero-line{width:55px;height:1px;margin:27px auto 0;background:var(--catalog-gold)}
-    .catalog-hero-promo{max-width:620px;margin:20px auto 0;padding:14px 16px;border:1px solid rgba(217,196,156,.45);border-radius:14px;background:rgba(255,253,249,.08)}
-    .catalog-hero-promo .chp-badge{display:inline-block;background:#C4554A;color:#fff;font-size:10px;font-weight:700;letter-spacing:1px;padding:4px 10px;border-radius:999px;margin-bottom:7px}
-    .catalog-hero-promo .chp-title{font-size:14px;font-weight:700;color:#fff}
-    .catalog-hero-promo .chp-title b{color:#e5c98f}
-    .catalog-hero-promo .chp-list{font-size:12.5px;line-height:1.8;color:rgba(255,253,249,.85);margin-top:4px}
-    .catalog-hero-promo .chp-list s{color:rgba(255,253,249,.55)}
-    .catalog-hero-promo .chp-list b{color:#fff}
     .catalog-container{width:100%;max-width:1200px;margin:0 auto;padding:64px 24px 85px}
     .catalog-intro{max-width:650px;margin:0 auto 55px;text-align:center}
     .catalog-intro h2{margin:0 0 10px;color:var(--catalog-ink);font-family:"Playfair Display",serif;font-size:29px;font-weight:500;line-height:1.35}
@@ -64,6 +57,7 @@
     .catalog-code{margin-bottom:8px;color:var(--catalog-gold);font-size:9px;font-weight:700;letter-spacing:2px;line-height:1.5;text-transform:uppercase}
     .catalog-info h3{min-height:25px;margin:0 0 7px;color:var(--catalog-ink);font-family:"Playfair Display",serif;font-size:18px;font-weight:500;line-height:1.35;overflow-wrap:anywhere}
     .catalog-info p{margin:0 0 15px;color:var(--catalog-muted);font-size:11px;line-height:1.6}
+    .catalog-card-price{margin:0 0 12px!important;color:var(--catalog-ink)!important;font-size:12px!important;font-weight:600;line-height:1.6}.catalog-card-price s{color:#9a917f;font-weight:400}
     .catalog-demo,.catalog-order{display:flex;align-items:center;justify-content:center;width:100%;min-height:41px;padding:9px 10px;border:1px solid var(--catalog-gold);border-radius:6px;font-size:11px;font-weight:700;line-height:1.4;text-align:center;transition:.25s ease}
     .catalog-demo{margin-top:auto;background:transparent;color:var(--catalog-ink)}
     .catalog-demo:hover{border-color:var(--catalog-deep);background:var(--catalog-deep);color:white}
@@ -105,7 +99,6 @@
     </div>
   </nav>
   <header class="catalog-hero"><div class="catalog-hero-inner"><div class="catalog-eyebrow">Our Wedding Collection</div><h1>Pilihan Desain Undangan</h1>
-<div class="catalog-hero-promo"><span class="chp-badge">PROMO</span><div class="chp-list">Basic: awalnya <s>Rp46.000</s> jadi <b>Rp25.000</b> &nbsp;·&nbsp; Premium: awalnya <s>Rp82.000</s> jadi <b>Rp45.000</b> &nbsp;·&nbsp; Exclusive: awalnya <s>Rp135.000</s> jadi <b>Rp74.000</b></div></div>
 <p>Setiap kisah cinta memiliki keindahannya sendiri. Temukan desain undangan yang mencerminkan cerita dan momen istimewa Anda.</p><div class="catalog-hero-line"></div></div></header>
   <main class="catalog-container">
     <div class="catalog-intro"><h2>Temukan Desain Favorit Anda</h2><p>Jelajahi koleksi desain SAHDONG dan pilih tampilan undangan digital yang paling sesuai dengan hari istimewa Anda.</p></div>
@@ -155,13 +148,17 @@
       const tc=document.createElement("div"); tc.className="catalog-code"; tc.textContent=code;
       const title=document.createElement("h3"); title.textContent=name;
       const desc=document.createElement("p"); desc.textContent="Wedding Invitation Digital";
+      const priceEl=document.createElement("p"); priceEl.className="catalog-card-price";
+      const priceMap={basic:{old:"Rp46.000",now:"Rp25.000",label:"Basic"},premium:{old:"Rp82.000",now:"Rp45.000",label:"Premium"},exclusive:{old:"Rp135.000",now:"Rp74.000",label:"Exclusive"}};
+      const pr=priceMap[collection.id]||priceMap.basic;
+      priceEl.innerHTML=pr.label+" · <s>"+pr.old+"</s> "+pr.now;
       const demo=document.createElement("a"); demo.className="catalog-demo"; demo.setAttribute("aria-label","Demo "+name);
       if(isAvailable){ demo.href="/templates/"+code+".html"; demo.textContent="Lihat Demo"; demo.target="_blank"; demo.rel="noopener"; }
       else { demo.href="#"; demo.textContent="Segera Hadir"; demo.addEventListener("click",function(e){ e.preventDefault(); alert("Demo "+code+" - "+name+" sedang dalam proses pembuatan. Nantikan segera di SAHDONG!"); }); }
       const order=document.createElement("a"); order.className="catalog-order"; order.setAttribute("aria-label","Pesan desain "+name+" ("+code+")");
       if(isAvailable){ order.href="/pesan.html?template="+encodeURIComponent(code); order.textContent="Pesan Undangan Ini"; order.addEventListener("click",function(e){ e.preventDefault(); goToPesan(code, order); }); }
       else { order.href="#"; order.textContent="Segera Hadir"; order.addEventListener("click",function(e){ e.preventDefault(); alert("Template "+code+" - "+name+" sedang dalam proses pembuatan. Nantikan segera di SAHDONG!"); }); }
-      info.append(tc,title,desc,demo,order);
+      info.append(tc,title,desc,priceEl,demo,order);
       card.append(wrap,info);
       return card;
     }
