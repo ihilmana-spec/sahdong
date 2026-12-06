@@ -24,8 +24,8 @@ BUKAN copy attari/groove. Rebuild SAHDONG single-file:
 .cine-grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.08) 30%,rgba(0,0,0,.02) 48%,rgba(0,0,0,.62) 74%,rgba(0,0,0,.92) 100%)}
 .cine-in{position:relative;z-index:2;max-width:460px;margin:0 auto;width:100%}
 .eyebrow{font-family:var(--royal);font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--soft)}
-.big-serif{font-family:var(--serif);font-size:44px;line-height:1.05;margin:14px 0 10px;text-shadow:0 2px 18px rgba(0,0,0,.7)}
-.big-script{font-family:var(--script);font-size:56px;line-height:1.05;margin:10px 0;text-shadow:0 3px 18px rgba(0,0,0,.7)}
+.big-serif{font-family:var(--serif);font-size:32px;line-height:1.12;margin:14px 0 10px;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.big-script{font-family:var(--script);font-size:42px;line-height:1.1;margin:10px 0;text-shadow:0 3px 18px rgba(0,0,0,.7)}
 .small{font-size:14px;line-height:1.75;color:var(--soft);text-shadow:0 1px 10px rgba(0,0,0,.8)}
 .small b{color:#fff;font-weight:500}
 .divider{width:44px;height:1px;background:var(--gold);margin:16px auto}
@@ -43,7 +43,7 @@ BUKAN copy attari/groove. Rebuild SAHDONG single-file:
 @keyframes pulse{0%,100%{box-shadow:0 12px 28px rgba(0,0,0,.5)}50%{box-shadow:0 12px 28px rgba(0,0,0,.5),0 0 0 8px rgba(212,184,120,.28)}}
 .cover.opening .cine-in{animation:dive 1.8s ease forwards}@keyframes dive{to{transform:scale(1.08) translateY(20px);opacity:0}}
 /* countdown */
-.count-big{font-family:var(--serif);font-size:110px;line-height:.9;margin:10px 0;text-shadow:0 4px 22px rgba(0,0,0,.7)}
+.count-big{font-family:var(--serif);font-size:76px;line-height:.9;margin:10px 0;text-shadow:0 4px 22px rgba(0,0,0,.7)}
 .count-row{display:flex;justify-content:center;gap:22px;font-family:var(--royal);font-size:12px;letter-spacing:.18em;color:var(--soft)}.count-row b{display:block;font-size:18px;color:#fff;letter-spacing:0}
 .btn{ display:inline-block;margin-top:16px;background:var(--gold);color:#0a0a0a;border:0;padding:12px 22px;font-family:var(--royal);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6)}
@@ -64,6 +64,8 @@ BUKAN copy attari/groove. Rebuild SAHDONG single-file:
 .preview-bar{display:none;gap:8px;justify-content:center;padding:10px;background:#0a0a0a;color:#fff;font-size:12px;position:relative;z-index:70}.preview-bar.show{display:flex}.preview-bar a{color:#fff;text-decoration:underline}
 .music-eq{display:inline-flex;gap:3px;align-items:flex-end;height:14px}.music-eq i{width:3px;background:var(--gold);display:block;animation:eq 1s ease-in-out infinite}
 @keyframes eq{0%,100%{height:4px}50%{height:14px}}
+/* TEKS LEBIH KECIL DI HP — biar Ayat/Hero/Bab nggak jumbo */
+@media(max-width:480px){.big-serif{font-size:24px!important;line-height:1.3}.big-script{font-size:36px!important}.count-big{font-size:62px!important}.cine{padding:78px 18px 30px}.small{font-size:13px;line-height:1.7}}
 </style></head>
 <body class="lock">
 <div class="preview-bar" id="previewBar"><span>Mode Pratinjau</span><a id="backToEditor" href="#">Kembali ke Editor</a></div>
@@ -73,7 +75,7 @@ BUKAN copy attari/groove. Rebuild SAHDONG single-file:
   <img class="cine-bg" id="coverBg" src="https://media.sahdong.my.id/demo/gallery/foto-01.jpg" alt=""><div class="cine-grad"></div>
   <div class="cine-in">
     <div class="eyebrow rv">The Wedding Of</div>
-    <div class="big-script rv" id="coverCouple" style="font-size:58px">Rizky &amp; Aulia</div>
+    <div class="big-script rv" id="coverCouple" style="font-size:42px">Rizky &amp; Aulia</div>
     <div class="eyebrow rv" id="coverDate"></div>
     <div class="guest-box rv"><small>Kepada Yth Bapak / Ibu / Saudara/i</small><b id="guestRecipient">Nama Tamu</b></div>
     <button class="open-btn rv" id="openInvitation" type="button">OPEN INVITATION →</button>
@@ -87,8 +89,8 @@ BUKAN copy attari/groove. Rebuild SAHDONG single-file:
   <!-- HERO — groove style: full foto + LOST / FOUND / BOUND -->
   <section class="cine" id="home"><img class="cine-bg" src="https://media.sahdong.my.id/demo/gallery/foto-02.jpg" alt=""><div class="cine-grad"></div><div class="cine-in">
     <div class="eyebrow rv">The Wedding of</div>
-    <div class="big-script rv" id="heroNames" style="font-size:62px"></div>
-    <div class="big-serif rv" style="font-size:30px;letter-spacing:.02em">LOST <em>in the</em> MOMENT<br>FOUND <em>in</em> EACH OTHER<br>BOUND <em>for</em> ETERNITY</div>
+    <div class="big-script rv" id="heroNames" style="font-size:44px"></div>
+    <div class="big-serif rv" style="font-size:21px;letter-spacing:.02em;line-height:1.35">LOST <em>in the</em> MOMENT<br>FOUND <em>in</em> EACH OTHER<br>BOUND <em>for</em> ETERNITY</div>
     <div class="eyebrow rv" id="heroDate" style="margin-top:14px"></div>
     <div class="small rv" style="margin-top:12px">Scroll ke bawah — ini kisah kami.</div>
   </div></section>
@@ -96,14 +98,14 @@ BUKAN copy attari/groove. Rebuild SAHDONG single-file:
   <!-- AYAT — full foto, teks di gradient -->
   <section class="cine"><img class="cine-bg" src="https://media.sahdong.my.id/demo/gallery/foto-03.jpg" alt=""><div class="cine-grad"></div><div class="cine-in">
     <div class="eyebrow rv">Ayat Suci</div>
-    <p class="big-serif rv" style="font-size:28px;line-height:1.4">“Dan di antara ayat-ayat-Nya ialah Dia menciptakan untukmu istri-istri dari jenismu sendiri, supaya kamu merasa nyaman kepadanya, dan dijadikan-Nya di antaramu mawaddah dan rahmah.”</p>
+    <p class="big-serif rv" style="font-size:19px;line-height:1.6">“Dan di antara ayat-ayat-Nya ialah Dia menciptakan untukmu istri-istri dari jenismu sendiri, supaya kamu merasa nyaman kepadanya, dan dijadikan-Nya di antaramu mawaddah dan rahmah.”</p>
     <div class="eyebrow rv">— QS. Ar-Rum: 21</div>
   </div></section>
 
   <!-- THE BRIDE — full foto -->
   <section class="cine"><img class="cine-bg" id="brideBg" src="https://media.sahdong.my.id/demo/mempelai/wanita.jpg" alt=""><div class="cine-grad"></div><div class="cine-in couple-in">
     <div class="label rv">THE BRIDE /</div>
-    <div class="big-serif rv" id="brideName" style="font-size:48px"></div>
+    <div class="big-serif rv" id="brideName" style="font-size:34px"></div>
     <p class="small rv" id="brideParents"></p>
     <p class="small rv">The Daughter of<br><span id="brideParents2"></span></p>
     <button class="btn ghost rv" type="button" onclick="document.getElementById('story').scrollIntoView({behavior:'smooth'})">Lihat Kisah Kami →</button>
@@ -112,7 +114,7 @@ BUKAN copy attari/groove. Rebuild SAHDONG single-file:
   <!-- THE GROOM — full foto -->
   <section class="cine"><img class="cine-bg" id="groomBg" src="https://media.sahdong.my.id/demo/mempelai/pria.jpg" alt=""><div class="cine-grad"></div><div class="cine-in couple-in">
     <div class="label rv">THE GROOM /</div>
-    <div class="big-serif rv" id="groomName" style="font-size:48px"></div>
+    <div class="big-serif rv" id="groomName" style="font-size:34px"></div>
     <p class="small rv" id="groomParents"></p>
     <p class="small rv">The Son of<br><span id="groomParents2"></span></p>
     <button class="btn ghost rv" type="button" onclick="document.getElementById('story').scrollIntoView({behavior:'smooth'})">Lihat Kisah Kami →</button>
@@ -121,7 +123,7 @@ BUKAN copy attari/groove. Rebuild SAHDONG single-file:
   <!-- LOVE STORY 1 — 2014 -->
   <section class="cine" id="story"><img class="cine-bg" src="https://media.sahdong.my.id/demo/gallery/foto-04.jpg" alt=""><div class="cine-grad"></div><div class="cine-in" style="text-align:left">
     <div class="eyebrow rv">2014</div>
-    <div class="big-serif rv" style="font-size:30px">/ When Familiarity<br>Turned Into Love</div>
+    <div class="big-serif rv" style="font-size:22px;line-height:1.25">/ When Familiarity<br>Turned Into Love</div>
     <p class="small rv" id="loveStoryText"></p>
     <p class="small rv">For years, they were simply there — familiar, constant, unnoticed.<br>Until one season changed everything.</p>
   </div></section>
@@ -129,7 +131,7 @@ BUKAN copy attari/groove. Rebuild SAHDONG single-file:
   <!-- PROPOSAL -->
   <section class="cine"><img class="cine-bg" src="https://media.sahdong.my.id/demo/gallery/foto-05.jpg" alt=""><div class="cine-grad"></div><div class="cine-in" style="text-align:left">
     <div class="eyebrow rv" id="proposalDate">28th of May 2025</div>
-    <div class="big-serif rv" style="font-size:30px">/ The Proposal</div>
+    <div class="big-serif rv" style="font-size:22px;line-height:1.25">/ The Proposal</div>
     <p class="small rv">What was meant to be a short trip became a moment they would carry forever.</p>
     <p class="small rv">At the edge of the sea, with a soft sky and waves meeting the shore, he asked, simply and honestly:<br><b>“Will you marry me?”</b><br>She said yes.</p>
     <p class="small rv">No spectacle — just love, certainty, and tears held back.<br>That day, by the sea, a promise was made. Not loud, but lasting.</p>
@@ -138,7 +140,7 @@ BUKAN copy attari/groove. Rebuild SAHDONG single-file:
   <!-- COUNTDOWN — Days Left -->
   <section class="cine"><img class="cine-bg" src="https://media.sahdong.my.id/demo/gallery/foto-06.jpg" alt=""><div class="cine-grad"></div><div class="cine-in">
     <div class="count-big rv" id="daysLeft">36</div>
-    <div class="big-serif rv" style="font-size:36px">Days Left</div>
+    <div class="big-serif rv" style="font-size:26px">Days Left</div>
     <div class="count-row rv"><div><b id="day">36</b>D</div><div><b id="hour">03</b>H</div><div><b id="minute">08</b>M</div><div><b id="second">38</b>S</div></div>
     <p class="small rv" style="margin-top:14px">The moment we've been waiting for is almost here. Soon, we'll begin a beautiful new chapter, surrounded by love, laughter, and the people who mean the most to us.</p>
     <button class="btn rv" id="saveDate" type="button">Save the Date</button>
@@ -177,7 +179,7 @@ BUKAN copy attari/groove. Rebuild SAHDONG single-file:
     <div class="big-serif rv">Amplop Digital.</div>
     <p class="small rv">Doa restu sudah lebih dari cukup. Tapi bila berkenan memberi tanda kasih:</p>
     <p class="small rv"><b id="bankName"></b></p>
-    <p class="big-serif rv" id="accountNumber" style="font-size:32px"></p>
+    <p class="big-serif rv" id="accountNumber" style="font-size:24px"></p>
     <p class="small rv" id="accountOwner"></p>
     <button class="btn ghost rv" id="copyAccount" type="button">Salin Nomor Rekening</button>
   </div></section>
@@ -185,7 +187,7 @@ BUKAN copy attari/groove. Rebuild SAHDONG single-file:
   <!-- PENUTUP — full foto -->
   <section class="cine" style="padding-bottom:118px"><img class="cine-bg" src="https://media.sahdong.my.id/demo/gallery/foto-11.jpg" alt=""><div class="cine-grad"></div><div class="cine-in">
     <div class="eyebrow rv">Terima Kasih</div>
-    <div class="big-script rv" id="closingNames" style="font-size:52px"></div>
+    <div class="big-script rv" id="closingNames" style="font-size:40px"></div>
     <p class="small rv" id="closingText"></p>
     <p class="small rv" style="margin-top:18px;margin-bottom:18px">SAHDONG · © HILMANA DESIGN</p>
   </div></section>
