@@ -555,5 +555,8 @@ async function loadInvitation(){
 loadInvitation();
 })();
 </script>
+
+<!-- FALLBACK BUKA UNDANGAN — independen dari script utama. Kalau script utama gagal, tombol tetap bisa dibuka. Kalau script utama jalan, handler ini no-op karena cek class open/opening. -->
+<script>(function(){try{var btn=document.getElementById("openInvitation");var screen=document.getElementById("envelopeScreen");if(!btn||!screen)return;btn.addEventListener("click",function(){try{if(screen.classList.contains("open")||screen.classList.contains("opening"))return;screen.classList.add("open");screen.classList.add("opening");document.body.classList.remove("lock");var tb=document.getElementById("topbar");if(tb)tb.classList.add("show");var bn=document.getElementById("bottomNav");if(bn)bn.classList.add("show");var dw=document.getElementById("deckWrap");if(dw)dw.classList.add("show");var dn=document.getElementById("deckNav");if(dn)dn.classList.add("show");var a=document.getElementById("audioPlayer");if(a&&a.src){try{a.play().catch(function(){})}catch(e){}}setTimeout(function(){screen.classList.add("gone")},1200)}catch(e){}});}catch(e){}})();</script>
 </body>
 </html>
