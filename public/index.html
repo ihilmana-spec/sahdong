@@ -541,11 +541,28 @@ footer a{color:#8a6d3b}
 <div class="wa-label">Butuh Bantuan?</div>
 <a class="wa-float" href="https://wa.me/6285946647625" target="_blank" rel="noopener" aria-label="Chat WhatsApp">💬</a>
 <script>
-// CEK LOGIN HOMEPAGE — kalau udah login, header ganti Masuk/Daftar jadi Dashboard/Keluar.
-// Pola sama kayak homepage-fixed yang udah jalan: fetch /api/me, kalau ok -> setLoggedIn(true).
-// Kalau belum login / fetch gagal -> biarin Masuk/Daftar. Nggak ngubah fitur lain.
+// CEK LOGIN HOMEPAGE — kalau udah login, header ganti Masuk/Daftar jadi Dashboard/Keluar,
+// DAN tombol Buat nggak lagi ke /register.html (itu yang bikin pelanggan login disuruh daftar lagi).
+// Pola sama kayak katalog: yang udah login, Buat + template -> /pesan.html?template=XXX,
+// Buat tanpa template (hero / Pilih paket / footer paket) -> /dashboard.html.
+// Kalau belum login, semua balik ke href aslinya (/register.html...), nggak diubah.
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  var loginChecked = false;
+  var loginOk = false;
+  function targetUntukLogin(origHref) {
+    var m = origHref.match(/template=([^&]+)/);
+    if (m) return "/pesan.html?template=" + m[1];
+    return "/dashboard.html";
+  }
+  function rewriteBuatLinks(isLoggedIn) {
+    document.querySelectorAll('a[href^="/register.html"]').forEach(function (a) {
+      if (!a.dataset.origHref) a.dataset.origHref = a.getAttribute("href");
+      var orig = a.dataset.origHref;
+      if (!isLoggedIn) { a.setAttribute("href", orig); return; }
+      a.setAttribute("href", targetUntukLogin(orig));
+    });
+  }
   function setLoggedIn(isLoggedIn) {
     if ($("navLogin")) $("navLogin").style.display = isLoggedIn ? "none" : "";
     if ($("navRegister")) $("navRegister").style.display = isLoggedIn ? "none" : "";
@@ -554,17 +571,34 @@ footer a{color:#8a6d3b}
     if ($("footerLogin")) $("footerLogin").style.display = isLoggedIn ? "none" : "";
     if ($("footerRegister")) $("footerRegister").style.display = isLoggedIn ? "none" : "";
     if ($("footerDashboard")) $("footerDashboard").style.display = isLoggedIn ? "" : "none";
+    rewriteBuatLinks(isLoggedIn);
   }
   setLoggedIn(false);
   fetch("/api/me", { credentials: "same-origin", headers: { "Accept": "application/json" } })
     .then(function (r) { return { ok: r.ok, status: r.status }; })
-    .then(function (s) { if (s.ok) setLoggedIn(true); })
-    .catch(function () {});
+    .then(function (s) { loginChecked = true; loginOk = !!s.ok; if (s.ok) setLoggedIn(true); })
+    .catch(function () { loginChecked = true; loginOk = false; });
   var logoutBtn = $("navLogout");
   if (logoutBtn) logoutBtn.addEventListener("click", function () {
     fetch("/api/logout", { method: "POST", credentials: "same-origin" })
       .catch(function () {})
       .finally(function () { window.location.reload(); });
+  });
+  // Guard klik cepat: kalau pelanggan klik Buat sebelum cek /api/me selesai,
+  // jangan langsung lempar ke /register.html. Cek dulu, baru arahkan ke tujuan yang bener.
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="/register.html"]') : null;
+    if (!a || loginChecked) return;
+    e.preventDefault();
+    var orig = a.dataset.origHref || a.getAttribute("href");
+    fetch("/api/me", { credentials: "same-origin", headers: { "Accept": "application/json" } })
+      .then(function (r) { return r.ok; })
+      .catch(function () { return false; })
+      .then(function (ok) {
+        loginChecked = true; loginOk = ok;
+        if (ok) setLoggedIn(true);
+        window.location.href = ok ? targetUntukLogin(orig) : orig;
+      });
   });
 })();
 var heroFiles=["https://media.sahdong.my.id/mockup/01.jpg","https://media.sahdong.my.id/mockup/02.jpg","https://media.sahdong.my.id/mockup/03.jpg","https://media.sahdong.my.id/mockup/04.jpg","https://media.sahdong.my.id/mockup/05.jpg","https://media.sahdong.my.id/mockup/06.jpg","https://media.sahdong.my.id/mockup/07.jpg","https://media.sahdong.my.id/mockup/08.jpg","https://media.sahdong.my.id/mockup/09.jpg"];
