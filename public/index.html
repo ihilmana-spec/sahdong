@@ -273,9 +273,11 @@ footer a{color:#8a6d3b}
       <a href="#faq">FAQ</a>
       <a href="#kontak">Kontak</a>
     </nav>
-    <div class="auth-actions">
-      <a class="btn-login" href="/login.html">Masuk</a>
-      <a class="btn-register" href="/register.html">Daftar</a>
+    <div class="auth-actions" id="authActions">
+      <a class="btn-login" id="navLogin" href="/login.html">Masuk</a>
+      <a class="btn-register" id="navRegister" href="/register.html">Daftar</a>
+      <a class="btn-register" id="navDashboard" href="/dashboard.html" style="display:none">Dashboard</a>
+      <button type="button" class="btn-login" id="navLogout" style="display:none;cursor:pointer">Keluar</button>
     </div>
   </div>
 </header>
@@ -519,8 +521,9 @@ footer a{color:#8a6d3b}
         <li><a href="/register.html">Basic — Rp25.000</a></li>
         <li><a href="/register.html">Premium — Rp45.000</a></li>
         <li><a href="/register.html">Exclusive — Rp74.000</a></li>
-        <li><a href="/login.html">Masuk</a></li>
-        <li><a href="/register.html">Daftar</a></li>
+        <li><a href="/login.html" id="footerLogin">Masuk</a></li>
+        <li><a href="/register.html" id="footerRegister">Daftar</a></li>
+        <li><a href="/dashboard.html" id="footerDashboard" style="display:none">Dashboard</a></li>
       </ul>
     </nav>
     <div class="footer-contact">
@@ -538,6 +541,32 @@ footer a{color:#8a6d3b}
 <div class="wa-label">Butuh Bantuan?</div>
 <a class="wa-float" href="https://wa.me/6285946647625" target="_blank" rel="noopener" aria-label="Chat WhatsApp">💬</a>
 <script>
+// CEK LOGIN HOMEPAGE — kalau udah login, header ganti Masuk/Daftar jadi Dashboard/Keluar.
+// Pola sama kayak homepage-fixed yang udah jalan: fetch /api/me, kalau ok -> setLoggedIn(true).
+// Kalau belum login / fetch gagal -> biarin Masuk/Daftar. Nggak ngubah fitur lain.
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function setLoggedIn(isLoggedIn) {
+    if ($("navLogin")) $("navLogin").style.display = isLoggedIn ? "none" : "";
+    if ($("navRegister")) $("navRegister").style.display = isLoggedIn ? "none" : "";
+    if ($("navDashboard")) $("navDashboard").style.display = isLoggedIn ? "" : "none";
+    if ($("navLogout")) $("navLogout").style.display = isLoggedIn ? "" : "none";
+    if ($("footerLogin")) $("footerLogin").style.display = isLoggedIn ? "none" : "";
+    if ($("footerRegister")) $("footerRegister").style.display = isLoggedIn ? "none" : "";
+    if ($("footerDashboard")) $("footerDashboard").style.display = isLoggedIn ? "" : "none";
+  }
+  setLoggedIn(false);
+  fetch("/api/me", { credentials: "same-origin", headers: { "Accept": "application/json" } })
+    .then(function (r) { return { ok: r.ok, status: r.status }; })
+    .then(function (s) { if (s.ok) setLoggedIn(true); })
+    .catch(function () {});
+  var logoutBtn = $("navLogout");
+  if (logoutBtn) logoutBtn.addEventListener("click", function () {
+    fetch("/api/logout", { method: "POST", credentials: "same-origin" })
+      .catch(function () {})
+      .finally(function () { window.location.reload(); });
+  });
+})();
 var heroFiles=["https://media.sahdong.my.id/mockup/01.jpg","https://media.sahdong.my.id/mockup/02.jpg","https://media.sahdong.my.id/mockup/03.jpg","https://media.sahdong.my.id/mockup/04.jpg","https://media.sahdong.my.id/mockup/05.jpg","https://media.sahdong.my.id/mockup/06.jpg","https://media.sahdong.my.id/mockup/07.jpg","https://media.sahdong.my.id/mockup/08.jpg","https://media.sahdong.my.id/mockup/09.jpg"];
 var heroImg=document.getElementById('heroImg'),heroDots=document.getElementById('heroDots'),heroIdx=0,heroTimer=null;
 heroFiles.forEach(function(_,i){var b=document.createElement('button');b.setAttribute('aria-label','Mockup '+(i+1));b.addEventListener('click',function(){showHero(i);restartHero();});heroDots.appendChild(b);});
