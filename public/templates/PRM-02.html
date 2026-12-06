@@ -27,9 +27,9 @@ h2.sec{font-family:var(--royal);font-weight:400;font-size:28px;text-align:center
 .envelope-screen.gone{opacity:0;visibility:hidden}
 .env-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.75)}
 .envelope-screen::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.72) 0%,rgba(10,10,10,.15) 45%,rgba(10,10,10,.92) 100%);pointer-events:none}
-.env-frame{position:absolute;inset:16px;border:1px solid rgba(255,255,255,.55);z-index:4;pointer-events:none}
+.env-frame{position:absolute;inset:16px;border:1px solid rgba(255,255,255,.55);z-index:2;pointer-events:none}
 .env-frame::after{content:"";position:absolute;inset:7px;border:1px solid rgba(255,255,255,.28)}
-.env-stage{position:relative;z-index:6;height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:36px 22px 38px;text-align:center}
+.env-stage{position:relative;z-index:3;height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:36px 22px 38px;text-align:center}
 .env-top{font-family:var(--serif);font-size:20px;letter-spacing:.05em;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 .env-names{font-family:var(--royal);font-size:52px;line-height:1.05;margin-top:10px;text-shadow:0 3px 14px rgba(0,0,0,.7);letter-spacing:.02em}
 .env-date{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#e8e4da;margin-top:10px}
@@ -37,14 +37,17 @@ h2.sec{font-family:var(--royal);font-weight:400;font-size:28px;text-align:center
 .guest-card .to{font-family:var(--serif);font-size:19px;color:#fff}
 .guest-card .guest{font-family:var(--royal);font-size:26px;color:#fff;margin:12px 0}
 .guest-card .place{font-family:var(--serif);font-size:19px;color:#fff}
+/* amplop 2 pintu */
+.doors{position:absolute;inset:0;z-index:5;pointer-events:none}
+.door{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(180deg,#1a1a1a,#0a0a0a);border:1px solid rgba(200,200,200,.4);transition:transform 1.1s cubic-bezier(.22,.61,.36,1) .2s;pointer-events:none}
+.door.left{left:0;transform-origin:left center}
+.door.right{right:0;transform-origin:right center}
+.envelope-screen.open .door.left{transform:perspective(900px) rotateY(-105deg)}
+.envelope-screen.open .door.right{transform:perspective(900px) rotateY(105deg)}
 .open-btn{margin-top:20px;background:#fff;color:#0a0a0a;border:0;padding:15px 34px;border-radius:100px;font-size:14px;letter-spacing:.06em;font-family:var(--serif);font-weight:600;transition:transform .25s ease,box-shadow .25s ease;animation:openPulse 1.8s ease-in-out infinite}
 .open-btn:active{transform:scale(.94)}
 @keyframes openPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}50%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
 .envelope-screen.opening .open-btn{animation:none;transform:scale(.92)}
-.envelope-screen.opening .env-stage{animation:fromInsideOut 1.6s cubic-bezier(.22,.61,.36,1) forwards}
-@keyframes fromInsideOut{0%{transform:scale(.96);opacity:1;filter:blur(0)}35%{transform:scale(.92);opacity:1;filter:blur(2px)}100%{transform:scale(1.18);opacity:0;filter:blur(10px)}}
-.envelope-screen.opening .env-photo{animation:photoZoomOut 1.6s cubic-bezier(.22,.61,.36,1) forwards}
-@keyframes photoZoomOut{from{transform:scale(1)}to{transform:scale(1.15)}}
 .burst{position:absolute;left:50%;top:58%;width:8px;height:8px;border-radius:50%;background:#fff;z-index:7;pointer-events:none;animation:burstFly 1.3s ease-out forwards}
 @keyframes burstFly{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--bx,30px),var(--by,-120px)) scale(.4)}}
 /* ===== DECK SWIPE ===== */
@@ -54,13 +57,18 @@ h2.sec{font-family:var(--royal);font-weight:400;font-size:28px;text-align:center
 .slide{flex:0 0 100%;height:100%;overflow-y:auto;padding:70px 0 120px;scrollbar-width:none}
 .slide::-webkit-scrollbar{display:none}
 .slide-inner{animation:slideIn .7s cubic-bezier(.22,.61,.36,1) both}
-.slide.from-bottom .slide-inner{animation-name:fromInside}
-.slide.from-right .slide-inner{animation-name:fromInside}
-.slide.from-left .slide-inner{animation-name:fromInside}
-.slide.from-top .slide-inner{animation-name:fromInside}
-.slide.from-zoom .slide-inner{animation-name:fromInside}
-.slide.from-flip .slide-inner{animation-name:fromInside}
-@keyframes fromInside{from{opacity:0;transform:scale(.82);filter:blur(10px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+.slide.from-bottom .slide-inner{animation-name:fromBottom}
+.slide.from-right .slide-inner{animation-name:fromRight}
+.slide.from-left .slide-inner{animation-name:fromLeft}
+.slide.from-top .slide-inner{animation-name:fromTop}
+.slide.from-zoom .slide-inner{animation-name:fromZoom}
+.slide.from-flip .slide-inner{animation-name:fromFlip}
+@keyframes fromBottom{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:none}}
+@keyframes fromRight{from{opacity:0;transform:translateX(90px)}to{opacity:1;transform:none}}
+@keyframes fromLeft{from{opacity:0;transform:translateX(-90px)}to{opacity:1;transform:none}}
+@keyframes fromTop{from{opacity:0;transform:translateY(-70px)}to{opacity:1;transform:none}}
+@keyframes fromZoom{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+@keyframes fromFlip{from{opacity:0;transform:perspective(900px) rotateY(14deg) translateY(30px)}to{opacity:1;transform:none}}
 @keyframes slideIn{from{opacity:0}to{opacity:1}}
 .slide-num{font-family:var(--royal);font-size:11px;letter-spacing:.3em;color:var(--silver);text-align:center;margin-bottom:14px}
 /* topbar */
@@ -156,7 +164,7 @@ footer{padding:14px 12px;text-align:center;font-size:11px;letter-spacing:.18em;l
 <div class="envelope-screen" id="envelopeScreen">
   <img class="env-photo" id="envelopePhoto" alt="">
   <div class="env-frame"></div>
-  
+  <div class="doors"><div class="door left"></div><div class="door right"></div></div>
   <div class="env-stage">
     <div><div class="env-top">Undangan Pernikahan</div><div class="env-names" id="envelopeCouple">Mempelai &amp; Mempelai</div><p class="env-date" id="envelopeDate"></p></div>
     <div>
@@ -181,7 +189,7 @@ footer{padding:14px 12px;text-align:center;font-size:11px;letter-spacing:.18em;l
   <!-- 4 ACARA -->
   <section class="slide from-left" data-slide="3"><div class="wrap slide-inner"><div class="slide-num">04 / 09 — ACARA</div><div class="card" style="text-align:center;padding:20px"><span class="eyebrow">Waktu &amp; Tempat</span><h2 class="sec">Rangkaian Acara</h2><p class="sec-sub" style="margin-bottom:0">Kehadiranmu adalah hadiah terindah</p></div><div class="event-card akad" style="margin-top:14px"><h3>AKAD NIKAH</h3><p class="d" id="akadInfo"></p><p class="t" id="akadTime"></p><p class="venue" id="akadVenue"></p><p class="addr" id="akadAddress"></p><a class="btn" id="akadMapsButton" href="#" target="_blank" rel="noopener" hidden>Lihat Lokasi →</a></div><div class="event-card"><h3>RESEPSI</h3><p class="d" id="receptionInfo"></p><p class="t" id="receptionTime"></p><p class="venue" id="receptionVenue"></p><p class="addr" id="receptionAddress"></p><a class="btn" id="receptionMapsButton" href="#" target="_blank" rel="noopener" hidden>Lihat Lokasi →</a></div></div></section>
   <!-- 5 LOVE STORY -->
-  <section class="slide from-top" data-slide="4"><div class="wrap slide-inner"><div class="slide-num">05 / 09 — CERITA KAMI</div><div class="card"><div style="text-align:center"><span class="eyebrow">Cerita Kami</span><h2 class="sec">Kisah Cinta Kami</h2><p class="sec-sub">Dari takdir pertama, sampai janji suci</p></div><div class="timeline"><div class="tl"><div class="chapter">Bab I · Pertemuan</div><h3>Ditakdirkan Bertemu</h3><p>Dari ribuan kemungkinan di dunia ini, Tuhan memilih mempertemukan dua hati pada waktu yang paling tepat.</p></div><div class="tl"><div class="chapter">Bab II · Perjalanan</div><h3>Cerita Yang Kami Tulis</h3><p id="loveStoryText"></p></div><div class="tl"><div class="chapter">Bab III · Selamanya</div><h3>Menuju Halal</h3><p>Dan kini, di hadapan keluarga dan sahabat tercinta, kami siap mengucapkan janji suci — untuk berjalan bersama, sampai akhir hayat.</p></div></div><div class="story-sign" id="loveStorySign"></div></div></div></section>
+  <section class="slide from-top" data-slide="4"><div class="wrap slide-inner"><div class="slide-num">05 / 09 — CERITA KAMI</div><div class="card"><div style="text-align:center"><span class="eyebrow">Cerita Kami</span><h2 class="sec">Kisah Cinta Kami</h2><p class="sec-sub">Dari takdir pertama, sampai janji suci</p></div><div class="timeline"><div class="tl"><div class="chapter">Bab I · Pertemuan</div><h3 id="loveStoryTitle1">Ditakdirkan Bertemu</h3><p id="loveStoryContent1">Dari ribuan kemungkinan di dunia ini, Tuhan memilih mempertemukan dua hati pada waktu yang paling tepat.</p></div><div class="tl"><div class="chapter">Bab II · Perjalanan</div><h3 id="loveStoryTitle2">Cerita Yang Kami Tulis</h3><p id="loveStoryContent2"></p></div><div class="tl"><div class="chapter">Bab III · Selamanya</div><h3 id="loveStoryTitle3">Menuju Halal</h3><p id="loveStoryContent3">Dan kini, di hadapan keluarga dan sahabat tercinta, kami siap mengucapkan janji suci — untuk berjalan bersama, sampai akhir hayat.</p></div></div><div class="story-sign" id="loveStorySign"></div></div></div></section>
   <!-- 6 GALERI FILM ROLL -->
   <section class="slide from-zoom" data-slide="5"><div class="wrap slide-inner"><div class="slide-num">06 / 09 — GALERI</div><div class="card" style="text-align:center;padding:20px"><span class="eyebrow">Galeri</span><h2 class="sec">Black Gallery</h2><p class="sec-sub" style="margin-bottom:0">Geser rol filmnya. Sentuh foto untuk melihat lebih besar.</p></div><div class="film-strip"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="film-viewport" id="filmViewport"><div class="film-track" id="filmTrack"></div></div><div class="film-empty" id="galleryEmpty" hidden>Belum ada foto galeri.</div><p style="text-align:center;color:var(--muted);font-size:13px" id="filmCount"></p></div></section>
   <!-- 7 RSVP -->
@@ -276,8 +284,17 @@ function renderInvitation(invitation, data, groom, bride, isDemo=false){
   text("akadInfo", formatDate(data.akadDate)); text("akadTime", formatTime(data.akadTime)); text("akadVenue", akad.venue); text("akadAddress", akad.address);
   text("receptionInfo", formatDate(data.receptionDate || data.akadDate)); text("receptionTime", formatTime(data.receptionTime || data.akadTime)); text("receptionVenue", rec.venue); text("receptionAddress", rec.address);
   [["akadMapsButton", data.akadMapsUrl, akad],["receptionMapsButton", data.receptionMapsUrl, rec]].forEach(([id,url,loc])=>{ const el = $(id); if(!el) return; const q = [loc && loc.venue, loc && loc.address].filter(Boolean).join(", "); const fallback = q ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q) : ""; const finalUrl = validMapUrl(url) ? url : fallback; if(finalUrl){ el.href = finalUrl; el.hidden = false; } });
-  const story = data.loveStoryMode === "custom" ? (data.loveStory||"") : (data.loveStory || "Dari sebuah perkenalan yang sederhana, Tuhan menulis cerita yang indah. Hari ini, kami siap menulis bab berikutnya — bersama, selamanya.");
-  text("loveStoryText", story); text("loveStorySign", first + " & " + second);
+  /* LOVE STORY 6 FIELD — nyambung editor: Judul 1/Isi 1, Judul 2/Isi 2, Judul 3/Isi 3 */
+  const lsTitle1 = String(data.loveStoryTitle1 || "").trim() || "Ditakdirkan Bertemu";
+  const lsContent1 = String(data.loveStoryContent1 || "").trim() || "Dari ribuan kemungkinan di dunia ini, Tuhan memilih mempertemukan dua hati pada waktu yang paling tepat.";
+  const lsTitle2 = String(data.loveStoryTitle2 || "").trim() || "Cerita Yang Kami Tulis";
+  const lsContent2 = String(data.loveStoryContent2 || "").trim() || String(data.loveStory || "").trim() || "Dari sebuah perkenalan yang sederhana, Tuhan menulis cerita yang indah. Hari ini, kami siap menulis bab berikutnya — bersama, selamanya.";
+  const lsTitle3 = String(data.loveStoryTitle3 || "").trim() || "Menuju Halal";
+  const lsContent3 = String(data.loveStoryContent3 || "").trim() || "Dan kini, di hadapan keluarga dan sahabat tercinta, kami siap mengucapkan janji suci — untuk berjalan bersama, sampai akhir hayat.";
+  text("loveStoryTitle1", lsTitle1); text("loveStoryContent1", lsContent1);
+  text("loveStoryTitle2", lsTitle2); text("loveStoryContent2", lsContent2);
+  text("loveStoryTitle3", lsTitle3); text("loveStoryContent3", lsContent3);
+  text("loveStorySign", first + " & " + second);
   text("bankName", data.bankName || "Informasi Rekening"); text("accountNumber", data.accountNumber || "Informasi rekening belum tersedia"); text("accountOwner", data.accountOwner ? (String(data.accountOwner).trim().toLowerCase().startsWith("a.n.") ? data.accountOwner : "a.n. " + data.accountOwner) : "");
   text("closingNames", first + " & " + second); text("closingNames2", first + " & " + second);
   renderGallery(data.gallery);
@@ -288,7 +305,7 @@ function renderInvitation(invitation, data, groom, bride, isDemo=false){
 }
 function startCountdown(d, t){ if(!d){ ["days","hours","minutes","seconds"].forEach(id=>text(id,"00")); return; } const target = new Date(d + "T" + (t||"08:00") + ":00+07:00").getTime(); if(!Number.isFinite(target)) return; function update(){ const diff = Math.max(0, target - Date.now()); const v = {days:Math.floor(diff/86400000),hours:Math.floor(diff%86400000/3600000),minutes:Math.floor(diff%3600000/60000),seconds:Math.floor(diff%60000/1000)}; Object.entries(v).forEach(([id,val])=> text(id, String(val).padStart(2,"0"))); } update(); setInterval(update, 1000); }
 function showUnavailable(message){ $("envelopeScreen").innerHTML = ""; const c = document.createElement("div"); c.style.cssText = "text-align:center;padding:40px 22px;position:relative;z-index:10"; const h = document.createElement("h2"); h.textContent = "Undangan Belum Tersedia"; h.style.cssText = "font:28px var(--serif)"; const p = document.createElement("p"); p.textContent = message || "Undangan tidak dapat dimuat."; p.style.cssText = "color:#e8e4da"; c.append(h,p); $("envelopeScreen").append(c); }
-/* ===== GERBANG : DARI DALAM KELUAR + PARTIKEL ===== */
+/* ===== GERBANG : 2 PINTU + PARTIKEL ===== */
 function openEnvelope(){ const screen = $("envelopeScreen"); if(screen.classList.contains("open")) return; screen.classList.add("opening"); const btn = $("openInvitation"); if(btn){ btn.disabled = true; btn.textContent = "Membuka Undangan…"; } for(let i=0;i<24;i++){ const p=document.createElement("span"); p.className="burst"; const a=Math.random()*Math.PI*2, d=60+Math.random()*130; p.style.setProperty("--bx", Math.cos(a)*d+"px"); p.style.setProperty("--by", Math.sin(a)*d-60+"px"); p.style.left = (42+Math.random()*16)+"%"; screen.appendChild(p); setTimeout(()=>p.remove(), 1400); } const a = $("audioPlayer"); if(a.src) a.play().catch(()=>{}); screen.classList.add("open"); setTimeout(()=>{ screen.classList.add("gone"); document.body.classList.remove("lock"); $("topbar").classList.add("show"); $("deckWrap").classList.add("show"); $("deckNav").classList.add("show"); goTo(0); if(!slug && !previewMode){ $("floatingOrder").classList.add("visible"); } updateMusicButton(); }, 1600); }
 $("openInvitation").addEventListener("click", openEnvelope);
 $("shareButton").addEventListener("click", async ()=>{ const url = location.href, title = document.title; try{ if(navigator.share){ await navigator.share({title, url}); return; } throw new Error("no-share"); } catch{ try{ await navigator.clipboard.writeText(url); toast("Link undangan disalin."); }catch{ toast("Salin link dari address bar ya."); } } });
@@ -306,7 +323,7 @@ rsvpForm.addEventListener("submit", async e=>{ e.preventDefault(); if(previewMod
 async function loadPreviewPhotos(invitationId, data){ try{ const res = await fetch("/api/invitations/" + encodeURIComponent(invitationId) + "/gallery", {credentials:"same-origin", cache:"no-store"}); const r = await res.json(); if(res.ok && r.success){ data.gallery = Array.isArray(r.gallery) ? r.gallery : []; if(r.portraits && typeof r.portraits==="object") data.portraits = r.portraits; } }catch(e){ console.warn("DATA FOTO PREVIEW TIDAK DAPAT DIMUAT:", e); } }
 async function loadInvitation(){
   if(previewId){ try{ previewMode = true; const res = await fetch("/api/invitations?id=" + encodeURIComponent(previewId), {credentials:"same-origin", cache:"no-store"}); const result = await res.json(); if(!res.ok || !result.success || !result.invitation) throw new Error(result.message || "Undangan tidak dapat dimuat."); const invitation = result.invitation; const data = invitation.invitation_data || {}; const groom = String(data.groom||"").trim(), bride = String(data.bride||"").trim(); if(!groom || !bride) throw new Error("Data nama mempelai belum lengkap."); $("previewToolbar").classList.add("show"); $("floatingOrder").hidden = true; $("backToEditor").href = "/editor-undangan.html?id=" + encodeURIComponent(previewId); await loadPreviewPhotos(previewId, data); renderInvitation(invitation, data, groom, bride); renderGuestbook(); return; }catch(e){ console.error("PREVIEW ERROR:", e); showUnavailable(e.message || "Pratinjau undangan gagal dimuat."); return; } }
-  if(!slug){ const demoData = {music:{mode:"catalog",key:"catalog/03-my-love.mp3"}, groom:"Rizky Pratama", bride:"Aulia Putri", coupleOrder:"groom_first", groomFather:"Bapak Ahmad", groomMother:"Ibu Siti", brideFather:"Bapak Hendra", brideMother:"Ibu Rina", akadDate:"2027-06-20", akadTime:"08:00", akadVenue:"Masjid Agung Al-Ikhlas", akadAddress:"Jl. Melati No. 12, Bandung", akadMapsUrl:"", receptionDate:"2027-06-20", receptionTime:"11:00", receptionVenue:"Gedung Sasono Utomo", receptionAddress:"Jl. Kenanga No. 8, Bandung", receptionMapsUrl:"", loveStory:"Dari sebuah perkenalan yang sederhana, Tuhan menulis cerita yang indah. Hari ini, kami siap menulis bab berikutnya — bersama, selamanya.", bankName:"Bank BCA", accountNumber:"123 456 7890", accountOwner:"a.n. Rizky Pratama"}; demoData.gallery = Array.from({length: 12}, (_, i) => ({url:"https://media.sahdong.my.id/demo/gallery/foto-" + String(i+1).padStart(2,"0") + ".jpg"})); demoData.portraits = {groom:{url:"https://media.sahdong.my.id/demo/mempelai/pria.jpg"}, bride:{url:"https://media.sahdong.my.id/demo/mempelai/wanita.jpg"}}; renderInvitation(null, demoData, demoData.groom, demoData.bride, true); renderGuestbook(); return; }
+  if(!slug){ const demoData = {music:{mode:"catalog",key:"catalog/03-my-love.mp3"}, groom:"Rizky Pratama", bride:"Aulia Putri", coupleOrder:"groom_first", groomFather:"Bapak Ahmad", groomMother:"Ibu Siti", brideFather:"Bapak Hendra", brideMother:"Ibu Rina", akadDate:"2027-06-20", akadTime:"08:00", akadVenue:"Masjid Agung Al-Ikhlas", akadAddress:"Jl. Melati No. 12, Bandung", akadMapsUrl:"", receptionDate:"2027-06-20", receptionTime:"11:00", receptionVenue:"Gedung Sasono Utomo", receptionAddress:"Jl. Kenanga No. 8, Bandung", receptionMapsUrl:"", loveStoryTitle1:"Ditakdirkan Bertemu", loveStoryContent1:"Dari ribuan kemungkinan di dunia ini, Tuhan memilih mempertemukan dua hati pada waktu yang paling tepat.", loveStoryTitle2:"Cerita Yang Kami Tulis", loveStoryContent2:"Dari sebuah perkenalan yang sederhana, Tuhan menulis cerita yang indah. Hari ini, kami siap menulis bab berikutnya — bersama, selamanya.", loveStoryTitle3:"Menuju Halal", loveStoryContent3:"Dan kini, di hadapan keluarga dan sahabat tercinta, kami siap mengucapkan janji suci — untuk berjalan bersama, sampai akhir hayat.", loveStory:"Dari sebuah perkenalan yang sederhana, Tuhan menulis cerita yang indah. Hari ini, kami siap menulis bab berikutnya — bersama, selamanya.", bankName:"Bank BCA", accountNumber:"123 456 7890", accountOwner:"a.n. Rizky Pratama"}; demoData.gallery = Array.from({length: 12}, (_, i) => ({url:"https://media.sahdong.my.id/demo/gallery/foto-" + String(i+1).padStart(2,"0") + ".jpg"})); demoData.portraits = {groom:{url:"https://media.sahdong.my.id/demo/mempelai/pria.jpg"}, bride:{url:"https://media.sahdong.my.id/demo/mempelai/wanita.jpg"}}; renderInvitation(null, demoData, demoData.groom, demoData.bride, true); renderGuestbook(); return; }
   try{ const res = await fetch("/api/public-invitation?slug=" + encodeURIComponent(slug), {cache:"no-store"}); const result = await res.json(); if(!res.ok || !result.success || !result.invitation) throw new Error(result.message || "Undangan tidak tersedia."); const invitation = result.invitation; const data = invitation.invitation_data || {}; const groom = String(data.groom||"").trim(), bride = String(data.bride||"").trim(); if(!groom || !bride) throw new Error("Data nama mempelai belum lengkap."); renderInvitation(invitation, data, groom, bride); renderGuestbook(); }catch(e){ console.error("LOAD INVITATION ERROR:", e); showUnavailable(e.message || "Undangan tidak dapat dimuat."); }
 }
 loadInvitation();
