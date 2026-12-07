@@ -1,8 +1,15 @@
-// SAHDONG - guest-data.js - FINAL, SIAP TEMPEL LANGSUNG
-// File: functions/api/guest-data.js - TIMPA TOTAL, jangan dibungkus /* */ lagi
-// Kalau file lama masih ada /* di atasnya, API-nya ke-comment -> data gak keambil
+// SAHDONG - guest-data.js - FIX 405, SIAP TEMPEL LANGSUNG
+// File: functions/api/guest-data.js - TIMPA TOTAL
 
-export async function onRequestGet(context) {
+export async function onRequest(context) {
+  const { request } = context;
+  if (request.method === "OPTIONS") return new Response(null, { status: 204 });
+  if (request.method === "GET") return handleGet(context);
+  if (request.method === "POST") return handlePost(context);
+  return new Response(JSON.stringify({ success: false, message: "Method harus GET / POST" }), { status: 405, headers: { "Content-Type": "application/json" } });
+}
+
+async function handleGet(context) {
   try {
     const { request, env } = context;
     const db = env.DB || env.D1 || env.sahdong_db || null;
@@ -68,7 +75,7 @@ export async function onRequestGet(context) {
   } catch (e) { return json({ success: false, message: "Guest data error: " + (e?.message || "unknown") }, 500); }
 }
 
-export async function onRequestPost(context) {
+async function handlePost(context) {
   try {
     const { request, env } = context;
     const db = env.DB || env.D1 || env.sahdong_db || null;
