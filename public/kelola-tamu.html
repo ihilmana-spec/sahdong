@@ -114,6 +114,13 @@ a{color:inherit}
 <div class="err" id="err"></div>
 <button class="btn" type="submit" id="loginBtn">MASUK</button>
 </form>
+
+    <!-- PICKER: kalau 1 email punya 2 pasangan beda (Eldy&Siti + Iman&Iis), jangan langsung masuk — pilih dulu -->
+    <div id="pickInvitation" style="display:none;margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:14px;background:#FFFEFB">
+      <div style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px">Pilih Undangan</div>
+      <p style="font-size:12.5px;color:var(--muted);line-height:1.6;margin:0 0 12px">Email ini punya lebih dari 1 undangan dengan pasangan berbeda. Pilih undangan yang ingin dibuka — datanya tidak akan dicampur.</p>
+      <div id="pickList" style="display:grid;gap:8px"></div>
+    </div>
 <p class="login-note">Data Anda hanya digunakan untuk mencocokkan undangan Anda. Demi keamanan, tautan ini hanya dapat diakses oleh pemilik undangan.</p>
 <div class="login-foot">SAHDONG &nbsp;|&nbsp; © HILMANA DESIGN</div>
 </div>
@@ -121,7 +128,7 @@ a{color:inherit}
 </section>
 
 <section id="dashView" class="dash">
-<div class="dash-head"><div><h2 id="coupleTitle">Nama Mempelai</h2><div class="couple-sub" id="coupleEmail">Daftar Tamu</div></div><button class="logout" id="logoutBtn">Keluar</button></div>
+<div class="dash-head"><div><h2 id="coupleTitle">Nama Mempelai</h2><div class="couple-sub" id="coupleEmail">Daftar Tamu</div><div class="couple-sub" id="activeInvitationLabel" style="font-size:11px;opacity:.8"></div></div><button class="logout" id="logoutBtn">Keluar</button></div>
 <div class="tabs" id="tabs"><button class="on" data-tab="tamu">Daftar Tamu <span id="tabTamuCount">0</span></button><button data-tab="ucapan">Ucapan <span id="tabUcapanCount">0</span></button></div>
 
 <div class="card" id="tamuCard">
@@ -174,6 +181,35 @@ let wishes=[];
 function showErr(m){const e=$('err');e.textContent=m;e.classList.add('show')}
 function hideErr(){$('err').classList.remove('show')}
 function firstName(n){return (n||'').trim().split(' ')[0]||'Mempelai'}
+
+function showPickInvitation(list, creds){
+  const box = $('pickInvitation'); const wrap = $('pickList');
+  if(!box || !wrap) return;
+  box.style.display = 'block';
+  wrap.innerHTML = '';
+  list.forEach(opt=>{
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.style.cssText = 'text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font:13px Inter';
+    const label = opt.label || ((opt.groom_stored||'') + ' & ' + (opt.bride_stored||'')) || opt.title || opt.slug;
+    b.innerHTML = '<b>'+escapeHtml(label)+'</b><div style="font-size:11.5px;color:var(--muted);margin-top:3px">'+escapeHtml(opt.title||'')+' • '+escapeHtml(opt.slug||'')+'</div>';
+    b.onclick = async ()=>{
+      hideErr(); box.style.display='none';
+      const btn=$('loginBtn'); btn.disabled=true; btn.textContent='MEMERIKSA…';
+      try{
+        const r2 = await fetch('/api/guest-login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ email: creds.email, groom: creds.groom, bride: creds.bride, slug: opt.slug })});
+        const j2 = await r2.json().catch(()=>null);
+        if(!r2.ok||!j2||!j2.success) return showErr((j2&&j2.message)||'Tidak dapat membuka undangan itu.');
+        const session={email:creds.email,groom:j2.groom||creds.groom,bride:j2.bride||creds.bride,slug:j2.slug,token:j2.token,title:j2.title||'',at:new Date().toISOString()};
+        localStorage.setItem(KEY,JSON.stringify(session));
+        openDash(session);
+      }catch{ showErr('Layanan sedang tidak dapat diakses. Silakan coba beberapa saat lagi.'); }
+      finally{ btn.disabled=false; btn.textContent='MASUK'; }
+    };
+    wrap.appendChild(b);
+  });
+  box.scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
 $('loginForm').addEventListener('submit',async e=>{
   e.preventDefault();hideErr();
   const email=$('email').value.trim().toLowerCase(),groom=$('groom').value.trim(),bride=$('bride').value.trim();
@@ -183,11 +219,15 @@ $('loginForm').addEventListener('submit',async e=>{
   try{
     const r=await fetch('/api/guest-login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,groom,bride})});
     const j=await r.json().catch(()=>null);
+    if(j && j.need_selection && Array.isArray(j.invitations) && j.invitations.length){
+      showPickInvitation(j.invitations, { email, groom, bride });
+      btn.disabled=false; btn.textContent='MASUK';
+      return showErr(j.message || 'Pilih undangan yang benar di bawah.');
+    }
     if(!r.ok||!j||!j.success){
-      // Pesan formal, tanpa kode / log teknis
       return showErr((j&&j.message)?j.message:'Email atau nama mempelai tidak cocok. Mohon periksa kembali.');
     }
-    const session={email,groom:j.groom||groom,bride:j.bride||bride,slug:j.slug,token:j.token,at:new Date().toISOString()};
+    const session={email,groom:j.groom||groom,bride:j.bride||bride,slug:j.slug,token:j.token,title:j.title||'',at:new Date().toISOString()};
     localStorage.setItem(KEY,JSON.stringify(session));
     openDash(session);
   }catch(err){
@@ -209,13 +249,12 @@ async function openDash(s){
   $('topRight').textContent='Kelola Tamu';
   $('coupleTitle').textContent=firstName(s.groom)+' & '+firstName(s.bride);
   $('coupleEmail').textContent=s.email+' • Daftar tamu Anda';
+  if($('activeInvitationLabel')) $('activeInvitationLabel').textContent = 'Undangan: ' + (s.title || (s.groom+' & '+s.bride)) + ' • ' + (s.slug||'');
   await loadData(s);
 }
 function logout(){
     localStorage.removeItem(KEY);
   $('dashView').classList.remove('show');$('loginView').style.display='block';$('loginForm').reset();
-  // Kalau dari dashboard, tombol Kembali tetap tampil biar bisa balik tanpa login dashboard lagi
-  
 }
 $('logoutBtn').addEventListener('click',logout);
 function normalizeStatus(s){
@@ -311,7 +350,7 @@ async function trySSO(){
       const r = await fetch(url, { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
       const j = await r.json().catch(()=>null);
       if(r.ok && j && j.success && j.token && j.slug){
-        const s = { email: j.email, groom: j.groom, bride: j.bride, slug: j.slug, token: j.token, from: 'dashboard', at: new Date().toISOString() };
+        const s = { email: j.email, groom: j.groom, bride: j.bride, slug: j.slug, token: j.token, title: j.title||'', from: 'dashboard', at: new Date().toISOString() };
         localStorage.setItem(KEY, JSON.stringify(s));
         $('email').value = s.email; $('groom').value = s.groom; $('bride').value = s.bride;
         openDash(s); return true;
