@@ -86,8 +86,37 @@ async function handleSso(context) {
       inv = await db.prepare("SELECT id, slug, title, template_code, invitation_data FROM invitations WHERE slug = ? AND user_id = ? LIMIT 1").bind(slugReq, userId).first().catch(() => null);
       if (!inv) return json({ success: false, message: "Undangan tidak ditemukan untuk akun ini." }, 404);
     } else {
-      inv = await db.prepare("SELECT id, slug, title, template_code, invitation_data FROM invitations WHERE user_id = ? ORDER BY created_at DESC LIMIT 1").bind(userId).first().catch(() => null);
-      if (!inv) return json({ success: false, message: "Belum ada undangan untuk akun ini." }, 404);
+      // TANPA SLUG: kalau user punya 2 pasangan beda (Eldy&Siti + Iman&Iis), JANGAN auto-pilih terbaru -> bisa kecampur.
+      // Balikin daftar biar dashboard / kelola-tamu tampilkan picker. Kalau cuma 1 pasangan (walau banyak versi -1/-2), ambil versi terbaru dari pasangan itu.
+      const all = await db.prepare("SELECT id, slug, title, template_code, invitation_data FROM invitations WHERE user_id = ? ORDER BY created_at DESC LIMIT 20").bind(userId).all().catch(()=>({results:[]}));
+      const list = all.results || [];
+      if (!list.length) return json({ success: false, message: "Belum ada undangan untuk akun ini." }, 404);
+      if (list.length === 1) { inv = list[0]; }
+      else {
+        // Kelompokkan by base slug + nama pasangan. Kalau hanya 1 kelompok -> ambil terbaru dari kelompok itu.
+        const normN = (s)=>String(s||"").toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+        const baseOf = (s)=>String(s||"").toLowerCase().replace(/-\d+$/,"");
+        const groups = new Map();
+        for (const it of list) {
+          let dd={}; try{ dd=JSON.parse(it.invitation_data||"{}"); }catch{ dd={}; }
+          let gg="", bb="";
+          const findN=(o,keys)=>{ if(!o||typeof o!=="object") return ""; for(const [k,v] of Object.entries(o)){ const lk=k.toLowerCase(); if(typeof v==="string"&&keys.some(kw=>lk.includes(kw))) return v; if(typeof v==="object"&&v!==null){ const r=findN(v,keys); if(r) return r; } } return ""; };
+          gg=findN(dd,["groom","pria","male"]); bb=findN(dd,["bride","wanita","female"]);
+          if((!gg||!bb)&&it.title&&it.title.includes("&")){ const pp=it.title.split("&"); if(!gg) gg=pp[0].replace(/undangan/i,"").trim(); if(!bb) bb=(pp[1]||"").trim(); }
+          const key = baseOf(it.slug) + "|" + normN(gg) + "|" + normN(bb);
+          if(!groups.has(key)) groups.set(key, []);
+          groups.get(key).push(it);
+        }
+        if (groups.size === 1) { inv = list[0]; }
+        else {
+          // Lebih dari 1 pasangan beda -> minta pilih
+          const opts = list.map(it=>{
+            let dd={}; try{ dd=JSON.parse(it.invitation_data||"{}"); }catch{ dd={}; }
+            return { slug: it.slug, title: it.title||"", label: it.title||it.slug };
+          });
+          return json({ success:false, message:"Akun ini punya lebih dari 1 undangan (pasangan berbeda). Pilih undangan di dashboard dulu.", need_selection:true, invitations: opts }, 409);
+        }
+      }
     }
 
     // 3. Ambil nama pengantin dari invitation_data (biar Kelola Tamu bisa tampil tanpa ketik ulang)
