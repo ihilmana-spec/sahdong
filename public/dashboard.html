@@ -230,6 +230,38 @@
   let currentRsvp = [];
   let customerInvitations = [];
   function updateGuestLink() { /* Link Tamu hanya di Kelola Tamu */ }
+  function getInvitationLabel(inv) {
+    let d = inv.invitation_data || inv.data || inv.content || {};
+    if (typeof d === "string") { try { d = JSON.parse(d); } catch { d = {}; } }
+    if (d && typeof d === "object") {
+      // Cari nama di dalam objek bersarang juga
+      const findDeep = (obj, keys) => {
+        if (!obj || typeof obj !== "object") return "";
+        for (const [k, v] of Object.entries(obj)) {
+          const lk = k.toLowerCase();
+          if (typeof v === "string" && keys.some(kw => lk.includes(kw))) return v;
+          if (typeof v === "object" && v !== null) { const r = findDeep(v, keys); if (r) return r; }
+        }
+        return "";
+      };
+      const bride = inv.bride_first || inv.bride_name || d.bride_first || d.bride_name || d.bride || d.mempelai_wanita || d.brideName || findDeep(d, ["bride","wanita","female","pengantinwanita","istri"]) || "";
+      const groom = inv.groom_first || inv.groom_name || d.groom_first || d.groom_name || d.groom || d.mempelai_pria || d.groomName || findDeep(d, ["groom","pria","male","pengantinpria","suami"]) || "";
+      if (bride && groom) return bride + " & " + groom;
+      if (bride || groom) return bride || groom;
+    }
+    if (inv.title && inv.title.includes("&")) return inv.title;
+    return inv.invitation_title || inv.title || inv.package_name || inv.slug || "Undangan";
+  }
+  function fillInvitationSelect(invitations) {
+    const sel = $("rsvpInvitationSelect");
+    if (!sel) return;
+    customerInvitations = (invitations || []).filter(inv => inv && (inv.slug || inv.id));
+    if (!customerInvitations.length) { sel.innerHTML = `<option value="">Belum ada undangan</option>`; return; }
+    sel.innerHTML = customerInvitations.map(inv => `<option value="${escapeHTML(inv.slug || "")}">${escapeHTML(getInvitationLabel(inv))}</option>`).join("");
+    currentSlug = customerInvitations[0].slug || "";
+    updateGuestLink();
+    loadCustomerRsvp(currentSlug);
+  }
   let rsvpFilter = "all";
   function normalizeAttendance(v){
     const s = String(v||'').trim().toLowerCase();
@@ -248,7 +280,7 @@
     if($("rsvpTotal")) $("rsvpTotal").textContent = list.length;
     $("rsvpCount").textContent = list.length + " RSVP";
     const shown = rsvpFilter==="all" ? list : list.filter(x=>x.attendance===rsvpFilter);
-    $("rsvpContainer").innerHTML = shown.length ? shown.map(x => `<div style="padding:12px 0;border-bottom:1px solid var(--line)"><strong style="font-size:13px">${escapeHTML(x.guest_name || x.name || "Tamu")}</strong> <span class="status ${x.attendance === "Hadir" ? "success" : x.attendance === "Tidak Hadir" ? "danger" : ""}" style="margin-left:8px">${escapeHTML(x.attendance || "")}</span><div style="font-size:12px;color:var(--muted);margin-top:5px;line-height:1.6">${escapeHTML(x.message || "")}</div><div style="font-size:11px;color:var(--muted);margin-top:4px">${x.guest_count ? escapeHTML(x.guest_count + " orang") : ""} ${x.created_at ? " · " + escapeHTML(formatDate(x.created_at)) : ""}</div></div>`).join("") : (list.length ? `<div class="empty-state"><h4>Tidak Ada RSVP ${escapeHTML(rsvpFilter)}</h4><p>Belum ada tamu dengan status ${escapeHTML(rsvpFilter)}.</p></div>` : `<div class="empty-state"><h4>Belum Ada RSVP</h4><p>Bagikan Link Tamu di bawah agar tamu bisa konfirmasi kehadiran.</p></div>`);
+    $("rsvpContainer").innerHTML = shown.length ? shown.map(x => `<div style="padding:12px 0;border-bottom:1px solid var(--line)"><strong style="font-size:13px">${escapeHTML(x.guest_name || x.name || "Tamu")}</strong> <span class="status ${x.attendance === "Hadir" ? "success" : x.attendance === "Tidak Hadir" ? "danger" : ""}" style="margin-left:8px">${escapeHTML(x.attendance || "")}</span><div style="font-size:12px;color:var(--muted);margin-top:5px;line-height:1.6">${escapeHTML(x.message || "")}</div><div style="font-size:11px;color:var(--muted);margin-top:4px">${x.guest_count ? escapeHTML(x.guest_count + " orang") : ""} ${x.created_at ? " · " + escapeHTML(formatDate(x.created_at)) : ""}</div></div>`).join("") : (list.length ? `<div class="empty-state"><h4>Tidak Ada RSVP ${escapeHTML(rsvpFilter)}</h4><p>Belum ada tamu dengan status ${escapeHTML(rsvpFilter)}.</p></div>` : `<div class="empty-state"><h4>Belum Ada RSVP</h4><p>Buka Kelola Tamu untuk membuat Link Tamu agar tamu bisa konfirmasi kehadiran.</p></div>`);
   }
   async function loadCustomerRsvp(slug) {
     if (!slug) return;
