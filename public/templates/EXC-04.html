@@ -98,6 +98,16 @@ main{overflow-x:hidden}
 /* Judul gak kepotong topbar */
 html{scroll-padding-top:84px !important}
 .topbar{height:64px !important}
+
+/* FIX6 - THE GROOM / THE BRIDE KEPOTONG, DITURUNIN BIAR KELIATAN FULL */
+.person{gap:0 !important}
+.portrait{margin-bottom:16px !important}
+.person .eyebrow{margin-top:0 !important;padding-top:2px !important;line-height:1.5 !important;display:block !important;position:relative !important;z-index:2 !important;letter-spacing:3px !important}
+.person h3{margin-top:8px !important}
+@media(max-width:650px){
+  .portrait{margin-bottom:14px !important}
+  .person .eyebrow{font-size:9px !important;letter-spacing:2.5px !important}
+}
 </style></head>
 <body class="locked"><div class="ambient"></div>
 
