@@ -71,36 +71,36 @@
 <h1>Masuk <em>kelola tamu.</em></h1>
 <p>Masukkan email yang dipakai saat pesan, plus nama pengantin. Tanpa bikin akun baru.</p>
 <form id="loginForm">
-<div class="field"><label for="email">EMAIL TERDAFTAR</label><input id="email" type="email" placeholder="contoh: ayu@gmail.com" required></div>
-<div class="field"><label for="groom">NAMA PENGANTIN PRIA</label><input id="groom" type="text" placeholder="contoh: Rizky Pratama" required></div>
-<div class="field"><label for="bride">NAMA PENGANTIN WANITA</label><input id="bride" type="text" placeholder="contoh: Aulia Putri" required></div>
+<div class="field"><label for="email">EMAIL TERDAFTAR</label><input id="email" type="email" placeholder="contoh: email yang dipakai saat pesan" required></div>
+<div class="field"><label for="groom">NAMA PENGANTIN PRIA</label><input id="groom" type="text" placeholder="contoh: Nama pengantin pria" required></div>
+<div class="field"><label for="bride">NAMA PENGANTIN WANITA</label><input id="bride" type="text" placeholder="contoh: Nama pengantin wanita" required></div>
 <div class="err" id="err"></div>
 <button class="btn" type="submit" id="loginBtn">MASUK KELOLA TAMU →</button>
 <button type="button" id="clearSessionBtn" style="margin-top:10px;width:100%;padding:10px;border:1px dashed #ded2bd;background:#fff;border-radius:10px;font-size:11px;cursor:pointer;color:#8b7968">Hapus sesi tersimpan & coba login lagi</button><div id="debugBox" style="display:none;margin-top:10px;padding:9px 10px;background:#f5f0e6;border-radius:8px;font-size:10.5px;color:#6b5a1f;line-height:1.5;white-space:pre-wrap"></div><p class="hint">Data lo cuma dipakai buat nyocokin undangan lo. Di server nanti dicek ke database undangan, jadi orang lain gak bisa buka daftar tamu lo cuma modal nebak nama.</p>
 </form>
-<div class="demo"><b>Coba demo:</b> email <b>demo@sahdong.my.id</b> • pria <b>Rizky Pratama</b> • wanita <b>Aulia Putri</b> — langsung masuk, tanpa daftar.</div>
+
 </div>
 </section>
 <!-- STEP 2 : DASHBOARD -->
 <section id="dashView" class="dash">
-<div class="dash-head"><div><h2 id="coupleTitle">Rizky & Aulia</h2><small id="coupleEmail">demo@sahdong.my.id • Daftar tamu lo</small></div><button class="logout" id="logoutBtn">Keluar</button></div>
-<div class="tabs" id="tabs"><button class="on" data-tab="tamu">Daftar Tamu <span id="tabTamuCount">7</span></button><button data-tab="ucapan">Ucapan <span id="tabUcapanCount">5</span></button></div>
+<div class="dash-head"><div><h2 id="coupleTitle">Nama Pengantin</h2><small id="coupleEmail">Daftar tamu lo</small></div><button class="logout" id="logoutBtn">Keluar</button></div>
+<div class="tabs" id="tabs"><button class="on" data-tab="tamu">Daftar Tamu <span id="tabTamuCount">0</span></button><button data-tab="ucapan">Ucapan <span id="tabUcapanCount">0</span></button></div>
 <div class="card" id="tamuCard">
-<div style="display:flex;justify-content:space-between;align-items:center"><b style="font:600 18px 'Cormorant Garamond',serif">Daftar tamu</b><span id="totalBadge" style="font-size:10px;background:#f5efe4;border:1px solid #e0d1b2;padding:6px 10px;border-radius:20px">Total 7 tamu</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font:600 18px 'Cormorant Garamond',serif">Daftar tamu</b><span id="totalBadge" style="font-size:10px;background:#f5efe4;border:1px solid #e0d1b2;padding:6px 10px;border-radius:20px">Total 0 tamu</span></div>
 <div class="stats">
-<div class="stat active" data-filter="Hadir"><small>Hadir</small><b id="cHadir">4</b><span>udah konfirmasi</span></div>
-<div class="stat" data-filter="Belum balas"><small>Belum balas</small><b id="cBelum">2</b><span>belum jawab</span></div>
-<div class="stat" data-filter="all"><small>Diundang</small><b id="cTotal">7</b><span>total undangan</span></div>
+<div class="stat active" data-filter="Hadir"><small>Hadir</small><b id="cHadir">0</b><span>udah konfirmasi</span></div>
+<div class="stat" data-filter="Belum balas"><small>Belum balas</small><b id="cBelum">0</b><span>belum jawab</span></div>
+<div class="stat" data-filter="all"><small>Diundang</small><b id="cTotal">0</b><span>total undangan</span></div>
 </div>
 <div class="toolbar"><input id="q" placeholder="Cari nama tamu / keluarga..."><button class="add" id="addBtn">+ Tambah tamu</button></div>
 <div class="filters" id="filters"><button class="on" data-f="all">Semua</button><button data-f="Hadir">Hadir</button><button data-f="Belum balas">Belum balas</button><button data-f="Tidak hadir">Tidak hadir</button></div>
-<div class="list" id="list"></div><p class="empty" id="empty" hidden>Belum ada tamu yang cocok.</p>
+<div class="list" id="list"></div><p class="empty" id="empty" hidden>Belum ada tamu. Tambah tamu pertama lo di atas.</p>
 
 </div>
 <div class="card" id="ucapanCard" style="display:none">
-<div style="display:flex;justify-content:space-between;align-items:center"><b style="font:600 18px 'Cormorant Garamond',serif">Ucapan tamu</b><span id="ucapanBadge" style="font-size:10px;background:#f5efe4;border:1px solid #e0d1b2;padding:6px 10px;border-radius:20px">Total 5 ucapan</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font:600 18px 'Cormorant Garamond',serif">Ucapan tamu</b><span id="ucapanBadge" style="font-size:10px;background:#f5efe4;border:1px solid #e0d1b2;padding:6px 10px;border-radius:20px">Total 0 ucapan</span></div>
 <div class="toolbar" style="margin-top:14px"><input id="qUcapan" placeholder="Cari ucapan / nama tamu..."></div>
-<div class="wish-list" id="wishList" style="margin-top:12px"></div><p class="empty" id="emptyUcapan" hidden>Belum ada ucapan.</p>
+<div class="wish-list" id="wishList" style="margin-top:12px"></div><p class="empty" id="emptyUcapan" hidden>Belum ada ucapan masuk. Ucapan baru dari undangan bakal muncul di sini otomatis.</p>
 </div>
 </section>
 </main>
@@ -109,15 +109,7 @@
 const $=id=>document.getElementById(id);
 const KEY='sahdong-kelola-tamu-session';
 let cur="all";
-let guests=[
-{name:"Keluarga Om Budi",detail:"4 orang",status:"Hadir"},
-{name:"Tante Sari",detail:"2 orang",status:"Hadir"},
-{name:"Teman Kantor Bimo",detail:"3 orang",status:"Belum balas"},
-{name:"Keluarga Mba Ayu",detail:"2 orang",status:"Hadir"},
-{name:"Sahabat SMA",detail:"5 orang",status:"Belum balas"},
-{name:"Keluarga Pak RT",detail:"3 orang",status:"Tidak hadir"},
-{name:"Keluarga Bu Dosen",detail:"2 orang",status:"Hadir"},
-];
+let guests=[]; // KOSONG - data beneran dari API /api/guest-data, bukan contoh
 function showErr(m){const e=$('err');e.textContent=m;e.classList.add('show')}
 function hideErr(){$('err').classList.remove('show')}
 function firstName(n){return (n||'').trim().split(' ')[0]||'Pengantin'}
@@ -189,8 +181,8 @@ if(s.slug && s.token && s.slug!=='demo' && s.mode!=='local'){
     const r = await fetch(`/api/guest-data?slug=${encodeURIComponent(s.slug)}&token=${encodeURIComponent(s.token)}`);
     const j = await r.json().catch(()=>({}));
     if(j.success){
-      if(Array.isArray(j.guests) && j.guests.length) guests = j.guests;
-      if(Array.isArray(j.wishes) && j.wishes.length) wishes = j.wishes;
+      if(Array.isArray(j.guests)) guests = j.guests;
+      if(Array.isArray(j.wishes)) wishes = j.wishes;
     }
   }catch{}
 }
@@ -207,16 +199,10 @@ $('addBtn').onclick=async()=>{const n=prompt('Nama tamu / keluarga:');if(!n)retu
 if(s.slug && s.token && s.slug!=='demo' && s.mode!=='local'){const r=await fetch('/api/guest-data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({slug:s.slug,token:s.token,action:'add_guest',name:n,guest_count:count})});const jj=await r.json().catch(()=>({}));if(jj.success){const dr=await fetch(`/api/guest-data?slug=${encodeURIComponent(s.slug)}&token=${encodeURIComponent(s.token)}`);const dj=await dr.json().catch(()=>({}));if(dj.success&&Array.isArray(dj.guests))guests=dj.guests;render();return;}}}catch{}guests.unshift({name:n,detail:`${count} orang`,status:"Belum balas"});render();};
 $('clearSessionBtn').onclick=()=>{localStorage.removeItem(KEY);$('loginForm').reset();$('err').classList.remove('show');const d=$('debugBox');if(d){d.style.display='block';d.textContent='Sesi lama udah dihapus. Coba login lagi sekarang.';}};
     // Auto-login kalau login masih tersimpan
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.email&&s.groom&&s.bride){$('email').value=s.email;$('groom').value=s.groom;$('bride').value=s.bride;openDash(s);}}catch{}
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.slug==='demo'){localStorage.removeItem(KEY);}else if(s&&s.email&&s.groom&&s.bride){$('email').value=s.email;$('groom').value=s.groom;$('bride').value=s.bride;openDash(s);}}catch{}
 
 // UCAPAN - data contoh, nanti ganti dengan GET /api/public-guestbook?slug=
-let wishes=[
-{name:"Keluarga Om Budi",message:"Selamat ya Rizky & Aulia! Semoga jadi keluarga sakinah, mawaddah, warahmah. Sampai ketemu di hari H!",status:"Hadir",time:"Hari ini • 10:21"},
-{name:"Tante Sari",message:"Akhirnya! Dari jaman SMA udah keliatan jodoh. Lancar sampai hari H ya, cantik banget undangannya!",status:"Hadir",time:"Kemarin • 19:45"},
-{name:"Sahabat SMA",message:"Happy wedding! Maaf belum bisa pastiin hadir, tapi doa terbaik buat kalian berdua. Sukses acaranya!",status:"Belum balas",time:"Kemarin • 15:02"},
-{name:"Keluarga Mba Ayu",message:"MasyaAllah tabarakallah. Selamat menempuh hidup baru, semoga Allah berkahi pernikahan kalian.",status:"Hadir",time:"2 hari lalu • 08:30"},
-{name:"Keluarga Pak RT",message:"Selamat untuk kedua mempelai dan keluarga besar. Maaf kami belum bisa hadir, semoga acaranya lancar.",status:"Tidak hadir",time:"2 hari lalu • 20:11"},
-];
+let wishes=[]; // KOSONG - ucapan beneran dari tabel guestbook, bukan contoh
 function renderWishes(){const q=($('qUcapan')?.value||'').toLowerCase();const rows=wishes.filter(w=>(w.name.toLowerCase().includes(q)||w.message.toLowerCase().includes(q)));const box=$('wishList');box.innerHTML='';$('emptyUcapan').hidden=rows.length>0;rows.forEach(w=>{const d=document.createElement('div');d.className='wish';d.innerHTML=`<b>${w.name}</b><div class="meta">${w.time}</div><p>${w.message}</p><div class="foot"><span class="tag ${w.status==='Hadir'?'hadir':''}">${w.status}</span></div>`;box.append(d)});$('tabUcapanCount').textContent=wishes.length;$('ucapanBadge').textContent=`Total ${wishes.length} ucapan`;$('tabTamuCount').textContent=guests.length;}
 document.addEventListener('input',e=>{if(e.target.id==='qUcapan')renderWishes();});
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const tab=b.dataset.tab;$('tamuCard').style.display=tab==='tamu'?'block':'none';$('ucapanCard').style.display=tab==='ucapan'?'block':'none';if(tab==='ucapan')renderWishes();});
