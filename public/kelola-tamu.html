@@ -143,6 +143,16 @@ a{color:inherit}
 <div class="wish-list" id="wishList"></div>
 <p class="empty" id="emptyUcapan" hidden><b>Belum Ada Ucapan</b>Ucapan baru dari undangan Anda akan tampil di sini secara otomatis.</p>
 </div>
+
+<!-- LINK TAMU — bagian dari SATU FITUR TAMU (Kelola Tamu) -->
+<div class="card" id="linkTamuCard">
+<div class="card-head"><b>Link Tamu</b><span class="badge">Bagikan ke Tamu</span></div>
+<p style="font-size:13px;color:var(--muted);line-height:1.6;margin:12px 0 0">Bagikan link ini ke tamu. Nama tamu otomatis muncul di amplop &amp; form RSVP.</p>
+<div class="field"><label for="guestNameInput">Nama Tamu</label><input id="guestNameInput" type="text" placeholder="Contoh: Lian"></div>
+<div class="field"><label for="guestLinkOutput">Link Tamu</label><input id="guestLinkOutput" type="text" readonly placeholder="Link tamu akan muncul di sini..." style="background:var(--gold-soft)"></div>
+<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="add" id="copyGuestLinkBtn" style="flex:1">Salin Link Tamu</button><button class="add" id="openGuestLinkBtn" style="flex:1;background:#fff;color:var(--ink);border:1px solid var(--line)">Buka Link</button></div>
+<p id="guestLinkHint" style="font-size:11.5px;color:var(--muted);margin-top:10px">Ketik nama tamu di atas, link otomatis terisi.</p>
+</div>
 </section>
 </main>
 <div class="footer">Sahdong &nbsp;|&nbsp; © Hilmana Design</div>
@@ -201,7 +211,12 @@ async function openDash(s){
   $('coupleEmail').textContent=s.email+' • Daftar tamu Anda';
   await loadData(s);
 }
-function logout(){localStorage.removeItem(KEY);$('dashView').classList.remove('show');$('loginView').style.display='block';$('loginForm').reset();}
+function logout(){
+    localStorage.removeItem(KEY);
+  $('dashView').classList.remove('show');$('loginView').style.display='block';$('loginForm').reset();
+  // Kalau dari dashboard, tombol Kembali tetap tampil biar bisa balik tanpa login dashboard lagi
+  
+}
 $('logoutBtn').addEventListener('click',logout);
 function normalizeStatus(s){
   const v=String(s||'').trim().toLowerCase();
@@ -280,6 +295,64 @@ function renderWishes(){
 document.addEventListener('input',e=>{if(e.target.id==='qUcapan')renderWishes();});
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const tab=b.dataset.tab;$('tamuCard').style.display=tab==='tamu'?'block':'none';$('ucapanCard').style.display=tab==='ucapan'?'block':'none';if(tab==='ucapan')renderWishes();});
 const _origUpdate=update;update=function(){_origUpdate();if($('tabTamuCount'))$('tabTamuCount').textContent=guests.length;};
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.email&&s.groom&&s.bride&&s.slug&&s.token){$('email').value=s.email;$('groom').value=s.groom;$('bride').value=s.bride;openDash(s);}}catch{}
+// ===== SATU FITUR TAMU: SSO Dashboard -> Kelola Tamu =====
+// Kalau dibuka dari Dashboard (?from=dashboard), JANGAN tampilkan form login.
+// Coba tukarkan cookie dashboard (sahdong_session) jadi token Kelola Tamu via /api/guest-sso.
+// Kalau berhasil -> langsung masuk dashboard Kelola Tamu.
+// Kalau gagal (bukan dari dashboard / sesi habis) -> TETAP tampilkan form login (akses luar dashboard wajib login).
+// Kalau dibuka langsung (tanpa ?from=dashboard), pakai sesi Kelola Tamu yang tersimpan, kalau tidak ada -> form login.
+async function trySSO(){
+  const params = new URLSearchParams(location.search);
+  const fromDash = params.get('from') === 'dashboard';
+  const slugParam = params.get('slug') || '';
+  if(fromDash){
+    try{
+      const url = '/api/guest-sso' + (slugParam ? '?slug=' + encodeURIComponent(slugParam) : '');
+      const r = await fetch(url, { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
+      const j = await r.json().catch(()=>null);
+      if(r.ok && j && j.success && j.token && j.slug){
+        const s = { email: j.email, groom: j.groom, bride: j.bride, slug: j.slug, token: j.token, from: 'dashboard', at: new Date().toISOString() };
+        localStorage.setItem(KEY, JSON.stringify(s));
+        $('email').value = s.email; $('groom').value = s.groom; $('bride').value = s.bride;
+        openDash(s); return true;
+      }
+      // SSO gagal -> fallback ke sesi Kelola Tamu yang sudah ada (kalau slug-nya sama), kalau tidak ada -> form login
+      const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if(saved && saved.email && saved.groom && saved.bride && saved.slug && saved.token && (!slugParam || saved.slug === slugParam)){
+        $('email').value = saved.email; $('groom').value = saved.groom; $('bride').value = saved.bride;
+        openDash(saved); return true;
+      }
+      // Tidak ada sesi valid -> tampilkan form login (wajib login kalau di luar dashboard / sesi dashboard habis)
+      return false;
+    }catch{ return false; }
+  }
+  // Bukan dari dashboard: pakai sesi tersimpan kalau ada
+  try{
+    const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if(s && s.email && s.groom && s.bride && s.slug && s.token){
+      $('email').value = s.email; $('groom').value = s.groom; $('bride').value = s.bride;
+      openDash(s); return true;
+    }
+  }catch{}
+  return false;
+}
+function updateGuestLink(){
+  const slug = (JSON.parse(localStorage.getItem(KEY) || '{}').slug || '');
+  if(!slug){ $('guestLinkOutput').value=''; $('guestLinkHint').textContent='Masuk dulu untuk membuat Link Tamu.'; return; }
+  const name = ($('guestNameInput').value || '').trim();
+  $('guestLinkOutput').value = 'https://sahdong.my.id/u/' + slug + '?to=' + encodeURIComponent(name);
+  $('guestLinkHint').textContent = name ? 'Link untuk ' + name + ' siap dibagikan.' : 'Ketik nama tamu di atas, link otomatis terisi.';
+}
+document.addEventListener('input', e=>{ if(e.target.id==='guestNameInput') updateGuestLink(); });
+$('copyGuestLinkBtn').addEventListener('click', async ()=>{
+  const v = $('guestLinkOutput').value;
+  if(!v){ return; }
+  try{ await navigator.clipboard.writeText(v); $('guestLinkHint').textContent='Link tamu tersalin!'; }catch{ $('guestLinkOutput').select(); $('guestLinkHint').textContent='Salin manual link-nya.'; }
+});
+$('openGuestLinkBtn').addEventListener('click', ()=>{ const v = $('guestLinkOutput').value; if(v) window.open(v, '_blank'); });
+// Update Link Tamu setiap kali dashboard dibuka
+const _origOpenDash = openDash;
+openDash = async function(s){ await _origOpenDash(s); updateGuestLink(); };
+trySSO();
 renderWishes();
 </script></body></html>
