@@ -83,7 +83,8 @@
 </section>
 <!-- STEP 2 : DASHBOARD -->
 <section id="dashView" class="dash">
-<div class="dash-head"><div><h2 id="coupleTitle">Nama Pengantin</h2><small id="coupleEmail">Daftar tamu lo</small></div><button class="logout" id="logoutBtn">Keluar</button></div>
+<div class="dash-head"><div><h2 id="coupleTitle">Nama Pengantin</h2><small id="coupleEmail">Daftar tamu lo</small><div id="connStatus" style="margin-top:6px;font-size:11px;padding:7px 10px;border-radius:8px;background:#f5f0e6;color:#6b5a1f;display:none"></div></div><button class="logout" id="logoutBtn">Keluar</button></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 2px"><button id="reloadDataBtn" style="padding:8px 12px;border:1px solid #e0d1b2;background:#fff;border-radius:20px;font-size:11px;cursor:pointer">↻ Muat ulang data</button><button id="showDataDebugBtn" style="padding:8px 12px;border:1px dashed #ded2bd;background:#fff;border-radius:20px;font-size:11px;cursor:pointer;color:#8b7968">Lihat status koneksi</button></div><div id="dataDebugBox" style="display:none;margin:8px 0;padding:10px 12px;background:#f5f0e6;border-radius:10px;font-size:11px;line-height:1.6;color:#4a3326;white-space:pre-wrap"></div>
 <div class="tabs" id="tabs"><button class="on" data-tab="tamu">Daftar Tamu <span id="tabTamuCount">0</span></button><button data-tab="ucapan">Ucapan <span id="tabUcapanCount">0</span></button></div>
 <div class="card" id="tamuCard">
 <div style="display:flex;justify-content:space-between;align-items:center"><b style="font:600 18px 'Cormorant Garamond',serif">Daftar tamu</b><span id="totalBadge" style="font-size:10px;background:#f5efe4;border:1px solid #e0d1b2;padding:6px 10px;border-radius:20px">Total 0 tamu</span></div>
@@ -170,23 +171,39 @@ openDash(session);
 }catch(err){showErr(err.message||'Gagal masuk. Coba lagi.')}
 finally{btn.disabled=false;btn.textContent='MASUK KELOLA TAMU →';}
 });
+async function loadData(s){
+  const conn = $('connStatus'); const dbg = $('dataDebugBox');
+  if(!s || s.mode==='local'){
+    if(conn){ conn.style.display='block'; conn.style.background='#fff3cd'; conn.textContent='⚠️ Mode lokal — login berhasil, tapi data belum nyambung ke database. Penyebab: API guest-login gagal / guest-data belum kepasang. Data yang lo tambah di sini cuma kesimpen di HP ini.'; }
+    render(); renderWishes(); return;
+  }
+  if(conn){ conn.style.display='block'; conn.style.background='#e6f0e6'; conn.textContent='⏳ Menghubungkan ke database... slug: ' + (s.slug||'-'); }
+  try{
+    const url = `/api/guest-data?slug=${encodeURIComponent(s.slug)}&token=${encodeURIComponent(s.token)}`;
+    const r = await fetch(url);
+    const raw = await r.text();
+    let j = null; try{ j = JSON.parse(raw); }catch{}
+    if(dbg){ dbg.dataset.last = 'URL: ' + url + '\nStatus guest-data: ' + r.status + '\nRespon: ' + String(raw||'').slice(0,600); }
+    if(!r.ok || !j || !j.success){
+      if(conn){ conn.style.display='block'; conn.style.background='#fbe9e9'; conn.textContent='❌ Gagal narik data (guest-data status ' + r.status + '). Login berhasil, tapi data belum nyambung. Klik "Lihat status koneksi" buat liat detailnya. Penyebab paling sering: file functions/api/guest-data.js belum ke-deploy.'; }
+      render(); renderWishes(); return;
+    }
+    if(Array.isArray(j.guests)) guests = j.guests;
+    if(Array.isArray(j.wishes)) wishes = j.wishes;
+    if(conn){ conn.style.display='block'; conn.style.background='#e6f0e6'; conn.textContent='✅ Terhubung ke database • slug: ' + (s.slug||'-') + ' • ' + guests.length + ' tamu • ' + wishes.length + ' ucapan' + (guests.length===0 && wishes.length===0 ? ' — datanya memang masih kosong di database, bukan gagal nyambung.' : ''); }
+  }catch(e){
+    if(conn){ conn.style.display='block'; conn.style.background='#fbe9e9'; conn.textContent='❌ Gagal narik data: ' + (e.message||e) + ' — cek "Lihat status koneksi".'; }
+    if(dbg){ dbg.dataset.last = 'Fetch guest-data gagal: ' + (e.message||e); }
+  }
+  render(); renderWishes();
+}
 async function openDash(s){
 $('loginView').style.display='none';$('dashView').classList.add('show');
 $('topRight').textContent=s.email;
 $('coupleTitle').textContent=firstName(s.groom)+' & '+firstName(s.bride);
 $('coupleEmail').textContent=s.email+' • Daftar tamu lo';
 if($('localBanner')) $('localBanner').style.display = (s.mode==='local' || s.slug==='demo') ? 'block' : 'none';
-if(s.slug && s.token && s.slug!=='demo' && s.mode!=='local'){
-  try{
-    const r = await fetch(`/api/guest-data?slug=${encodeURIComponent(s.slug)}&token=${encodeURIComponent(s.token)}`);
-    const j = await r.json().catch(()=>({}));
-    if(j.success){
-      if(Array.isArray(j.guests)) guests = j.guests;
-      if(Array.isArray(j.wishes)) wishes = j.wishes;
-    }
-  }catch{}
-}
-render(); renderWishes();
+await loadData(s);
 }
 function logout(){localStorage.removeItem(KEY);$('dashView').classList.remove('show');$('loginView').style.display='block';$('topRight').textContent='Kelola Tamu';$('loginForm').reset();}
 $('logoutBtn').addEventListener('click',logout);
@@ -198,6 +215,8 @@ document.querySelectorAll('.stat').forEach(s=>s.onclick=()=>{document.querySelec
 $('addBtn').onclick=async()=>{const n=prompt('Nama tamu / keluarga:');if(!n)return;const j=prompt('Jumlah orang (misal: 2):','2');const count=Number(j)||2;try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if($('localBanner')) $('localBanner').style.display = (s.mode==='local' || s.slug==='demo') ? 'block' : 'none';
 if(s.slug && s.token && s.slug!=='demo' && s.mode!=='local'){const r=await fetch('/api/guest-data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({slug:s.slug,token:s.token,action:'add_guest',name:n,guest_count:count})});const jj=await r.json().catch(()=>({}));if(jj.success){const dr=await fetch(`/api/guest-data?slug=${encodeURIComponent(s.slug)}&token=${encodeURIComponent(s.token)}`);const dj=await dr.json().catch(()=>({}));if(dj.success&&Array.isArray(dj.guests))guests=dj.guests;render();return;}}}catch{}guests.unshift({name:n,detail:`${count} orang`,status:"Belum balas"});render();};
 $('clearSessionBtn').onclick=()=>{localStorage.removeItem(KEY);$('loginForm').reset();$('err').classList.remove('show');const d=$('debugBox');if(d){d.style.display='block';d.textContent='Sesi lama udah dihapus. Coba login lagi sekarang.';}};
+    $('reloadDataBtn').onclick=()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||'{}'); loadData(s);}catch{}};
+$('showDataDebugBtn').onclick=()=>{const d=$('dataDebugBox'); if(!d) return; d.style.display = d.style.display==='none'?'block':'none'; if(d.style.display==='block'){ d.textContent = d.dataset.last || 'Belum ada percobaan narik data. Klik Muat ulang data dulu.'; }};
     // Auto-login kalau login masih tersimpan
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.slug==='demo'){localStorage.removeItem(KEY);}else if(s&&s.email&&s.groom&&s.bride){$('email').value=s.email;$('groom').value=s.groom;$('bride').value=s.bride;openDash(s);}}catch{}
 
