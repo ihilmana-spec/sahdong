@@ -1,8 +1,14 @@
 // ======================================
-// SAHDONG - PUBLIC GUESTBOOK / RSVP (TAMU)
+// SAHDONG - PUBLIC GUESTBOOK / RSVP (TAMU) - FIXED
 // ======================================
 // GET  /api/public-guestbook?slug=... -> lihat ucapan yang sudah approved
 // POST /api/public-guestbook?slug=... -> tamu kirim RSVP + ucapan
+//
+// FIX: Tamu "Berhalangan / Tidak hadir" tidak bisa kirim ucapan
+// BIANG: Template kirim "Tidak hadir" (h kecil), backend lama cuma terima "Tidak Hadir" (H besar)
+//        -> ditolak 400 "Konfirmasi kehadiran tidak valid."
+// FIX: Normalisasi attendance case-insensitive + terima semua varian, di 1 tempat ini.
+//      Gak perlu edit template satu pun.
 //
 // Cek undangan SAMA PERSIS kayak public-invitation.js:
 // published + published_at + activation_date + expires_at tidak NULL
@@ -34,6 +40,20 @@ function getJakartaDateTime() {
     if (part.type !== "literal") values[part.type] = part.value;
   }
   return `${values.year}-${values.month}-${values.day} ${values.hour}:${values.minute}:${values.second}`;
+}
+
+// === FIX: Normalisasi attendance ===
+// Template kirim macem-macem: "Tidak hadir", "Tidak Hadir", "Berhalangan",
+// "Mohon maaf, tidak bisa hadir", "Regretfully Decline", dll.
+// Semua disamain ke 3 nilai kanonik: "Hadir" / "Tidak Hadir" / "Ragu-ragu"
+function normalizeAttendance(raw) {
+  const s = String(raw || "").trim().toLowerCase();
+  if (!s) return "Hadir";
+  if (s.includes("ragu") || s.includes("mungkin") || s.includes("belum pasti")) return "Ragu-ragu";
+  if (s.includes("tidak") && s.includes("hadir")) return "Tidak Hadir";
+  if (s.includes("berhalangan") || s.includes("tidak bisa") || s.includes("mohon maaf") || s.includes("regretfully") || s.includes("decline")) return "Tidak Hadir";
+  if (s.includes("hadir") || s.includes("accept") || s.includes("insyaallah")) return "Hadir";
+  return "Hadir";
 }
 
 // Jaga-jaga kalau migrasi 0003 belum ke-apply di DB lama:
@@ -144,15 +164,17 @@ export async function onRequestGet({ request, env }) {
 
     const entries = result.results || [];
 
-    // Ringkasan RSVP buat template
+    // Ringkasan RSVP buat template - FIX: hitung pakai hasil normalisasi,
+    // biar ucapan lama yang kesimpen "Tidak hadir" (h kecil) tetep kehitung.
     let hadir = 0, tidakHadir = 0, ragu = 0, totalTamuHadir = 0;
     for (const e of entries) {
-      if (e.attendance === "Hadir") {
+      const att = normalizeAttendance(e.attendance);
+      if (att === "Hadir") {
         hadir++;
         totalTamuHadir += Number(e.guest_count || 0);
-      } else if (e.attendance === "Tidak Hadir") {
+      } else if (att === "Tidak Hadir") {
         tidakHadir++;
-      } else if (e.attendance === "Ragu-ragu") {
+      } else if (att === "Ragu-ragu") {
         ragu++;
       }
     }
@@ -199,7 +221,8 @@ export async function onRequestPost({ request, env }) {
 
     const guestName = String(body.guest_name || body.name || "").trim();
     const message = String(body.message || "").trim();
-    const attendance = String(body.attendance || "Hadir").trim();
+    // FIX: normalisasi DULU sebelum validasi - "Tidak hadir" (h kecil) -> "Tidak Hadir"
+    const attendance = normalizeAttendance(body.attendance || "Hadir");
     let guestCount = Number(body.guest_count ?? body.count ?? 1);
 
     if (!guestName || guestName.length > 100) {
@@ -218,7 +241,7 @@ export async function onRequestPost({ request, env }) {
         return jsonResponse({ success: false, message: "Jumlah tamu untuk yang hadir minimal 1, maksimal 10." }, 400);
       }
     } else {
-      // Tidak Hadir / Ragu-ragu -> jumlah 0
+      // Tidak Hadir / Ragu-ragu -> jumlah 0, ucapan TETAP disimpan (boleh kosong / boleh ada doa)
       guestCount = 0;
     }
 
