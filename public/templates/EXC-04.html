@@ -66,6 +66,38 @@ main{overflow-x:hidden}
   .couple-grid{grid-template-columns:1fr 22px 1fr !important;gap:6px !important}
   .portrait{height:190px !important}
 }
+
+/* FIX5 - COUPLE BENAR-BENAR SEIMBANG (FLEX, bukan grid 1fr yang gampang geser) */
+#couple{padding:96px 14px 72px !important;overflow:hidden !important;scroll-margin-top:84px !important}
+#couple .container{max-width:760px !important;width:100% !important;margin:0 auto !important;padding:0 !important;box-sizing:border-box !important}
+#couple .section-head{margin-bottom:28px !important;padding-top:4px !important}
+#couple .section-head h2{line-height:1.08 !important;margin:10px auto !important}
+.couple-grid{display:flex !important;flex-direction:row !important;align-items:flex-start !important;justify-content:center !important;gap:0 !important;width:100% !important;max-width:100% !important;margin:0 auto !important;padding:0 !important;box-sizing:border-box !important}
+.person{flex:1 1 0 !important;min-width:0 !important;max-width:none !important;width:auto !important;display:flex !important;flex-direction:column !important;align-items:center !important;text-align:center !important;padding:0 7px !important;box-sizing:border-box !important}
+.portrait{width:100% !important;max-width:280px !important;height:auto !important;aspect-ratio:3/4 !important;margin:0 auto !important;padding:6px !important;background:#fff !important;border:1px solid #b9975e !important;outline:none !important;box-shadow:0 0 0 3px #fff,0 0 0 4px #d8c7a5,0 10px 24px rgba(0,0,0,.08) !important;overflow:hidden !important;box-sizing:border-box !important;position:relative !important}
+.portrait img{width:100% !important;height:100% !important;object-fit:cover !important;object-position:center 22% !important;display:block !important;margin:0 auto !important}
+.amp{flex:0 0 30px !important;width:30px !important;min-width:30px !important;height:calc((100vw - 28px - 30px) / 2 * 4 / 3) !important;max-height:300px !important;display:flex !important;align-items:center !important;justify-content:center !important;text-align:center !important;padding:0 !important;margin:0 !important;box-sizing:border-box !important;line-height:1 !important}
+.person h3{font-size:clamp(22px,6.2vw,34px) !important;line-height:1.15 !important;min-height:0 !important;text-wrap:balance !important}
+.person p{min-height:0 !important}
+@media(min-width:651px){
+  #couple{padding:90px 20px 80px !important}
+  .amp{height:300px !important}
+  .portrait{max-width:260px !important}
+}
+@media(max-width:650px){
+  .couple-grid{gap:0 !important}
+  .person{padding:0 5px !important}
+  .amp{flex-basis:26px !important;width:26px !important;min-width:26px !important;height:210px !important;font-size:30px !important}
+  .portrait{padding:5px !important}
+}
+@media(max-width:360px){
+  #couple{padding:96px 10px 64px !important}
+  .person{padding:0 4px !important}
+  .amp{flex-basis:22px !important;width:22px !important;min-width:22px !important;height:180px !important;font-size:26px !important}
+}
+/* Judul gak kepotong topbar */
+html{scroll-padding-top:84px !important}
+.topbar{height:64px !important}
 </style></head>
 <body class="locked"><div class="ambient"></div>
 
