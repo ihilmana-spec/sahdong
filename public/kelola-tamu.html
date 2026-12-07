@@ -1,232 +1,285 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAHDONG | Kelola Tamu</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f8f3e9;color:#281d16;font-family:'DM Sans',sans-serif}
-.top{position:sticky;top:0;z-index:10;background:#fffdf8f2;backdrop-filter:blur(10px);border-bottom:1px solid #e0d1b2;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
-.brand{font:600 18px 'Cormorant Garamond',serif;letter-spacing:3px;color:#4a3326}.brand span{color:#bd9a62}
-.top small{color:#8b7968;font-size:11px}
-.wrap{max-width:720px;margin:0 auto;padding:18px 16px 40px}
+*{box-sizing:border-box}
+:root{--ink:#1E1B16;--muted:#6B655C;--line:#E7E0D2;--gold:#A8894A;--gold-soft:#F7F2E6;--bg:#F6F3EC;--card:#FFFFFF;--green-bg:#EAF2EA;--green:#2E5A2E;--red-bg:#FBECEC;--red:#8A3A3A}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+/* HEADER */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-inner{max-width:760px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:20px;letter-spacing:4px;color:var(--ink)}
+.brand span{color:var(--gold)}
+.top-right{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 48px}
 /* LOGIN */
-.login-card{max-width:520px;margin:22px auto 0;background:#fffdf8;border:1px solid #e0d1b2;border-radius:20px;box-shadow:0 18px 40px rgba(43,29,19,.10);padding:24px}
-.login-card h1{font:600 clamp(26px,6vw,34px)/1.1 'Cormorant Garamond',serif;margin:8px 0 6px;color:#4a3326}
-.login-card h1 em{color:#bd9a62;font-weight:400}
-.login-card p{color:#8b7968;font-size:12.5px;line-height:1.6;margin:0}
-.kicker{font-size:10px;letter-spacing:3px;color:#bd9a62;font-weight:700}
-.field{margin-top:14px}
-.field label{display:block;font-size:11px;font-weight:600;letter-spacing:.5px;margin-bottom:6px;color:#4a3326}
-.field input{width:100%;padding:12px 13px;border:1px solid #ded2bd;border-radius:11px;background:#fff;font:13.5px 'DM Sans';outline:none;color:#281d16}
-.field input:focus{border-color:#bd9a62;box-shadow:0 0 0 3px #bd9a6222}
-.hint{font-size:11px;color:#8b7968;line-height:1.5;margin-top:10px}
-.btn{width:100%;margin-top:16px;padding:13px;border:0;border-radius:11px;background:#8f6b3b;color:#fff;font-size:11px;letter-spacing:1px;font-weight:700;cursor:pointer}
-.btn:disabled{opacity:.6}
-.err{display:none;margin-top:12px;padding:10px 12px;border-radius:10px;background:#fbe9e9;color:#8a3a3a;font-size:12px}
+.login-wrap{max-width:480px;margin:32px auto 0}
+.ornament{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:18px}
+.ornament i{display:block;width:32px;height:1px;background:var(--gold)}
+.ornament span{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:700}
+.login-card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 48px rgba(30,27,22,.08);padding:32px 32px 28px}
+.login-card h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:34px;line-height:1.05;margin:0 0 8px;text-align:center;color:var(--ink)}
+.login-card h1 em{color:var(--gold);font-weight:500}
+.login-card .sub{font-size:13px;line-height:1.65;color:var(--muted);text-align:center;margin:0}
+.field{margin-top:20px}
+.field label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;color:var(--ink)}
+.field input{width:100%;padding:13px 14px;border:1px solid #DDD5C3;border-radius:12px;background:#FFF;font:14px 'Inter';outline:none;color:var(--ink);transition:.15s}
+.field input::placeholder{color:#A8A094}
+.field input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(168,137,74,.14)}
+.btn{width:100%;margin-top:24px;padding:14px;border:0;border-radius:12px;background:#2B2620;color:#fff;font-size:12px;letter-spacing:.12em;font-weight:700;cursor:pointer;transition:.15s}
+.btn:hover{background:#1E1B16}
+.btn:disabled{opacity:.6;cursor:default}
+.err{display:none;margin-top:16px;padding:12px 14px;border-radius:12px;background:#FBECEC;color:#8A3A3A;font-size:13px;line-height:1.5}
 .err.show{display:block}
-.demo{margin-top:14px;padding:10px 12px;background:#fdf8ee;border:1px dashed #e0d1b2;border-radius:11px;font-size:11px;color:#8b7968;line-height:1.5}
-.demo b{color:#4a3326}
+.login-note{margin-top:18px;font-size:11.5px;line-height:1.6;color:var(--muted);text-align:center}
+.login-foot{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);text-align:center;font-size:11px;letter-spacing:1.5px;color:#A99577}
 /* DASHBOARD */
 .dash{display:none}
 .dash.show{display:block}
-.dash-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:10px 0 4px}
-.dash-head h2{font:600 22px 'Cormorant Garamond',serif;margin:0;color:#4a3326}
-.dash-head small{color:#8b7968;font-size:11px}
-.logout{padding:8px 12px;border:1px solid #e0d1b2;background:#fff;border-radius:20px;font-size:11px;cursor:pointer}
-.card{background:#fffdf8;border:1px solid #e0d1b2;border-radius:18px;box-shadow:0 18px 40px rgba(43,29,19,.08);padding:16px;margin-top:14px}
-.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0 12px}
-.stat{border-radius:12px;padding:12px;border:1px solid #efe6d3;background:#fdf8ee;cursor:pointer}
-.stat.active{background:#4a3326;border-color:#4a3326;color:#fff}.stat.active small{color:#e5d0a3}
-.stat b{display:block;font:600 26px 'Cormorant Garamond',serif;line-height:1}.stat small{font-size:10.5px;color:#8b7968}.stat span{display:block;font-size:9px;opacity:.75;margin-top:4px}
-.toolbar{display:flex;gap:8px}.toolbar input{flex:1;padding:11px 12px;border:1px solid #ded2bd;border-radius:10px;background:#fff;font:13px 'DM Sans';outline:none}
-.add{padding:11px 14px;border:0;border-radius:10px;background:#8f6b3b;color:#fff;font-size:11px;white-space:nowrap;cursor:pointer}
-.filters{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.filters button{padding:7px 12px;border:1px solid #e0d1b2;background:#fff;border-radius:20px;font-size:11px;cursor:pointer}
-.filters button.on{background:#4a3326;color:#fff;border-color:#4a3326}
-.list{display:grid;gap:8px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid #f0e8d8;border-radius:12px;background:#fff}
-.row b{font-size:13.5px}.row small{color:#8b7968;font-size:11px;display:block;margin-top:2px}
-.pill{font-size:10px;font-weight:600;padding:6px 10px;border-radius:20px;border:0;cursor:pointer;white-space:nowrap}
-.pill.hadir{background:#e6f0e6;color:#2e5a2e}.pill.belum{background:#f5efe4;color:#8b7968}.pill.tidak{background:#fbe9e9;color:#8a3a3a}
-.empty{text-align:center;color:#8b7968;font-size:12px;padding:16px}
-.footer{text-align:center;color:#a99577;font-size:10px;letter-spacing:1.5px;padding:18px 12px 30px}
-@media(max-width:520px){.login-card{padding:18px}.stats{grid-template-columns:1fr 1fr 1fr}.toolbar{flex-direction:column}.add{width:100%}.dash-head{flex-direction:column}}
-
+.dash-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:8px 0 0}
+.dash-head h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:32px;line-height:1.05;margin:0}
+.dash-head .couple-sub{font-size:13px;color:var(--muted);margin-top:6px}
+.logout{flex-shrink:0;padding:9px 16px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;color:var(--ink)}
+.logout:hover{border-color:#CFC6B2}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 32px rgba(30,27,22,.06);padding:20px;margin-top:18px}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.card-head b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:21px}
+.badge{font-size:11px;font-weight:600;background:var(--gold-soft);border:1px solid var(--line);padding:7px 11px;border-radius:999px;color:#6B5A2E;white-space:nowrap}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:18px 0 16px}
+.stat{border-radius:14px;padding:16px;border:1px solid var(--line);background:#FDFBF7;cursor:pointer;transition:.15s}
+.stat:hover{border-color:#D8CDB5}
+.stat.active{background:#2B2620;border-color:#2B2620;color:#fff}
+.stat.active small{color:#D9C89A}
+.stat.active span{color:rgba(255,255,255,.7)}
+.stat small{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.stat b{display:block;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:32px;line-height:1;margin:8px 0 4px}
+.stat span{font-size:11px;color:var(--muted)}
+.toolbar{display:flex;gap:10px}
+.toolbar input{flex:1;padding:12px 14px;border:1px solid #DDD5C3;border-radius:12px;background:#fff;font:13.5px 'Inter';outline:none}
+.toolbar input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(168,137,74,.12)}
+.add{padding:12px 18px;border:0;border-radius:12px;background:#2B2620;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
+.add:hover{background:#1E1B16}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.filters button{padding:8px 14px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:12px;font-weight:500;cursor:pointer;color:var(--ink)}
+.filters button.on{background:#2B2620;color:#fff;border-color:#2B2620}
+.list{display:grid;gap:10px;margin-top:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid #F0E9D9;border-radius:14px;background:#fff}
+.row b{font-size:14px;font-weight:600}
+.row small{color:var(--muted);font-size:12px;display:block;margin-top:3px}
+.pill{font-size:11px;font-weight:700;padding:8px 12px;border-radius:999px;border:0;cursor:pointer;white-space:nowrap}
+.pill.hadir{background:var(--green-bg);color:var(--green)}
+.pill.belum{background:#F3EFE5;color:#6B655C}
+.pill.tidak{background:var(--red-bg);color:var(--red)}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:22px 12px;line-height:1.6}
+.empty b{display:block;font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--ink);margin-bottom:4px}
 /* TABS + UCAPAN */
-.tabs{display:flex;gap:6px;margin:14px 0 0}
-.tabs button{padding:9px 16px;border:1px solid #e0d1b2;background:#fff;border-radius:20px 20px 0 0;font-size:11.5px;cursor:pointer;border-bottom:0}
-.tabs button.on{background:#fffdf8;font-weight:700;color:#4a3326}
-.tabs button span{font-size:10px;background:#f5efe4;padding:2px 7px;border-radius:10px;margin-left:4px}
-.wish-list{display:grid;gap:10px;margin-top:0}
-.wish{padding:13px 14px;background:#fff;border:1px solid #f0e8d8;border-radius:12px}
-.wish b{font-size:13px;color:#4a3326}
-.wish .meta{font-size:10px;color:#8b7968;margin-top:2px}
-.wish p{font-size:12.5px;line-height:1.6;color:#281d16;margin:8px 0 0}
-.wish .foot{margin-top:8px;display:flex;gap:6px}
-.wish .tag{font-size:10px;padding:4px 9px;border-radius:20px;background:#f5efe4;color:#8b7968}
-.wish .tag.hadir{background:#e6f0e6;color:#2e5a2e}
+.tabs{display:flex;gap:0;margin:22px 0 0;border-bottom:1px solid var(--line)}
+.tabs button{padding:13px 18px;border:0;border-bottom:2px solid transparent;background:transparent;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted);margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--gold)}
+.tabs button span{font-size:11px;background:var(--gold-soft);padding:3px 8px;border-radius:999px;margin-left:6px;color:#6B5A2E;font-weight:700}
+.wish-list{display:grid;gap:12px;margin-top:16px}
+.wish{padding:16px;background:#fff;border:1px solid #F0E9D9;border-radius:14px}
+.wish b{font-size:14px}
+.wish .meta{font-size:11px;color:var(--muted);margin-top:3px}
+.wish p{font-size:13.5px;line-height:1.7;color:var(--ink);margin:10px 0 0}
+.wish .foot{margin-top:12px;display:flex;gap:8px}
+.wish .tag{font-size:11px;font-weight:600;padding:6px 11px;border-radius:999px;background:#F3EFE5;color:var(--muted)}
+.wish .tag.hadir{background:var(--green-bg);color:var(--green)}
+.footer{text-align:center;color:#A99577;font-size:10px;letter-spacing:1.8px;padding:24px 12px 8px;text-transform:uppercase}
+/* MODAL TAMBAH TAMU */
+.modal{position:fixed;inset:0;background:rgba(30,27,22,.45);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;z-index:50;padding:16px}
+.modal.show{display:flex}
+.modal-box{width:100%;max-width:440px;background:#fff;border-radius:20px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.18)}
+.modal-box h3{font-family:'Cormorant Garamond',serif;font-size:24px;margin:0 0 6px}
+.modal-box p{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 4px}
+.modal-actions{display:flex;gap:10px;margin-top:20px}
+.modal-actions button{flex:1;padding:13px;border-radius:12px;font-size:12px;font-weight:700;cursor:pointer}
+.btn-cancel{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn-save{background:#2B2620;border:0;color:#fff}
+@media(max-width:560px){.wrap{padding:20px 16px 36px}.login-card{padding:24px 20px}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat{padding:12px}.stat b{font-size:26px}.toolbar{flex-direction:column}.add{width:100%}.dash-head{flex-direction:column}.dash-head h2{font-size:28px}.logout{align-self:flex-start}}
 </style></head><body>
-<header class="top"><div class="brand">SAH<span>DONG</span></div><small id="topRight">Kelola Tamu</small></header>
+<header class="top"><div class="top-inner"><div class="brand">SAH<span>DONG</span></div><div class="top-right" id="topRight">Kelola Tamu</div></div></header>
 <main class="wrap">
-<!-- STEP 1 : LOGIN -->
 <section id="loginView">
+<div class="login-wrap">
+<div class="ornament"><i></i><span>SAHDONG &nbsp;•&nbsp; KELOLA TAMU</span><i></i></div>
 <div class="login-card">
-<div class="kicker">SAHDONG • KELOLA TAMU</div>
-<h1>Masuk <em>kelola tamu.</em></h1>
-<p>Masukkan email yang dipakai saat pesan, plus nama pengantin. Tanpa bikin akun baru.</p>
-<form id="loginForm">
-<div class="field"><label for="email">EMAIL TERDAFTAR</label><input id="email" type="email" placeholder="contoh: email yang dipakai saat pesan" required></div>
-<div class="field"><label for="groom">NAMA PENGANTIN PRIA</label><input id="groom" type="text" placeholder="contoh: Nama pengantin pria" required></div>
-<div class="field"><label for="bride">NAMA PENGANTIN WANITA</label><input id="bride" type="text" placeholder="contoh: Nama pengantin wanita" required></div>
+<h1>Selamat Datang di<br><em>Kelola Tamu.</em></h1>
+<p class="sub">Masuk untuk melihat daftar tamu dan ucapan pernikahan Anda. Gunakan email yang digunakan saat pemesanan.</p>
+<form id="loginForm" novalidate>
+<div class="field"><label for="email">Email Terdaftar</label><input id="email" type="email" placeholder="Email yang digunakan saat pemesanan" autocomplete="email" required></div>
+<div class="field"><label for="groom">Nama Mempelai Pria</label><input id="groom" type="text" placeholder="Sesuai dengan undangan" autocomplete="off" required></div>
+<div class="field"><label for="bride">Nama Mempelai Wanita</label><input id="bride" type="text" placeholder="Sesuai dengan undangan" autocomplete="off" required></div>
 <div class="err" id="err"></div>
-<button class="btn" type="submit" id="loginBtn">MASUK KELOLA TAMU →</button>
-<button type="button" id="clearSessionBtn" style="margin-top:10px;width:100%;padding:10px;border:1px dashed #ded2bd;background:#fff;border-radius:10px;font-size:11px;cursor:pointer;color:#8b7968">Hapus sesi tersimpan & coba login lagi</button><div id="debugBox" style="display:none;margin-top:10px;padding:9px 10px;background:#f5f0e6;border-radius:8px;font-size:10.5px;color:#6b5a1f;line-height:1.5;white-space:pre-wrap"></div><p class="hint">Data lo cuma dipakai buat nyocokin undangan lo. Di server nanti dicek ke database undangan, jadi orang lain gak bisa buka daftar tamu lo cuma modal nebak nama.</p>
+<button class="btn" type="submit" id="loginBtn">MASUK</button>
 </form>
-
+<p class="login-note">Data Anda hanya digunakan untuk mencocokkan undangan Anda. Demi keamanan, tautan ini hanya dapat diakses oleh pemilik undangan.</p>
+<div class="login-foot">SAHDONG &nbsp;|&nbsp; © HILMANA DESIGN</div>
+</div>
 </div>
 </section>
-<!-- STEP 2 : DASHBOARD -->
-<section id="dashView" class="dash">
-<div class="dash-head"><div><h2 id="coupleTitle">Nama Pengantin</h2><small id="coupleEmail">Daftar tamu lo</small><div id="connStatus" style="margin-top:6px;font-size:11px;padding:7px 10px;border-radius:8px;background:#f5f0e6;color:#6b5a1f;display:none"></div></div><button class="logout" id="logoutBtn">Keluar</button></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 2px"><button id="reloadDataBtn" style="padding:8px 12px;border:1px solid #e0d1b2;background:#fff;border-radius:20px;font-size:11px;cursor:pointer">↻ Muat ulang data</button><button id="showDataDebugBtn" style="padding:8px 12px;border:1px dashed #ded2bd;background:#fff;border-radius:20px;font-size:11px;cursor:pointer;color:#8b7968">Lihat status koneksi</button></div><div id="dataDebugBox" style="display:none;margin:8px 0;padding:10px 12px;background:#f5f0e6;border-radius:10px;font-size:11px;line-height:1.6;color:#4a3326;white-space:pre-wrap"></div>
-<div class="tabs" id="tabs"><button class="on" data-tab="tamu">Daftar Tamu <span id="tabTamuCount">0</span></button><button data-tab="ucapan">Ucapan <span id="tabUcapanCount">0</span></button></div>
-<div class="card" id="tamuCard">
-<div style="display:flex;justify-content:space-between;align-items:center"><b style="font:600 18px 'Cormorant Garamond',serif">Daftar tamu</b><span id="totalBadge" style="font-size:10px;background:#f5efe4;border:1px solid #e0d1b2;padding:6px 10px;border-radius:20px">Total 0 tamu</span></div>
-<div class="stats">
-<div class="stat active" data-filter="Hadir"><small>Hadir</small><b id="cHadir">0</b><span>udah konfirmasi</span></div>
-<div class="stat" data-filter="Belum balas"><small>Belum balas</small><b id="cBelum">0</b><span>belum jawab</span></div>
-<div class="stat" data-filter="all"><small>Diundang</small><b id="cTotal">0</b><span>total undangan</span></div>
-</div>
-<div class="toolbar"><input id="q" placeholder="Cari nama tamu / keluarga..."><button class="add" id="addBtn">+ Tambah tamu</button></div>
-<div class="filters" id="filters"><button class="on" data-f="all">Semua</button><button data-f="Hadir">Hadir</button><button data-f="Belum balas">Belum balas</button><button data-f="Tidak hadir">Tidak hadir</button></div>
-<div class="list" id="list"></div><p class="empty" id="empty" hidden>Belum ada tamu. Tambah tamu pertama lo di atas.</p>
 
+<section id="dashView" class="dash">
+<div class="dash-head"><div><h2 id="coupleTitle">Nama Mempelai</h2><div class="couple-sub" id="coupleEmail">Daftar Tamu</div></div><button class="logout" id="logoutBtn">Keluar</button></div>
+<div class="tabs" id="tabs"><button class="on" data-tab="tamu">Daftar Tamu <span id="tabTamuCount">0</span></button><button data-tab="ucapan">Ucapan <span id="tabUcapanCount">0</span></button></div>
+
+<div class="card" id="tamuCard">
+<div class="card-head"><b>Daftar Tamu</b><span class="badge" id="totalBadge">Total 0 Tamu</span></div>
+<div class="stats">
+<div class="stat active" data-filter="Hadir"><small>Hadir</small><b id="cHadir">0</b><span>Sudah konfirmasi hadir</span></div>
+<div class="stat" data-filter="Tidak Hadir"><small>Tidak Hadir</small><b id="cTidak">0</b><span>Tidak dapat hadir</span></div>
+<div class="stat" data-filter="all"><small>Total Tercatat</small><b id="cTotal">0</b><span>Tamu + RSVP ucapan</span></div>
 </div>
+<div class="toolbar"><input id="q" placeholder="Cari nama tamu atau keluarga…"><button class="add" id="addBtn">+ Tambah Tamu</button></div>
+<div class="filters" id="filters"><button class="on" data-f="all">Semua</button><button data-f="Hadir">Hadir</button><button data-f="Belum Membalas">Belum Membalas</button><button data-f="Tidak Hadir">Tidak Hadir</button></div>
+<div class="list" id="list"></div>
+<p class="empty" id="empty" hidden><b>Belum Ada Tamu</b>Tambahkan tamu pertama Anda melalui tombol Tambah Tamu di atas.</p>
+</div>
+
 <div class="card" id="ucapanCard" style="display:none">
-<div style="display:flex;justify-content:space-between;align-items:center"><b style="font:600 18px 'Cormorant Garamond',serif">Ucapan tamu</b><span id="ucapanBadge" style="font-size:10px;background:#f5efe4;border:1px solid #e0d1b2;padding:6px 10px;border-radius:20px">Total 0 ucapan</span></div>
-<div class="toolbar" style="margin-top:14px"><input id="qUcapan" placeholder="Cari ucapan / nama tamu..."></div>
-<div class="wish-list" id="wishList" style="margin-top:12px"></div><p class="empty" id="emptyUcapan" hidden>Belum ada ucapan masuk. Ucapan baru dari undangan bakal muncul di sini otomatis.</p>
+<div class="card-head"><b>Ucapan Tamu</b><span class="badge" id="ucapanBadge">Total 0 Ucapan</span></div>
+<div class="toolbar" style="margin-top:16px"><input id="qUcapan" placeholder="Cari ucapan atau nama tamu…"></div>
+<div class="wish-list" id="wishList"></div>
+<p class="empty" id="emptyUcapan" hidden><b>Belum Ada Ucapan</b>Ucapan baru dari undangan Anda akan tampil di sini secara otomatis.</p>
 </div>
 </section>
 </main>
-<div id="localBanner" style="display:none;margin:14px 0 0;padding:10px 12px;background:#fff3cd;border:1px solid #e0c97a;border-radius:10px;font-size:11.5px;line-height:1.5;color:#6b5a1f">⚠️ <b>Mode lokal</b> — API kelola-tamu belum aktif / belum ketemu undangan di database, jadi data tamu & ucapan tersimpan di HP/browser ini aja dulu. Kalau API udah kepasang, logout lalu login lagi biar nyambung ke database.</div><div class="footer">SAHDONG | ©HILMANA DESIGN</div>
+<div class="footer">Sahdong &nbsp;|&nbsp; © Hilmana Design</div>
+
+<!-- MODAL TAMBAH TAMU -->
+<div class="modal" id="addModal"><div class="modal-box">
+<h3>Tambah Tamu</h3><p>Lengkapi nama tamu dan jumlah rombongan yang diundang.</p>
+<div class="field"><label for="addName">Nama Tamu / Keluarga</label><input id="addName" type="text" placeholder="Contoh: Keluarga Bapak Ahmad"></div>
+<div class="field"><label for="addCount">Jumlah Orang</label><input id="addCount" type="number" min="1" max="50" value="2"></div>
+<div class="modal-actions"><button type="button" class="btn-cancel" id="cancelAddBtn">Batal</button><button type="button" class="btn-save" id="saveAddBtn">Simpan Tamu</button></div>
+</div></div>
+
 <script>
 const $=id=>document.getElementById(id);
 const KEY='sahdong-kelola-tamu-session';
 let cur="all";
-let guests=[]; // KOSONG - data beneran dari API /api/guest-data, bukan contoh
+let guests=[];
+let wishes=[];
 function showErr(m){const e=$('err');e.textContent=m;e.classList.add('show')}
 function hideErr(){$('err').classList.remove('show')}
-function firstName(n){return (n||'').trim().split(' ')[0]||'Pengantin'}
-// LOGIN - di server nanti ganti bagian ini dengan fetch ke /api/guest-login
+function firstName(n){return (n||'').trim().split(' ')[0]||'Mempelai'}
 $('loginForm').addEventListener('submit',async e=>{
-e.preventDefault();hideErr();
-const email=$('email').value.trim().toLowerCase(),groom=$('groom').value.trim(),bride=$('bride').value.trim();
-if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return showErr('Email-nya belum bener, cek lagi ya.');
-if(groom.length<2||bride.length<2)return showErr('Nama pengantin pria & wanita wajib diisi sesuai undangan.');
-const btn=$('loginBtn');btn.disabled=true;btn.textContent='MENCOCOKKAN...';
-try{
-// TODO SERVER: ganti simulasi di bawah dengan:
-// const r=await fetch('/api/guest-login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,groom,bride})});
-// const j=await r.json(); if(!r.ok||!j.success) throw new Error(j.message||'Email / nama pengantin tidak cocok.');
-// localStorage.setItem(KEY, JSON.stringify({email,groom,bride,slug:j.slug}));
-let session = null;
-let lastDebug = '';
-try{
-  let r = null, j = null, raw = '';
+  e.preventDefault();hideErr();
+  const email=$('email').value.trim().toLowerCase(),groom=$('groom').value.trim(),bride=$('bride').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return showErr('Mohon periksa kembali alamat email Anda.');
+  if(groom.length<2||bride.length<2)return showErr('Nama mempelai pria dan wanita wajib diisi sesuai undangan.');
+  const btn=$('loginBtn');btn.disabled=true;btn.textContent='MEMERIKSA…';
   try{
-    r = await fetch('/api/guest-login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,groom,bride})});
-    raw = await r.text();
-    try{ j = JSON.parse(raw); }catch{ j = null; }
-    lastDebug = 'API status: ' + r.status + '\nRespon: ' + String(raw||'').slice(0,200);
-  }catch(fetchErr){
-    lastDebug = 'API tidak bisa dihubungi: ' + (fetchErr.message||fetchErr) + '\nKemungkinan: file functions/api/guest-login.js belum ke-deploy / belum di-upload.';
-  }
-  if(r && r.ok && j && j.success){
-    session = {email, groom: j.groom||groom, bride: j.bride||bride, slug: j.slug, token: j.token, mode:'online', at: new Date().toISOString()};
-    if(j.name_mismatch){
-      const dbg2 = $('debugBox'); if(dbg2){ dbg2.style.display='block'; dbg2.textContent = 'Login berhasil (mode online).\nNama di DB beda sama yang lo ketik, udah gue samain:\nDB: ' + (j.stored_groom||'-') + ' & ' + (j.stored_bride||'-') + '\nKetik: ' + groom + ' & ' + bride + '\nLogin berikutnya pakai nama yang baru ini aja.'; }
+    const r=await fetch('/api/guest-login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,groom,bride})});
+    const j=await r.json().catch(()=>null);
+    if(!r.ok||!j||!j.success){
+      // Pesan formal, tanpa kode / log teknis
+      return showErr((j&&j.message)?j.message:'Email atau nama mempelai tidak cocok. Mohon periksa kembali.');
     }
-  } else if(r && j && !j.success && r.status===404 && /tidak terdaftar|tidak cocok/i.test(j.message||'')){
-    // API jalan tapi undangan gak ketemu -> JANGAN nge-block. Kasih tau alasannya, tapi tetep izinin masuk mode lokal.
-    // Penyebab paling sering: invitation_data masih {} (undangan bypass / belum diisi di editor), jadi nama pengantin belum ada di DB.
-    // Fix server-nya ada di API-KELOLA-TAMU-FIX.txt (klaim undangan kosong). Sementara ini masuk mode lokal dulu.
-    lastDebug += '\n\nAPI jalan, tapi undangan gak ketemu. Coba pakai API FIX2 (email jadi kunci utama) biar gak mentok di nama lagi.';
-    const dbg = $('debugBox'); if(dbg){ dbg.style.display='block'; dbg.textContent = lastDebug + '\n\nMasuk mode lokal dulu ya — data tersimpan di HP ini.'; }
-    session = {email,groom,bride,slug:'local-'+Date.now(),token:'local',mode:'local',at:new Date().toISOString(),debug:lastDebug};
-  } else if(r && !j){
-    // API belum kepasang (balikin HTML 404, bukan JSON) -> mode lokal, bukan error
-    const dbg = $('debugBox'); if(dbg){ dbg.style.display='block'; dbg.textContent = lastDebug + '\n\nAPI belum kepasang (balikin HTML, bukan JSON). Masuk mode lokal dulu.'; }
-    session = {email,groom,bride,slug:'local-'+Date.now(),token:'local',mode:'local',at:new Date().toISOString(),debug:lastDebug};
-  } else if(!r){
-    const dbg = $('debugBox'); if(dbg){ dbg.style.display='block'; dbg.textContent = lastDebug + '\n\nMasuk mode lokal dulu.'; }
-    session = {email,groom,bride,slug:'local-'+Date.now(),token:'local',mode:'local',at:new Date().toISOString(),debug:lastDebug};
-  } else {
-    // Error lain dari API (500 dll) -> tampilkan pesan aslinya + masuk mode lokal
-    const dbg = $('debugBox'); if(dbg){ dbg.style.display='block'; dbg.textContent = lastDebug; }
-    session = {email,groom,bride,slug:'local-'+Date.now(),token:'local',mode:'local',at:new Date().toISOString(),debug:lastDebug};
-  }
-}catch(err){
-  // Fallback terakhir: jangan pernah bikin user stuck di login
-  session = {email,groom,bride,slug:'local-'+Date.now(),token:'local',mode:'local',at:new Date().toISOString(),debug:lastDebug||'Fallback: fetch guest-login throw'};
-}
-localStorage.setItem(KEY,JSON.stringify(session));
-openDash(session);
-}catch(err){showErr(err.message||'Gagal masuk. Coba lagi.')}
-finally{btn.disabled=false;btn.textContent='MASUK KELOLA TAMU →';}
+    const session={email,groom:j.groom||groom,bride:j.bride||bride,slug:j.slug,token:j.token,at:new Date().toISOString()};
+    localStorage.setItem(KEY,JSON.stringify(session));
+    openDash(session);
+  }catch(err){
+    showErr('Layanan sedang tidak dapat diakses. Silakan coba beberapa saat lagi.');
+  }finally{btn.disabled=false;btn.textContent='MASUK';}
 });
 async function loadData(s){
-  const conn = $('connStatus'); const dbg = $('dataDebugBox');
-  if(!s || s.mode==='local'){
-    const dbgText = s && s.debug ? s.debug : 'Tidak ada debug login tersimpan. Logout lalu login lagi, lalu klik "Lihat status koneksi".';
-    if(conn){ conn.style.display='block'; conn.style.background='#fff3cd'; conn.innerHTML='⚠️ <b>Mode lokal</b> — login berhasil, tapi data belum nyambung ke database. Data yang lo tambah di sini cuma kesimpen di HP ini.<br><span style="font-size:11px;color:#5a4a1f">Sebab dari login tadi:<br>'+String(dbgText).replace(/</g,'&lt;').slice(0,600)+'</span>'; }
-    if(dbg){ dbg.dataset.last = 'MODE LOKAL - Sebab dari /api/guest-login:\n' + dbgText + '\n\nCek cepat:\n1. Buka https://domain-lo/api/guest-login di browser. Kalau muncul halaman 404 HTML = file guest-login.js BELUM ke-deploy.\n2. Kalau status 404 + "Email tidak terdaftar" = email yang lo ketik beda sama email saat pesan.\n3. Kalau status 500 = DB / tabel belum kebikin, cek D1.'; }
-    render(); renderWishes(); return;
-  }
-  if(conn){ conn.style.display='block'; conn.style.background='#e6f0e6'; conn.textContent='⏳ Menghubungkan ke database... slug: ' + (s.slug||'-'); }
   try{
-    const url = `/api/guest-data?slug=${encodeURIComponent(s.slug)}&token=${encodeURIComponent(s.token)}`;
-    const r = await fetch(url);
-    const raw = await r.text();
-    let j = null; try{ j = JSON.parse(raw); }catch{}
-    if(dbg){ dbg.dataset.last = 'URL: ' + url + '\nStatus guest-data: ' + r.status + '\nRespon: ' + String(raw||'').slice(0,600); }
-    if(!r.ok || !j || !j.success){
-      if(conn){ conn.style.display='block'; conn.style.background='#fbe9e9'; conn.textContent='❌ Gagal narik data (guest-data status ' + r.status + '). Login berhasil, tapi data belum nyambung. Klik "Lihat status koneksi" buat liat detailnya. Penyebab paling sering: file functions/api/guest-data.js belum ke-deploy.'; }
-      render(); renderWishes(); return;
-    }
-    if(Array.isArray(j.guests)) guests = j.guests;
-    if(Array.isArray(j.wishes)) wishes = j.wishes;
-    if(conn){ conn.style.display='block'; conn.style.background='#e6f0e6'; conn.textContent='✅ Terhubung ke database • slug: ' + (s.slug||'-') + ' • ' + guests.length + ' tamu • ' + wishes.length + ' ucapan' + (guests.length===0 && wishes.length===0 ? ' — datanya memang masih kosong di database, bukan gagal nyambung.' : ''); }
-  }catch(e){
-    if(conn){ conn.style.display='block'; conn.style.background='#fbe9e9'; conn.textContent='❌ Gagal narik data: ' + (e.message||e) + ' — cek "Lihat status koneksi".'; }
-    if(dbg){ dbg.dataset.last = 'Fetch guest-data gagal: ' + (e.message||e); }
-  }
+    const r=await fetch(`/api/guest-data?slug=${encodeURIComponent(s.slug)}&token=${encodeURIComponent(s.token)}`);
+    const j=await r.json().catch(()=>null);
+    if(!r.ok||!j||!j.success) return;
+    if(Array.isArray(j.guests)) guests=j.guests;
+    if(Array.isArray(j.wishes)) wishes=j.wishes;
+  }catch{}
   render(); renderWishes();
 }
 async function openDash(s){
-$('loginView').style.display='none';$('dashView').classList.add('show');
-$('topRight').textContent=s.email;
-$('coupleTitle').textContent=firstName(s.groom)+' & '+firstName(s.bride);
-$('coupleEmail').textContent=s.email+' • Daftar tamu lo';
-if($('localBanner')) $('localBanner').style.display = (s.mode==='local' || s.slug==='demo') ? 'block' : 'none';
-await loadData(s);
+  $('loginView').style.display='none';$('dashView').classList.add('show');
+  $('topRight').textContent='Kelola Tamu';
+  $('coupleTitle').textContent=firstName(s.groom)+' & '+firstName(s.bride);
+  $('coupleEmail').textContent=s.email+' • Daftar tamu Anda';
+  await loadData(s);
 }
-function logout(){localStorage.removeItem(KEY);$('dashView').classList.remove('show');$('loginView').style.display='block';$('topRight').textContent='Kelola Tamu';$('loginForm').reset();}
+function logout(){localStorage.removeItem(KEY);$('dashView').classList.remove('show');$('loginView').style.display='block';$('loginForm').reset();}
 $('logoutBtn').addEventListener('click',logout);
-function render(){const q=$('q').value.toLowerCase();const rows=guests.filter(d=>(cur==="all"||d.status===cur)&&(d.name.toLowerCase().includes(q)||d.detail.toLowerCase().includes(q)));const list=$('list');list.innerHTML='';$('empty').hidden=rows.length>0;rows.forEach(d=>{const r=document.createElement('div');r.className='row';r.innerHTML=`<div><b>${d.name}</b><small>${d.detail}</small></div><button class="pill ${d.status==='Hadir'?'hadir':d.status==='Belum balas'?'belum':'tidak'}">${d.status}</button>`;r.querySelector('button').onclick=async()=>{const ns=d.status==='Hadir'?'Belum balas':d.status==='Belum balas'?'Tidak hadir':'Hadir';d.status=ns;update();try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s.slug&&s.token&&s.slug!=='demo'&&s.mode!=='local'&&d.id){await fetch('/api/guest-data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({slug:s.slug,token:s.token,action:'update_status',id:d.id,status:ns})});}}catch{}};list.append(r)});update();}
-function update(){const h=guests.filter(d=>d.status==='Hadir').length,b=guests.filter(d=>d.status==='Belum balas').length;$('cHadir').textContent=h;$('cBelum').textContent=b;$('cTotal').textContent=guests.length;$('totalBadge').textContent=`Total ${guests.length} tamu`;}
+function normalizeStatus(s){
+  const v=String(s||'').trim().toLowerCase();
+  if(v==='hadir') return 'Hadir';
+  if(v==='tidak hadir') return 'Tidak Hadir';
+  if(v==='belum membalas'||v==='belum balas') return 'Belum Membalas';
+  return 'Hadir';
+}
+function mergedGuests(){
+  // Gabungkan Daftar Tamu (manual) + RSVP dari Ucapan.
+  // Kalau nama sama, RSVP ucapan yang dipakai (lebih baru) — biar Hadir / Tidak Hadir ketahuan walau guests masih 0.
+  const map=new Map();
+  guests.forEach(d=>{ const key=String(d.name||'').trim().toLowerCase(); if(key&&!map.has(key)) map.set(key,{name:d.name,detail:d.detail||'',status:normalizeStatus(d.status),id:d.id,from:'tamu'}); });
+  wishes.forEach(w=>{ const key=String(w.name||'').trim().toLowerCase(); if(!key) return; const st=normalizeStatus(w.status); if(map.has(key)){ const ex=map.get(key); ex.status=st; ex.from='rsvp'; ex.detail=ex.detail||'Dari ucapan'; } else { map.set(key,{name:w.name,detail:'Dari ucapan • '+(w.message?('“'+String(w.message).slice(0,40)+'”'):''),status:st,id:null,from:'rsvp'}); } });
+  return Array.from(map.values());
+}
+function render(){
+  const q=$('q').value.toLowerCase();
+  const all=mergedGuests();
+  const rows=all.filter(d=>(cur==="all"||d.status===cur)&&(d.name.toLowerCase().includes(q)||String(d.detail||'').toLowerCase().includes(q)));
+  const list=$('list');list.innerHTML='';$('empty').hidden=rows.length>0;
+  rows.forEach(d=>{
+    const r=document.createElement('div');r.className='row';
+    r.innerHTML=`<div><b>${escapeHtml(d.name)}</b><small>${escapeHtml(d.detail||'')}${d.from==='rsvp'?' • RSVP dari ucapan':''}</small></div><button class="pill ${d.status==='Hadir'?'hadir':d.status==='Belum balas'?'belum':'tidak'}" title="Ketuk untuk mengubah status">${escapeHtml(d.status)}</button>`;
+    r.querySelector('button').onclick=async()=>{
+      if(!d.id){ return; } // RSVP dari ucapan: statusnya dari ucapan tamu, tidak diubah dari sini supaya tidak beda dengan ucapan aslinya
+      const ns=d.status==='Hadir'?'Belum Membalas':d.status==='Belum Membalas'?'Tidak Hadir':'Hadir';
+      d.status=ns;update();
+      try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s.slug&&s.token&&d.id){await fetch('/api/guest-data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({slug:s.slug,token:s.token,action:'update_status',id:d.id,status:ns})});}}catch{}
+    };
+    list.append(r)
+  });
+  update();
+}
+function escapeHtml(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function update(){const all=mergedGuests();const h=all.filter(d=>d.status==='Hadir').length,t=all.filter(d=>d.status==='Tidak Hadir').length;$('cHadir').textContent=h;if($('cTidak'))$('cTidak').textContent=t;$('cTotal').textContent=all.length;$('totalBadge').textContent=`Total ${all.length} Tercatat`;if($('tabTamuCount'))$('tabTamuCount').textContent=all.length;}
 $('q').addEventListener('input',render);
 document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cur=b.dataset.f;render();});
 document.querySelectorAll('.stat').forEach(s=>s.onclick=()=>{document.querySelectorAll('.stat').forEach(x=>x.classList.remove('active'));s.classList.add('active');cur=s.dataset.filter;document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x.dataset.f===cur));render();});
-$('addBtn').onclick=async()=>{const n=prompt('Nama tamu / keluarga:');if(!n)return;const j=prompt('Jumlah orang (misal: 2):','2');const count=Number(j)||2;try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if($('localBanner')) $('localBanner').style.display = (s.mode==='local' || s.slug==='demo') ? 'block' : 'none';
-if(s.slug && s.token && s.slug!=='demo' && s.mode!=='local'){const r=await fetch('/api/guest-data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({slug:s.slug,token:s.token,action:'add_guest',name:n,guest_count:count})});const jj=await r.json().catch(()=>({}));if(jj.success){const dr=await fetch(`/api/guest-data?slug=${encodeURIComponent(s.slug)}&token=${encodeURIComponent(s.token)}`);const dj=await dr.json().catch(()=>({}));if(dj.success&&Array.isArray(dj.guests))guests=dj.guests;render();return;}}}catch{}guests.unshift({name:n,detail:`${count} orang`,status:"Belum balas"});render();};
-$('clearSessionBtn').onclick=()=>{localStorage.removeItem(KEY);$('loginForm').reset();$('err').classList.remove('show');const d=$('debugBox');if(d){d.style.display='block';d.textContent='Sesi lama udah dihapus. Coba login lagi sekarang.';}};
-    $('reloadDataBtn').onclick=()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||'{}'); loadData(s);}catch{}};
-$('showDataDebugBtn').onclick=()=>{const d=$('dataDebugBox'); if(!d) return; d.style.display = d.style.display==='none'?'block':'none'; if(d.style.display==='block'){ try{const s=JSON.parse(localStorage.getItem(KEY)||'{}'); if(s.mode==='local' && s.debug){ d.textContent = 'MODE LOKAL - Sebab dari /api/guest-login:\n' + s.debug; return; } }catch{} d.textContent = d.dataset.last || 'Belum ada percobaan narik data. Klik Muat ulang data dulu.'; }};
-    // Auto-login kalau login masih tersimpan
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.slug==='demo'){localStorage.removeItem(KEY);}else if(s&&s.email&&s.groom&&s.bride){$('email').value=s.email;$('groom').value=s.groom;$('bride').value=s.bride;openDash(s);}}catch{}
-
-// UCAPAN - data contoh, nanti ganti dengan GET /api/public-guestbook?slug=
-let wishes=[]; // KOSONG - ucapan beneran dari tabel guestbook, bukan contoh
-function renderWishes(){const q=($('qUcapan')?.value||'').toLowerCase();const rows=wishes.filter(w=>(w.name.toLowerCase().includes(q)||w.message.toLowerCase().includes(q)));const box=$('wishList');box.innerHTML='';$('emptyUcapan').hidden=rows.length>0;rows.forEach(w=>{const d=document.createElement('div');d.className='wish';d.innerHTML=`<b>${w.name}</b><div class="meta">${w.time}</div><p>${w.message}</p><div class="foot"><span class="tag ${w.status==='Hadir'?'hadir':''}">${w.status}</span></div>`;box.append(d)});$('tabUcapanCount').textContent=wishes.length;$('ucapanBadge').textContent=`Total ${wishes.length} ucapan`;$('tabTamuCount').textContent=guests.length;}
+// Modal Tambah Tamu — ganti prompt() yang tidak profesional
+function openAdd(){ $('addName').value=''; $('addCount').value='2'; $('addModal').classList.add('show'); setTimeout(()=>$('addName').focus(),50); }
+function closeAdd(){ $('addModal').classList.remove('show'); }
+$('addBtn').onclick=openAdd;
+$('cancelAddBtn').onclick=closeAdd;
+$('addModal').addEventListener('click',e=>{ if(e.target.id==='addModal') closeAdd(); });
+$('saveAddBtn').onclick=async()=>{
+  const n=$('addName').value.trim(); const count=Math.max(1,Math.min(50,Number($('addCount').value)||1));
+  if(!n) { $('addName').focus(); return; }
+  closeAdd();
+  try{
+    const s=JSON.parse(localStorage.getItem(KEY)||'{}');
+    if(s.slug&&s.token){
+      const r=await fetch('/api/guest-data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({slug:s.slug,token:s.token,action:'add_guest',name:n,guest_count:count})});
+      const jj=await r.json().catch(()=>({}));
+      if(jj.success){
+        const dr=await fetch(`/api/guest-data?slug=${encodeURIComponent(s.slug)}&token=${encodeURIComponent(s.token)}`);
+        const dj=await dr.json().catch(()=>({}));
+        if(dj.success&&Array.isArray(dj.guests)) guests=dj.guests;
+        render(); return;
+      }
+    }
+  }catch{}
+  guests.unshift({name:n,detail:`${count} orang`,status:"Belum balas"});render();
+};
+function renderWishes(){
+  const q=($('qUcapan')?.value||'').toLowerCase();
+  const rows=wishes.map(w=>({...w,status:normalizeStatus(w.status)})).filter(w=>((w.name||'').toLowerCase().includes(q)||(w.message||'').toLowerCase().includes(q)));
+  const box=$('wishList');box.innerHTML='';$('emptyUcapan').hidden=rows.length>0;
+  rows.forEach(w=>{
+    const d=document.createElement('div');d.className='wish';
+    d.innerHTML=`<b>${escapeHtml(w.name)}</b><div class="meta">${escapeHtml(w.time||'')}</div><p>${escapeHtml(w.message)}</p><div class="foot"><span class="tag ${w.status==='Hadir'?'hadir':''}">${escapeHtml(w.status||'Hadir')}</span></div>`;
+    box.append(d)
+  });
+  $('tabUcapanCount').textContent=wishes.length;$('ucapanBadge').textContent=`Total ${wishes.length} Ucapan`;$('tabTamuCount').textContent=guests.length;
+}
 document.addEventListener('input',e=>{if(e.target.id==='qUcapan')renderWishes();});
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const tab=b.dataset.tab;$('tamuCard').style.display=tab==='tamu'?'block':'none';$('ucapanCard').style.display=tab==='ucapan'?'block':'none';if(tab==='ucapan')renderWishes();});
 const _origUpdate=update;update=function(){_origUpdate();if($('tabTamuCount'))$('tabTamuCount').textContent=guests.length;};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.email&&s.groom&&s.bride&&s.slug&&s.token){$('email').value=s.email;$('groom').value=s.groom;$('bride').value=s.bride;openDash(s);}}catch{}
 renderWishes();
 </script></body></html>
