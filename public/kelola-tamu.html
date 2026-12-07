@@ -149,22 +149,22 @@ try{
     // Fix server-nya ada di API-KELOLA-TAMU-FIX.txt (klaim undangan kosong). Sementara ini masuk mode lokal dulu.
     lastDebug += '\n\nAPI jalan, tapi undangan gak ketemu. Coba pakai API FIX2 (email jadi kunci utama) biar gak mentok di nama lagi.';
     const dbg = $('debugBox'); if(dbg){ dbg.style.display='block'; dbg.textContent = lastDebug + '\n\nMasuk mode lokal dulu ya — data tersimpan di HP ini.'; }
-    session = {email,groom,bride,slug:'local-'+Date.now(),token:'local',mode:'local',at:new Date().toISOString()};
+    session = {email,groom,bride,slug:'local-'+Date.now(),token:'local',mode:'local',at:new Date().toISOString(),debug:lastDebug};
   } else if(r && !j){
     // API belum kepasang (balikin HTML 404, bukan JSON) -> mode lokal, bukan error
     const dbg = $('debugBox'); if(dbg){ dbg.style.display='block'; dbg.textContent = lastDebug + '\n\nAPI belum kepasang (balikin HTML, bukan JSON). Masuk mode lokal dulu.'; }
-    session = {email,groom,bride,slug:'local-'+Date.now(),token:'local',mode:'local',at:new Date().toISOString()};
+    session = {email,groom,bride,slug:'local-'+Date.now(),token:'local',mode:'local',at:new Date().toISOString(),debug:lastDebug};
   } else if(!r){
     const dbg = $('debugBox'); if(dbg){ dbg.style.display='block'; dbg.textContent = lastDebug + '\n\nMasuk mode lokal dulu.'; }
-    session = {email,groom,bride,slug:'local-'+Date.now(),token:'local',mode:'local',at:new Date().toISOString()};
+    session = {email,groom,bride,slug:'local-'+Date.now(),token:'local',mode:'local',at:new Date().toISOString(),debug:lastDebug};
   } else {
     // Error lain dari API (500 dll) -> tampilkan pesan aslinya + masuk mode lokal
     const dbg = $('debugBox'); if(dbg){ dbg.style.display='block'; dbg.textContent = lastDebug; }
-    session = {email,groom,bride,slug:'local-'+Date.now(),token:'local',mode:'local',at:new Date().toISOString()};
+    session = {email,groom,bride,slug:'local-'+Date.now(),token:'local',mode:'local',at:new Date().toISOString(),debug:lastDebug};
   }
 }catch(err){
   // Fallback terakhir: jangan pernah bikin user stuck di login
-  session = {email,groom,bride,slug:'local-'+Date.now(),token:'local',mode:'local',at:new Date().toISOString()};
+  session = {email,groom,bride,slug:'local-'+Date.now(),token:'local',mode:'local',at:new Date().toISOString(),debug:lastDebug||'Fallback: fetch guest-login throw'};
 }
 localStorage.setItem(KEY,JSON.stringify(session));
 openDash(session);
@@ -174,7 +174,9 @@ finally{btn.disabled=false;btn.textContent='MASUK KELOLA TAMU →';}
 async function loadData(s){
   const conn = $('connStatus'); const dbg = $('dataDebugBox');
   if(!s || s.mode==='local'){
-    if(conn){ conn.style.display='block'; conn.style.background='#fff3cd'; conn.textContent='⚠️ Mode lokal — login berhasil, tapi data belum nyambung ke database. Penyebab: API guest-login gagal / guest-data belum kepasang. Data yang lo tambah di sini cuma kesimpen di HP ini.'; }
+    const dbgText = s && s.debug ? s.debug : 'Tidak ada debug login tersimpan. Logout lalu login lagi, lalu klik "Lihat status koneksi".';
+    if(conn){ conn.style.display='block'; conn.style.background='#fff3cd'; conn.innerHTML='⚠️ <b>Mode lokal</b> — login berhasil, tapi data belum nyambung ke database. Data yang lo tambah di sini cuma kesimpen di HP ini.<br><span style="font-size:11px;color:#5a4a1f">Sebab dari login tadi:<br>'+String(dbgText).replace(/</g,'&lt;').slice(0,600)+'</span>'; }
+    if(dbg){ dbg.dataset.last = 'MODE LOKAL - Sebab dari /api/guest-login:\n' + dbgText + '\n\nCek cepat:\n1. Buka https://domain-lo/api/guest-login di browser. Kalau muncul halaman 404 HTML = file guest-login.js BELUM ke-deploy.\n2. Kalau status 404 + "Email tidak terdaftar" = email yang lo ketik beda sama email saat pesan.\n3. Kalau status 500 = DB / tabel belum kebikin, cek D1.'; }
     render(); renderWishes(); return;
   }
   if(conn){ conn.style.display='block'; conn.style.background='#e6f0e6'; conn.textContent='⏳ Menghubungkan ke database... slug: ' + (s.slug||'-'); }
@@ -216,7 +218,7 @@ $('addBtn').onclick=async()=>{const n=prompt('Nama tamu / keluarga:');if(!n)retu
 if(s.slug && s.token && s.slug!=='demo' && s.mode!=='local'){const r=await fetch('/api/guest-data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({slug:s.slug,token:s.token,action:'add_guest',name:n,guest_count:count})});const jj=await r.json().catch(()=>({}));if(jj.success){const dr=await fetch(`/api/guest-data?slug=${encodeURIComponent(s.slug)}&token=${encodeURIComponent(s.token)}`);const dj=await dr.json().catch(()=>({}));if(dj.success&&Array.isArray(dj.guests))guests=dj.guests;render();return;}}}catch{}guests.unshift({name:n,detail:`${count} orang`,status:"Belum balas"});render();};
 $('clearSessionBtn').onclick=()=>{localStorage.removeItem(KEY);$('loginForm').reset();$('err').classList.remove('show');const d=$('debugBox');if(d){d.style.display='block';d.textContent='Sesi lama udah dihapus. Coba login lagi sekarang.';}};
     $('reloadDataBtn').onclick=()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||'{}'); loadData(s);}catch{}};
-$('showDataDebugBtn').onclick=()=>{const d=$('dataDebugBox'); if(!d) return; d.style.display = d.style.display==='none'?'block':'none'; if(d.style.display==='block'){ d.textContent = d.dataset.last || 'Belum ada percobaan narik data. Klik Muat ulang data dulu.'; }};
+$('showDataDebugBtn').onclick=()=>{const d=$('dataDebugBox'); if(!d) return; d.style.display = d.style.display==='none'?'block':'none'; if(d.style.display==='block'){ try{const s=JSON.parse(localStorage.getItem(KEY)||'{}'); if(s.mode==='local' && s.debug){ d.textContent = 'MODE LOKAL - Sebab dari /api/guest-login:\n' + s.debug; return; } }catch{} d.textContent = d.dataset.last || 'Belum ada percobaan narik data. Klik Muat ulang data dulu.'; }};
     // Auto-login kalau login masih tersimpan
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.slug==='demo'){localStorage.removeItem(KEY);}else if(s&&s.email&&s.groom&&s.bride){$('email').value=s.email;$('groom').value=s.groom;$('bride').value=s.bride;openDash(s);}}catch{}
 
