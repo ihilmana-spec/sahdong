@@ -76,7 +76,7 @@
 <div class="field"><label for="bride">NAMA PENGANTIN WANITA</label><input id="bride" type="text" placeholder="contoh: Aulia Putri" required></div>
 <div class="err" id="err"></div>
 <button class="btn" type="submit" id="loginBtn">MASUK KELOLA TAMU →</button>
-<p class="hint">Data lo cuma dipakai buat nyocokin undangan lo. Di server nanti dicek ke database undangan, jadi orang lain gak bisa buka daftar tamu lo cuma modal nebak nama.</p>
+<button type="button" id="clearSessionBtn" style="margin-top:10px;width:100%;padding:10px;border:1px dashed #ded2bd;background:#fff;border-radius:10px;font-size:11px;cursor:pointer;color:#8b7968">Hapus sesi tersimpan & coba login lagi</button><div id="debugBox" style="display:none;margin-top:10px;padding:9px 10px;background:#f5f0e6;border-radius:8px;font-size:10.5px;color:#6b5a1f;line-height:1.5;white-space:pre-wrap"></div><p class="hint">Data lo cuma dipakai buat nyocokin undangan lo. Di server nanti dicek ke database undangan, jadi orang lain gak bisa buka daftar tamu lo cuma modal nebak nama.</p>
 </form>
 <div class="demo"><b>Coba demo:</b> email <b>demo@sahdong.my.id</b> • pria <b>Rizky Pratama</b> • wanita <b>Aulia Putri</b> — langsung masuk, tanpa daftar.</div>
 </div>
@@ -104,7 +104,7 @@
 </div>
 </section>
 </main>
-<div class="footer">SAHDONG | ©HILMANA DESIGN</div>
+<div id="localBanner" style="display:none;margin:14px 0 0;padding:10px 12px;background:#fff3cd;border:1px solid #e0c97a;border-radius:10px;font-size:11.5px;line-height:1.5;color:#6b5a1f">⚠️ <b>Mode lokal</b> — API kelola-tamu belum aktif / belum ketemu undangan di database, jadi data tamu & ucapan tersimpan di HP/browser ini aja dulu. Kalau API udah kepasang, logout lalu login lagi biar nyambung ke database.</div><div class="footer">SAHDONG | ©HILMANA DESIGN</div>
 <script>
 const $=id=>document.getElementById(id);
 const KEY='sahdong-kelola-tamu-session';
@@ -134,15 +134,44 @@ try{
 // const j=await r.json(); if(!r.ok||!j.success) throw new Error(j.message||'Email / nama pengantin tidak cocok.');
 // localStorage.setItem(KEY, JSON.stringify({email,groom,bride,slug:j.slug}));
 let session = null;
+let lastDebug = '';
 try{
-  const r = await fetch('/api/guest-login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,groom,bride})});
-  const j = await r.json().catch(()=>({}));
-  if(r.ok && j.success){ session = {email,groom: j.groom||groom, bride: j.bride||bride, slug: j.slug, token: j.token, at: new Date().toISOString()}; }
-  else if(email==='demo@sahdong.my.id'){ session = {email,groom,bride,slug:'demo',token:'demo',at:new Date().toISOString()}; }
-  else throw new Error(j.message || 'Email / nama pengantin tidak cocok.');
+  let r = null, j = null, raw = '';
+  try{
+    r = await fetch('/api/guest-login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,groom,bride})});
+    raw = await r.text();
+    try{ j = JSON.parse(raw); }catch{ j = null; }
+    lastDebug = 'API status: ' + r.status + '\nRespon: ' + String(raw||'').slice(0,200);
+  }catch(fetchErr){
+    lastDebug = 'API tidak bisa dihubungi: ' + (fetchErr.message||fetchErr) + '\nKemungkinan: file functions/api/guest-login.js belum ke-deploy / belum di-upload.';
+  }
+  if(r && r.ok && j && j.success){
+    session = {email, groom: j.groom||groom, bride: j.bride||bride, slug: j.slug, token: j.token, mode:'online', at: new Date().toISOString()};
+    if(j.name_mismatch){
+      const dbg2 = $('debugBox'); if(dbg2){ dbg2.style.display='block'; dbg2.textContent = 'Login berhasil (mode online).\nNama di DB beda sama yang lo ketik, udah gue samain:\nDB: ' + (j.stored_groom||'-') + ' & ' + (j.stored_bride||'-') + '\nKetik: ' + groom + ' & ' + bride + '\nLogin berikutnya pakai nama yang baru ini aja.'; }
+    }
+  } else if(r && j && !j.success && r.status===404 && /tidak terdaftar|tidak cocok/i.test(j.message||'')){
+    // API jalan tapi undangan gak ketemu -> JANGAN nge-block. Kasih tau alasannya, tapi tetep izinin masuk mode lokal.
+    // Penyebab paling sering: invitation_data masih {} (undangan bypass / belum diisi di editor), jadi nama pengantin belum ada di DB.
+    // Fix server-nya ada di API-KELOLA-TAMU-FIX.txt (klaim undangan kosong). Sementara ini masuk mode lokal dulu.
+    lastDebug += '\n\nAPI jalan, tapi undangan gak ketemu. Coba pakai API FIX2 (email jadi kunci utama) biar gak mentok di nama lagi.';
+    const dbg = $('debugBox'); if(dbg){ dbg.style.display='block'; dbg.textContent = lastDebug + '\n\nMasuk mode lokal dulu ya — data tersimpan di HP ini.'; }
+    session = {email,groom,bride,slug:'local-'+Date.now(),token:'local',mode:'local',at:new Date().toISOString()};
+  } else if(r && !j){
+    // API belum kepasang (balikin HTML 404, bukan JSON) -> mode lokal, bukan error
+    const dbg = $('debugBox'); if(dbg){ dbg.style.display='block'; dbg.textContent = lastDebug + '\n\nAPI belum kepasang (balikin HTML, bukan JSON). Masuk mode lokal dulu.'; }
+    session = {email,groom,bride,slug:'local-'+Date.now(),token:'local',mode:'local',at:new Date().toISOString()};
+  } else if(!r){
+    const dbg = $('debugBox'); if(dbg){ dbg.style.display='block'; dbg.textContent = lastDebug + '\n\nMasuk mode lokal dulu.'; }
+    session = {email,groom,bride,slug:'local-'+Date.now(),token:'local',mode:'local',at:new Date().toISOString()};
+  } else {
+    // Error lain dari API (500 dll) -> tampilkan pesan aslinya + masuk mode lokal
+    const dbg = $('debugBox'); if(dbg){ dbg.style.display='block'; dbg.textContent = lastDebug; }
+    session = {email,groom,bride,slug:'local-'+Date.now(),token:'local',mode:'local',at:new Date().toISOString()};
+  }
 }catch(err){
-  if(err.message && err.message.includes('Failed to fetch') && email==='demo@sahdong.my.id'){ session = {email,groom,bride,slug:'demo',token:'demo',at:new Date().toISOString()}; }
-  else throw err;
+  // Fallback terakhir: jangan pernah bikin user stuck di login
+  session = {email,groom,bride,slug:'local-'+Date.now(),token:'local',mode:'local',at:new Date().toISOString()};
 }
 localStorage.setItem(KEY,JSON.stringify(session));
 openDash(session);
@@ -154,7 +183,8 @@ $('loginView').style.display='none';$('dashView').classList.add('show');
 $('topRight').textContent=s.email;
 $('coupleTitle').textContent=firstName(s.groom)+' & '+firstName(s.bride);
 $('coupleEmail').textContent=s.email+' • Daftar tamu lo';
-if(s.slug && s.token && s.slug!=='demo'){
+if($('localBanner')) $('localBanner').style.display = (s.mode==='local' || s.slug==='demo') ? 'block' : 'none';
+if(s.slug && s.token && s.slug!=='demo' && s.mode!=='local'){
   try{
     const r = await fetch(`/api/guest-data?slug=${encodeURIComponent(s.slug)}&token=${encodeURIComponent(s.token)}`);
     const j = await r.json().catch(()=>({}));
@@ -168,13 +198,15 @@ render(); renderWishes();
 }
 function logout(){localStorage.removeItem(KEY);$('dashView').classList.remove('show');$('loginView').style.display='block';$('topRight').textContent='Kelola Tamu';$('loginForm').reset();}
 $('logoutBtn').addEventListener('click',logout);
-function render(){const q=$('q').value.toLowerCase();const rows=guests.filter(d=>(cur==="all"||d.status===cur)&&(d.name.toLowerCase().includes(q)||d.detail.toLowerCase().includes(q)));const list=$('list');list.innerHTML='';$('empty').hidden=rows.length>0;rows.forEach(d=>{const r=document.createElement('div');r.className='row';r.innerHTML=`<div><b>${d.name}</b><small>${d.detail}</small></div><button class="pill ${d.status==='Hadir'?'hadir':d.status==='Belum balas'?'belum':'tidak'}">${d.status}</button>`;r.querySelector('button').onclick=async()=>{const ns=d.status==='Hadir'?'Belum balas':d.status==='Belum balas'?'Tidak hadir':'Hadir';d.status=ns;update();try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s.slug&&s.token&&s.slug!=='demo'&&d.id){await fetch('/api/guest-data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({slug:s.slug,token:s.token,action:'update_status',id:d.id,status:ns})});}}catch{}};list.append(r)});update();}
+function render(){const q=$('q').value.toLowerCase();const rows=guests.filter(d=>(cur==="all"||d.status===cur)&&(d.name.toLowerCase().includes(q)||d.detail.toLowerCase().includes(q)));const list=$('list');list.innerHTML='';$('empty').hidden=rows.length>0;rows.forEach(d=>{const r=document.createElement('div');r.className='row';r.innerHTML=`<div><b>${d.name}</b><small>${d.detail}</small></div><button class="pill ${d.status==='Hadir'?'hadir':d.status==='Belum balas'?'belum':'tidak'}">${d.status}</button>`;r.querySelector('button').onclick=async()=>{const ns=d.status==='Hadir'?'Belum balas':d.status==='Belum balas'?'Tidak hadir':'Hadir';d.status=ns;update();try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s.slug&&s.token&&s.slug!=='demo'&&s.mode!=='local'&&d.id){await fetch('/api/guest-data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({slug:s.slug,token:s.token,action:'update_status',id:d.id,status:ns})});}}catch{}};list.append(r)});update();}
 function update(){const h=guests.filter(d=>d.status==='Hadir').length,b=guests.filter(d=>d.status==='Belum balas').length;$('cHadir').textContent=h;$('cBelum').textContent=b;$('cTotal').textContent=guests.length;$('totalBadge').textContent=`Total ${guests.length} tamu`;}
 $('q').addEventListener('input',render);
 document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cur=b.dataset.f;render();});
 document.querySelectorAll('.stat').forEach(s=>s.onclick=()=>{document.querySelectorAll('.stat').forEach(x=>x.classList.remove('active'));s.classList.add('active');cur=s.dataset.filter;document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x.dataset.f===cur));render();});
-$('addBtn').onclick=async()=>{const n=prompt('Nama tamu / keluarga:');if(!n)return;const j=prompt('Jumlah orang (misal: 2):','2');const count=Number(j)||2;try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s.slug && s.token && s.slug!=='demo'){const r=await fetch('/api/guest-data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({slug:s.slug,token:s.token,action:'add_guest',name:n,guest_count:count})});const jj=await r.json().catch(()=>({}));if(jj.success){const dr=await fetch(`/api/guest-data?slug=${encodeURIComponent(s.slug)}&token=${encodeURIComponent(s.token)}`);const dj=await dr.json().catch(()=>({}));if(dj.success&&Array.isArray(dj.guests))guests=dj.guests;render();return;}}}catch{}guests.unshift({name:n,detail:`${count} orang`,status:"Belum balas"});render();};
-// Auto-login kalau login masih tersimpan
+$('addBtn').onclick=async()=>{const n=prompt('Nama tamu / keluarga:');if(!n)return;const j=prompt('Jumlah orang (misal: 2):','2');const count=Number(j)||2;try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if($('localBanner')) $('localBanner').style.display = (s.mode==='local' || s.slug==='demo') ? 'block' : 'none';
+if(s.slug && s.token && s.slug!=='demo' && s.mode!=='local'){const r=await fetch('/api/guest-data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({slug:s.slug,token:s.token,action:'add_guest',name:n,guest_count:count})});const jj=await r.json().catch(()=>({}));if(jj.success){const dr=await fetch(`/api/guest-data?slug=${encodeURIComponent(s.slug)}&token=${encodeURIComponent(s.token)}`);const dj=await dr.json().catch(()=>({}));if(dj.success&&Array.isArray(dj.guests))guests=dj.guests;render();return;}}}catch{}guests.unshift({name:n,detail:`${count} orang`,status:"Belum balas"});render();};
+$('clearSessionBtn').onclick=()=>{localStorage.removeItem(KEY);$('loginForm').reset();$('err').classList.remove('show');const d=$('debugBox');if(d){d.style.display='block';d.textContent='Sesi lama udah dihapus. Coba login lagi sekarang.';}};
+    // Auto-login kalau login masih tersimpan
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.email&&s.groom&&s.bride){$('email').value=s.email;$('groom').value=s.groom;$('bride').value=s.bride;openDash(s);}}catch{}
 
 // UCAPAN - data contoh, nanti ganti dengan GET /api/public-guestbook?slug=
