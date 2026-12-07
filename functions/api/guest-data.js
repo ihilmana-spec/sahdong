@@ -70,7 +70,7 @@ async function handleGet(context) {
         invitation_id: r.invitation_id,
         name: r.guest_name || r.name || "Tamu",
         message: r.message || r.ucapan || "",
-        status: r.attendance || r.status || "Hadir",
+        status: normalizeAttendance(r.attendance || r.status),
         // Simpan status asli guestbook biar ketahuan pending / approved
         guestbook_status: r.status || "",
         time: fmtTime(r.created_at)
@@ -93,7 +93,7 @@ async function handleGet(context) {
       for (const t of tries) {
         try {
           const w = await db.prepare(`SELECT ${t.cols} FROM ${t.table} WHERE invitation_id IN (${placeholders}) ORDER BY created_at DESC LIMIT 500`).bind(...allIds).all();
-          wishes = (w.results || []).map(r => ({ id: r.id, name: r.guest_name || "Tamu", message: r.message || "", status: r.attendance || "Hadir", time: fmtTime(r.created_at) }));
+          wishes = (w.results || []).map(r => ({ id: r.id, name: r.guest_name || "Tamu", message: r.message || "", status: normalizeAttendance(r.attendance), time: fmtTime(r.created_at) }));
           wishSource = t.table;
           break;
         } catch { continue; }
@@ -106,13 +106,16 @@ async function handleGet(context) {
         const ph2 = allSlugs.map(() => "?").join(",");
         const w2 = await db.prepare(`SELECT * FROM guestbook WHERE slug IN (${ph2}) ORDER BY created_at DESC LIMIT 500`).bind(...allSlugs).all();
         if ((w2.results || []).length) {
-          wishes = (w2.results || []).map(r => ({ id: r.id, name: r.guest_name || "Tamu", message: r.message || "", status: r.attendance || "Hadir", time: fmtTime(r.created_at) }));
+          wishes = (w2.results || []).map(r => ({ id: r.id, name: r.guest_name || "Tamu", message: r.message || "", status: normalizeAttendance(r.attendance), time: fmtTime(r.created_at) }));
           wishSource = "guestbook-by-slug";
         }
       } catch {}
     }
 
-    return json({ success: true, slug: inv.slug, invitation_id: inv.id, groom, bride, guests, wishes, debug: { guests_count: guests.length, wishes_count: wishes.length, wish_source: wishSource, login_slug: inv.slug, all_slugs_for_this_user: allSlugs, all_invitation_ids: allIds, wish_debug: wishDebug } });
+    const rsvp_hadir = wishes.filter(w=>w.status==='Hadir').length;
+    const rsvp_tidak = wishes.filter(w=>w.status==='Tidak Hadir').length;
+    const rsvp_belum = wishes.filter(w=>w.status==='Belum Membalas').length;
+    return json({ success: true, slug: inv.slug, invitation_id: inv.id, groom, bride, guests, wishes, rsvp_summary: { hadir: rsvp_hadir, tidak_hadir: rsvp_tidak, belum_membalas: rsvp_belum, total_ucapan: wishes.length }, debug: { guests_count: guests.length, wishes_count: wishes.length, wish_source: wishSource, login_slug: inv.slug, all_slugs_for_this_user: allSlugs, all_invitation_ids: allIds, wish_debug: wishDebug } });
   } catch (e) { return json({ success: false, message: "Guest data error: " + (e?.message || "unknown") }, 500); }
 }
 
@@ -157,6 +160,15 @@ async function checkToken(db, slug, token) {
   const sess = await db.prepare("SELECT id FROM guest_sessions WHERE token_hash = ? AND invitation_id = ? AND expires_at > ? LIMIT 1").bind(hash, inv.id, now).first();
   if (!sess) return null;
   return inv;
+}
+function normalizeAttendance(v){
+  const s = String(v||'').trim().toLowerCase();
+  if(s==='hadir' || s==='ya' || s==='yes' || s==='akan hadir') return 'Hadir';
+  if(s==='tidak hadir' || s==='tidakhadir' || s==='tidak' || s==='no' || s==='tidak bisa' || s==='berhalangan' || s==='tidak dapat hadir') return 'Tidak Hadir';
+  if(s==='belum balas' || s==='belum' || s==='ragu' || s==='mungkin' || s==='maybe') return 'Belum Membalas';
+  // status guestbook seperti approved / pending BUKAN status kehadiran -> jangan dipakai
+  if(s==='approved' || s==='pending' || s==='rejected' || s==='') return 'Hadir';
+  return 'Hadir';
 }
 function fmtTime(iso) { try { const d = new Date(iso); return d.toLocaleDateString("id-ID", { day: "numeric", month: "short" }) + " • " + d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }); } catch { return String(iso || ""); } }
 function json(data, status = 200) { return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } }); }
