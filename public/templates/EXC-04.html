@@ -5,90 +5,129 @@
 <meta name="theme-color" content="#2F4A3C">
 <title>Undangan Pernikahan | SAHDONG — EXC-04 Bunga Liar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--sage:#2F4A3C;--sage2:#4A6B58;--corn:#5B7FB8;--daisy:#E8B93F;--cream:#F7F3E8;--paper:#FFFDF6;--ink:#23352C;--muted:#6B7A6E;--line:#D8DCCB;--serif:"Cormorant Garamond",serif;--caps:"Marcellus",serif;--body:"Jost",sans-serif}
+:root{--sage:#2F4A3C;--sage2:#4A6B58;--corn:#5B7FB8;--gold:#C9A86A;--gold2:#E8B93F;--cream:#F7F3E8;--paper:#FFFDF6;--ink:#23352C;--muted:#6B7A6E;--line:#E2DCCB;--serif:"Cormorant Garamond",serif;--caps:"Cinzel",serif;--script:"Pinyon Script",cursive;--body:"Jost",sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-weight:300;overflow-x:hidden}
 body.lock{overflow:hidden}[hidden]{display:none!important}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
-.wrap{max-width:520px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
-/* Sulur bunga liar vertikal — asset ori, bukan pojok */
-.vine{position:absolute;top:0;bottom:0;width:74px;pointer-events:none;z-index:1;opacity:.92}
-.vine img{width:100%;height:100%;object-fit:cover;object-position:top}
-.vine-l{left:0}.vine-r{right:0;transform:scaleX(-1)}
-/* COVER ORI — bukan foto full, tapi kertas + foto bulat + sulur kiri-kanan */
-.cover{min-height:100svh;position:relative;background:var(--cream);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:28px 0}
-.cover-paper{position:relative;width:min(92vw,440px);background:var(--paper);border:1px solid var(--line);border-radius:28px 28px 180px 180px;padding:36px 22px 30px;text-align:center;box-shadow:0 20px 40px rgba(47,74,60,.12)}
-.cover-photo{width:210px;height:210px;object-fit:cover;border-radius:50%;border:5px solid #fff;box-shadow:0 12px 24px rgba(0,0,0,.14);margin:14px auto 10px;display:block;background:#eee}
-.kicker{font-family:var(--caps);font-size:11px;letter-spacing:3.5px;color:var(--sage2)}
-.names{font-family:var(--caps);font-size:34px;line-height:1.15;color:var(--sage);margin:10px 0 4px}
-.names em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--corn);font-size:38px}
-.rule{display:flex;align-items:center;gap:10px;justify-content:center;margin:12px 0}.rule i{height:1px;width:42px;background:var(--line);display:block}.rule b{color:var(--daisy);font-size:14px}
-.guest-label{font-size:12px;color:var(--muted);letter-spacing:1px}.guest-name{font-family:var(--serif);font-size:26px;color:var(--sage);font-weight:600}
+.wrap{max-width:540px;margin:0 auto;padding:0 18px;position:relative;z-index:1}
+/* ===== BUNGA LIAR HIDUP - GOYANG KENA ANGIN ===== */
+.vine{position:absolute;top:-6px;bottom:0;width:82px;pointer-events:none;z-index:1;opacity:.95;transform-origin:top center;will-change:transform}
+.vine img{width:100%;height:100%;object-fit:cover;object-position:top;filter:drop-shadow(0 6px 10px rgba(47,74,60,.12))}
+.vine-l{left:0;animation:sway 5.2s ease-in-out infinite}
+.vine-r{right:0;transform-origin:top center;animation:swayR 6.8s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg) translateY(0)}50%{transform:rotate(2.2deg) translateY(5px)}}
+@keyframes swayR{0%,100%{transform:scaleX(-1) rotate(-1.4deg)}50%{transform:scaleX(-1) rotate(2.4deg) translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.vine{animation:none}}
+/* Kelopak jatuh halus */
+.petal{position:absolute;top:-20px;width:14px;height:14px;border-radius:50% 0 50% 50%;background:linear-gradient(135deg,#DCE8FF,#fff);opacity:.9;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:0}10%{opacity:.95}100%{transform:translateY(105vh) rotate(320deg);opacity:0}}
+/* ===== COVER + ANIMASI BUKA ===== */
+.cover{min-height:100svh;position:relative;background:var(--cream);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:28px 0;transition:opacity .9s ease, transform .9s ease}
+.cover.opening{opacity:0;transform:scale(1.04) translateY(-18px);pointer-events:none}
+.cover-paper{position:relative;width:min(92vw,450px);background:var(--paper);border:1px solid var(--line);border-radius:28px 28px 180px 180px;padding:36px 22px 30px;text-align:center;box-shadow:0 24px 48px rgba(47,74,60,.14);animation:coverIn 1.1s ease both}
+@keyframes coverIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.cover-photo{width:212px;height:212px;object-fit:cover;border-radius:50%;border:6px solid #fff;box-shadow:0 14px 28px rgba(0,0,0,.16),0 0 0 1px var(--line);margin:14px auto 10px;display:block;background:#eee}
+.kicker{font-family:var(--caps);font-size:11px;letter-spacing:4px;color:var(--sage2)}
+.names{font-family:var(--script);font-size:44px;line-height:1.05;color:var(--sage);margin:10px 0 2px}
+.names-sub{font-family:var(--caps);font-size:12px;letter-spacing:3px;color:var(--corn)}
+.rule{display:flex;align-items:center;gap:10px;justify-content:center;margin:12px 0}.rule i{height:1px;width:44px;background:var(--line);display:block}.rule b{color:var(--gold);font-size:14px}
+.guest-label{font-size:11px;color:var(--muted);letter-spacing:2px}.guest-name{font-family:var(--serif);font-size:27px;color:var(--sage);font-weight:600}
 .btn{border:0;border-radius:999px;padding:13px 22px;font-size:14px;font-weight:500;cursor:pointer}
-.btn-sage{background:var(--sage);color:#fff}.btn-outline{background:#fff;color:var(--sage);border:1px solid var(--sage)}
-/* SECTION */
-section{padding:26px 0;position:relative}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:26px 20px;position:relative;box-shadow:0 10px 26px rgba(47,74,60,.07)}
-.sec-kicker{font-family:var(--caps);font-size:11px;letter-spacing:3px;color:var(--corn)}
-.sec-title{font-family:var(--caps);font-size:28px;color:var(--sage);margin:8px 0;line-height:1.1}
+.btn-sage{background:var(--sage);color:#fff;box-shadow:0 10px 22px rgba(47,74,60,.28);transition:.25s}.btn-sage:hover{transform:translateY(-1px)}
+.btn-outline{background:#fff;color:var(--sage);border:1px solid var(--sage)}
+/* ===== ISI MUNCUL DARI DALAM, PERLAHAN, EKSKLUSIF ===== */
+main#invitationContent{opacity:0;transform:scale(.965);transform-origin:top center;transition:opacity 1.15s ease, transform 1.15s ease}
+main#invitationContent.show{opacity:1;transform:scale(1)}
+.reveal{opacity:0;transform:translateY(22px) scale(.98);transition:opacity .9s ease, transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+section{padding:22px 0;position:relative}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:26px 20px;position:relative;box-shadow:0 12px 28px rgba(47,74,60,.08)}
+.card::before{content:"";position:absolute;top:10px;left:10px;right:10px;bottom:10px;border:1px solid #EDE6D3;border-radius:14px;pointer-events:none}
+.sec-kicker{font-family:var(--caps);font-size:11px;letter-spacing:3.5px;color:var(--corn)}
+.sec-title{font-family:var(--caps);font-size:28px;color:var(--sage);margin:8px 0;line-height:1.1;font-weight:500}
 .sec-sub{font-size:14px;line-height:1.75;color:var(--muted)}
-/* COUNTDOWN ORI — garis timeline, bukan kotak navy */
+.script-line{font-family:var(--script);font-size:36px;color:var(--sage);line-height:1}
+/* COUNTDOWN - garis mewah */
 .timeline{display:flex;justify-content:space-between;align-items:flex-start;margin:20px 0 6px;position:relative}
-.timeline::before{content:"";position:absolute;top:22px;left:14px;right:14px;height:1px;background:var(--line)}
+.timeline::before{content:"";position:absolute;top:23px;left:16px;right:16px;height:1px;background:var(--line)}
 .tl{flex:1;text-align:center;position:relative;z-index:1}
-.tl-dot{width:44px;height:44px;border-radius:50%;background:var(--paper);border:1px solid var(--corn);display:flex;align-items:center;justify-content:center;margin:0 auto;font-family:var(--serif);font-size:20px;font-weight:600;color:var(--sage)}
+.tl-dot{width:46px;height:46px;border-radius:50%;background:var(--paper);border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto;font-family:var(--serif);font-size:20px;font-weight:600;color:var(--sage);box-shadow:0 6px 14px rgba(0,0,0,.06)}
 .tl span{font-size:11px;letter-spacing:1px;color:var(--muted)}
-/* MEMPELAI ORI — foto bulat + kartu berdampingan, bukan oval */
-.couple{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.couple-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 12px;text-align:center}
-.couple-card img{width:92px;height:92px;object-fit:cover;border-radius:50%;border:3px solid #fff;box-shadow:0 8px 16px rgba(0,0,0,.12);margin:0 auto;display:block;background:#eee}
-.couple-card h3{font-family:var(--caps);font-size:17px;color:var(--sage);margin:10px 0 4px;line-height:1.2}
-.couple-card p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
-/* ACARA ORI — list vertikal dengan tanggal kiri */
+/* ===== FOTO MEMPELAI RAPIH - SIMETRIS ===== */
+.couple{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:16px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.couple::after{content:"&";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:var(--sage);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--script);font-size:22px;z-index:2;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.couple-card{padding:20px 12px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;min-height:250px}
+.couple-card+.couple-card{border-left:1px solid var(--line)}
+.couple-card img{width:118px;height:118px;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:0 10px 20px rgba(0,0,0,.14),0 0 0 1px var(--line);margin:0 auto;display:block;background:#eee}
+.couple-card h3{font-family:var(--caps);font-size:16px;color:var(--sage);margin:12px 0 6px;line-height:1.3;min-height:42px;display:flex;align-items:center;justify-content:center}
+.couple-card p{font-size:12.5px;line-height:1.65;color:var(--muted);margin:0;text-align:center}
+/* ACARA */
 .acara-row{display:flex;gap:14px;text-align:left;padding:16px 0;border-bottom:1px dashed var(--line)}
 .acara-row:last-child{border-bottom:0}
-.acara-date{flex:0 0 64px;text-align:center;background:var(--sage);color:#fff;border-radius:14px;padding:10px 4px;height:fit-content}
+.acara-date{flex:0 0 66px;text-align:center;background:var(--sage);color:#fff;border-radius:14px;padding:10px 4px;height:fit-content}
 .acara-date b{font-family:var(--serif);font-size:26px;display:block;line-height:1}
 .acara-date span{font-size:10px;letter-spacing:1px}
-/* GALERI ORI — masonry 3 kolom kecil */
-.masonry{columns:3;column-gap:8px}.masonry img{width:100%;border-radius:12px;margin-bottom:8px;display:block;break-inside:avoid;cursor:zoom-in;background:#eee}
-/* LOVE STORY ORI — kartu bernomor, scroll horizontal */
+/* ===== GALERI MEGAH - 20 FOTO + ANIMASI TIAP FOTO ===== */
+.gallery-mega{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.gallery-mega figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:#eee;cursor:zoom-in;opacity:0;transform:translateY(18px) scale(.94);transition:opacity .7s ease, transform .7s ease;box-shadow:0 10px 22px rgba(47,74,60,.12)}
+.gallery-mega figure.in{opacity:1;transform:none}
+.gallery-mega figure img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.gallery-mega figure:hover img{transform:scale(1.06)}
+.gallery-mega figure.featured{grid-column:span 2;aspect-ratio:16/10}
+.gallery-mega figure:not(.featured){aspect-ratio:3/4}
+.gallery-mega figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);padding:5px 10px;border-radius:999px;font-size:11px;letter-spacing:1px;color:var(--sage)}
+.gallery-count{font-size:12px;color:var(--muted);letter-spacing:1px}
+/* LOVE STORY */
 .story-scroll{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 10px;scroll-snap-type:x mandatory}
-.story-card{flex:0 0 240px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:left}
-.story-card .num{font-family:var(--caps);font-size:12px;color:var(--corn);letter-spacing:2px}
-.story-card h4{font-family:var(--serif);font-size:22px;color:var(--sage);margin:8px 0 6px}
-.story-card p{font-size:13px;line-height:1.7;color:#444;margin:0}
-/* GIFT + RSVP */
+.story-card{flex:0 0 248px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:left}
+.story-card .num{font-family:var(--caps);font-size:11px;color:var(--corn);letter-spacing:2px}
+.story-card h4{font-family:var(--serif);font-size:23px;color:var(--sage);margin:8px 0 6px}
+.story-card p{font-size:13.5px;line-height:1.7;color:#444;margin:0}
 .gift-box{background:#F7F3E8;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;font-size:14px;line-height:1.7}
 input,textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:#fff;outline:none;font-size:14px}
 .hadir{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hadir button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:11px}
 .hadir button.on{background:var(--sage);color:#fff;border-color:var(--sage)}
 .wish{text-align:left;border-bottom:1px solid #eee;padding:12px 0}.wish b{font-size:14px}.wish small{color:#888}.wish p{font-size:14px;margin:4px 0 0;line-height:1.6}
 .music{position:fixed;right:14px;bottom:14px;z-index:50;width:50px;height:50px;border-radius:50%;background:var(--sage);color:#fff;border:0;font-size:20px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
-.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.3s;z-index:60}.toast.show{opacity:1}
-.topbar{position:fixed;top:0;left:0;right:0;z-index:40;background:rgba(247,243,232,.94);padding:10px 14px;display:none;align-items:center;justify-content:space-between;font-size:12px}.topbar.show{display:flex}
-.portrait-circle{width:92px;height:92px;margin:0 auto;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 8px 16px rgba(0,0,0,.12);background:#eee;display:flex;align-items:center;justify-content:center}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.3s;z-index:70}.toast.show{opacity:1}
+/* ===== TOPBAR BAGUS - MUNCUL SETELAH COVER DIBUKA ===== */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(255,253,246,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;transform:translateY(-110%);transition:transform .6s ease, opacity .6s ease;opacity:0;pointer-events:none}
+.topbar.show{transform:translateY(0);opacity:1;pointer-events:auto}
+.topbar-left{display:flex;align-items:center;gap:10px;min-width:0}
+.monogram{width:36px;height:36px;border-radius:50%;background:var(--sage);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--script);font-size:18px;flex:0 0 36px}
+.topbar-names{line-height:1.2;min-width:0}
+.topbar-names b{font-family:var(--caps);font-size:12px;letter-spacing:1px;color:var(--sage);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.topbar-names span{font-size:10px;letter-spacing:2.5px;color:var(--muted)}
+.topbar-actions{display:flex;gap:8px;flex:0 0 auto}
+.topbar-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--sage)}
+.portrait-circle{width:118px;height:118px;margin:0 auto;border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 10px 20px rgba(0,0,0,.14),0 0 0 1px var(--line);background:#eee;display:flex;align-items:center;justify-content:center}
 .portrait-circle img{width:100%;height:100%;object-fit:cover}.portrait-circle .fallback{font-size:11px;color:#888;padding:8px;text-align:center}
-footer{padding:24px 0 40px;text-align:center;font-size:12px;color:#888}
-@media(max-width:380px){.names{font-size:30px}.couple{grid-template-columns:1fr}}
+footer{padding:26px 0 42px;text-align:center;font-size:12px;letter-spacing:1px;color:#888}
+@media(max-width:380px){.names{font-size:38px}.couple-card{min-height:260px}}
 </style>
 </head>
 <body>
 <audio id="audioPlayer" loop preload="none"></audio>
 <button class="music" id="musicToggle" hidden aria-label="Musik">♪</button>
 <div class="toast" id="toast"></div>
-<div class="topbar" id="topbar"><span id="pageLabel">— SAHDONG</span><a href="#" id="shareButton">Bagikan</a></div>
-<div id="previewToolbar" style="display:none;position:fixed;top:40px;left:0;right:0;z-index:41;background:#E8B93F;color:#2F4A3C;text-align:center;padding:8px;font-size:13px">Mode Pratinjau — <a id="backToEditor" href="/editor-undangan.html" style="font-weight:700;text-decoration:underline">Kembali ke Editor</a></div>
+<!-- TOPBAR BAGUS - TIDAK ADA DI COVER, BARU MUNCUL SETELAH COVER DIBUKA -->
+<div class="topbar" id="topbar">
+  <div class="topbar-left"><div class="monogram" id="monogram">H &amp; A</div><div class="topbar-names"><b id="topbarNames">Habib &amp; Adiba</b><span>THE WEDDING</span></div></div>
+  <div class="topbar-actions"><button class="topbar-btn" id="topbarMusic" aria-label="Musik">♪</button><button class="topbar-btn" id="shareButton" aria-label="Bagikan">↗</button></div>
+</div>
+<div id="previewToolbar" style="display:none;position:fixed;top:52px;left:0;right:0;z-index:61;background:#E8B93F;color:#2F4A3C;text-align:center;padding:8px;font-size:13px">Mode Pratinjau — <a id="backToEditor" href="/editor-undangan.html" style="font-weight:700;text-decoration:underline">Kembali ke Editor</a></div>
 
-<!-- COVER ORI -->
+<!-- COVER -->
 <section class="cover" id="coverScreen">
   <div class="vine vine-l"><img src="https://media.sahdong.my.id/assets/EXC04-bunga-liar.png" alt="" onerror="this.style.display='none'"></div>
   <div class="vine vine-r"><img src="https://media.sahdong.my.id/assets/EXC04-bunga-liar.png" alt="" onerror="this.style.display='none'"></div>
+  <div id="petals"></div>
   <div class="cover-paper">
     <div class="kicker">UNDANGAN PERNIKAHAN</div>
     <img class="cover-photo" id="coverPhoto" src="" alt="Foto mempelai">
     <div class="names" id="coverCouple">Memuat…</div>
-    <div style="font-size:13px;color:var(--muted)" id="coverDate"></div>
+    <div class="names-sub" id="coverDate"></div>
     <div class="rule"><i></i><b>✿</b><i></i></div>
     <div class="guest-label">KEPADA YTH.</div>
     <div class="guest-name" id="guestRecipient">Nama Tamu</div>
@@ -99,10 +138,9 @@ footer{padding:24px 0 40px;text-align:center;font-size:12px;color:#888}
 
 <main id="invitationContent" hidden>
 <div class="wrap">
-  <!-- COUNTDOWN TIMELINE -->
-  <section><div class="card">
+  <section class="reveal"><div class="card">
     <div class="sec-kicker">MENGHITUNG HARI</div>
-    <div class="sec-title" id="heroNames"><em>Memuat…</em></div>
+    <div class="script-line" id="heroNames"><em>Memuat…</em></div>
     <p class="sec-sub">Kami berharap Anda menjadi bagian dari hari istimewa kami.</p>
     <div class="timeline">
       <div class="tl"><div class="tl-dot" id="days">00</div><span>Hari</span></div>
@@ -114,12 +152,11 @@ footer{padding:24px 0 40px;text-align:center;font-size:12px;color:#888}
     <button class="btn btn-outline" id="saveDateBtn">＋ Save The Date</button>
   </div></section>
 
-  <!-- MEMPELAI -->
-  <section><div class="card">
+  <section class="reveal"><div class="card">
     <div class="sec-kicker">ASSALAMU'ALAIKUM</div>
     <div class="sec-title">Mempelai</div>
     <p class="sec-sub">Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir di hari bahagia kami.</p>
-    <div class="couple" id="coupleStack" style="margin-top:14px">
+    <div class="couple" id="coupleStack">
       <div class="couple-card" data-person="groom">
         <div class="portrait-circle" id="portraitGroom"><div class="fallback">Mempelai Pria</div></div>
         <h3 id="groomName">—</h3><p id="groomParents"></p>
@@ -131,8 +168,7 @@ footer{padding:24px 0 40px;text-align:center;font-size:12px;color:#888}
     </div>
   </div></section>
 
-  <!-- ACARA -->
-  <section><div class="card">
+  <section class="reveal"><div class="card">
     <div class="sec-kicker">SAVE THE DATE</div>
     <div class="sec-title">Rangkaian Acara</div>
     <p class="sec-sub">“Dan di antara tanda-tanda-Nya ialah Dia menciptakan pasangan-pasangan untukmu agar kamu merasa tenteram kepadanya.” (QS. Ar-Rum: 21)</p>
@@ -142,32 +178,29 @@ footer{padding:24px 0 40px;text-align:center;font-size:12px;color:#888}
       <div><b>Resepsi</b><br><span id="receptionInfo"></span> · <span id="receptionTime"></span><br><span style="color:var(--muted);font-size:13px"><span id="receptionVenue"></span><br><span id="receptionAddress"></span></span><br><a href="#" id="receptionMapsButton" hidden style="color:var(--corn);font-weight:500">Lihat Lokasi →</a></div></div>
   </div></section>
 
-  <!-- AMPLOP -->
-  <section><div class="card">
+  <section class="reveal"><div class="card">
     <div class="sec-kicker">AMPLOP DIGITAL</div><div class="sec-title">Tanda Kasih</div>
     <p class="sec-sub">Doa restu Anda adalah karunia terbesar. Jika memberi adalah tanda kasih, Anda dapat memberi secara cashless.</p>
     <div class="gift-box"><b id="bankName">Informasi Rekening</b><br><span id="accountNumber" style="font-family:var(--serif);font-size:22px;font-weight:600">—</span><br><span id="accountOwner"></span></div>
     <button class="btn btn-sage" id="copyAccount" style="margin-top:12px">Salin Nomor Rekening</button>
   </div></section>
 
-  <!-- GALERI -->
-  <section><div class="card">
+  <section class="reveal"><div class="card">
     <div class="sec-kicker">GALERI</div><div class="sec-title">Momen Kami</div>
-    <div class="masonry" id="galleryGrid"></div>
+    <p class="gallery-count" id="galleryCount">Memuat galeri…</p>
+    <div class="gallery-mega" id="galleryGrid"></div>
     <p class="sec-sub" id="galleryEmpty" hidden>Galeri belum diisi dari editor.</p>
   </div></section>
 
-  <!-- LOVE STORY -->
-  <section><div class="card">
+  <section class="reveal"><div class="card">
     <div class="sec-kicker">LOVE STORY</div><div class="sec-title">Cerita Kami</div>
     <p class="sec-sub" style="margin-bottom:12px">Geser ke samping untuk membaca tiap bab. Judul per bab dari editor, bukan judul paten.</p>
     <div class="story-scroll" id="loveStoryList"></div>
     <p class="sec-sub" id="loveStoryEmpty" hidden>Cerita cinta belum diisi dari editor.</p>
-    <p style="text-align:center;font-family:var(--serif);font-size:22px;color:var(--sage);margin:14px 0 0" id="loveStorySign"></p>
+    <p style="text-align:center;font-family:var(--script);font-size:30px;color:var(--sage);margin:14px 0 0" id="loveStorySign"></p>
   </div></section>
 
-  <!-- RSVP -->
-  <section><div class="card" style="background:var(--sage);color:#fff;border-color:var(--sage)">
+  <section class="reveal"><div class="card" style="background:var(--sage);color:#fff;border-color:var(--sage)">
     <div class="sec-kicker" style="color:#E8B93F">UCAPAN &amp; RSVP</div><div class="sec-title" style="color:#fff">Ucapkan Sesuatu</div>
     <p class="sec-sub" style="color:rgba(255,255,255,.85)">Berikan ucapan &amp; doa restu untuk kedua mempelai.</p>
     <form id="rsvpForm" style="display:grid;gap:12px;margin-top:14px;text-align:left">
@@ -180,13 +213,13 @@ footer{padding:24px 0 40px;text-align:center;font-size:12px;color:#888}
     <div id="guestbookList" style="margin-top:14px"></div>
   </div></section>
 
-  <section><div class="card" style="text-align:center">
+  <section class="reveal"><div class="card" style="text-align:center">
     <div class="sec-kicker">PENUTUP</div>
     <p class="sec-sub" id="closingText">Merupakan suatu kehormatan bagi kami apabila Anda berkenan hadir dan memberikan doa restu.</p>
-    <div class="sec-title" style="font-size:26px" id="closingNames"><em>—</em></div>
+    <div class="script-line" id="closingNames"><em>—</em></div>
     <p class="sec-sub" id="closingNames2"></p>
   </div></section>
-  <footer id="pageFooter" hidden>© SAHDONG — EXC-04 Bunga Liar (Karya Ori)<br>Dibuat dengan cinta, dibagikan lewat satu link.</footer>
+  <footer>Sahdong | ©Hilmana Design</footer>
 </div></main>
 
 <script>
@@ -209,9 +242,10 @@ function getPhotoUrl(ph){ const raw=getGalleryUrl(ph); if(!raw) return ""; retur
 function splitLocation(data,kind){ const venue=String(data[kind+"Venue"]||"").trim(); const address=String(data[kind+"Address"]||"").trim(); if(venue||address) return {venue,address}; const combined=String(data[kind+"Location"]||"").trim(); const lines=combined.split(/\n/).map(s=>s.trim()).filter(Boolean); return {venue:lines[0]||"",address:lines.slice(1).join("\n")}; }
 function parentsOf(data,who){ const f=String(data[who+"Father"]||"").trim(), m=String(data[who+"Mother"]||"").trim(); const kids=[f,m].filter(Boolean); if(!kids.length) return ""; return (who==="groom"?"Putra":"Putri")+" dari pasangan "+kids.join(" & "); }
 function applyCoupleOrder(data){ const grid=$("coupleStack"); if(!grid) return; const g=grid.querySelector('[data-person="groom"]'), b=grid.querySelector('[data-person="bride"]'); if(!g||!b) return; const bf=data?.coupleOrder==="bride_first"; b.style.order=bf?1:2; g.style.order=bf?2:1; }
-function configureMusic(data){ const audio=$("audioPlayer"), toggle=$("musicToggle"); audio.pause(); audio.removeAttribute("src"); audio.load(); toggle.hidden=true; updateMusicButton(); const music=data&&data.music; if(!music||music.mode==="none") return; const key=String(music.key||""); const okCatalog=music.mode==="catalog"&&key.startsWith("catalog/"); const okUpload=music.mode==="upload"&&(/^customer-music\/[a-zA-Z0-9_-]+\/[a-fA-F0-9-]+\.mp3$/.test(key)||/^invitations\/[a-fA-F0-9-]+\/music\/[a-fA-F0-9-]+\.mp3$/.test(key)); if(!okCatalog&&!okUpload) return; audio.src="/api/music-file?key="+encodeURIComponent(key); audio.load(); toggle.hidden=false; updateMusicButton(); }
-function updateMusicButton(){ const a=$("audioPlayer"), t=$("musicToggle"); t.textContent=a.paused?"♪":"⏸"; }
-$("musicToggle").addEventListener("click",()=>{ const a=$("audioPlayer"); if(a.paused){a.play().catch(()=>{});} else {a.pause();} updateMusicButton(); });
+function configureMusic(data){ const audio=$("audioPlayer"); audio.pause(); audio.removeAttribute("src"); audio.load(); updateMusicButton(); const music=data&&data.music; if(!music||music.mode==="none") return; const key=String(music.key||""); const okCatalog=music.mode==="catalog"&&key.startsWith("catalog/"); const okUpload=music.mode==="upload"&&(/^customer-music\/[a-zA-Z0-9_-]+\/[a-fA-F0-9-]+\.mp3$/.test(key)||/^invitations\/[a-fA-F0-9-]+\/music\/[a-fA-F0-9-]+\.mp3$/.test(key)); if(!okCatalog&&!okUpload) return; audio.src="/api/music-file?key="+encodeURIComponent(key); audio.load(); updateMusicButton(); }
+function updateMusicButton(){ const a=$("audioPlayer"); const t1=$("musicToggle"), t2=$("topbarMusic"); const label=a.paused?"♪":"⏸"; if(t1) t1.textContent=label; if(t2) t2.textContent=label; }
+function toggleMusic(){ const a=$("audioPlayer"); if(a.paused){a.play().catch(()=>{});} else {a.pause();} updateMusicButton(); }
+$("musicToggle").addEventListener("click",toggleMusic); $("topbarMusic").addEventListener("click",toggleMusic);
 function loveStoryChapters(data){
   const out=[];
   const pairs=[
@@ -236,8 +270,27 @@ function renderLoveStory(data, first, second){
   text("loveStorySign", first+" & "+second);
 }
 function renderGallery(){
-  const grid=$("galleryGrid"); grid.innerHTML=""; $("galleryEmpty").hidden=galleryPhotos.length>0;
-  galleryPhotos.slice(0,12).forEach((url,i)=>{ const im=document.createElement("img"); im.src=url; im.alt="Galeri "+(i+1); im.loading="lazy"; im.addEventListener("click",()=>{ window.open(url,"_blank"); }); grid.append(im); });
+  const grid=$("galleryGrid"); grid.innerHTML="";
+  const count=galleryPhotos.length;
+  text("galleryCount", count ? count+" Foto — Galeri Megah" : "Galeri belum diisi dari editor.");
+  $("galleryEmpty").hidden=count>0;
+  galleryPhotos.slice(0,20).forEach((url,i)=>{
+    const fig=document.createElement("figure");
+    if(i===0) fig.classList.add("featured");
+    const im=document.createElement("img"); im.src=url; im.alt="Galeri "+(i+1); im.loading=i<3?"eager":"lazy";
+    im.addEventListener("click",()=>{ window.open(url,"_blank"); });
+    const cap=document.createElement("figcaption"); cap.textContent="Momen "+String(i+1).padStart(2,"0");
+    fig.append(im,cap); grid.append(fig);
+    // Animasi tiap foto muncul satu-satu
+    requestAnimationFrame(()=> setTimeout(()=> fig.classList.add("in"), 90*i+80));
+  });
+  // Observer buat animasi ulang pas scroll
+  const io=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting) e.target.classList.add("in"); }); },{threshold:.12});
+  grid.querySelectorAll("figure").forEach(f=> io.observe(f));
+}
+function initReveal(){
+  const io=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); },{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el=> io.observe(el));
 }
 function renderInvitation(invitation, data, groom, bride, isDemo=false){
   if(invitation&&invitation.music&&!data.music) data.music=invitation.music;
@@ -246,11 +299,12 @@ function renderInvitation(invitation, data, groom, bride, isDemo=false){
   const first=order==="bride_first"?bride:groom, second=order==="bride_first"?groom:bride;
   applyCoupleOrder(data);
   document.title=first+" & "+second+" — Undangan Pernikahan | SAHDONG";
-  text("pageLabel", first+" & "+second+" — SAHDONG");
+  text("topbarNames", first+" & "+second);
+  text("monogram", (first[0]||"H")+" & "+(second[0]||"A"));
   if(guest) $("guestRecipient").textContent=guest.replace(/[<>]/g,"").slice(0,80);
   text("coverCouple", first+" & "+second);
   text("coverDate", formatDate(data.akadDate||data.receptionDate));
-  const hero=$("heroNames"); hero.innerHTML=""; const e1=document.createElement("em"); e1.textContent=first; hero.append(e1, document.createTextNode(" & "+second));
+  const hero=$("heroNames"); hero.innerHTML=""; const e1=document.createElement("em"); e1.textContent=first+" & "+second; hero.append(e1);
   text("heroDate", formatDate(data.akadDate||data.receptionDate));
   text("groomName", groom); text("brideName", bride);
   text("groomParents", parentsOf(data,"groom")); text("brideParents", parentsOf(data,"bride"));
@@ -259,14 +313,13 @@ function renderInvitation(invitation, data, groom, bride, isDemo=false){
   text("akadVenue", akad.venue); text("akadAddress", akad.address);
   text("receptionInfo", formatDate(data.receptionDate||data.akadDate)); text("receptionTime", formatTime(data.receptionTime||data.akadTime));
   text("receptionVenue", rec.venue); text("receptionAddress", rec.address);
-  // Angka tanggal buat kotak kiri acara
   try{ const a=new Date(data.akadDate); if(!isNaN(a)){ text("akadDayNum", String(a.getDate())); text("akadDayMon", a.toLocaleDateString("id-ID",{month:"short"})); } const r=new Date(data.receptionDate||data.akadDate); if(!isNaN(r)){ text("recDayNum", String(r.getDate())); text("recDayMon", r.toLocaleDateString("id-ID",{month:"short"})); } }catch{}
   [["akadMapsButton",data.akadMapsUrl,akad],["receptionMapsButton",data.receptionMapsUrl,rec]].forEach(([id,url,loc])=>{ const el=$(id); if(!el) return; const q=[loc&&loc.venue,loc&&loc.address].filter(Boolean).join(", "); const fallback=q?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q):""; const finalUrl=validMapUrl(url)?url:fallback; if(finalUrl){ el.href=finalUrl; el.hidden=false; } });
   text("bankName", data.bankName||"Informasi Rekening");
   text("accountNumber", data.accountNumber||"Informasi rekening belum tersedia");
   text("accountOwner", data.accountOwner ? (String(data.accountOwner).trim().toLowerCase().startsWith("a.n.")?data.accountOwner:"a.n. "+data.accountOwner) : "");
   text("closingText", data.closing||"Merupakan suatu kehormatan bagi kami apabila Anda berkenan hadir dan memberikan doa restu.");
-  const closing=$("closingNames"); closing.innerHTML=""; const ce=document.createElement("em"); ce.textContent=first; closing.append(ce, document.createTextNode(" & "+second));
+  const closing=$("closingNames"); closing.innerHTML=""; const ce=document.createElement("em"); ce.textContent=first+" & "+second; closing.append(ce);
   text("closingNames2", first+" & "+second);
   renderLoveStory(data, first, second);
   const urls=(Array.isArray(data.gallery)?data.gallery:[]).map(getPhotoUrl).filter(Boolean).slice(0,20);
@@ -279,7 +332,8 @@ function renderInvitation(invitation, data, groom, bride, isDemo=false){
     else { const fb=document.createElement("div"); fb.className="fallback"; fb.textContent=label; box.append(fb); }
   });
   startCountdown(data.akadDate, data.akadTime);
-  $("invitationContent").hidden=false; $("pageFooter").hidden=false;
+  $("invitationContent").hidden=false;
+  initReveal();
   $("saveDateBtn").onclick=(e)=>{ e.preventDefault(); const d=String(data.akadDate||"").replace(/-/g,""); if(!d) return; const url="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Pernikahan "+first+" & "+second)+"&dates="+d+"T010000Z/"+d+"T050000Z&details="+encodeURIComponent("Undangan Pernikahan "+first+" & "+second); window.open(url,"_blank"); };
 }
 function startCountdown(d,t){
@@ -295,15 +349,22 @@ function showUnavailable(msg){
   const p=document.createElement("p"); p.textContent=msg||"Undangan tidak dapat dimuat."; p.style.cssText="color:#555";
   c.append(h,p); $("coverScreen").append(c);
 }
+function makePetals(){
+  const box=$("petals"); if(!box) return; box.innerHTML="";
+  for(let i=0;i<7;i++){ const s=document.createElement("span"); s.className="petal"; s.style.left=(8+Math.random()*84)+"%"; s.style.animationDuration=(4+Math.random()*4)+"s"; s.style.animationDelay=(Math.random()*2)+"s"; s.style.transform="scale("+(0.7+Math.random()*0.7)+")"; box.append(s); }
+}
+makePetals();
 function openCover(){
   const screen=$("coverScreen"); if(screen.classList.contains("opening")) return;
   screen.classList.add("opening");
   const btn=$("openInvitation"); if(btn) btn.disabled=true;
   const a=$("audioPlayer"); if(a.src) a.play().catch(()=>{}); updateMusicButton();
   document.body.classList.remove("lock");
-  $("invitationContent").hidden=false;
-  $("topbar").classList.add("show");
-  $("invitationContent").scrollIntoView({behavior:"smooth"});
+  const main=$("invitationContent"); main.hidden=false;
+  // Isi muncul dari dalam secara perlahan - eksklusif
+  setTimeout(()=>{ main.classList.add("show"); $("topbar").classList.add("show"); document.querySelectorAll(".reveal").forEach((el,i)=> setTimeout(()=> el.classList.add("in"), 180+i*120)); }, 320);
+  setTimeout(()=>{ main.scrollIntoView({behavior:"smooth"}); }, 450);
+  setTimeout(()=>{ screen.style.display="none"; }, 1000);
 }
 $("openInvitation").addEventListener("click", openCover);
 $("shareButton").addEventListener("click", async ()=>{
@@ -362,7 +423,7 @@ async function loadInvitation(){
   }
   if(!slug){
     const demoData={music:{mode:"catalog",key:"catalog/01-cinta-terakhir.mp3"}, groom:"Habib Yulianto", bride:"Adiba Putri Syakila", coupleOrder:"groom_first", groomFather:"Bapak M. Dawam", groomMother:"(Almh) Ibu Dewi Sudarwati", brideFather:"Bapak Anas Rifai", brideMother:"Ibu Kholifah", akadDate:"2026-12-28", akadTime:"08:00", akadVenue:"KEDIAMAN MEMPELAI WANITA", akadAddress:"Ds Pagu, Wates, Kediri, Jawa Timur", akadMapsUrl:"", receptionDate:"2026-12-28", receptionTime:"10:00", receptionVenue:"KEDIAMAN MEMPELAI WANITA", receptionAddress:"Ds Pagu, Wates, Kediri, Jawa Timur", receptionMapsUrl:"", loveStory:"Berawal dari pertemuan sederhana, kami saling mengenal dan mulai berbagi banyak cerita.", bankName:"Bank BCA", accountNumber:"123 456 7890", accountOwner:"a.n. Habib Yulianto", closing:"Merupakan suatu kehormatan bagi kami apabila Anda berkenan hadir dan memberikan doa restu."};
-    demoData.gallery=Array.from({length:6},(_,i)=>({url:"https://media.sahdong.my.id/demo/gallery/foto-"+String(i+1).padStart(2,"0")+".jpg"}));
+    demoData.gallery=Array.from({length:20},(_,i)=>({url:"https://media.sahdong.my.id/demo/gallery/foto-"+String((i%6)+1).padStart(2,"0")+".jpg"}));
     demoData.portraits={groom:{url:"https://media.sahdong.my.id/demo/mempelai/pria.jpg"}, bride:{url:"https://media.sahdong.my.id/demo/mempelai/wanita.jpg"}};
     renderInvitation(null,demoData,demoData.groom,demoData.bride,true); renderGuestbook(); return;
   }
