@@ -9,90 +9,116 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
   <style>
-    :root{--ink:#26362f;--ink-deep:#1d2d27;--gold:#b89a68;--gold-light:#d9c49c;--paper:#f7f3eb;--paper-deep:#eee8dc;--white:#fffdf9;--text:#4e554f;--muted:#85877f;--line:#e3dccf;--success:#387b57;--warning:#a77a35;--danger:#b34e49;--shadow:0 10px 35px rgba(38,54,47,.06)}
+    :root{--ink:#1E2A25;--ink-deep:#17231F;--ink-soft:#2A3A33;--gold:#B89A68;--gold-dark:#A68A5D;--gold-light:#D9C49C;--gold-soft:#F7F2E6;--paper:#F6F3EC;--paper-deep:#EDE8DC;--white:#FFFEFB;--text:#4A524D;--muted:#7E837D;--line:#E6DFD0;--line-strong:#D8CFC0;--success:#2E7D52;--success-bg:#EAF3ED;--warning:#A77A35;--danger:#B34E49;--danger-bg:#F8ECEA;--radius:16px;--radius-sm:10px;--shadow-sm:0 2px 10px rgba(30,42,37,.05);--shadow:0 10px 32px rgba(30,42,37,.07);--shadow-lg:0 20px 48px rgba(30,42,37,.10);--ease:cubic-bezier(.2,.8,.2,1)}
     *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
     button,a{font:inherit}a{color:inherit;text-decoration:none}button{cursor:pointer}
+    button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
     .layout{min-height:100vh}
-    .sidebar{width:255px;background:var(--ink-deep);color:white;position:fixed;inset:0 auto 0 0;z-index:100;padding:28px 20px;display:flex;flex-direction:column;transition:transform .3s ease}
-    .brand{display:flex;align-items:center;gap:12px;padding:4px 8px 32px}
-    .brand-mark{width:40px;height:40px;border:1px solid var(--gold);color:var(--gold-light);display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:24px}
-    .brand-name{font-family:'Playfair Display',serif;font-size:25px;letter-spacing:2px}
-    .brand-caption{color:var(--gold-light);font-size:9px;letter-spacing:2px;margin-top:3px}
-    .nav-label{color:#9fa69f;font-size:10px;font-weight:700;letter-spacing:1.5px;padding:12px}
-    .side-nav{display:flex;flex-direction:column;gap:7px}
-    .nav-link{display:flex;align-items:center;gap:13px;padding:13px 14px;border-radius:8px;color:#d5d9d4;font-size:13px;transition:.2s}
-    .nav-link:hover,.nav-link.active{background:rgba(217,196,156,.13);color:var(--gold-light)}
-    .nav-icon{width:20px;text-align:center;font-size:17px}
-    .sidebar-bottom{margin-top:auto;border-top:1px solid rgba(255,255,255,.12);padding-top:18px}
-    .main{margin-left:255px;min-height:100vh}
-    .topbar{height:76px;background:var(--white);border-bottom:1px solid var(--line);padding:0 38px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
-    .topbar-title{font-size:13px;color:var(--muted)}
-    .topbar-right{display:flex;align-items:center;gap:14px}
-    .user-avatar{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--gold-light);display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:17px}
-    .user-name{font-size:13px;font-weight:700}.user-caption{color:var(--muted);font-size:11px;margin-top:3px}
-    .menu-button{display:none;background:none;border:0;font-size:24px;color:var(--ink)}
-    .content{max-width:1400px;margin:0 auto;padding:38px}
-    .welcome{background:var(--ink-deep);color:white;border-radius:13px;padding:35px 38px;display:flex;justify-content:space-between;align-items:center;gap:25px;position:relative;overflow:hidden;margin-bottom:30px}
-    .welcome::after{content:"";width:280px;height:280px;border:1px solid rgba(217,196,156,.16);border-radius:50%;position:absolute;right:-75px;top:-130px;box-shadow:0 0 0 30px rgba(217,196,156,.035),0 0 0 60px rgba(217,196,156,.025)}
-    .welcome-caption{color:var(--gold-light);font-size:10px;letter-spacing:2px;font-weight:700;margin-bottom:12px}
-    .welcome h1{font-family:'Playfair Display',serif;font-size:clamp(25px,3vw,36px);font-weight:500;margin-bottom:9px}
-    .welcome p{color:#d4d9d3;font-size:13px;line-height:1.7}
+    /* SIDEBAR — lebih rapi, hierarki jelas */
+    .sidebar{width:268px;background:linear-gradient(180deg,#1B2B25 0%,#141F1B 100%);color:#fff;position:fixed;inset:0 auto 0 0;z-index:100;padding:28px 18px 22px;display:flex;flex-direction:column;transition:transform .3s var(--ease);box-shadow:8px 0 32px rgba(0,0,0,.12)}
+    .brand{display:flex;align-items:center;gap:13px;padding:6px 10px 28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:18px}
+    .brand-mark{width:44px;height:44px;flex-shrink:0;border:1px solid rgba(217,196,156,.55);border-radius:10px;color:var(--gold-light);display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:26px;font-weight:600;background:rgba(217,196,156,.08)}
+    .brand-name{font-family:'Playfair Display',serif;font-size:25px;letter-spacing:2.5px;line-height:1}
+    .brand-caption{color:var(--gold-light);font-size:9px;letter-spacing:2.2px;margin-top:5px;font-weight:700}
+    .nav-label{color:#8E9790;font-size:10px;font-weight:700;letter-spacing:1.6px;padding:14px 12px 10px}
+    .side-nav{display:flex;flex-direction:column;gap:4px}
+    .nav-link{position:relative;display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:10px;color:#D6DAD6;font-size:13.5px;font-weight:500;transition:.2s var(--ease)}
+    .nav-link:hover{background:rgba(255,255,255,.06);color:#fff;transform:translateX(2px)}
+    .nav-link.active{background:rgba(217,196,156,.14);color:var(--gold-light);font-weight:700}
+    .nav-link.active::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:22px;background:var(--gold);border-radius:0 4px 4px 0}
+    .nav-icon{width:22px;text-align:center;font-size:17px;flex-shrink:0}
+    .sidebar-bottom{margin-top:auto;border-top:1px solid rgba(255,255,255,.10);padding-top:18px}
+    /* MAIN + TOPBAR */
+    .main{margin-left:268px;min-height:100vh}
+    .topbar{height:74px;background:rgba(255,254,251,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:0 34px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+    .topbar-title{font-size:13px;color:var(--muted);font-weight:500}
+    .topbar-title b{color:var(--ink)}
+    .topbar-right{display:flex;align-items:center;gap:13px}
+    .user-avatar{width:40px;height:40px;border-radius:50%;background:var(--ink-deep);color:var(--gold-light);display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:17px;font-weight:600;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--gold-light)}
+    .user-name{font-size:13.5px;font-weight:700;line-height:1.2}.user-caption{color:var(--muted);font-size:11px;margin-top:2px}
+    .menu-button{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;width:42px;height:42px;font-size:20px;color:var(--ink)}
+    .content{max-width:1280px;margin:0 auto;padding:34px 34px 20px}
+    /* WELCOME — hero lebih premium */
+    .welcome{background:linear-gradient(135deg,#1D2D27 0%,#243A32 55%,#2E463A 100%);color:#fff;border-radius:18px;padding:36px 38px;display:flex;justify-content:space-between;align-items:center;gap:28px;position:relative;overflow:hidden;margin-bottom:28px;box-shadow:var(--shadow-lg);border:1px solid rgba(217,196,156,.18)}
+    .welcome::after{content:"";width:320px;height:320px;border:1px solid rgba(217,196,156,.18);border-radius:50%;position:absolute;right:-90px;top:-150px;box-shadow:0 0 0 32px rgba(217,196,156,.04),0 0 0 64px rgba(217,196,156,.025)}
+    .welcome::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold)}
+    .welcome-caption{color:var(--gold-light);font-size:10px;letter-spacing:2.4px;font-weight:700;margin-bottom:12px}
+    .welcome h1{font-family:'Playfair Display',serif;font-size:clamp(26px,3vw,36px);font-weight:600;line-height:1.15;margin-bottom:10px;letter-spacing:-.2px}
+    .welcome p{color:#D6DAD6;font-size:13.5px;line-height:1.7;max-width:560px}
     .welcome-action{position:relative;z-index:2;flex-shrink:0}
-    .btn-gold{background:var(--gold);color:#fff;border:1px solid var(--gold);border-radius:6px;padding:13px 19px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:700;transition:.2s}
-    .btn-gold:hover{background:#a68a5d;transform:translateY(-1px)}
-    .section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px;gap:12px}
-    .section-heading h2{font-family:'Playfair Display',serif;font-size:21px;font-weight:600}
-    .section-heading p{color:var(--muted);font-size:12px;margin-top:4px}
-    .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-bottom:32px}
-    .stat-card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:21px;box-shadow:var(--shadow)}
-    .stat-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:19px}
-    .stat-icon{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;background:var(--paper);color:var(--gold);font-size:18px}
-    .stat-number{font-family:'Playfair Display',serif;font-size:30px;font-weight:600}
-    .stat-label{color:var(--muted);font-size:12px;margin-top:4px}
-    .dashboard-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:20px;align-items:start}
-    .panel{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:23px;box-shadow:var(--shadow);min-width:0}
-    .panel-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
-    .panel-header h3{font-family:'Playfair Display',serif;font-size:18px;font-weight:600}
-    .text-link{font-size:11px;color:var(--gold);font-weight:700}
-    .empty-state{padding:27px 12px;text-align:center;border:1px dashed var(--line);border-radius:8px}
-    .empty-icon{font-size:28px;margin-bottom:12px;color:var(--gold)}
-    .empty-state h4{font-size:13px;margin-bottom:7px}
-    .empty-state p{color:var(--muted);font-size:11px;line-height:1.7;margin-bottom:15px}
-    .btn-outline{display:inline-flex;justify-content:center;align-items:center;border:1px solid var(--gold);color:var(--ink);background:transparent;padding:10px 15px;border-radius:5px;font-size:11px;font-weight:700}
-    .btn-outline:hover{background:var(--paper)}
+    .btn-gold{background:var(--gold);color:#fff;border:1px solid var(--gold);border-radius:10px;padding:14px 20px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.02em;transition:.2s var(--ease);box-shadow:0 8px 20px rgba(184,154,104,.32)}
+    .btn-gold:hover{background:var(--gold-dark);transform:translateY(-1px);box-shadow:0 10px 24px rgba(184,154,104,.38)}
+    .btn-gold:disabled{opacity:.6;transform:none}
+    .section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px}
+    .section-heading h2{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;letter-spacing:-.2px}
+    .section-heading p{color:var(--muted);font-size:12.5px;margin-top:4px}
+    .eyebrow{font-size:10px;letter-spacing:2px;font-weight:700;color:var(--gold);text-transform:uppercase;margin-bottom:6px}
+    /* STATS */
+    .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:28px}
+    .stat-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm);transition:.2s var(--ease);position:relative;overflow:hidden}
+    .stat-card::after{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),transparent);opacity:0}
+    .stat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--line-strong)}
+    .stat-card:hover::after{opacity:1}
+    .stat-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+    .stat-icon{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold-dark);font-size:19px;border:1px solid #EDE3C8}
+    .stat-number{font-family:'Playfair Display',serif;font-size:32px;font-weight:600;line-height:1;letter-spacing:-.5px}
+    .stat-label{color:var(--muted);font-size:12.5px;margin-top:6px;font-weight:500}
+    .dashboard-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:20px;align-items:start}
+    .panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-sm);min-width:0}
+    .panel:hover{box-shadow:var(--shadow)}
+    .panel-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #F0E9D9}
+    .panel-header h3{font-family:'Playfair Display',serif;font-size:19px;font-weight:600;letter-spacing:-.2px}
+    .panel-header p{color:var(--muted);font-size:12.5px;margin-top:4px}
+    .text-link{font-size:12px;color:var(--gold-dark);font-weight:700;white-space:nowrap}
+    .text-link:hover{text-decoration:underline}
+    .empty-state{padding:32px 16px;text-align:center;border:1px dashed var(--line-strong);border-radius:12px;background:#FCFAF5}
+    .empty-icon{font-size:30px;margin-bottom:12px;color:var(--gold)}
+    .empty-state h4{font-size:14px;margin-bottom:7px}
+    .empty-state p{color:var(--muted);font-size:12px;line-height:1.7;margin-bottom:16px;max-width:420px;margin-left:auto;margin-right:auto}
+    .btn-outline{display:inline-flex;justify-content:center;align-items:center;border:1px solid var(--gold);color:var(--ink);background:#fff;padding:11px 16px;border-radius:10px;font-size:12px;font-weight:700;transition:.2s}
+    .btn-outline:hover{background:var(--gold-soft);border-color:var(--gold-dark)}
     .order-list{display:flex;flex-direction:column}
-    .order-item{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:17px 12px;margin:0 -12px;border-bottom:1px solid var(--line);border-radius:7px;transition:background .2s}
+    .order-item{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:16px 12px;margin:0 -12px;border-bottom:1px solid #F0E9D9;border-radius:10px;transition:background .2s}
     .order-item:last-child{border-bottom:0}
     .order-item-link:hover{background:var(--paper)}
-    .order-name{font-size:12px;font-weight:700;margin-bottom:5px;overflow-wrap:anywhere}
-    .order-meta{font-size:10px;color:var(--muted);line-height:1.7}
-    .order-detail-hint{display:inline-block;color:var(--gold);font-size:10px;font-weight:700;margin-top:7px}
-    .order-detail-arrow{color:var(--gold);font-size:17px;flex-shrink:0}
-    .status{display:inline-block;padding:5px 9px;border-radius:30px;background:var(--paper);color:var(--warning);font-size:9px;font-weight:700;white-space:nowrap}
-    .status.success{color:var(--success);background:#eaf3ed}
-    .status.danger{color:var(--danger);background:#f8ecea}
-    .quick-links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .quick-link{border:1px solid var(--line);border-radius:8px;padding:15px 12px;transition:.2s}
-    .quick-link:hover{border-color:var(--gold);background:var(--paper)}
-    .quick-link-icon{font-size:19px;margin-bottom:9px}
-    .quick-link strong{display:block;font-size:11px;margin-bottom:4px}
-    .quick-link span{color:var(--muted);font-size:10px;line-height:1.5}
-    .notice{margin-top:20px;background:#f5f0e5;border:1px solid #e8dcc4;border-radius:8px;padding:15px;display:flex;gap:11px;color:var(--text);font-size:11px;line-height:1.7}
-    .notice-icon{color:var(--gold);font-size:17px}
-    .page-footer{padding:30px 0 10px;text-align:center;color:var(--muted);font-size:10px}
-    .loading{color:var(--muted);font-size:12px;text-align:center;padding:25px 10px}
-    .error-message{color:var(--danger);font-size:12px;padding:12px;background:#f8ecea;border-radius:7px;margin-bottom:15px;display:none}
+    .order-name{font-size:13px;font-weight:700;margin-bottom:5px;overflow-wrap:anywhere}
+    .order-meta{font-size:11.5px;color:var(--muted);line-height:1.7}
+    .order-detail-hint{display:inline-block;color:var(--gold-dark);font-size:11px;font-weight:700;margin-top:7px}
+    .order-detail-arrow{color:var(--gold);font-size:19px;flex-shrink:0}
+    .status{display:inline-block;padding:6px 11px;border-radius:999px;background:var(--paper);color:var(--warning);font-size:10px;font-weight:700;white-space:nowrap;letter-spacing:.02em}
+    .status.success{color:var(--success);background:var(--success-bg)}
+    .status.danger{color:var(--danger);background:var(--danger-bg)}
+    .quick-links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .quick-link{border:1px solid var(--line);border-radius:12px;padding:16px 14px;transition:.2s;background:#fff}
+    .quick-link:hover{border-color:var(--gold);background:var(--gold-soft);transform:translateY(-1px)}
+    .quick-link-icon{width:38px;height:38px;border-radius:10px;background:var(--gold-soft);display:grid;place-items:center;font-size:18px;margin-bottom:11px;border:1px solid #EDE3C8}
+    .quick-link strong{display:block;font-size:12.5px;margin-bottom:4px}
+    .quick-link span{color:var(--muted);font-size:11.5px;line-height:1.55}
+    .notice{margin-top:20px;background:#F7F1E2;border:1px solid #E8DCC4;border-radius:12px;padding:16px 18px;display:flex;gap:12px;color:var(--text);font-size:12px;line-height:1.7}
+    .notice-icon{color:var(--gold-dark);font-size:18px;flex-shrink:0}
+    .page-footer{padding:28px 0 12px;text-align:center;color:var(--muted);font-size:11px;letter-spacing:1.2px;text-transform:uppercase}
+    .loading{color:var(--muted);font-size:12.5px;text-align:center;padding:26px 10px}
+    .error-message{color:var(--danger);font-size:12.5px;padding:13px 14px;background:var(--danger-bg);border:1px solid #F0CFCB;border-radius:10px;margin-bottom:16px;display:none;line-height:1.6}
     .overlay{display:none}
-    .field{width:100%;padding:12px;border:1px solid var(--line);border-radius:6px;font-size:13px;background:#fff}
-    .field:focus{outline:2px solid var(--gold)}
+    .field{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;font-size:13.5px;background:#fff;transition:.15s;color:var(--ink)}
+    .field:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(184,154,104,.16)}
+    .field::placeholder{color:#A9ADA6}
+    /* KELOLA TAMU — panel utama */
+    .kelola-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+    .kelola-stat{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}
+    .kelola-stat.hadir{background:var(--success-bg);border-color:#D3E6D8}
+    .kelola-stat.tidak{background:var(--danger-bg);border-color:#F0D6D3}
+    .kelola-stat.total{background:var(--gold-soft);border-color:#EDE3C8}
+    .kelola-stat-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+    .kelola-stat-number{font-family:'Playfair Display',serif;font-size:30px;font-weight:600;line-height:1;margin-top:6px}
+    .kelola-stat-sub{font-size:11.5px;color:var(--muted);margin-top:4px}
     @media (max-width:1100px){.stats-grid{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}}
-    @media (max-width:760px){.sidebar{transform:translateX(-100%);width:275px}.sidebar.open{transform:translateX(0)}.overlay.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:90}.main{margin-left:0}.topbar{height:65px;padding:0 18px}.menu-button{display:block}.topbar-title{display:none}.content{padding:23px 17px}.welcome{padding:26px 22px;flex-direction:column;align-items:flex-start}.welcome-action{width:100%}.welcome-action a{width:100%}.stats-grid{gap:10px}.stat-card{padding:15px}.stat-number{font-size:25px}.panel{padding:17px}.user-caption{display:none}}
+    @media (max-width:760px){.sidebar{transform:translateX(-100%);width:280px}.sidebar.open{transform:translateX(0)}.overlay.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:90}.main{margin-left:0}.topbar{height:66px;padding:0 18px}.menu-button{display:grid;place-items:center}.topbar-title{display:none}.content{padding:24px 16px}.welcome{padding:26px 22px;flex-direction:column;align-items:flex-start}.welcome-action{width:100%}.welcome-action a{width:100%}.stats-grid{gap:10px}.stat-card{padding:16px}.stat-number{font-size:26px}.panel{padding:18px}.user-caption{display:none}.kelola-summary{grid-template-columns:1fr}}
     @media (max-width:380px){.quick-links{grid-template-columns:1fr}.user-name{font-size:11px}.order-item{align-items:flex-start;gap:8px}.status{white-space:normal;text-align:center}}
-  </style>
+</style>
 </head>
 <body>
 <div class="layout">
@@ -104,8 +130,7 @@
       <a href="/dashboard.html" class="nav-link active"><span class="nav-icon">⌂</span> Dashboard</a>
       <a href="#pesanan" class="nav-link"><span class="nav-icon">▤</span> Pesanan Saya</a>
       <a href="#undangan" class="nav-link"><span class="nav-icon">♡</span> Undangan Saya</a>
-      <a href="#rsvp" class="nav-link"><span class="nav-icon">✉</span> RSVP &amp; Ucapan</a>
-      <a href="#link-tamu" class="nav-link"><span class="nav-icon">↗</span> Link Tamu</a>
+      <a href="#kelola-tamu" class="nav-link"><span class="nav-icon">✉</span> Kelola Tamu</a>
       <a href="/template/index.html" class="nav-link"><span class="nav-icon">▧</span> Katalog Template</a>
     </nav>
     <div class="nav-label" style="margin-top:25px">AKUN</div>
@@ -114,13 +139,13 @@
   </aside>
   <main class="main">
     <header class="topbar">
-      <div style="display:flex;align-items:center;gap:15px"><button class="menu-button" id="menuButton" aria-label="Buka menu">☰</button><div class="topbar-title">Ruang pengelolaan undangan Anda</div></div>
+      <div style="display:flex;align-items:center;gap:15px"><button class="menu-button" id="menuButton" aria-label="Buka menu">☰</button><div class="topbar-title"><b>Dashboard</b> &nbsp;·&nbsp; Ruang pengelolaan undangan Anda</div></div>
       <div class="topbar-right"><div><div class="user-name" id="topUserName">Memuat akun...</div><div class="user-caption">Pelanggan SAHDONG</div></div><div class="user-avatar" id="userAvatar">S</div></div>
     </header>
     <div class="content">
       <div id="errorMessage" class="error-message"></div>
-      <section class="welcome"><div><div class="welcome-caption">CUSTOMER DASHBOARD</div><h1>Selamat datang, <span id="welcomeName">Pelanggan</span>.</h1><p>Kelola pesanan dan persiapkan undangan digital istimewa Anda melalui satu tempat.</p></div><div class="welcome-action"><a href="/template/index.html" class="btn-gold">+ Pilih Template</a></div></section>
-      <section><div class="section-heading"><div><h2>Ringkasan Akun</h2><p>Informasi aktivitas akun SAHDONG Anda.</p></div></div>
+      <section class="welcome"><div><div class="welcome-caption">CUSTOMER DASHBOARD</div><h1>Selamat datang, <span id="welcomeName">Pelanggan</span>.</h1><p>Kelola pesanan, undangan, dan tamu Anda dalam satu tempat — terstruktur, rapi, dan siap dibagikan.</p></div><div class="welcome-action"><a href="/template/index.html" class="btn-gold">+ Pilih Template</a></div></section>
+      <section><div class="section-heading"><div><div class="eyebrow">Ringkasan</div><h2>Ringkasan Akun</h2><p>Informasi aktivitas akun SAHDONG Anda.</p></div></div>
         <div class="stats-grid">
           <div class="stat-card"><div class="stat-top"><span class="stat-icon">▤</span></div><div class="stat-number" id="totalOrders">—</div><div class="stat-label">Total Pesanan</div></div>
           <div class="stat-card"><div class="stat-top"><span class="stat-icon">♡</span></div><div class="stat-number" id="totalInvitations">—</div><div class="stat-label">Undangan Saya</div></div>
@@ -134,7 +159,7 @@
           <section class="panel" id="undangan"><div class="panel-header"><h3>Akses Cepat</h3></div>
             <div class="quick-links">
               <a href="/template/index.html" class="quick-link"><div class="quick-link-icon">▧</div><strong>Katalog Template</strong><span>Pilih desain undangan.</span></a>
-              <a href="/pesanan" class="quick-link"><div class="quick-link-icon">▤</div><strong>Pesanan Saya</strong><span>Lihat status pesanan.</span></a>
+              <a href="#pesanan" class="quick-link"><div class="quick-link-icon">▤</div><strong>Pesanan Saya</strong><span>Lihat status pesanan.</span></a>
               <a href="https://sahdong.my.id/undangan-saya" class="quick-link"><div class="quick-link-icon">♡</div><strong>Undangan Saya</strong><span>Kelola undangan Anda.</span></a>
               <a href="/" class="quick-link"><div class="quick-link-icon">⌂</div><strong>Website Utama</strong><span>Kembali ke SAHDONG.</span></a>
             </div>
@@ -142,23 +167,24 @@
           <div class="notice"><span class="notice-icon">ⓘ</span><div><strong>Informasi SAHDONG</strong><br>Pastikan informasi acara dan materi undangan Anda sudah benar sebelum tanggal aktivasi.</div></div>
         </div>
       </div>
-      <!-- RSVP & UCAPAN - URUSAN PELANGGAN, BUKAN ADMIN -->
-      <section class="panel" id="rsvp" style="margin-top:20px">
-        <div class="panel-header"><div><h3>RSVP &amp; Ucapan</h3><p style="color:var(--muted);font-size:12px;margin-top:4px">Tamu mengisi di undangan, Anda yang mengelola di sini.</p></div><span class="status success" id="rsvpCount">0 RSVP</span></div>
+      <!-- KELOLA TAMU — SATU-SATUNYA FITUR TAMU DI SAHDONG -->
+      <!-- Dashboard TIDAK lagi punya RSVP / Link Tamu sendiri. -->
+      <!-- Semua pengelolaan tamu (Daftar Tamu + RSVP/Ucapan + Link Tamu) ada di Kelola Tamu. -->
+      <!-- Dari sini, klik Buka Kelola Tamu -> SSO via /api/guest-sso, TANPA login lagi. -->
+      <section class="panel" id="kelola-tamu" style="margin-top:20px">
+        <div class="panel-header"><div><h3>Kelola Tamu</h3><p style="color:var(--muted);font-size:12px;margin-top:4px">Satu tempat untuk Daftar Tamu, RSVP &amp; Ucapan, dan Link Tamu.</p></div><span class="status success" id="rsvpCount">0 RSVP</span></div>
         <div style="margin-bottom:12px"><label style="font-size:12px;font-weight:700">Pilih Undangan</label><select id="rsvpInvitationSelect" class="field" style="margin-top:6px"><option value="">Memuat undangan...</option></select></div>
-        <div id="rsvpContainer"><div class="loading">Pilih undangan dulu untuk melihat RSVP...</div></div>
-        <div style="margin-top:15px;display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn-outline" id="exportRsvpBtn">Export CSV</button><button type="button" class="btn-outline" id="refreshRsvpBtn">Muat Ulang</button></div>
-      </section>
-      <!-- LINK TAMU - URUSAN PELANGGAN -->
-      <section class="panel" id="link-tamu" style="margin-top:20px">
-        <div class="panel-header"><h3>Link Tamu</h3></div>
-        <p style="font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:12px">Bagikan link ini ke tamu. Nama tamu otomatis muncul di amplop &amp; form RSVP.</p>
-        <label style="font-size:12px;font-weight:700">Nama Tamu</label>
-        <input id="guestNameInput" type="text" placeholder="Nama tamu, contoh: Lian" class="field" style="margin:6px 0 10px">
-        <label style="font-size:12px;font-weight:700">Link Tamu</label>
-        <input id="guestLinkOutput" type="text" readonly placeholder="Link tamu akan muncul di sini..." class="field" style="margin:6px 0 10px;background:var(--paper)">
-        <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn-gold" id="copyGuestLinkBtn">Salin Link Tamu</button><button type="button" class="btn-outline" id="openGuestLinkBtn">Buka Link</button></div>
-        <p id="guestLinkHint" style="font-size:11px;color:var(--muted);margin-top:10px">Pilih undangan di RSVP dulu, baru link tamu aktif.</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px">
+          <div style="border:1px solid var(--line);border-radius:8px;padding:12px;background:#eaf3ed"><div style="font-size:11px;color:var(--muted);font-weight:700">HADIR</div><div id="rsvpHadir" style="font-family:'Playfair Display',serif;font-size:24px;font-weight:600;margin-top:4px">0</div><div style="font-size:11px;color:var(--muted)">Konfirmasi hadir</div></div>
+          <div style="border:1px solid var(--line);border-radius:8px;padding:12px;background:#f8ecea"><div style="font-size:11px;color:var(--muted);font-weight:700">TIDAK HADIR</div><div id="rsvpTidak" style="font-family:'Playfair Display',serif;font-size:24px;font-weight:600;margin-top:4px">0</div><div style="font-size:11px;color:var(--muted)">Tidak dapat hadir</div></div>
+          <div style="border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--paper)"><div style="font-size:11px;color:var(--muted);font-weight:700">TOTAL RSVP</div><div id="rsvpTotal" style="font-family:'Playfair Display',serif;font-size:24px;font-weight:600;margin-top:4px">0</div><div style="font-size:11px;color:var(--muted)">Semua ucapan masuk</div></div>
+        </div>
+        <div id="rsvpContainer"><div class="loading">Pilih undangan dulu untuk melihat ringkasan RSVP...</div></div>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+          <button type="button" class="btn-gold" id="openKelolaTamuBtn" style="flex:1;min-width:200px">Buka Kelola Tamu →</button>
+          <button type="button" class="btn-outline" id="refreshRsvpBtn">Muat Ulang</button>
+        </div>
+        <p style="font-size:11px;color:var(--muted);margin-top:10px;line-height:1.6">Dari dashboard Anda langsung masuk ke Kelola Tamu tanpa login lagi. Di dalam Kelola Tamu Anda bisa melihat Daftar Tamu lengkap, membalas / mengelola RSVP &amp; Ucapan, dan membuat Link Tamu.</p>
       </section>
       <footer class="page-footer">© 2026 Hilmana Design. All Rights Reserved.</footer>
     </div>
@@ -203,28 +229,26 @@
   let currentSlug = "";
   let currentRsvp = [];
   let customerInvitations = [];
-  function updateGuestLink() {
-    if (!currentSlug) { $("guestLinkOutput").value = ""; $("guestLinkHint").textContent = "Pilih undangan di RSVP dulu, baru link tamu aktif."; return; }
-    const name = ($("guestNameInput").value || "").trim();
-    $("guestLinkOutput").value = "https://sahdong.my.id/u/" + currentSlug + "?to=" + encodeURIComponent(name);
-    $("guestLinkHint").textContent = name ? "Link untuk " + name + " siap dibagikan." : "Ketik nama tamu di atas, link otomatis terisi.";
+  function updateGuestLink() { /* Link Tamu hanya di Kelola Tamu */ }
+  let rsvpFilter = "all";
+  function normalizeAttendance(v){
+    const s = String(v||'').trim().toLowerCase();
+    if(s==='hadir'||s==='ya'||s==='akan hadir') return 'Hadir';
+    if(s==='tidak hadir'||s==='tidakhadir'||s==='tidak'||s==='berhalangan'||s==='tidak bisa') return 'Tidak Hadir';
+    if(s==='belum membalas'||s==='belum balas'||s==='mungkin') return 'Belum Membalas';
+    if(s==='approved'||s==='pending'||s==='') return 'Hadir';
+    return 'Hadir';
   }
-  function getInvitationLabel(inv) {
-    const d = inv.invitation_data || inv.data || inv.content || {};
-    const bride = inv.bride_first || inv.bride_name || d.bride_first || d.bride_name || d.bride || d.mempelai_wanita || d.brideName || "";
-    const groom = inv.groom_first || inv.groom_name || d.groom_first || d.groom_name || d.groom || d.mempelai_pria || d.groomName || "";
-    if (bride && groom) return bride + " & " + groom;
-    if (bride || groom) return bride || groom;
-    return inv.invitation_title || inv.title || inv.package_name || inv.slug || "Undangan";
-  }
-  function fillInvitationSelect(invitations) {
-    const sel = $("rsvpInvitationSelect");
-    customerInvitations = (invitations || []).filter(inv => inv && (inv.slug || inv.id));
-    if (!customerInvitations.length) { sel.innerHTML = `<option value="">Belum ada undangan</option>`; return; }
-    sel.innerHTML = customerInvitations.map(inv => `<option value="${escapeHTML(inv.slug || "")}">${escapeHTML(getInvitationLabel(inv))}</option>`).join("");
-    currentSlug = customerInvitations[0].slug || "";
-    updateGuestLink();
-    loadCustomerRsvp(currentSlug);
+  function renderCustomerRsvp(){
+    const list = currentRsvp.map(x=>({...x, attendance: normalizeAttendance(x.attendance)}));
+    const hadir = list.filter(x=>x.attendance==='Hadir').length;
+    const tidak = list.filter(x=>x.attendance==='Tidak Hadir').length;
+    if($("rsvpHadir")) $("rsvpHadir").textContent = hadir;
+    if($("rsvpTidak")) $("rsvpTidak").textContent = tidak;
+    if($("rsvpTotal")) $("rsvpTotal").textContent = list.length;
+    $("rsvpCount").textContent = list.length + " RSVP";
+    const shown = rsvpFilter==="all" ? list : list.filter(x=>x.attendance===rsvpFilter);
+    $("rsvpContainer").innerHTML = shown.length ? shown.map(x => `<div style="padding:12px 0;border-bottom:1px solid var(--line)"><strong style="font-size:13px">${escapeHTML(x.guest_name || x.name || "Tamu")}</strong> <span class="status ${x.attendance === "Hadir" ? "success" : x.attendance === "Tidak Hadir" ? "danger" : ""}" style="margin-left:8px">${escapeHTML(x.attendance || "")}</span><div style="font-size:12px;color:var(--muted);margin-top:5px;line-height:1.6">${escapeHTML(x.message || "")}</div><div style="font-size:11px;color:var(--muted);margin-top:4px">${x.guest_count ? escapeHTML(x.guest_count + " orang") : ""} ${x.created_at ? " · " + escapeHTML(formatDate(x.created_at)) : ""}</div></div>`).join("") : (list.length ? `<div class="empty-state"><h4>Tidak Ada RSVP ${escapeHTML(rsvpFilter)}</h4><p>Belum ada tamu dengan status ${escapeHTML(rsvpFilter)}.</p></div>` : `<div class="empty-state"><h4>Belum Ada RSVP</h4><p>Bagikan Link Tamu di bawah agar tamu bisa konfirmasi kehadiran.</p></div>`);
   }
   async function loadCustomerRsvp(slug) {
     if (!slug) return;
@@ -234,8 +258,7 @@
       const r = await apiRequest("/api/public-guestbook?slug=" + encodeURIComponent(slug));
       currentRsvp = Array.isArray(r.data?.guestbook) ? r.data.guestbook : [];
     } catch { currentRsvp = []; }
-    $("rsvpCount").textContent = currentRsvp.length + " RSVP";
-    $("rsvpContainer").innerHTML = currentRsvp.length ? currentRsvp.map(x => `<div style="padding:12px 0;border-bottom:1px solid var(--line)"><strong style="font-size:13px">${escapeHTML(x.guest_name || x.name || "Tamu")}</strong> <span class="status ${x.attendance === "Hadir" ? "success" : ""}" style="margin-left:8px">${escapeHTML(x.attendance || "")}</span><div style="font-size:12px;color:var(--muted);margin-top:5px;line-height:1.6">${escapeHTML(x.message || "")}</div><div style="font-size:11px;color:var(--muted);margin-top:4px">${x.guest_count ? escapeHTML(x.guest_count + " orang") : ""} ${x.created_at ? " · " + escapeHTML(formatDate(x.created_at)) : ""}</div></div>`).join("") : `<div class="empty-state"><h4>Belum Ada RSVP</h4><p>Bagikan Link Tamu di bawah agar tamu bisa konfirmasi kehadiran.</p></div>`;
+    renderCustomerRsvp();
   }
   function renderDashboard(data) {
     const payload = getPayload(data);
@@ -277,18 +300,34 @@
   $("logoutButton").addEventListener("click", logout);
   $("rsvpInvitationSelect").addEventListener("change", e => loadCustomerRsvp(e.target.value));
   $("refreshRsvpBtn").addEventListener("click", () => loadCustomerRsvp(currentSlug));
-  $("guestNameInput").addEventListener("input", updateGuestLink);
-  $("copyGuestLinkBtn").addEventListener("click", async () => {
-    const v = $("guestLinkOutput").value;
-    if (!v) { alert("Pilih undangan & ketik nama tamu dulu."); return; }
-    try { await navigator.clipboard.writeText(v); alert("Link tamu tersalin!"); } catch { $("guestLinkOutput").select(); alert("Salin manual link-nya ya."); }
-  });
-  $("openGuestLinkBtn").addEventListener("click", () => { const v = $("guestLinkOutput").value; if (v) window.open(v, "_blank"); });
-  $("exportRsvpBtn").addEventListener("click", () => {
-    const rows = [["Nama","Kehadiran","Jumlah","Ucapan"], ...currentRsvp.map(x => [x.guest_name || x.name || "", x.attendance || "", x.guest_count ?? "", (x.message || "").replace(/\n/g, " ")])];
-    const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "rsvp-" + (currentSlug || "sahdong") + ".csv"; a.click();
-  });
+  // ===== SATU FITUR TAMU: Dashboard -> Kelola Tamu via SSO, TANPA login lagi =====
+  // Dashboard sudah login (cookie sahdong_session). Kita tukarkan cookie itu jadi token Kelola Tamu
+  // lewat /api/guest-sso, simpan ke localStorage yang sama dipakai Kelola Tamu, lalu pindah halaman.
+  // Kalau SSO gagal (misal sesi habis), arahkan ke /login.html — JANGAN buka Kelola Tamu tanpa login.
+  async function openKelolaTamuSSO(){
+    const btn = $("openKelolaTamuBtn"); if(!btn) return;
+    const oldText = btn.textContent; btn.disabled = true; btn.textContent = "Membuka Kelola Tamu…";
+    try{
+      const slug = currentSlug || "";
+      const url = "/api/guest-sso" + (slug ? "?slug=" + encodeURIComponent(slug) : "");
+      const r = await fetch(url, { credentials: "same-origin", headers: { "Accept": "application/json" } });
+      const j = await r.json().catch(()=>null);
+      if(!r.ok || !j || !j.success || !j.token || !j.slug){
+        alert((j && j.message) || "Sesi dashboard sudah berakhir. Silakan login lagi.");
+        window.location.replace("/login.html"); return;
+      }
+      // Simpan sesi Kelola Tamu — KEY HARUS SAMA dengan kelola-tamu.html
+      localStorage.setItem("sahdong-kelola-tamu-session", JSON.stringify({ email: j.email, groom: j.groom, bride: j.bride, slug: j.slug, token: j.token, from: "dashboard", at: new Date().toISOString() }));
+      window.location.href = "/kelola-tamu.html?from=dashboard&slug=" + encodeURIComponent(j.slug);
+    }catch(e){
+      alert("Tidak dapat membuka Kelola Tamu. Silakan coba lagi.");
+    }finally{ btn.disabled = false; btn.textContent = oldText; }
+  }
+  if($("openKelolaTamuBtn")) $("openKelolaTamuBtn").addEventListener("click", openKelolaTamuSSO);
+  document.querySelectorAll(".rsvp-filter").forEach(b=>b.addEventListener("click",()=>{ document.querySelectorAll(".rsvp-filter").forEach(x=>x.classList.remove("on")); b.classList.add("on"); rsvpFilter=b.dataset.rsvpFilter; renderCustomerRsvp(); }));
+
+
+
   const sidebar = $("sidebar"); const overlay = $("overlay");
   function closeMenu() { sidebar.classList.remove("open"); overlay.classList.remove("show"); }
   $("menuButton").addEventListener("click", () => { sidebar.classList.toggle("open"); overlay.classList.toggle("show"); });
