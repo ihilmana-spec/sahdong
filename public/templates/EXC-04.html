@@ -46,6 +46,26 @@ main{overflow-x:hidden}
 #closingSign{font:clamp(32px,9vw,44px)/1.25 var(--script);text-wrap:balance;max-width:92%;margin-left:auto;margin-right:auto;overflow-wrap:break-word}
 .closing h2{text-wrap:balance;overflow-wrap:break-word}
 @media(max-width:650px){.story{padding-left:16px;padding-right:16px}.chapters{padding:0 4px}.chapter{padding-left:20px}#storySign{font-size:32px !important;line-height:1.2}}
+
+/* FIX4 FOTO MEMPELAI WANITA KURANG KETENGAH - KEPOTONG */
+.couple-grid{justify-items:center;width:100%;max-width:780px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+.person{width:100%;max-width:280px;justify-self:center;margin:0 auto;box-sizing:border-box}
+.portrait{margin:0 auto !important;overflow:hidden;outline-offset:2px !important;box-sizing:border-box}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:center center !important;display:block;margin:0 auto}
+#groomPhoto{object-position:center 25% !important}
+#bridePhoto{object-position:center 25% !important}
+.amp{justify-self:center;text-align:center}
+@media(max-width:650px){
+  .couple-grid{grid-template-columns:1fr 28px 1fr !important;gap:8px !important;padding:0 2px !important}
+  .person{max-width:none !important;padding:0 2px}
+  .person h3{font-size:24px !important}
+  .portrait{width:100% !important;max-width:none !important;height:215px !important;padding:5px !important;margin:0 auto !important}
+  .amp{width:28px !important;font-size:30px !important}
+}
+@media(max-width:360px){
+  .couple-grid{grid-template-columns:1fr 22px 1fr !important;gap:6px !important}
+  .portrait{height:190px !important}
+}
 </style></head>
 <body class="locked"><div class="ambient"></div>
 
