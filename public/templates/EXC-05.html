@@ -19,7 +19,7 @@
 .eyebrow{display:inline-block;color:var(--sage-deep);border:1px solid rgba(79,111,76,.45);padding:8px 14px;font-size:9px;letter-spacing:.32em;text-transform:uppercase;font-weight:600;background:rgba(255,255,255,.75);border-radius:100px}
 h2.sec{font-family:var(--serif);font-weight:600;font-size:36px;text-align:center;margin:16px 0 8px;color:#2f3327;line-height:1.08}
 .sec-sub{color:#5a5a4a;text-align:center;margin:0 0 26px;font-family:var(--serif);font-size:19px;line-height:1.45}
-.paper{background:rgba(255,253,244,.96);border:1px solid var(--line);box-shadow:0 20px 50px rgba(51,77,49,.16);padding:32px 24px;position:relative;border-radius:22px}
+.paper{background:rgba(255,253,244,.90);border:1px solid var(--line);box-shadow:0 20px 50px rgba(51,77,49,.16);padding:32px 24px;position:relative;border-radius:22px}
 /* TOPBAR + NAV SCROLL */
 .topbar{position:fixed;top:0;left:0;right:0;z-index:40;display:none;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 14px;background:rgba(251,247,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(125,154,122,.35)}.topbar.show{display:flex}.topbar .brand{font-weight:700;font-size:14px;letter-spacing:.28em;color:#334d31;white-space:nowrap}.topbar .brand b{color:#7d9a7a}.topbar .acts{display:flex;gap:8px;flex:none}
 .iconbtn{width:32px;height:32px;flex:none;border:1px solid rgba(79,111,76,.45);border-radius:50%;background:#fff;color:#4f6f4c;display:grid;place-items:center;font-size:15px}
@@ -40,15 +40,15 @@ h2.sec{font-family:var(--serif);font-weight:600;font-size:36px;text-align:center
 .petal{position:absolute;left:50%;top:52%;width:14px;height:20px;border-radius:70% 30% 70% 30%;background:#f3c8c8;z-index:7;pointer-events:none;animation:petalFly 1.6s ease-out forwards}@keyframes petalFly{0%{opacity:1;transform:translate(0,0) scale(1) rotate(0)}100%{opacity:0;transform:translate(var(--bx,30px),var(--by,-120px)) scale(.4) rotate(280deg)}}
 /* SECTIONS — SCROLL, BUKAN PANEL */
 .section{position:relative;padding:68px 0 72px;overflow:hidden}
-.section::before{content:"";position:absolute;inset:0;background:rgba(244,239,227,.88);z-index:0}
+.section::before{display:none}
 .section .wrap{position:relative;z-index:1}
-.sec-hero{padding:92px 0 64px;background:linear-gradient(rgba(244,239,227,.72),rgba(244,239,227,.88)),url('https://media.sahdong.my.id/assets/EXC-05/bg/01-taman-bunga.jpg') center/cover}
-.sec-mempelai{background:linear-gradient(rgba(244,239,227,.86),rgba(244,239,227,.92)),url('https://media.sahdong.my.id/assets/EXC-05/bg/02-danau-pegunungan.jpg') center/cover}
-.sec-acara{background:linear-gradient(rgba(244,239,227,.86),rgba(244,239,227,.92)),url('https://media.sahdong.my.id/assets/EXC-05/bg/03-hutan-pinus-kabut.jpg') center/cover}
-.sec-galeri{background:linear-gradient(rgba(244,239,227,.86),rgba(244,239,227,.92)),url('https://media.sahdong.my.id/assets/EXC-05/bg/05-pantai-palem.jpg') center/cover}
-.sec-rsvp{background:linear-gradient(rgba(244,239,227,.86),rgba(244,239,227,.92)),url('https://media.sahdong.my.id/assets/EXC-05/bg/08-air-terjun-sungai.jpg') center/cover}
-.sec-hadiah{background:linear-gradient(rgba(244,239,227,.86),rgba(244,239,227,.92)),url('https://media.sahdong.my.id/assets/EXC-05/bg/09-senja-burung-taman.jpg') center/cover}
-.sec-penutup{padding:72px 0 40px;background:linear-gradient(rgba(244,239,227,.82),rgba(244,239,227,.94)),url('https://media.sahdong.my.id/assets/EXC-05/bg/09-senja-burung-taman.jpg') center/cover;text-align:center}
+.sec-hero{padding:92px 0 64px;background:linear-gradient(rgba(251,247,236,.38),rgba(251,247,236,.58)),url('https://media.sahdong.my.id/assets/EXC-05/bg/01-taman-bunga.jpg') center/cover}
+.sec-mempelai{background:linear-gradient(rgba(251,247,236,.45),rgba(251,247,236,.62)),url('https://media.sahdong.my.id/assets/EXC-05/bg/02-danau-pegunungan.jpg') center/cover}
+.sec-acara{background:linear-gradient(rgba(251,247,236,.45),rgba(251,247,236,.62)),url('https://media.sahdong.my.id/assets/EXC-05/bg/03-hutan-pinus-kabut.jpg') center/cover}
+.sec-galeri{background:linear-gradient(rgba(251,247,236,.45),rgba(251,247,236,.62)),url('https://media.sahdong.my.id/assets/EXC-05/bg/05-pantai-palem.jpg') center/cover}
+.sec-rsvp{background:linear-gradient(rgba(251,247,236,.45),rgba(251,247,236,.62)),url('https://media.sahdong.my.id/assets/EXC-05/bg/08-air-terjun-sungai.jpg') center/cover}
+.sec-hadiah{background:linear-gradient(rgba(251,247,236,.45),rgba(251,247,236,.62)),url('https://media.sahdong.my.id/assets/EXC-05/bg/09-senja-burung-taman.jpg') center/cover}
+.sec-penutup{padding:72px 0 40px;background:linear-gradient(rgba(251,247,236,.45),rgba(251,247,236,.62)),url('https://media.sahdong.my.id/assets/EXC-05/bg/09-senja-burung-taman.jpg') center/cover;text-align:center}
 .hero-mini{text-align:center;color:#334d31} .hero-mini .crown{font-size:10px;letter-spacing:.44em;color:#4f6f4c;text-transform:uppercase}
 .hero-mini h1{font-family:var(--serif);font-size:clamp(48px,12vw,68px);font-weight:500;line-height:.98;margin:16px 0 8px} .hero-mini h1 em{font-style:italic;color:#c98a8a}
 .hero-mini .date{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#4f6f4c}
@@ -75,8 +75,8 @@ h2.sec{font-family:var(--serif);font-weight:600;font-size:36px;text-align:center
 .field{margin-bottom:14px} .field label{display:block;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#334d31;margin-bottom:7px;font-weight:700} .field input,.field select,.field textarea{width:100%;border:1px solid #d9c7a3;padding:14px;background:rgba(255,255,255,.9);color:#2f3327;outline:none;font-weight:500;border-radius:12px} .field input:focus,.field select:focus,.field textarea:focus{border-color:#4f6f4c;box-shadow:0 0 0 2px rgba(125,154,122,.18)}
 .guestbook-item{background:rgba(255,255,255,.85);border:1px solid var(--line);padding:14px 16px;margin-bottom:10px;border-radius:14px} .guestbook-item strong{font-family:var(--serif);font-size:19px;color:#4f6f4c} .guestbook-item p{margin:4px 0;font-size:16px;line-height:1.55;color:#2f3327;font-weight:500} .guestbook-item small{font-size:10px;letter-spacing:.2em;color:#7a7a6a;text-transform:uppercase} .guestbook-item .reply-box{margin-top:10px;padding:10px 12px;background:#F7F2E6;border-left:3px solid #A8894A;border-radius:8px} .guestbook-item .reply-box b{font-size:11px;letter-spacing:.05em;color:#6B5A2E} .guestbook-item .reply-box p{margin:6px 0 0;font-size:13px;line-height:1.6} .guestbook-empty{font-family:var(--script);font-size:30px;color:#7a7a6a;text-align:center;padding:18px 0}
 /* ORNAMEN BERGERAK */
-.ornamen{position:absolute;pointer-events:none;z-index:0;will-change:transform,opacity;filter:drop-shadow(0 6px 12px rgba(51,77,49,.18))} .ornamen img{width:100%;height:auto;display:block}
-@keyframes sway{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-6px)}} @keyframes flutter{0%,100%{transform:translate(0,0) rotate(-4deg)}25%{transform:translate(14px,-18px) rotate(4deg)}50%{transform:translate(28px,0) rotate(-2deg)}75%{transform:translate(14px,14px) rotate(3deg)}} @keyframes fallDown{0%{transform:translateY(-10%) rotate(0deg);opacity:0}10%{opacity:1}100%{transform:translateY(110vh) rotate(320deg);opacity:0}} @keyframes flyAcross{0%{transform:translateX(-10vw) translateY(0)}50%{transform:translateX(50vw) translateY(-22px)}100%{transform:translateX(110vw) translateY(6px)}}
+.ornamen{position:absolute;pointer-events:none;z-index:3;will-change:transform,opacity;filter:drop-shadow(0 6px 12px rgba(51,77,49,.22))} .ornamen img{width:100%;height:auto;display:block}
+@keyframes sway{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-6px)}} @keyframes flutter{0%,100%{transform:translate(0,0) rotate(-4deg)}25%{transform:translate(14px,-18px) rotate(4deg)}50%{transform:translate(28px,0) rotate(-2deg)}75%{transform:translate(14px,14px) rotate(3deg)}} @keyframes fallDown{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(14px) rotate(8deg)}} @keyframes flyAcross{0%,100%{transform:translate(0,0) rotate(-2deg)}50%{transform:translate(10px,-14px) rotate(3deg)}}
 .orn-bunga{animation:sway 5s ease-in-out infinite;transform-origin:bottom center} .orn-daun{animation:sway 6s ease-in-out infinite;transform-origin:top center} .orn-kupu{animation:flutter 9s ease-in-out infinite} .orn-kelopak{animation:fallDown 8s linear infinite} .orn-burung{animation:flyAcross 14s linear infinite} .orn-pojok{animation:sway 7s ease-in-out infinite;transform-origin:top left}
 /* REVEAL */
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease} .reveal.in{opacity:1;transform:none}
@@ -119,7 +119,8 @@ footer{padding:26px 12px 36px;text-align:center;font-size:11px;letter-spacing:.1
   <!-- HERO / BERANDA — SCROLL -->
   <section class="section sec-hero" id="beranda">
     <div class="ornamen orn-kupu" style="top:18%;right:10%;width:56px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/03-kupu-kupu.png" alt=""></div>
-    <div class="ornamen orn-daun" style="top:12%;left:0;width:90px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/02-ranting-daun.png" alt=""></div>
+    <div class="ornamen orn-daun" style="top:12%;left:0;width:100px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/02-ranting-daun.png" alt=""></div>
+    <div class="ornamen orn-bunga" style="top:38%;left:4%;width:68px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/01-bunga-mawar.png" alt=""></div>
     <div class="wrap"><div class="hero-mini reveal in"><div class="crown">✦ Taman Abadi ✦</div><h1 id="heroNames"></h1><p class="date" id="heroDate"></p><p style="font-family:var(--serif);font-size:20px;line-height:1.55;margin:18px 0 0;color:#4f6f4c">Sebuah taman yang mekar karena kamu datang.</p><div class="count"><div><b id="days">00</b><span>Hari</span></div><div><b id="hours">00</b><span>Jam</span></div><div><b id="minutes">00</b><span>Menit</span></div><div><b id="seconds">00</b><span>Detik</span></div></div><div class="scroll-hint">↓ Scroll ke bawah ↓</div></div>
     <nav class="nav-scroll"><a href="#mempelai">Mempelai</a><a href="#acara">Acara</a><a href="#galeri">Galeri</a><a href="#rsvp">RSVP</a><a href="#hadiah">Hadiah</a><a href="#penutup">Penutup</a></nav>
     </div>
@@ -132,17 +133,22 @@ footer{padding:26px 12px 36px;text-align:center;font-size:11px;letter-spacing:.1
   </section>
   <!-- ACARA -->
   <section class="section sec-acara" id="acara">
-    <div class="ornamen orn-burung" style="top:70px;left:0;width:70px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/05-burung.png" alt=""></div>
+    <div class="ornamen orn-burung" style="top:62px;left:12px;width:78px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/05-burung.png" alt=""></div>
+    <div class="ornamen orn-kelopak" style="top:60px;right:14px;width:52px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/04-kelopak.png" alt=""></div>
+    <div class="ornamen orn-daun" style="top:180px;right:0;width:86px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/02-ranting-daun.png" alt=""></div>
     <div class="wrap"><div class="paper reveal"><span class="eyebrow">Waktu &amp; Tempat</span><h2 class="sec">Rangkaian Acara</h2><p class="sec-sub">Kehadiranmu adalah hadiah terindah</p><div class="event-card"><h3>AKAD NIKAH</h3><p class="d" id="akadInfo"></p><p class="t" id="akadTime"></p><p class="venue" id="akadVenue"></p><p class="addr" id="akadAddress"></p><a class="btn" id="akadMapsButton" href="#" target="_blank" rel="noopener" hidden>Lihat Lokasi →</a></div><div class="event-card"><h3>RESEPSI</h3><p class="d" id="receptionInfo"></p><p class="t" id="receptionTime"></p><p class="venue" id="receptionVenue"></p><p class="addr" id="receptionAddress"></p><a class="btn" id="receptionMapsButton" href="#" target="_blank" rel="noopener" hidden>Lihat Lokasi →</a></div><p style="font-family:var(--serif);font-size:19px;line-height:1.6;text-align:center;margin:22px 0 0">“Dan di antara tanda-tanda kebesaran-Nya, Dia menciptakan pasangan-pasangan untukmu agar kamu merasa tenteram.”<br>— QS. Ar-Rūm: 21</p></div></div>
   </section>
   <!-- GALERI -->
   <section class="section sec-galeri" id="galeri">
-    <div class="ornamen orn-kelopak" style="top:60px;right:14px;width:48px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/04-kelopak.png" alt=""></div>
+    <div class="ornamen orn-kelopak" style="top:60px;right:14px;width:56px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/04-kelopak.png" alt=""></div>
+    <div class="ornamen orn-kupu" style="top:70px;left:10px;width:56px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/03-kupu-kupu.png" alt=""></div>
     <div class="wrap"><div class="paper reveal"><span class="eyebrow">Galeri</span><h2 class="sec">Kebun Kenangan</h2><p class="sec-sub">Potret perjalanan cinta dalam bingkai taman. Sentuh koleksi untuk melihat lebih besar</p><div class="gallery-grid" id="galleryGrid"></div><div class="film-empty" id="galleryEmpty" hidden>Belum ada bunga kenangan.</div></div></div>
   </section>
   <!-- RSVP -->
   <section class="section sec-rsvp" id="rsvp">
-    <div class="ornamen orn-kupu" style="top:60px;right:16px;width:58px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/03-kupu-kupu.png" alt=""></div>
+    <div class="ornamen orn-kupu" style="top:58px;right:14px;width:62px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/03-kupu-kupu.png" alt=""></div>
+    <div class="ornamen orn-daun" style="top:70px;left:0;width:92px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/02-ranting-daun.png" alt=""></div>
+    <div class="ornamen orn-burung" style="top:220px;right:8px;width:66px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/05-burung.png" alt=""></div>
     <div class="wrap"><div class="paper reveal"><span class="eyebrow">Konfirmasi</span><h2 class="sec">RSVP &amp; Doa Restu</h2><p class="sec-sub">Kabar darimu sangat kami nantikan</p><form id="rsvpForm"><div class="field"><label for="rsvpName">Nama</label><input id="rsvpName" required placeholder="Nama lengkapmu"></div><div class="field"><label for="rsvpAttendance">Kehadiran</label><select id="rsvpAttendance"><option value="Hadir">Hadir, InsyaAllah</option><option value="Tidak hadir">Berhalangan</option></select></div><div class="field" id="rsvpCountField"><label for="rsvpCount">Jumlah Tamu</label><input id="rsvpCount" type="number" min="1" max="10" value="1"></div><div class="field"><label for="rsvpMessage">Ucapan / Doa</label><textarea id="rsvpMessage" rows="3" placeholder="Tulis doa terbaikmu untuk kami…"></textarea></div><button class="btn solid" type="submit" style="width:100%">Kirim Konfirmasi</button></form><div id="guestbookList" style="margin-top:26px"></div></div></div>
   </section>
   <!-- HADIAH -->
