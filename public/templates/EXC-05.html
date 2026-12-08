@@ -85,8 +85,7 @@ h2.sec{font-family:var(--serif);font-weight:600;font-size:36px;text-align:center
 .orn-divider img{width:34px;height:auto;display:block}
 .orn-divider .orn-line{width:42px;height:1px;background:rgba(79,111,76,.45)}
 .orn-divider .orn-kupu{width:30px}
-.corner-orn{position:absolute;pointer-events:none;z-index:0;opacity:.85;filter:drop-shadow(0 4px 8px rgba(51,77,49,.14))}
-.corner-orn img{width:100%;height:auto;display:block}
+/* corner-orn dihapus total — ornamen pojok L selalu gak pas, ganti divider tengah */
 /* REVEAL */
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease} .reveal.in{opacity:1;transform:none}
 .closing{text-align:center} .closing .script{font-family:var(--script);font-size:48px;line-height:1.2;margin-top:10px;color:#c98a8a} .closing p{font-size:16px;color:#5a5a4a;max-width:420px;margin:14px auto;line-height:1.65}
@@ -102,10 +101,6 @@ footer{padding:26px 12px 36px;text-align:center;font-size:11px;letter-spacing:.1
 <div class="preview-toolbar" id="previewToolbar"><span>Mode Pratinjau</span><a id="backToEditor" href="#">Kembali ke Editor</a></div>
 <div class="envelope-screen" id="envelopeScreen">
   <img class="env-photo" id="envelopePhoto" alt="" style="display:none">
-  <div class="corner-orn" style="top:12px;left:12px;width:64px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/02-ranting-daun.png" alt=""></div>
-  <div class="corner-orn" style="top:12px;right:12px;width:52px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/03-kupu-kupu.png" alt=""></div>
-  <div class="corner-orn" style="bottom:14px;left:14px;width:72px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/01-bunga-mawar.png" alt=""></div>
-  <div class="corner-orn" style="bottom:14px;right:14px;width:64px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/06-pojok-bunga.png" alt=""></div>
   <div class="env-stage" id="envelope">
     <div style="text-align:center">
       <div style="font-size:10px;letter-spacing:.38em;color:#4f6f4c;text-transform:uppercase;font-weight:600;text-shadow:0 2px 8px rgba(255,255,255,.9)">Taman Abadi · Wedding Invitation</div>
@@ -136,38 +131,26 @@ footer{padding:26px 12px 36px;text-align:center;font-size:11px;letter-spacing:.1
   </section>
   <!-- MEMPELAI -->
   <section class="section sec-mempelai" id="mempelai">
-    <div class="corner-orn" style="bottom:10px;right:10px;width:68px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/06-pojok-bunga.png" alt=""></div>
-    <div class="corner-orn" style="bottom:10px;left:10px;width:56px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/02-ranting-daun.png" alt=""></div>
     <div class="wrap"><div class="paper reveal"><div class="orn-divider"><span class="orn-line"></span><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/01-bunga-mawar.png" alt="Bunga"><img class="orn-kupu" src="https://media.sahdong.my.id/assets/EXC-05/ornamen/03-kupu-kupu.png" alt="Kupu"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/01-bunga-mawar.png" alt="Bunga"><span class="orn-line"></span></div><span class="eyebrow">Mempelai</span><h2 class="sec">Dua Bunga, Satu Taman</h2><p class="sec-sub">Dengan bahagia, kami yang berbunga-bunga</p><div class="couple-grid"><div class="couple-card" data-person="groom"><div class="portrait" id="portraitGroom"></div><h3 id="groomName"></h3><p class="parents" id="groomParents"></p></div><div class="couple-card" data-person="bride"><div class="portrait" id="portraitBride"></div><h3 id="brideName"></h3><p class="parents" id="brideParents"></p></div></div><p style="text-align:center;font-family:var(--script);font-size:40px;color:#c98a8a;margin:18px 0 0" id="introNames"></p><div style="margin-top:20px" id="storyWrap"><span class="eyebrow">Cerita Kami</span><h2 class="sec" style="font-size:30px">Kisah Cinta Kami</h2><div class="timeline"><div class="tl"><div class="chapter">Benih · Pertemuan</div><h3>Ditakdirkan Bertemu</h3><p>Dari ribuan kemungkinan di dunia ini, Tuhan memilih mempertemukan dua hati pada waktu yang paling tepat — bukan kebetulan, tapi takdir yang ditulis dengan indah.</p></div><div class="tl"><div class="chapter">Tumbuh · Perjalanan</div><h3>Cerita Yang Kami Tulis</h3><p id="loveStoryText"></p></div><div class="tl"><div class="chapter">Mekar · Selamanya</div><h3>Menuju Halal</h3><p>Dan kini, di hadapan keluarga dan sahabat tercinta, kami siap mengucapkan janji suci — untuk tumbuh bersama, dalam suka dan duka, sampai akhir hayat.</p></div></div><div class="story-sign" id="loveStorySign"></div></div></div></div>
   </section>
   <!-- ACARA -->
   <section class="section sec-acara" id="acara">
-    <div class="corner-orn" style="bottom:10px;right:10px;width:68px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/06-pojok-bunga.png" alt=""></div>
-    <div class="corner-orn" style="bottom:10px;left:10px;width:56px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/02-ranting-daun.png" alt=""></div>
     <div class="wrap"><div class="paper reveal"><div class="orn-divider"><span class="orn-line"></span><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/01-bunga-mawar.png" alt="Bunga"><img class="orn-kupu" src="https://media.sahdong.my.id/assets/EXC-05/ornamen/03-kupu-kupu.png" alt="Kupu"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/01-bunga-mawar.png" alt="Bunga"><span class="orn-line"></span></div><span class="eyebrow">Waktu &amp; Tempat</span><h2 class="sec">Rangkaian Acara</h2><p class="sec-sub">Kehadiranmu adalah hadiah terindah</p><div class="event-card"><h3>AKAD NIKAH</h3><p class="d" id="akadInfo"></p><p class="t" id="akadTime"></p><p class="venue" id="akadVenue"></p><p class="addr" id="akadAddress"></p><a class="btn" id="akadMapsButton" href="#" target="_blank" rel="noopener" hidden>Lihat Lokasi →</a></div><div class="event-card"><h3>RESEPSI</h3><p class="d" id="receptionInfo"></p><p class="t" id="receptionTime"></p><p class="venue" id="receptionVenue"></p><p class="addr" id="receptionAddress"></p><a class="btn" id="receptionMapsButton" href="#" target="_blank" rel="noopener" hidden>Lihat Lokasi →</a></div><p style="font-family:var(--serif);font-size:19px;line-height:1.6;text-align:center;margin:22px 0 0">“Dan di antara tanda-tanda kebesaran-Nya, Dia menciptakan pasangan-pasangan untukmu agar kamu merasa tenteram.”<br>— QS. Ar-Rūm: 21</p></div></div>
   </section>
   <!-- GALERI -->
   <section class="section sec-galeri" id="galeri">
-    <div class="corner-orn" style="bottom:10px;right:10px;width:68px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/06-pojok-bunga.png" alt=""></div>
-    <div class="corner-orn" style="bottom:10px;left:10px;width:56px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/02-ranting-daun.png" alt=""></div>
     <div class="wrap"><div class="paper reveal"><div class="orn-divider"><span class="orn-line"></span><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/01-bunga-mawar.png" alt="Bunga"><img class="orn-kupu" src="https://media.sahdong.my.id/assets/EXC-05/ornamen/03-kupu-kupu.png" alt="Kupu"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/01-bunga-mawar.png" alt="Bunga"><span class="orn-line"></span></div><span class="eyebrow">Galeri</span><h2 class="sec">Kebun Kenangan</h2><p class="sec-sub">Potret perjalanan cinta dalam bingkai taman. Sentuh koleksi untuk melihat lebih besar</p><div class="gallery-grid" id="galleryGrid"></div><div class="film-empty" id="galleryEmpty" hidden>Belum ada bunga kenangan.</div></div></div>
   </section>
   <!-- RSVP -->
   <section class="section sec-rsvp" id="rsvp">
-    <div class="corner-orn" style="bottom:10px;right:10px;width:68px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/06-pojok-bunga.png" alt=""></div>
-    <div class="corner-orn" style="bottom:10px;left:10px;width:56px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/02-ranting-daun.png" alt=""></div>
     <div class="wrap"><div class="paper reveal"><div class="orn-divider"><span class="orn-line"></span><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/01-bunga-mawar.png" alt="Bunga"><img class="orn-kupu" src="https://media.sahdong.my.id/assets/EXC-05/ornamen/03-kupu-kupu.png" alt="Kupu"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/01-bunga-mawar.png" alt="Bunga"><span class="orn-line"></span></div><span class="eyebrow">Konfirmasi</span><h2 class="sec">RSVP &amp; Doa Restu</h2><p class="sec-sub">Kabar darimu sangat kami nantikan</p><form id="rsvpForm"><div class="field"><label for="rsvpName">Nama</label><input id="rsvpName" required placeholder="Nama lengkapmu"></div><div class="field"><label for="rsvpAttendance">Kehadiran</label><select id="rsvpAttendance"><option value="Hadir">Hadir, InsyaAllah</option><option value="Tidak hadir">Berhalangan</option></select></div><div class="field" id="rsvpCountField"><label for="rsvpCount">Jumlah Tamu</label><input id="rsvpCount" type="number" min="1" max="10" value="1"></div><div class="field"><label for="rsvpMessage">Ucapan / Doa</label><textarea id="rsvpMessage" rows="3" placeholder="Tulis doa terbaikmu untuk kami…"></textarea></div><button class="btn solid" type="submit" style="width:100%">Kirim Konfirmasi</button></form><div id="guestbookList" style="margin-top:26px"></div></div></div>
   </section>
   <!-- HADIAH -->
   <section class="section sec-hadiah" id="hadiah">
-    <div class="corner-orn" style="bottom:10px;right:10px;width:68px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/06-pojok-bunga.png" alt=""></div>
-    <div class="corner-orn" style="bottom:10px;left:10px;width:56px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/02-ranting-daun.png" alt=""></div>
     <div class="wrap"><div class="paper reveal" style="text-align:center"><span class="eyebrow">Tanda Kasih</span><h2 class="sec">Persembahan</h2><p class="sec-sub">Doa restu sudah lebih dari cukup. Tapi bila berkenan memberi tanda kasih:</p><p style="font-weight:500;font-size:17px;margin:0" id="bankName"></p><p style="font-family:var(--serif);font-weight:700;font-size:28px;margin:8px 0 2px" id="accountNumber"></p><p style="color:var(--soft);margin:0" id="accountOwner"></p><button class="btn" id="copyAccount" type="button">Salin Nomor Rekening</button></div></div>
   </section>
   <!-- PENUTUP -->
   <section class="section sec-penutup" id="penutup">
-    <div class="corner-orn" style="bottom:10px;right:10px;width:68px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/06-pojok-bunga.png" alt=""></div>
-    <div class="corner-orn" style="bottom:10px;left:10px;width:56px"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/02-ranting-daun.png" alt=""></div>
     <div class="wrap"><div class="paper reveal"><div class="orn-divider"><span class="orn-line"></span><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/01-bunga-mawar.png" alt="Bunga"><img class="orn-kupu" src="https://media.sahdong.my.id/assets/EXC-05/ornamen/03-kupu-kupu.png" alt="Kupu"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/01-bunga-mawar.png" alt="Bunga"><span class="orn-line"></span></div><span class="eyebrow">Terima Kasih</span><div class="closing"><div class="script" id="closingNames"></div><p id="closingText">Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.</p><p style="color:var(--ink);font-weight:500">Kami yang berbahagia,<br><b id="closingNames2"></b></p></div></div></div>
     <footer><span class="foot-brand">SAH<b>DONG</b></span> · © HILMANA DESIGN</footer>
   </section>
