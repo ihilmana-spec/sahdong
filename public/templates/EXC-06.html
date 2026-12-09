@@ -38,16 +38,16 @@
 .modal-cover{position:fixed;inset:0;z-index:100;background:var(--invitation-bg);display:flex;transition:opacity .6s,visibility .6s}
 .modal-cover.gone{opacity:0;visibility:hidden}
 .modal-cover .cover-inner{position:relative;width:100%;max-width:480px;margin:0 auto;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
-.cover-content{position:relative;z-index:2;text-align:center;padding:0 20px 40px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.cover-content{position:relative;z-index:2;text-align:center;padding:0 20px 40px;color:#334d31;text-shadow:0 1px 10px rgba(255,255,255,.9)}
 .cover-content .the{font-weight:700;letter-spacing:.06em}.cover-content .names{font-family:'Great Vibes',cursive;font-size:56px;line-height:1;margin:6px 0;display:flex;justify-content:center;gap:12px}.cover-content .date{font-weight:700}
 .btn-primary{background:var(--bs-primary);color:#fff;border:0;padding:12px 22px;border-radius:100px;font-size:13px;letter-spacing:.08em;font-weight:600}
 .btn-light{background:#fff;color:var(--bs-primary);border:1px solid #e5ddd0;padding:10px 16px;border-radius:100px;font-size:13px}
 .preloader{position:fixed;inset:0;z-index:200;background:var(--invitation-bg);display:grid;place-items:center;transition:opacity .4s}.preloader.gone{opacity:0;visibility:hidden}.spinner{width:36px;height:36px;border:3px solid #d9d2bd;border-top-color:var(--bs-primary);border-radius:50%;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 /* COVER SECTION */
-#cover{position:relative;color:#fff;overflow:hidden}
+#cover{position:relative;color:#334d31;overflow:hidden}
 #cover .cover-body{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;height:calc(95vh - 41px);min-height:560px;padding-bottom:40px}
 .label-countdown{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:52px;border-radius:50%;background:var(--bs-primary);color:#fff;padding:10px;font-weight:700}
-#countdown{display:flex;gap:10px;justify-content:center;text-align:center}#countdown small{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+#countdown{display:flex;gap:10px;justify-content:center;text-align:center}#countdown small{color:#334d31;text-shadow:0 1px 6px rgba(255,255,255,.85);font-weight:700}
 /* QUOTE + DETAIL */
 .card{border:0;background:transparent}.card-body{padding:0}
 #quote{padding:40px;background:var(--bg-color-4);padding-bottom:calc(7% + 40px)!important;text-align:center;color:var(--text-primary)}#quote em{font-weight:400;line-height:1.7}
@@ -206,7 +206,7 @@
 <div style="padding:0 40px" data-aos="fade-up"><div style="display:flex;align-items:center;height:70px"><div class="bar-left"></div><div class="bar-right"></div></div></div>
 
 </div></div>
-<div style="position:relative;color:#fff;overflow:hidden"><div class="bg-slider-container"><div class="bg-slide bg-slide-1"></div><div class="bg-slide bg-slide-2"></div></div><div style="position:relative;z-index:2;padding:60px 40px;text-align:center;min-height:320px;display:flex;flex-direction:column;justify-content:center"><div style="height:300px"></div><div id="closingText">Atas kehadiran saudara/(i) &amp; Do'a restunya, kami ucapkan terimakasih</div><div style="padding-top:24px" data-aos="fade-up"><div>Hormat Kami</div><div class="font-title text-size-title" id="closingNames">Rizky Pratama &amp; Aulia Putri</div></div><div style="padding:0 20px" data-aos="fade-up"><div style="margin-top:16px">Turut Mengundang:</div><div style="font-weight:700" id="closingInvited">Kel. Bapak Ahmad &amp; Ibu Siti</div></div></div></div>
+<div style="position:relative;color:#334d31;overflow:hidden"><div class="bg-slider-container"><div class="bg-slide bg-slide-1"></div><div class="bg-slide bg-slide-2"></div></div><div style="position:relative;z-index:2;padding:60px 40px;text-align:center;min-height:320px;display:flex;flex-direction:column;justify-content:center;text-shadow:0 1px 10px rgba(255,255,255,.9)"><div style="height:300px"></div><div id="closingText">Atas kehadiran saudara/(i) &amp; Do'a restunya, kami ucapkan terimakasih</div><div style="padding-top:24px" data-aos="fade-up"><div>Hormat Kami</div><div class="font-title text-size-title" id="closingNames">Rizky Pratama &amp; Aulia Putri</div></div></div></div>
 <div id="footer"><span style="font-weight:700;letter-spacing:.18em">SAHDONG</span> | ©Hilmana Design</div>
 </div>
 </div>
@@ -326,7 +326,7 @@ function renderInvitation(invitation,data,groom,bride,isDemo=false){
   $("akadSaveButton").href=mkCal("Akad Nikah — "+names, _akadV+", "+_akadA, data.akadDate||akadD, data.akadTime||"08:00"); $("receptionSaveButton").href=mkCal("Resepsi — "+names, _recV+", "+_recA, data.receptionDate||data.akadDate||akadD, data.receptionTime||"11:00");
   $("bankName").textContent=data.bankName||"Informasi Rekening"; $("accountNumber").textContent=data.accountNumber||"Informasi rekening belum tersedia"; $("accountOwner").textContent=data.accountOwner||("a.n. "+groom); const _bm=$("bankNameModal"),_am=$("accountNumberModal"),_om=$("accountOwnerModal"); if(_bm)_bm.textContent=data.bankName||"Informasi Rekening"; if(_am)_am.textContent=data.accountNumber||"Informasi rekening belum tersedia"; if(_om)_om.textContent=data.accountOwner||("a.n. "+groom);
   $("closingText").textContent=data.closing||"Atas kehadiran saudara/(i) & Do'a restunya, kami ucapkan terimakasih";
-  $("closingInvited").textContent="Kel. Bpk "+(data.groomFather||"Ayah Rizky Pratama")+" & Ibu "+(data.groomMother||"Ibu Rizky Pratama");
+
   $("igDate").textContent=new Date(akadD).toLocaleDateString("id-ID",{day:"2-digit",month:"2-digit",year:"numeric"}).replaceAll("/"," • ");
   // portraits
   const pg=$("portraitGroom"), pb=$("portraitBride");
