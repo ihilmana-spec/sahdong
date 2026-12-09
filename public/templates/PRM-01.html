@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0e0a06">
 <meta name="description" content="Undangan pernikahan digital SAHDONG — PRM-01 The Grand Royal. Mewah, megah, dan tak terlupakan — untuk hari paling agung dalam hidup Anda.">
+<!-- FIX PRM-01: loveStoryMode hidden/custom beneran jalan, closing dibaca, preview tanpa flash demo, musik string -->
 <title>Undangan Pernikahan | SAHDONG — PRM-01 The Grand Royal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -183,8 +184,22 @@ footer{padding:12px 12px calc(78px + env(safe-area-inset-bottom));text-align:cen
 .field input,.field select,.field textarea{color:#17100a;font-weight:500}
 .field label{color:#17100a;font-weight:700}
 </style>
+<style>
+#prm01Loading{display:none;position:fixed;inset:0;z-index:200;background:#0e0a06;align-items:center;justify-content:center;text-align:center;padding:24px}
+html.prm01-loading #prm01Loading{display:flex}
+html.prm01-loading #envelopeScreen{visibility:hidden}
+.prm01-loading-box{max-width:320px}
+.prm01-spinner{width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#c9a24b;margin:0 auto 16px;animation:prm01spin .9s linear infinite}
+@keyframes prm01spin{to{transform:rotate(360deg)}}
+.prm01-loading-title{font-family:"Cormorant Garamond",serif;font-size:26px;color:#fdfbf7}
+.prm01-loading-sub{font-size:13px;color:rgba(253,251,244,.75);margin-top:8px;line-height:1.6}
+</style>
+<script>try{if(/preview=|slug=/.test(location.search)||location.pathname.indexOf("/u/")===0){document.documentElement.classList.add("prm01-loading");}}catch(e){}</script>
+
 </head>
 <body class="lock">
+<div id="prm01Loading"><div class="prm01-loading-box"><div class="prm01-spinner"></div><div class="prm01-loading-title">Memuat undangan...</div><div class="prm01-loading-sub">Mohon tunggu, data pelanggan sedang dimuat.<br>Bukan undangan demo.</div></div></div>
+
 <div class="preview-toolbar" id="previewToolbar"><span>Mode Pratinjau</span><a id="backToEditor" href="#">Kembali ke Editor</a></div>
 <!-- BACKGROUND SINEMATIK : GANTI FOTO TIAP SCROLL -->
 <div class="scroll-bg" id="scrollBg"><img id="scrollBgA" alt=""><img id="scrollBgB" alt=""></div>
@@ -247,13 +262,13 @@ footer{padding:12px 12px calc(78px + env(safe-area-inset-bottom));text-align:cen
   </div></section>
 
   <!-- LOVE STORY : TIMELINE 3 BAB -->
-  <section data-bg="4"><div class="wrap">
+  <section id="sec-loveStory" data-bg="4"><div class="wrap">
     <div class="glass">
       <div style="text-align:center"><span class="eyebrow">Cerita Kami</span><h2 class="sec">Kisah Cinta Kami<span class="dot">.</span></h2><p class="sec-sub">Dari takdir pertama, sampai janji suci</p></div>
       <div class="timeline">
-        <div class="tl"><div class="chapter">Bab I</div><h3 id="loveStoryTitle1">Ditakdirkan Bertemu</h3><p id="loveStoryText1">Dari ribuan kemungkinan di dunia ini, Tuhan memilih mempertemukan dua hati pada waktu yang paling tepat — bukan kebetulan, tapi takdir yang ditulis dengan indah.</p></div>
-        <div class="tl"><div class="chapter">Bab II</div><h3 id="loveStoryTitle2">Cerita Yang Kami Tulis</h3><p id="loveStoryText2"></p></div>
-        <div class="tl"><div class="chapter">Bab III</div><h3 id="loveStoryTitle3">Menuju Halal</h3><p id="loveStoryText3">Dan kini, di hadapan keluarga dan sahabat tercinta, kami siap mengucapkan janji suci — untuk berjalan bersama, dalam suka dan duka, sampai akhir hayat.</p></div>
+        <div class="tl" id="loveStoryBab1"><div class="chapter">Bab I</div><h3 id="loveStoryTitle1">Ditakdirkan Bertemu</h3><p id="loveStoryText1">Dari ribuan kemungkinan di dunia ini, Tuhan memilih mempertemukan dua hati pada waktu yang paling tepat — bukan kebetulan, tapi takdir yang ditulis dengan indah.</p></div>
+        <div class="tl" id="loveStoryBab2"><div class="chapter">Bab II</div><h3 id="loveStoryTitle2">Cerita Yang Kami Tulis</h3><p id="loveStoryText2"></p></div>
+        <div class="tl" id="loveStoryBab3"><div class="chapter">Bab III</div><h3 id="loveStoryTitle3">Menuju Halal</h3><p id="loveStoryText3">Dan kini, di hadapan keluarga dan sahabat tercinta, kami siap mengucapkan janji suci — untuk berjalan bersama, dalam suka dan duka, sampai akhir hayat.</p></div>
       </div>
       <div class="story-sign" id="loveStorySign"></div>
     </div>
@@ -297,7 +312,7 @@ footer{padding:12px 12px calc(78px + env(safe-area-inset-bottom));text-align:cen
     <div class="glass">
       <span class="eyebrow">Terima Kasih</span>
       <div class="script" id="closingNames"></div>
-      <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.</p>
+      <p id="closingText">Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.</p>
       <p style="color:var(--ink);font-weight:500">Kami yang berbahagia,<br><b id="closingNames2"></b></p>
     </div>
   </div></section>
@@ -379,11 +394,11 @@ $("lightbox").addEventListener("click", e=>{ if(e.target === $("lightbox")) clos
 function configureMusic(data){
    const audio = $("audioPlayer"), toggle = $("musicToggle");
    audio.pause(); audio.removeAttribute("src"); audio.load(); toggle.hidden = true; updateMusicButton();
-   const music = data && data.music; if(!music || music.mode==="none") return;
+   let music = data && data.music; if(typeof music==="string"&&music.trim()){const k=music.trim();music={mode:k.startsWith("catalog/")?"catalog":"upload",key:k};} if(!music || music.mode==="none") return;
    const key = String(music.key||"");
-   const okCatalog = music.mode==="catalog" && key.startsWith("catalog/");
+   const okCatalog = music.mode==="catalog" && key.startsWith("catalog/") && /\.mp3$/i.test(key);
    const okLink = music.mode === "link" && /^https:\/\/.+\.mp3(\?.*)?$/i.test(key);
-   const okUpload = music.mode==="upload" && (/^customer-music\/[a-zA-Z0-9_-]+\/[a-fA-F0-9-]+\.mp3$/.test(key) || /^invitations\/[a-fA-F0-9-]+\/music\/[a-fA-F0-9-]+\.mp3$/.test(key));
+   const okUpload = music.mode==="upload" && (/^customer-music\/[^\/]+\/[^\/]+\.mp3$/i.test(key) || /^invitations\/[^\/]+\/music\/[^\/]+\.mp3$/i.test(key));
    if(!okCatalog && !okUpload && !okLink) return;
    if(okLink){ audio.src = key; audio.load(); toggle.hidden = false; updateMusicButton(); return; }
    audio.src = "/api/music-file?key=" + encodeURIComponent(key); audio.load(); toggle.hidden = false; updateMusicButton();
@@ -399,7 +414,7 @@ function renderInvitation(invitation, data, groom, bride, isDemo=false){
    applyCoupleOrder(data);
    document.title = first + " & " + second + " — Undangan Pernikahan | SAHDONG";
    if(guest) $("guestRecipient").textContent = guest.replace(/[<>]/g,"").slice(0,80);
-   text("envelopeNames", first + " & " + second); text("envelopeCouple", first + " & " + second);
+   text("envelopeCouple", first + " & " + second);
    text("envelopeDate", formatDate(data.akadDate || data.receptionDate));
    const heroH1 = $("heroNames"); heroH1.innerHTML = ""; const e1 = document.createElement("em"); e1.textContent = first; heroH1.append(e1, document.createTextNode(" & " + second));
    text("heroDate", formatDate(data.akadDate || data.receptionDate));
@@ -412,16 +427,36 @@ function renderInvitation(invitation, data, groom, bride, isDemo=false){
    text("receptionInfo", formatDate(data.receptionDate || data.akadDate)); text("receptionTime", formatTime(data.receptionTime || data.akadTime));
    text("receptionVenue", rec.venue); text("receptionAddress", rec.address);
    [["akadMapsButton", data.akadMapsUrl, akad],["receptionMapsButton", data.receptionMapsUrl, rec]].forEach(([id,url,loc])=>{ const el = $(id); if(!el) return; const q = [loc && loc.venue, loc && loc.address].filter(Boolean).join(", "); const fallback = q ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q) : ""; const finalUrl = validMapUrl(url) ? url : fallback; if(finalUrl){ el.href = finalUrl; el.hidden = false; } });
-   // LOVE STORY 3 BAB — 6 kolom: Title1/Content1, Title2/Content2, Title3/Content3.
-   // Fallback: data lama yang cuma punya loveStory tunggal tetap tampil di Bab II.
-   // Kalau kolom kosong, pakai teks default bawaan template (nggak pernah blank).
-   const pickStory = (v, fallback) => { const s = String(v == null ? "" : v).trim(); return s || fallback; };
-   text("loveStoryTitle1", pickStory(data.loveStoryTitle1 || data.loveStory1Title, "Ditakdirkan Bertemu"));
-   text("loveStoryText1", pickStory(data.loveStoryContent1 || data.loveStory1 || data.loveStoryText1, "Dari ribuan kemungkinan di dunia ini, Tuhan memilih mempertemukan dua hati pada waktu yang paling tepat — bukan kebetulan, tapi takdir yang ditulis dengan indah."));
-   text("loveStoryTitle2", pickStory(data.loveStoryTitle2 || data.loveStory2Title, "Cerita Yang Kami Tulis"));
-   text("loveStoryText2", pickStory(data.loveStoryContent2 || data.loveStory2 || data.loveStoryText2 || data.loveStory, "Dari sebuah perkenalan yang sederhana, Tuhan menulis cerita yang indah. Hari ini, kami siap menulis bab berikutnya — bersama, selamanya."));
-   text("loveStoryTitle3", pickStory(data.loveStoryTitle3 || data.loveStory3Title, "Menuju Halal"));
-   text("loveStoryText3", pickStory(data.loveStoryContent3 || data.loveStory3 || data.loveStoryText3, "Dan kini, di hadapan keluarga dan sahabat tercinta, kami siap mengucapkan janji suci — untuk berjalan bersama, dalam suka dan duka, sampai akhir hayat."));
+   // LOVE STORY 3 BAB — 6 kolom editor baru: Title1/loveStory1, Title2/loveStory2, Title3/loveStory3 + loveStoryMode.
+   // FIX: versi lama nggak baca loveStoryMode sama sekali — mode hidden di editor nggak ngaruh, bab kosong di custom tetap tampil default.
+   // Fallback: data lama (loveStoryContent1/2/3, loveStory tunggal) tetap jalan. loveStory tunggal -> Bab II.
+   const DEF_LS_T1="Ditakdirkan Bertemu",DEF_LS_C1="Dari ribuan kemungkinan di dunia ini, Tuhan memilih mempertemukan dua hati pada waktu yang paling tepat — bukan kebetulan, tapi takdir yang ditulis dengan indah.";
+   const DEF_LS_T2="Cerita Yang Kami Tulis",DEF_LS_C2="Dari sebuah perkenalan yang sederhana, Tuhan menulis cerita yang indah. Hari ini, kami siap menulis bab berikutnya — bersama, selamanya.";
+   const DEF_LS_T3="Menuju Halal",DEF_LS_C3="Dan kini, di hadapan keluarga dan sahabat tercinta, kami siap mengucapkan janji suci — untuk berjalan bersama, dalam suka dan duka, sampai akhir hayat.";
+   const rawLS_T1=String(data.loveStoryTitle1||data.loveStory1Title||"").trim(),rawLS_C1=String(data.loveStoryContent1||data.loveStory1||data.loveStoryText1||"").trim();
+   const rawLS_T2=String(data.loveStoryTitle2||data.loveStory2Title||"").trim(),rawLS_C2=String(data.loveStoryContent2||data.loveStory2||data.loveStoryText2||data.loveStory||"").trim();
+   const rawLS_T3=String(data.loveStoryTitle3||data.loveStory3Title||"").trim(),rawLS_C3=String(data.loveStoryContent3||data.loveStory3||data.loveStoryText3||"").trim();
+   const lsMode=String(data.loveStoryMode||"").trim()||"template";
+   const lsSec=$("sec-loveStory");
+   if(lsMode==="hidden"){if(lsSec)lsSec.hidden=true;}
+   else{if(lsSec)lsSec.hidden=false;
+     if(lsMode==="custom"){
+       const s1=!!(rawLS_T1||rawLS_C1),s2=!!(rawLS_T2||rawLS_C2),s3=!!(rawLS_T3||rawLS_C3);
+       const b1=$("loveStoryBab1"),b2=$("loveStoryBab2"),b3=$("loveStoryBab3");
+       if(b1)b1.hidden=!s1;if(b2)b2.hidden=!s2;if(b3)b3.hidden=!s3;
+       if(s1){text("loveStoryTitle1",rawLS_T1||DEF_LS_T1);text("loveStoryText1",rawLS_C1);}
+       if(s2){text("loveStoryTitle2",rawLS_T2||DEF_LS_T2);text("loveStoryText2",rawLS_C2);}
+       if(s3){text("loveStoryTitle3",rawLS_T3||DEF_LS_T3);text("loveStoryText3",rawLS_C3);}
+     } else {
+       const b1=$("loveStoryBab1"),b2=$("loveStoryBab2"),b3=$("loveStoryBab3");
+       if(b1)b1.hidden=false;if(b2)b2.hidden=false;if(b3)b3.hidden=false;
+       text("loveStoryTitle1",rawLS_T1||DEF_LS_T1);text("loveStoryText1",rawLS_C1||DEF_LS_C1);
+       text("loveStoryTitle2",rawLS_T2||DEF_LS_T2);text("loveStoryText2",rawLS_C2||DEF_LS_C2);
+       text("loveStoryTitle3",rawLS_T3||DEF_LS_T3);text("loveStoryText3",rawLS_C3||DEF_LS_C3);
+     }
+   }
+   // CLOSING: editor punya field closing, versi lama nggak pernah baca — selalu tampil teks statis.
+   const rawClosing=String(data.closing||"").trim();if(rawClosing)text("closingText",rawClosing);
    text("loveStorySign", first + " & " + second);
    text("bankName", data.bankName || "Informasi Rekening"); text("accountNumber", data.accountNumber || "Informasi rekening belum tersedia"); text("accountOwner", data.accountOwner ? (String(data.accountOwner).trim().toLowerCase().startsWith("a.n.") ? data.accountOwner : "a.n. " + data.accountOwner) : "");
    const closing = $("closingNames"); closing.innerHTML = ""; const ce = document.createElement("em"); ce.textContent = first; closing.append(ce, document.createTextNode(" & " + second));
@@ -440,7 +475,7 @@ function renderInvitation(invitation, data, groom, bride, isDemo=false){
      else { const fb = document.createElement("div"); fb.className = "fallback"; fb.textContent = label; box.append(fb); }
    });
    startCountdown(data.akadDate, data.akadTime);
-   $("invitationContent").hidden = false; $("pageFooter").hidden = false;
+   $("invitationContent").hidden = false; $("pageFooter").hidden = false; document.documentElement.classList.remove("prm01-loading");
 }
 function startCountdown(d, t){
    if(!d){ ["days","hours","minutes","seconds"].forEach(id=>text(id,"00")); return; }
@@ -469,6 +504,7 @@ $("openInvitation").addEventListener("click", openEnvelope);
 
 /* ---------- BAGIKAN + SALIN REKENING ---------- */
 $("shareButton").addEventListener("click", async ()=>{
+   if(previewMode){ toast("Mode pratinjau: bagikan lewat link publik /u/ setelah diterbitkan."); return; }
    const url = location.href, title = document.title;
    try{ if(navigator.share){ await navigator.share({title, url}); return; } throw new Error("no-share"); }
    catch{ try{ await navigator.clipboard.writeText(url); toast("Link undangan disalin."); }catch{ toast("Salin link dari address bar ya."); } }
@@ -538,7 +574,7 @@ async function loadInvitation(){
        const groom = String(data.groom||"").trim(), bride = String(data.bride||"").trim(); if(!groom || !bride) throw new Error("Data nama mempelai belum lengkap.");
        $("previewToolbar").classList.add("show"); $("floatingOrder").hidden = true; $("backToEditor").href = "/editor-undangan.html?id=" + encodeURIComponent(previewId);
        await loadPreviewPhotos(previewId, data); renderInvitation(invitation, data, groom, bride); renderGuestbook(); return;
-     }catch(e){ console.error("PREVIEW ERROR:", e); showUnavailable(e.message || "Pratinjau undangan gagal dimuat."); return; }
+     }catch(e){ console.error("PREVIEW ERROR:", e); var el=document.getElementById("prm01Loading"); if(el){var tt=el.querySelector(".prm01-loading-title"); if(tt)tt.textContent="Undangan tidak dapat dimuat."; var ss=el.querySelector(".prm01-loading-sub"); if(ss)ss.textContent="Tutup tab ini, lalu pencet Preview lagi dari editor. ("+String((e&&e.message)||e)+")";} return; }
    }
    if(!slug){
      const demoData = {music:{mode:"catalog",key:"catalog/02-masih.mp3"}, groom:"Rizky Pratama", bride:"Aulia Putri", coupleOrder:"groom_first", groomFather:"Bapak Ahmad", groomMother:"Ibu Siti", brideFather:"Bapak Hendra", brideMother:"Ibu Rina", akadDate:"2027-06-20", akadTime:"08:00", akadVenue:"Masjid Agung Al-Ikhlas", akadAddress:"Jl. Melati No. 12, Bandung", akadMapsUrl:"", receptionDate:"2027-06-20", receptionTime:"11:00", receptionVenue:"Gedung Sasono Utomo", receptionAddress:"Jl. Kenanga No. 8, Bandung", receptionMapsUrl:"", loveStory:"Dari sebuah perkenalan yang sederhana, Tuhan menulis cerita yang indah. Hari ini, kami siap menulis bab berikutnya — bersama, selamanya.", bankName:"Bank BCA", accountNumber:"123 456 7890", accountOwner:"a.n. Rizky Pratama"};
@@ -550,7 +586,7 @@ async function loadInvitation(){
      const invitation = result.invitation; const data = invitation.invitation_data || {};
      const groom = String(data.groom||"").trim(), bride = String(data.bride||"").trim(); if(!groom || !bride) throw new Error("Data nama mempelai belum lengkap.");
      renderInvitation(invitation, data, groom, bride); renderGuestbook();
-   }catch(e){ console.error("LOAD INVITATION ERROR:", e); showUnavailable(e.message || "Undangan tidak dapat dimuat."); }
+   }catch(e){ console.error("LOAD INVITATION ERROR:", e); var el2=document.getElementById("prm01Loading"); if(el2){var tt2=el2.querySelector(".prm01-loading-title"); if(tt2)tt2.textContent="Undangan tidak dapat dimuat."; var ss2=el2.querySelector(".prm01-loading-sub"); if(ss2)ss2.textContent="Coba muat ulang halaman ini."; document.documentElement.classList.add("prm01-loading");} }
 }
 loadInvitation();
 })();
