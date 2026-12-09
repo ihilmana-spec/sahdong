@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- FIX EXC-07 TIMELESS (yang dipake Arina & Bagas): musik baca data.music, loveStory baca field editor loveStory/loveStoryMode, slug baca /u/<slug>. -->
+<!-- FIX EXC-07 TIMELESS Arina & Bagas (BERSIH dari file asli): musik + loveStory baca editor, HERO+COVER+PENUTUP pakai galeri/portrait user. -->
 <title>EXC-07 Timeless Snapshot - Arina &amp; Bagas - SAHDONG</title>
 <meta name="description" content="Undangan pernikahan Timeless Snapshot - Arina & Bagas. Template Exclusive SAHDONG.">
 <link rel="stylesheet" href="https://fonts.wevitation.com/laisha-webfontkit/stylesheet.css">
@@ -251,24 +251,60 @@ function renderGallery(urls,isDemo=false){
 }
 function renderEntries(entries){const list=$("guestbookList");if(!entries||!entries.length){list.innerHTML='<div style="text-align:center;color:#666;padding:16px">Belum ada ucapan. Jadilah yang pertama.</div>';return}list.innerHTML="";entries.slice(0,50).forEach(en=>{const d=document.createElement("div");d.className="comment-item";d.innerHTML='<div class="comment-name">'+esc(en.guest_name||en.name||"Tamu")+'</div><div class="comment-time">'+esc(en.created_at||"")+'</div><div class="comment-wish">'+esc(en.message||"Terima kasih atas undangannya.")+'</div>';list.appendChild(d)})}
 async function loadGuestbook(){if(previewMode){renderEntries([]);return}if(!slug){renderEntries([]);return}try{const r=await fetch("/api/public-guestbook?slug="+encodeURIComponent(slug),{cache:"no-store"});const j=await r.json();renderEntries(Array.isArray(j.entries)?j.entries:(Array.isArray(j.guestbook)?j.guestbook:[]))}catch{renderEntries([])}}
-let musicDisabled=false;
-function configureMusic(data,invitation,isDemo){
-  const a=$("audioPlayer"),btn=$("musicBtn");
-  if(isDemo){ musicDisabled=false; if(btn)btn.style.display=""; return; }
+let __exc07MusicMode="catalog";
+function configureMusicEXC07(data){
+  const a=$("audioPlayer"),btn=$("musicBtn"); if(!a) return;
   let music=data&&data.music;
-  if(invitation&&invitation.music&&!music) music=invitation.music;
   if(typeof music==="string"&&music.trim()){ const k=music.trim(); music={mode:k.startsWith("catalog/")?"catalog":"upload",key:k}; }
-  if(!music){ musicDisabled=false; if(btn)btn.style.display=""; return; }
-  if(music.mode==="none"){ musicDisabled=true; if(a){a.pause();a.removeAttribute("src");a.load();} if(btn)btn.style.display="none"; return; }
+  if(!music||!music.mode){ __exc07MusicMode="catalog"; a.src="/api/music-file?key="+encodeURIComponent("catalog/01-cinta-terakhir.mp3"); a.load(); if(btn)btn.style.display=""; return; }
+  if(music.mode==="none"){ __exc07MusicMode="none"; try{a.pause();}catch{} a.removeAttribute("src"); a.load(); if(btn)btn.style.display="none"; return; }
   const key=String(music.key||"");
   const okCatalog=music.mode==="catalog"&&key.startsWith("catalog/")&&/\.mp3$/i.test(key);
   const okUpload=music.mode==="upload"&&(/^invitations\/[^\/]+\/music\/[^\/]+\.mp3$/i.test(key)||/^customer-music\/[^\/]+\/[^\/]+\.mp3$/i.test(key));
-  if(!okCatalog&&!okUpload){ musicDisabled=false; if(btn)btn.style.display=""; return; }
-  musicDisabled=false; if(a){a.src="/api/music-file?key="+encodeURIComponent(key);a.load();} if(btn)btn.style.display="";
+  if(!okCatalog&&!okUpload){ __exc07MusicMode="catalog"; a.src="/api/music-file?key="+encodeURIComponent("catalog/01-cinta-terakhir.mp3"); a.load(); if(btn)btn.style.display=""; return; }
+  __exc07MusicMode=music.mode; a.src="/api/music-file?key="+encodeURIComponent(key); a.load(); if(btn)btn.style.display="";
+}
+function applyLoveStoryEXC07(data){
+  const sec=$("lovestory"); if(!sec) return;
+  if(data.loveStoryMode==="hidden"){ sec.style.display="none"; return; }
+  sec.style.display="";
+  const customText=String(data.loveStory||"").trim();
+  if(customText){
+    const paras=customText.split(/\n{2,}|\n/).map(s=>s.trim()).filter(Boolean);
+    let chapters=paras.slice(0,3); if(paras.length>3) chapters[2]=paras.slice(2).join("\n\n");
+    const titles=["Bab Pertama Kami","Bab Kedua Kami","Bab Ketiga Kami"];
+    for(let i=0;i<3;i++){
+      const tEl=$("loveStoryTitle"+(i+1)),cEl=$("loveStoryContent"+(i+1));
+      const item=cEl?cEl.closest(".timeline-item"):null;
+      if(chapters[i]){ if(tEl)tEl.textContent=titles[i]; if(cEl)cEl.textContent=chapters[i]; if(item)item.style.display=""; }
+      else if(item) item.style.display="none";
+    }
+    return;
+  }
+  const items=[1,2,3].map(i=>$("loveStoryContent"+i)?.closest(".timeline-item")).filter(Boolean);
+  items.forEach(el=>el.style.display="");
+  if(data.loveStoryTitle1)$("loveStoryTitle1").textContent=data.loveStoryTitle1; if(data.loveStoryContent1)$("loveStoryContent1").textContent=data.loveStoryContent1;
+  if(data.loveStoryTitle2)$("loveStoryTitle2").textContent=data.loveStoryTitle2; if(data.loveStoryContent2)$("loveStoryContent2").textContent=data.loveStoryContent2;
+  if(data.loveStoryTitle3)$("loveStoryTitle3").textContent=data.loveStoryTitle3; if(data.loveStoryContent3)$("loveStoryContent3").textContent=data.loveStoryContent3;
+}
+function setCoverImagesEXC07(data,isDemo){
+  if(isDemo) return;
+  const realGallery=(Array.isArray(data.gallery)&&data.gallery.length)?data.gallery.map(x=>typeof x==="string"?x:x.url).filter(Boolean):[];
+  const pB=data.portraits&&data.portraits.bride&&data.portraits.bride.url;
+  const pG=data.portraits&&data.portraits.groom&&data.portraits.groom.url;
+  let hero1="",hero2="",closing="";
+  if(realGallery.length){ hero1=realGallery[0]; hero2=realGallery[1]||realGallery[0]; closing=realGallery[2]||realGallery[0]; }
+  else if(pB||pG){ hero1=pB||pG; hero2=pG||pB; closing=hero1; }
+  else return;
+  const grad="linear-gradient(to bottom,rgba(0,0,0,.22) 0%,rgba(0,0,0,0) 32%,rgba(0,0,0,.38) 58%,rgba(0,0,0,.82) 100%)";
+  const setBg=(sel,url)=>{ document.querySelectorAll(sel).forEach(el=>{ el.style.backgroundImage=grad+",url('"+url+"')"; el.style.backgroundSize="cover"; el.style.backgroundPosition="center"; }); };
+  if(hero1){ setBg("#modalInvitation .bg-slide-1",hero1); setBg("#cover .bg-slide-1",hero1); }
+  if(hero2){ setBg("#modalInvitation .bg-slide-2",hero2); setBg("#cover .bg-slide-2",hero2); }
+  if(closing){ setBg("#closing .bg-slide-1",closing); }
 }
 function renderInvitation(invitation,data,groom,bride,isDemo=false){
   if(typeof data==="string"){ try{data=JSON.parse(data);}catch{data={};} }
-  configureMusic(data,invitation,isDemo);
+  configureMusicEXC07(data);
   const bShort=(data.brideNickname||bride||"").trim().split(" ")[0]||"Arina";const gShort=(data.groomNickname||groom||"").trim().split(" ")[0]||"Bagas";const names=bShort+" & "+gShort;document.title="EXC-07 Timeless Snapshot - "+names+" - SAHDONG";
   const _tb=$("topbarNames");if(_tb)_tb.textContent=names;$("modalName1").textContent=bShort;$("modalName2").textContent=gShort;$("coverName1").textContent=bShort;$("coverName2").textContent=gShort;
   $("modalDate").innerHTML=fmtDate(data.akadDate||"2026-12-30").replace(", ","<br>");$("coverDate").innerHTML=fmtDate(data.akadDate||"2026-12-30").replace(", ","<br>");
@@ -287,28 +323,7 @@ function renderInvitation(invitation,data,groom,bride,isDemo=false){
   const mkCal=(title,loc,date,time)=>{const d=new Date(date+"T"+(time||"08:00")+":00");const end=new Date(d.getTime()+2*3600000);const f=x=>x.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";return "https://www.google.com/calendar/event?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+f(d)+"/"+f(end)+"&location="+encodeURIComponent(loc)};
   $("akadSaveButton").href=mkCal("Akad Nikah - "+names,aV+", "+aA,akadD,data.akadTime||"08:00");$("receptionSaveButton").href=mkCal("Resepsi - "+names,rV+", "+rA,data.receptionDate||akadD,data.receptionTime||"10:00");
   const _ls=$("liveStreamingButton");if(_ls&&data.liveStreamingUrl)_ls.href=data.liveStreamingUrl;
-  // LOVE STORY — editor nyimpen loveStory (1 textarea) + loveStoryMode, BUKAN Title1/Content1.
-  // Dulu template cuma baca Title1/Content1, jadi cerita editor tidak pernah tampil & demo terus yang keluar.
-  const lsSec=$("lovestory");
-  if(data.loveStoryMode==="hidden"){ if(lsSec)lsSec.style.display="none"; }
-  else{
-    if(lsSec)lsSec.style.display="";
-    const customText=String(data.loveStory||"").trim();
-    if(customText){
-      // Cerita editor dipakai walau mode ketinggalan di "template" (default editor).
-      // Pecah per paragraf -> Bab 1/2/3. Paragraf ke-4+ digabung ke Bab 3. Item yang tidak terpakai disembunyikan.
-      const paras=customText.split(/\n{2,}|\n/).map(s=>s.trim()).filter(Boolean);
-      let chapters=paras.slice(0,3); if(paras.length>3) chapters[2]=paras.slice(2).join("\n\n");
-      const babTitles=["Bab Pertama Kami","Bab Kedua Kami","Bab Ketiga Kami"];
-      const items=document.querySelectorAll("#lovestory .timeline-item");
-      chapters.forEach((p,i)=>{ const tEl=$("loveStoryTitle"+(i+1)),cEl=$("loveStoryContent"+(i+1)); if(tEl)tEl.textContent=babTitles[i]; if(cEl)cEl.textContent=p; if(items[i])items[i].style.display=""; });
-      for(let i=chapters.length;i<3;i++){ if(items[i])items[i].style.display="none"; }
-    } else {
-      const items=document.querySelectorAll("#lovestory .timeline-item"); items.forEach(el=>el.style.display="");
-      if(data.loveStoryTitle1)$("loveStoryTitle1").textContent=data.loveStoryTitle1;if(data.loveStoryContent1)$("loveStoryContent1").textContent=data.loveStoryContent1;
-      if(data.loveStoryTitle2)$("loveStoryTitle2").textContent=data.loveStoryTitle2;if(data.loveStoryContent2)$("loveStoryContent2").textContent=data.loveStoryContent2;if(data.loveStoryTitle3)$("loveStoryTitle3").textContent=data.loveStoryTitle3;if(data.loveStoryContent3)$("loveStoryContent3").textContent=data.loveStoryContent3;
-    }
-  }
+  applyLoveStoryEXC07(data);
   $("bankName").textContent=data.bankName||"Bank BCA";$("accountNumber").textContent=data.accountNumber||"123456";$("accountOwner").textContent=data.accountOwner||("a.n. "+bride);
   $("closingText").textContent=data.closing||"Atas kehadiran saudara/(i) & Do'a restunya, kami ucapkan terimakasih";
   $("closingNames").textContent=names;
@@ -318,6 +333,7 @@ function renderInvitation(invitation,data,groom,bride,isDemo=false){
   if(gUrl)pg.src=gUrl;if(bUrl)pb.src=bUrl;
   try{const target=new Date(akadD+"T"+(data.akadTime||"08:00")+":00").getTime();const tick=()=>{const diff=Math.max(0,target-Date.now());const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);$("countdown").innerHTML='<div><span class="label-countdown">'+d+'</span><br><small>Hari</small></div><div><span class="label-countdown">'+h+'</span><br><small>Jam</small></div><div><span class="label-countdown">'+m+'</span><br><small>Menit</small></div><div><span class="label-countdown">'+s+'</span><br><small>Detik</small></div>'};tick();setInterval(tick,1000)}catch{}
   let g=[];if(Array.isArray(data.gallery)&&data.gallery.length){g=data.gallery.map(x=>typeof x==="string"?x:x.url).filter(Boolean)}else{g=["https://media.sahdong.my.id/demo/gallery/foto-05.jpg","https://media.sahdong.my.id/demo/gallery/foto-06.jpg","https://media.sahdong.my.id/demo/gallery/foto-07.jpg","https://media.sahdong.my.id/demo/gallery/foto-08.jpg"];for(let i=9;i<=20;i++){g.push("https://media.sahdong.my.id/demo/gallery/foto-"+String(i).padStart(2,"0")+".jpg")}}
+  setCoverImagesEXC07(data,isDemo);
   renderGallery(g,isDemo);
 }
 async function loadInvitation(){
@@ -329,7 +345,7 @@ async function loadInvitation(){
 }
 /* MUSIK: tombol disc + autoplay setelah Buka Undangan, fallback tap pertama */
 let musicOn=false;let userMuted=false;function setMusicUI(){const b=$("musicBtn");if(!b)return;b.classList.toggle("playing",musicOn);b.classList.toggle("paused",!musicOn);b.title=musicOn?"Matikan musik":"Nyalakan musik"}
-function playMusicNow(){const a=$("audioPlayer");if(!a)return;if(musicDisabled)return;if(!a.src)a.src="/api/music-file?key=catalog%2F01-cinta-terakhir.mp3";a.muted=false;a.volume=1;try{const pr=a.play();if(pr&&pr.then)pr.then(()=>{musicOn=true;setMusicUI()}).catch(()=>{musicOn=false;setMusicUI()});else{musicOn=!a.paused;setMusicUI()}}catch(e){musicOn=false;setMusicUI()}}
+function playMusicNow(){const a=$("audioPlayer");if(!a)return;if(typeof __exc07MusicMode!=="undefined"&&__exc07MusicMode==="none")return;if(!a.src)a.src="/api/music-file?key=catalog%2F01-cinta-terakhir.mp3";a.muted=false;a.volume=1;try{const pr=a.play();if(pr&&pr.then)pr.then(()=>{musicOn=true;setMusicUI()}).catch(()=>{musicOn=false;setMusicUI()});else{musicOn=!a.paused;setMusicUI()}}catch(e){musicOn=false;setMusicUI()}}
 function tryPlayMusic(){playMusicNow()}
 document.addEventListener("play",()=>{const a=$("audioPlayer");if(a&&a.id==="audioPlayer"){musicOn=true;setMusicUI()}},true);
 document.addEventListener("pause",()=>{const a=$("audioPlayer");if(a&&a.id==="audioPlayer"){musicOn=false;setMusicUI()}},true);
