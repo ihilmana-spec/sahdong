@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- FIX EXC-07 Arina & Bagas SESUAI EDITOR BARU (6 kolom): Title1+loveStory1, Title2+loveStory2, Title3+loveStory3. HERO+COVER+PENUTUP pakai galeri. -->
+<!-- FIX EXC-07 Arina & Bagas SESUAI EDITOR BARU + PREVIEW TANPA DEMO FLASH (6 kolom): Title1+loveStory1, Title2+loveStory2, Title3+loveStory3. HERO+COVER+PENUTUP pakai galeri. -->
 <title>EXC-07 Timeless Snapshot - Arina &amp; Bagas - SAHDONG</title>
 <meta name="description" content="Undangan pernikahan Timeless Snapshot - Arina & Bagas. Template Exclusive SAHDONG.">
 <link rel="stylesheet" href="https://fonts.wevitation.com/laisha-webfontkit/stylesheet.css">
@@ -198,8 +198,24 @@ body{-webkit-font-smoothing:antialiased}
 .count-row.mini .count-btn{padding:10px;border-radius:100px;font-size:13px}
 .rsvp-submit{padding:13px}
 
-</style></head>
+</style>
+<style>
+#exc07Loading{display:none;position:fixed;inset:0;z-index:9999;background:#f8f5ef;align-items:center;justify-content:center;text-align:center;padding:24px}
+html.exc07-loading #exc07Loading{display:flex}
+html.exc07-loading .layout{visibility:hidden}
+html.exc07-loading #previewToolbar{visibility:hidden}
+.exc07-loading-box{max-width:320px}
+.exc07-spinner{width:44px;height:44px;border-radius:50%;border:3px solid #e9e2d7;border-top-color:#b08b50;margin:0 auto 16px;animation:exc07spin 0.9s linear infinite}
+@keyframes exc07spin{to{transform:rotate(360deg)}}
+.exc07-loading-title{font-family:Georgia,serif;font-size:22px;color:#29251f}
+.exc07-loading-sub{font-size:13px;color:#81796e;margin-top:8px;line-height:1.6}
+.exc07-loading-err{color:#a33225}
+</style>
+<script>try{if(/preview=|slug=/.test(location.search)||location.pathname.indexOf("/u/")===0){document.documentElement.classList.add("exc07-loading");}}catch(e){}</script>
+</head>
 <body>
+<div id="exc07Loading"><div class="exc07-loading-box"><div class="exc07-spinner"></div><div class="exc07-loading-title">Memuat undangan...</div><div class="exc07-loading-sub">Mohon tunggu, data pelanggan sedang dimuat.<br>Bukan undangan demo.</div></div></div>
+
 <div id="previewToolbar">Pratinjau - <a id="backToEditor" href="#" style="color:#fff">Kembali ke Editor</a></div>
 <div class="layout">
 
@@ -388,10 +404,10 @@ function renderInvitation(invitation,data,groom,bride,isDemo=false){
   renderGallery(g,isDemo);
 }
 async function loadInvitation(){
-  if(previewId){try{previewMode=true;const r=await fetch("/api/invitations?id="+encodeURIComponent(previewId),{credentials:"same-origin",cache:"no-store"});const res=await r.json();if(!r.ok||!res.success||!res.invitation)throw new Error("Undangan tidak dapat dimuat.");const inv=res.invitation;let data=inv.invitation_data||{};if(typeof data==="string"){try{data=JSON.parse(data);}catch{data={};}}const groom=String(data.groom||"").trim(),bride=String(data.bride||"").trim();if(!groom||!bride)throw new Error("Data mempelai belum lengkap.");$("previewToolbar").classList.add("show");$("backToEditor").href="/editor-undangan.html?id="+encodeURIComponent(previewId);renderInvitation(inv,data,groom,bride,false);loadGuestbook();return}catch(e){console.error(e);toast(e.message)}}
+  if(previewId){try{previewMode=true;const r=await fetch("/api/invitations?id="+encodeURIComponent(previewId),{credentials:"same-origin",cache:"no-store"});const res=await r.json();if(!r.ok||!res.success||!res.invitation)throw new Error("Undangan tidak dapat dimuat.");const inv=res.invitation;let data=inv.invitation_data||{};if(typeof data==="string"){try{data=JSON.parse(data);}catch{data={};}}const groom=String(data.groom||"").trim(),bride=String(data.bride||"").trim();if(!groom||!bride)throw new Error("Data mempelai belum lengkap.");$("previewToolbar").classList.add("show");$("backToEditor").href="/editor-undangan.html?id="+encodeURIComponent(previewId);renderInvitation(inv,data,groom,bride,false);document.documentElement.classList.remove("exc07-loading");loadGuestbook();return}catch(e){console.error(e);var el=document.getElementById("exc07Loading");if(el){el.innerHTML='<div class="exc07-loading-box"><div class="exc07-loading-title">Undangan tidak dapat dimuat.</div><div class="exc07-loading-sub exc07-loading-err">'+String((e&&e.message)||e)+'</div><div class="exc07-loading-sub">Tutup tab ini, lalu pencet Preview lagi dari editor.</div></div>';}toast(e.message);}}
   if(!slug){const demo={groom:"Bagas Sadewa",bride:"Arina Febriana",brideNickname:"Arina",groomNickname:"Bagas",brideFather:"Sumarni",brideMother:"Maryati",groomFather:"Samuel",groomMother:"Masuya",akadDate:"2026-12-30",akadTime:"08:00",akadVenue:"The Trans Luxury Hotel",akadAddress:"Jl. Gatot Subroto No.289, Cibangkong, Kec. Batununggal, Kota Bandung, Jawa Barat 40273",akadMapsUrl:"https://maps.app.goo.gl/aAEqaPAFNVCK1gvaA",receptionDate:"2026-12-31",receptionTime:"10:00",receptionVenue:"The Trans Luxury Hotel",receptionAddress:"Jl. Gatot Subroto No.289, Cibangkong, Kec. Batununggal, Kota Bandung, Jawa Barat 40273",receptionMapsUrl:"https://maps.app.goo.gl/aAEqaPAFNVCK1gvaA",loveStoryTitle1:"Pertemuan Pertama",loveStoryContent1:"Kisah ini berawal ketika jumpa pandangan pertama di Kampus Perjuangan",loveStoryTitle2:"Lamaran",loveStoryContent2:"Tak disangka, cerita ini semakin erat untuk memperkokoh niat beribadah. Sehingga prosesi lamaran ini dilaksanakan",loveStoryTitle3:"Pernikahan",loveStoryContent3:"Dan kini, dengan restu kedua keluarga, kami melangkah ke babak yang paling dinantikan — mengikat janji suci dalam pernikahan, untuk saling menjaga dalam suka maupun duka.",bankName:"Bank BCA",accountNumber:"123456",accountOwner:"a.n. Arina Febriana",closing:"Atas kehadiran saudara/(i) & Do'a restunya, kami ucapkan terimakasih",liveStreamingUrl:"https://youtube.com"};
-  renderInvitation(null,demo,demo.groom,demo.bride,true);loadGuestbook();return}
-  try{const r=await fetch("/api/public-invitation?slug="+encodeURIComponent(slug),{cache:"no-store"});const j=await r.json();const inv=j.invitation||j.data;let data=(inv&&inv.invitation_data)||inv;if(typeof data==="string"){try{data=JSON.parse(data);}catch{data={};}}renderInvitation(inv,data,data.groom,data.bride,false)}catch(e){console.error(e);toast("Undangan tidak dapat dimuat.")}
+  document.documentElement.classList.remove("exc07-loading");renderInvitation(null,demo,demo.groom,demo.bride,true);loadGuestbook();return}
+  try{const r=await fetch("/api/public-invitation?slug="+encodeURIComponent(slug),{cache:"no-store"});const j=await r.json();const inv=j.invitation||j.data;let data=(inv&&inv.invitation_data)||inv;if(typeof data==="string"){try{data=JSON.parse(data);}catch{data={};}}renderInvitation(inv,data,data.groom,data.bride,false);document.documentElement.classList.remove("exc07-loading");}catch(e){console.error(e);var el2=document.getElementById("exc07Loading");if(el2){el2.innerHTML='<div class="exc07-loading-box"><div class="exc07-loading-title">Undangan tidak dapat dimuat.</div><div class="exc07-loading-sub exc07-loading-err">Coba muat ulang halaman ini.</div></div>';document.documentElement.classList.add("exc07-loading");}toast("Undangan tidak dapat dimuat.")}
   loadGuestbook();
 }
 /* MUSIK: tombol disc + autoplay setelah Buka Undangan, fallback tap pertama */
