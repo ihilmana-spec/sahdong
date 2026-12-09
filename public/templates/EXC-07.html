@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- FIX EXC-07 TIMELESS Arina & Bagas (BERSIH dari file asli): musik + loveStory baca editor, HERO+COVER+PENUTUP pakai galeri/portrait user. -->
+<!-- FIX EXC-07 Arina & Bagas SESUAI EDITOR BARU (6 kolom): Title1+loveStory1, Title2+loveStory2, Title3+loveStory3. HERO+COVER+PENUTUP pakai galeri. -->
 <title>EXC-07 Timeless Snapshot - Arina &amp; Bagas - SAHDONG</title>
 <meta name="description" content="Undangan pernikahan Timeless Snapshot - Arina & Bagas. Template Exclusive SAHDONG.">
 <link rel="stylesheet" href="https://fonts.wevitation.com/laisha-webfontkit/stylesheet.css">
@@ -264,28 +264,79 @@ function configureMusicEXC07(data){
   if(!okCatalog&&!okUpload){ __exc07MusicMode="catalog"; a.src="/api/music-file?key="+encodeURIComponent("catalog/01-cinta-terakhir.mp3"); a.load(); if(btn)btn.style.display=""; return; }
   __exc07MusicMode=music.mode; a.src="/api/music-file?key="+encodeURIComponent(key); a.load(); if(btn)btn.style.display="";
 }
+function parseLoveStoryEXC07(rawText){
+  const text=String(rawText||"").replace(/\r\n?/g,"\n").trim();
+  if(!text) return [];
+  const isBareBabTitle=(s)=>/^Bab\s*\d+\s*[:.\-]?\s*$/i.test(s);
+  const babParts=String(text).split(/(?=^Bab\s*\d+\b)/m).map(s=>s.trim()).filter(Boolean);
+  if(babParts.length>=2 && babParts.every(p=>/^Bab\s*\d+/i.test(p))){
+    const out=babParts.map(p=>{ const lines=p.split("\n").map(s=>s.trim()).filter(Boolean); let title=lines[0]||""; if(isBareBabTitle(title)) title=""; const content=lines.slice(1).join("\n").trim()||lines[0]||""; return {title:title, text:content}; });
+    out.forEach((c,i)=>{ if(!c.title) c.title="Bab "+(i+1)+" Kami"; });
+    if(out.length>3){ const third=out[2]; third.text=[third.text].concat(out.slice(3).map(c=>c.text)).filter(Boolean).join("\n\n"); return out.slice(0,3); }
+    return out;
+  }
+  const blocks=String(text).split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);
+  if(blocks.length>=2){
+    const out=blocks.map((b,i)=>{ const lines=b.split("\n").map(s=>s.trim()).filter(Boolean); if(lines.length>=2 && lines[0].length<=60 && !lines[0].endsWith(".")){ return {title:lines[0], text:lines.slice(1).join("\n").trim()}; } return {title:"Bab "+(i+1)+" Kami", text:b}; });
+    if(out.length>3){ const third=out[2]; third.text=[third.text].concat(out.slice(3).map(c=>c.text)).filter(Boolean).join("\n\n"); return out.slice(0,3); }
+    return out;
+  }
+  const lines=String(text).split("\n").map(s=>s.trim()).filter(Boolean);
+  if(lines.length>=2){
+    const isTitle=(i)=>{ const line=lines[i]; if(line.length>60) return false; if(/^(Bab\s*\d+|Pertemuan|Lamaran|Pernikahan|Awal|Kisah|Jodoh|Cinta)/i.test(line)) return true; const nxt=lines[i+1]||""; return line.length<=50 && nxt.length>line.length && !/[.,;]$/.test(line); };
+    const chapters=[]; let cur=null;
+    lines.forEach((line,i)=>{ if(isTitle(i)){ cur={title:line, text:""}; chapters.push(cur); } else if(cur){ cur.text=(cur.text?cur.text+"\n":"")+line; } else { cur={title:"Bab 1 Kami", text:line}; chapters.push(cur); } });
+    const filled=chapters.filter(c=>c.text && c.text.trim());
+    filled.forEach((c,i)=>{ if(isBareBabTitle(c.title)) c.title="Bab "+(i+1)+" Kami"; });
+    if(filled.length>=2){ if(filled.length>3){ const third=filled[2]; third.text=[third.text].concat(filled.slice(3).map(c=>c.text)).filter(Boolean).join("\n\n"); return filled.slice(0,3); } return filled; }
+    if(filled.length===1) return filled;
+  }
+  return [{title:"Bab Pertama Kami", text:text}];
+}
 function applyLoveStoryEXC07(data){
   const sec=$("lovestory"); if(!sec) return;
+  // Editor BARU: loveStoryMode = template / custom / hidden. Hormati pilihan ini.
   if(data.loveStoryMode==="hidden"){ sec.style.display="none"; return; }
   sec.style.display="";
-  const customText=String(data.loveStory||"").trim();
-  if(customText){
-    const paras=customText.split(/\n{2,}|\n/).map(s=>s.trim()).filter(Boolean);
-    let chapters=paras.slice(0,3); if(paras.length>3) chapters[2]=paras.slice(2).join("\n\n");
-    const titles=["Bab Pertama Kami","Bab Kedua Kami","Bab Ketiga Kami"];
+  const realGallery=(Array.isArray(data.gallery)&&data.gallery.length)?data.gallery.map(x=>typeof x==="string"?x:x.url).filter(Boolean):[];
+  const setItem=(i,title,content)=>{
+    const tEl=$("loveStoryTitle"+(i+1)),cEl=$("loveStoryContent"+(i+1));
+    const item=cEl?cEl.closest(".timeline-item"):null;
+    if(title||content){
+      if(tEl) tEl.textContent=title||("Bab "+(i+1)+" Kami");
+      if(cEl) cEl.textContent=content||"";
+      if(item){ item.style.display=""; const img=item.querySelector("img"); const gImg=realGallery[3+i]||realGallery[i]; if(img&&gImg) img.src=gImg; }
+      return true;
+    }
+    if(item) item.style.display="none";
+    return false;
+  };
+  // MODE TEMPLATE: pakai cerita bawaan template (jangan timpa dengan custom, jangan sembunyikan)
+  if(data.loveStoryMode==="template"){
+    [1,2,3].forEach(i=>{ const cEl=$("loveStoryContent"+i); const item=cEl?cEl.closest(".timeline-item"):null; if(item) item.style.display=""; });
+    return;
+  }
+  // MODE CUSTOM / tanpa mode: baca 6 kolom EDITOR BARU dulu — ini yang bener, bukan 1 textarea
+  const has6=!!(data.loveStoryTitle1||data.loveStory1||data.loveStoryTitle2||data.loveStory2||data.loveStoryTitle3||data.loveStory3);
+  const hasLegacy=!!(data.loveStoryContent1||data.loveStoryContent2||data.loveStoryContent3);
+  if(has6||hasLegacy){
     for(let i=0;i<3;i++){
-      const tEl=$("loveStoryTitle"+(i+1)),cEl=$("loveStoryContent"+(i+1));
-      const item=cEl?cEl.closest(".timeline-item"):null;
-      if(chapters[i]){ if(tEl)tEl.textContent=titles[i]; if(cEl)cEl.textContent=chapters[i]; if(item)item.style.display=""; }
-      else if(item) item.style.display="none";
+      const n=i+1;
+      const title=data["loveStoryTitle"+n]||"";
+      const content=data["loveStory"+n]||data["loveStoryContent"+n]||"";
+      setItem(i,title,content);
     }
     return;
   }
-  const items=[1,2,3].map(i=>$("loveStoryContent"+i)?.closest(".timeline-item")).filter(Boolean);
-  items.forEach(el=>el.style.display="");
-  if(data.loveStoryTitle1)$("loveStoryTitle1").textContent=data.loveStoryTitle1; if(data.loveStoryContent1)$("loveStoryContent1").textContent=data.loveStoryContent1;
-  if(data.loveStoryTitle2)$("loveStoryTitle2").textContent=data.loveStoryTitle2; if(data.loveStoryContent2)$("loveStoryContent2").textContent=data.loveStoryContent2;
-  if(data.loveStoryTitle3)$("loveStoryTitle3").textContent=data.loveStoryTitle3; if(data.loveStoryContent3)$("loveStoryContent3").textContent=data.loveStoryContent3;
+  // FALLBACK data lama: 1 kolom loveStory (editor lama) — baru di-parse, bukan yang utama
+  const single=String(data.loveStory||"").trim();
+  if(single){
+    const chapters=parseLoveStoryEXC07(single);
+    for(let i=0;i<3;i++){ setItem(i, chapters[i]?chapters[i].title:"", chapters[i]?chapters[i].text:""); }
+    return;
+  }
+  // Tidak ada custom sama sekali: tampilkan bawaan template
+  [1,2,3].forEach(i=>{ const cEl=$("loveStoryContent"+i); const item=cEl?cEl.closest(".timeline-item"):null; if(item) item.style.display=""; });
 }
 function setCoverImagesEXC07(data,isDemo){
   if(isDemo) return;
