@@ -1,3 +1,4 @@
+<!-- PRM-06 Maroon Sweet — FIX 10 Des 2026. Base: versi yang ditempel (OPEN-FIX, reskin EXC-01). 12 patch: musik string, split koma, format rekening, cleanGuest, guestbook terbaru duluan, love story per-bab hide + alias, galeri key, maps else-hide, fallback buka undangan PRM-06 (bukan deck), countdown anti-dobel, showUnavailable buka lock, closing dari editor. Desain / hujan hati / scrapbook tidak diubah. -->
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -257,9 +258,9 @@ footer{padding:12px 12px calc(78px + env(safe-area-inset-bottom));text-align:cen
     <div class="glass">
       <div style="text-align:center"><span class="eyebrow">Cerita Kami</span><h2 class="sec">Kisah Cinta Kami<span class="dot">.</span></h2><p class="sec-sub">Dari takdir pertama, sampai janji suci</p></div>
       <div class="timeline">
-        <div class="tl"><div class="chapter">Bab I</div><h3 id="loveStoryTitle1">Ditakdirkan Bertemu</h3><p id="loveStoryContent1">Dari ribuan kemungkinan di dunia ini, Tuhan memilih mempertemukan dua hati pada waktu yang paling tepat — bukan kebetulan, tapi takdir yang ditulis dengan indah.</p></div>
-        <div class="tl"><div class="chapter">Bab II</div><h3 id="loveStoryTitle2">Cerita Yang Kami Tulis</h3><p id="loveStoryContent2"></p></div>
-        <div class="tl"><div class="chapter">Bab III</div><h3 id="loveStoryTitle3">Menuju Halal</h3><p id="loveStoryContent3">Dan kini, di hadapan keluarga dan sahabat tercinta, kami siap mengucapkan janji suci — untuk berjalan bersama, dalam suka dan duka, sampai akhir hayat.</p></div>
+        <div class="tl" id="loveStoryBab1"><div class="chapter">Bab I</div><h3 id="loveStoryTitle1">Ditakdirkan Bertemu</h3><p id="loveStoryContent1">Dari ribuan kemungkinan di dunia ini, Tuhan memilih mempertemukan dua hati pada waktu yang paling tepat — bukan kebetulan, tapi takdir yang ditulis dengan indah.</p></div>
+        <div class="tl" id="loveStoryBab2"><div class="chapter">Bab II</div><h3 id="loveStoryTitle2">Cerita Yang Kami Tulis</h3><p id="loveStoryContent2"></p></div>
+        <div class="tl" id="loveStoryBab3"><div class="chapter">Bab III</div><h3 id="loveStoryTitle3">Menuju Halal</h3><p id="loveStoryContent3">Dan kini, di hadapan keluarga dan sahabat tercinta, kami siap mengucapkan janji suci — untuk berjalan bersama, dalam suka dan duka, sampai akhir hayat.</p></div>
       </div>
       <div class="story-sign" id="loveStorySign"></div>
     </div>
@@ -295,7 +296,7 @@ footer{padding:12px 12px calc(78px + env(safe-area-inset-bottom));text-align:cen
     <div class="glass">
       <span class="eyebrow">Terima Kasih</span>
       <div class="script" id="closingNames"></div>
-      <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.</p>
+      <p id="closingText">Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.</p>
       <p style="color:var(--ink);font-weight:500">Kami yang berbahagia,<br><b id="closingNames2"></b></p>
     </div>
   </div></section>
@@ -311,7 +312,8 @@ const params = new URLSearchParams(location.search);
 const previewId = (params.get("preview") || "").trim();
 const slugFromPath = location.pathname.startsWith("/u/") ? decodeURIComponent(location.pathname.replace("/u/", "").split("/")[0] || "") : "";
 const slug = (params.get("slug") || slugFromPath || "").trim();
-const guest = params.get("to");
+function cleanGuest(v){ return String(v || "").replace(/[<>]/g,"").trim().slice(0,80); }
+const guest = cleanGuest(params.get("to"));
 let previewMode = false, toastTimer, galleryPhotos = [], galleryIndex = 0;
 function toast(m){ $("toast").textContent = m; $("toast").classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2800); }
 function text(id, v){ var el=$(id); if(el) el.textContent = String(v || "").trim(); }
@@ -319,9 +321,9 @@ function formatDate(v){ if(!v) return ""; const p = String(v).split("-").map(Num
 function formatTime(v){ return v ? v + " WIB" : ""; }
 function validMapUrl(v){ try{ const u = new URL(v); return u.protocol==="https:" || u.protocol==="http:"; }catch{ return false; } }
 function validPhotoUrl(v){ const u = String(v||"").trim(); if(!u) return false; if(u.startsWith("/api/gallery-image?key=")) return true; if(u.startsWith("https://media.sahdong.my.id/")) return true; return false; }
-function getGalleryUrl(it){ if(typeof it==="string") return it.trim(); if(!it || typeof it!=="object") return ""; return String(it.url || it.src || "").trim(); }
+function getGalleryUrl(it){ if(typeof it==="string") return it.trim(); if(!it || typeof it!=="object") return ""; if(it.key) return "/api/gallery-image?key=" + encodeURIComponent(String(it.key)); return String(it.url || it.src || "").trim(); }
 function getPhotoUrl(ph){ const raw = getGalleryUrl(ph); if(!raw) return ""; return validPhotoUrl(raw) ? raw : ""; }
-function splitLocation(data, kind){ const venue = String(data[kind+"Venue"]||"").trim(); const address = String(data[kind+"Address"]||"").trim(); if(venue || address) return {venue, address}; const combined = String(data[kind+"Location"]||"").trim(); const lines = combined.split(/\n/).map(s=>s.trim()).filter(Boolean); return {venue: lines[0]||"", address: lines.slice(1).join("\n")}; }
+function splitLocation(data, kind){ const venue = String(data[kind+"Venue"]||"").trim(); const address = String(data[kind+"Address"]||"").trim(); if(venue || address) return {venue, address}; const combined = String(data[kind+"Location"]||"").trim(); if(combined && !combined.includes("\n") && combined.includes(",")){ const ci = combined.indexOf(","); return {venue: combined.slice(0,ci).trim(), address: combined.slice(ci+1).trim()}; } const lines = combined.split(/\n/).map(s=>s.trim()).filter(Boolean); return {venue: lines[0]||"", address: lines.slice(1).join("\n")}; }
 function parentsOf(data, who){ const f = String(data[who+"Father"]||"").trim(), m = String(data[who+"Mother"]||"").trim(); const kids = [f,m].filter(Boolean); if(!kids.length) return ""; return (who==="groom" ? "Putra" : "Putri") + " dari pasangan " + kids.join(" & "); }
 function applyCoupleOrder(data){ const grid = document.querySelector(".couple-grid"); if(!grid) return; const g = grid.querySelector('[data-person="groom"]'), b = grid.querySelector('[data-person="bride"]'); if(!g || !b) return; const bf = data?.coupleOrder === "bride_first"; b.style.order = bf ? 1 : 2; g.style.order = bf ? 2 : 1; }
 /* ===== HUJAN HATI — pengganti kilau emas EXC-01 ===== */
@@ -397,10 +399,12 @@ $("lightbox").addEventListener("click", e=>{ if(e.target === $("lightbox")) clos
 function configureMusic(data){
    const audio = $("audioPlayer"), toggle = $("musicToggle");
    audio.pause(); audio.removeAttribute("src"); audio.load(); toggle.hidden = true; updateMusicButton();
-   const music = data && data.music; if(!music || music.mode==="none") return;
-   const key = String(music.key||"");
-   const okCatalog = music.mode==="catalog" && key.startsWith("catalog/");
-   const okUpload = music.mode==="upload" && (/^customer-music\/[a-zA-Z0-9_-]+\/[a-fA-F0-9-]+\.mp3$/.test(key) || /^invitations\/[a-fA-F0-9-]+\/music\/[a-fA-F0-9-]+\.mp3$/.test(key));
+   const raw = data && data.music; if(!raw || raw.mode==="none") return;
+   const key = typeof raw==="string" ? raw.trim() : String(raw.key || raw.url || raw.src || "").trim();
+   const mode = typeof raw==="string" ? (key.startsWith("catalog/") ? "catalog" : "upload") : String(raw.mode||"");
+   if(key.startsWith("https://media.sahdong.my.id/")){ audio.src = key; audio.load(); toggle.hidden = false; updateMusicButton(); return; }
+   const okCatalog = mode==="catalog" && key.startsWith("catalog/") && key.toLowerCase().endsWith(".mp3");
+   const okUpload = mode==="upload" && (/^customer-music\/[a-zA-Z0-9_-]+\/[a-fA-F0-9-]+\.mp3$/.test(key) || /^invitations\/[a-fA-F0-9-]+\/music\/[a-fA-F0-9-]+\.mp3$/.test(key));
    if(!okCatalog && !okUpload) return;
    audio.src = "/api/music-file?key=" + encodeURIComponent(key); audio.load(); toggle.hidden = false; updateMusicButton();
 }
@@ -413,7 +417,7 @@ function renderInvitation(invitation, data, groom, bride, isDemo=false){
    const first = order==="bride_first" ? bride : groom, second = order==="bride_first" ? groom : bride;
    applyCoupleOrder(data);
    document.title = first + " & " + second + " — Undangan Pernikahan | SAHDONG";
-   if(guest) $("guestRecipient").textContent = guest.replace(/[<>]/g,"").slice(0,80);
+   if(guest) $("guestRecipient").textContent = cleanGuest(guest);
    text("envelopeNames", first + " & " + second); text("envelopeCouple", first + " & " + second);
    text("envelopeDate", formatDate(data.akadDate || data.receptionDate));
    const heroH1 = $("heroNames"); heroH1.innerHTML = ""; const e1 = document.createElement("em"); e1.textContent = first; heroH1.append(e1, document.createTextNode(" & " + second));
@@ -426,24 +430,40 @@ function renderInvitation(invitation, data, groom, bride, isDemo=false){
    text("akadVenue", akad.venue); text("akadAddress", akad.address);
    text("receptionInfo", formatDate(data.receptionDate || data.akadDate)); text("receptionTime", formatTime(data.receptionTime || data.akadTime));
    text("receptionVenue", rec.venue); text("receptionAddress", rec.address);
-   [["akadMapsButton", data.akadMapsUrl, akad],["receptionMapsButton", data.receptionMapsUrl, rec]].forEach(([id,url,loc])=>{ const el = $(id); if(!el) return; const q = [loc && loc.venue, loc && loc.address].filter(Boolean).join(", "); const fallback = q ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q) : ""; const finalUrl = validMapUrl(url) ? url : fallback; if(finalUrl){ el.href = finalUrl; el.hidden = false; } });
+   [["akadMapsButton", data.akadMapsUrl, akad],["receptionMapsButton", data.receptionMapsUrl, rec]].forEach(([id,url,loc])=>{ const el = $(id); if(!el) return; const q = [loc && loc.venue, loc && loc.address].filter(Boolean).join(", "); const fallback = q ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q) : ""; const finalUrl = validMapUrl(url) ? url : fallback; if(finalUrl){ el.href = finalUrl; el.hidden = false; } else { el.hidden = true; } });
    /* LOVE STORY 6 FIELD — nyambung editor: Judul 1/Isi 1, Judul 2/Isi 2, Judul 3/Isi 3. Mode hidden sembunyikan sec-story. Sebelumnya PRM-06 belum punya mode hidden. */
    const lsMode = String(data.loveStoryMode || "").trim() || (data.loveStory || data.loveStoryTitle1 || data.loveStoryContent1 || data.loveStoryTitle2 || data.loveStoryContent2 || data.loveStoryTitle3 || data.loveStoryContent3 ? "custom" : "template");
    const storySection = $("sec-story");
    if(lsMode === "hidden"){ if(storySection) storySection.hidden = true; }
    else { if(storySection) storySection.hidden = false;
-     const lsTitle1 = String(data.loveStoryTitle1 || "").trim() || "Ditakdirkan Bertemu";
-     const lsContent1 = String(data.loveStoryContent1 || "").trim() || "Dari ribuan kemungkinan di dunia ini, Tuhan memilih mempertemukan dua hati pada waktu yang paling tepat — bukan kebetulan, tapi takdir yang ditulis dengan indah.";
-     const lsTitle2 = String(data.loveStoryTitle2 || "").trim() || "Cerita Yang Kami Tulis";
-     const lsContent2 = String(data.loveStoryContent2 || "").trim() || String(data.loveStory || "").trim() || "Dari sebuah perkenalan yang sederhana, Tuhan menulis cerita yang indah. Hari ini, kami siap menulis bab berikutnya — bersama, selamanya.";
-     const lsTitle3 = String(data.loveStoryTitle3 || "").trim() || "Menuju Halal";
-     const lsContent3 = String(data.loveStoryContent3 || "").trim() || "Dan kini, di hadapan keluarga dan sahabat tercinta, kami siap mengucapkan janji suci — untuk berjalan bersama, dalam suka dan duka, sampai akhir hayat.";
-     text("loveStoryTitle1", lsTitle1); text("loveStoryContent1", lsContent1);
-     text("loveStoryTitle2", lsTitle2); text("loveStoryContent2", lsContent2);
-     text("loveStoryTitle3", lsTitle3); text("loveStoryContent3", lsContent3);
+     const lsAlias = String(data.loveStory || "").trim();
+     const lsTitle1 = String(data.loveStoryTitle1 || "").trim();
+     const lsContent1 = String(data.loveStoryContent1 || "").trim();
+     const lsTitle2 = String(data.loveStoryTitle2 || "").trim();
+     const lsContent2 = String(data.loveStoryContent2 || "").trim() || lsAlias;
+     const lsTitle3 = String(data.loveStoryTitle3 || "").trim();
+     const lsContent3 = String(data.loveStoryContent3 || "").trim();
+     const hasBabCustom = !!(lsTitle1 || lsContent1 || lsTitle2 || lsContent2 || lsTitle3 || lsContent3);
+     /* Per-bab hide: kalau mode custom dan bab itu kosong, sembunyikan — jangan tampilkan teks template sebagai karangan. Kalau tidak ada custom sama sekali, tampilkan template default seperti semula. Alias loveStory lama dipakai sebagai Bab II. */
+     function setBab(num, title, content, fbTitle, fbContent){
+       const el = document.getElementById("loveStoryBab" + num);
+       if(!el) return false;
+       const empty = !title && !content;
+       if(lsMode === "custom" && hasBabCustom && empty){ el.hidden = true; return false; }
+       el.hidden = false;
+       text("loveStoryTitle" + num, title || fbTitle);
+       text("loveStoryContent" + num, content || fbContent);
+       return true;
+     }
+     const s1 = setBab(1, lsTitle1, lsContent1, "Ditakdirkan Bertemu", "Dari ribuan kemungkinan di dunia ini, Tuhan memilih mempertemukan dua hati pada waktu yang paling tepat — bukan kebetulan, tapi takdir yang ditulis dengan indah.");
+     const s2 = setBab(2, lsTitle2, lsContent2, "Cerita Yang Kami Tulis", "Dari sebuah perkenalan yang sederhana, Tuhan menulis cerita yang indah. Hari ini, kami siap menulis bab berikutnya — bersama, selamanya.");
+     const s3 = setBab(3, lsTitle3, lsContent3, "Menuju Halal", "Dan kini, di hadapan keluarga dan sahabat tercinta, kami siap mengucapkan janji suci — untuk berjalan bersama, dalam suka dan duka, sampai akhir hayat.");
+     if(lsMode === "custom" && hasBabCustom && !s1 && !s2 && !s3){ if(storySection) storySection.hidden = true; }
    }
    text("loveStorySign", first + " & " + second);
-   text("bankName", data.bankName || "Informasi Rekening"); text("accountNumber", data.accountNumber || "Informasi rekening belum tersedia"); text("accountOwner", data.accountOwner ? (String(data.accountOwner).trim().toLowerCase().startsWith("a.n.") ? data.accountOwner : "a.n. " + data.accountOwner) : "");
+   function formatAccountOwner(v){ const s = String(v || "").trim(); if(!s) return ""; return /^a\.n\./i.test(s) ? s : "a.n. " + s; }
+   text("bankName", data.bankName || "Informasi Rekening"); text("accountNumber", data.accountNumber || "Informasi rekening belum tersedia"); text("accountOwner", formatAccountOwner(data.accountOwner));
+   const closingText = String(data.closing || "").trim(); text("closingText", closingText || "Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.");
    const closing = $("closingNames"); closing.innerHTML = ""; const ce = document.createElement("em"); ce.textContent = first; closing.append(ce, document.createTextNode(" & " + second));
    text("closingNames2", first + " & " + second);
    renderGallery(data.gallery);
@@ -461,14 +481,16 @@ function renderInvitation(invitation, data, groom, bride, isDemo=false){
    startCountdown(data.akadDate, data.akadTime);
    $("invitationContent").hidden = false; $("pageFooter").hidden = false;
 }
+let countdownTimer = null;
 function startCountdown(d, t){
+   if(countdownTimer){ clearInterval(countdownTimer); countdownTimer = null; }
    if(!d){ ["days","hours","minutes","seconds"].forEach(id=>text(id,"00")); return; }
    const target = new Date(d + "T" + (t||"08:00") + ":00+07:00").getTime(); if(!Number.isFinite(target)) return;
    function update(){ const diff = Math.max(0, target - Date.now()); const v = {days:Math.floor(diff/86400000),hours:Math.floor(diff%86400000/3600000),minutes:Math.floor(diff%3600000/60000),seconds:Math.floor(diff%60000/1000)}; Object.entries(v).forEach(([id,val])=> text(id, String(val).padStart(2,"0"))); }
-   update(); setInterval(update, 1000);
+   update(); countdownTimer = setInterval(update, 1000);
 }
 function showUnavailable(message){
-   $("envelopeScreen").innerHTML = "";
+   document.body.classList.remove("lock"); $("envelopeScreen").innerHTML = "";
    const c = document.createElement("div"); c.style.cssText = "text-align:center;padding:40px 22px";
    const h = document.createElement("h2"); h.textContent = "Undangan Belum Tersedia"; h.style.cssText = "font:28px var(--serif)";
    const p = document.createElement("p"); p.textContent = message || "Undangan tidak dapat dimuat."; p.style.cssText = "color:#fde3ea";
@@ -476,7 +498,7 @@ function showUnavailable(message){
 }
 /* ---------- GERBANG : HATI MELETUP, bukan partikel emas ---------- */
 function openEnvelope(){
-   const screen = $("envelopeScreen"); if(screen.classList.contains("open")) return;
+   const screen = $("envelopeScreen"); if(screen.classList.contains("open") || screen.classList.contains("opening")) return;
    screen.classList.add("opening");
    const btn = $("openInvitation"); if(btn){ btn.disabled = true; btn.textContent = "Membuka Undangan… ♥"; }
    sweetRain(16);
@@ -500,11 +522,11 @@ const rsvpStorageKey = "sahdong-rsvp-" + (slug || "demo-prm-06");
 const rsvpForm = $("rsvpForm"), attendanceSelect = $("rsvpAttendance"), countField = $("rsvpCountField"), guestbookList = $("guestbookList");
 let guestbookCache = [];
 attendanceSelect.addEventListener("change", ()=>{ const att = attendanceSelect.value === "Hadir"; countField.hidden = !att; $("rsvpCount").required = att; });
-if(guest) $("rsvpName").value = guest.replace(/[<>]/g,"").slice(0,80);
+if(guest) $("rsvpName").value = cleanGuest(guest);
 function renderGuestbookEntries(entries){
    guestbookList.replaceChildren();
    if(!entries.length){ const e = document.createElement("div"); e.className = "guestbook-empty"; e.textContent = "Belum ada ucapan. Jadilah yang pertama memberikan doa."; guestbookList.append(e); return; }
-   entries.slice(0,50).forEach(en=>{ const it = document.createElement("article"); it.className = "guestbook-item";
+   entries.slice().reverse().slice(0,50).forEach(en=>{ const it = document.createElement("article"); it.className = "guestbook-item";
      const n = document.createElement("strong"); n.textContent = en.guest_name || en.name || "Tamu";
      const m = document.createElement("p"); m.textContent = en.message || (en.attendance==="Hadir" ? "InsyaAllah hadir." : "Terima kasih atas undangannya.");
      const meta = document.createElement("small"); const att = en.attendance || ""; const cnt = en.guest_count ?? en.count ?? 1; meta.textContent = att + (att==="Hadir" ? " · " + cnt + " orang" : "");
@@ -571,6 +593,6 @@ loadInvitation();
 </script>
 
 <!-- FALLBACK BUKA UNDANGAN — independen dari script utama. Kalau script utama gagal, tombol tetap bisa dibuka. Kalau script utama jalan, handler ini no-op karena cek class open/opening. -->
-<script>(function(){try{var btn=document.getElementById("openInvitation");var screen=document.getElementById("envelopeScreen");if(!btn||!screen)return;btn.addEventListener("click",function(){try{if(screen.classList.contains("open")||screen.classList.contains("opening"))return;screen.classList.add("open");screen.classList.add("opening");document.body.classList.remove("lock");var tb=document.getElementById("topbar");if(tb)tb.classList.add("show");var bn=document.getElementById("bottomNav");if(bn)bn.classList.add("show");var dw=document.getElementById("deckWrap");if(dw)dw.classList.add("show");var dn=document.getElementById("deckNav");if(dn)dn.classList.add("show");var a=document.getElementById("audioPlayer");if(a&&a.src){try{a.play().catch(function(){})}catch(e){}}setTimeout(function(){screen.classList.add("gone")},1200)}catch(e){}});}catch(e){}})();</script>
+<script>(function(){try{var btn=document.getElementById("openInvitation");var screen=document.getElementById("envelopeScreen");if(!btn||!screen)return;btn.addEventListener("click",function(){try{if(screen.classList.contains("open")||screen.classList.contains("opening"))return;screen.classList.add("open");screen.classList.add("opening");document.body.classList.remove("lock");var content=document.getElementById("invitationContent");if(content)content.hidden=false;var foot=document.getElementById("pageFooter");if(foot)foot.hidden=false;var tb=document.getElementById("topbar");if(tb)tb.classList.add("show");var bn=document.getElementById("bottomNav");if(bn)bn.classList.add("show");var qs=new URLSearchParams(location.search);var hasSlug=!!(qs.get("slug")||location.pathname.indexOf("/u/")===0);var hasPreview=!!qs.get("preview");var fo=document.getElementById("floatingOrder");if(fo&&!hasSlug&&!hasPreview)fo.classList.add("visible");var a=document.getElementById("audioPlayer");if(a&&a.src){try{a.play().catch(function(){})}catch(e){}}setTimeout(function(){screen.classList.add("gone")},1200)}catch(e){}});}catch(e){}})();</script>
 </body>
 </html>
