@@ -1,3 +1,4 @@
+<!-- PESAN EXC-74000 TANPA-CORET — FIX PRM-11/12: cuma regex validateTemplate yang diubah (01-10 -> 01-99). Harga EXC 74000 dipertahankan, sisanya byte-per-byte sama dengan versi 4 hari lalu. -->
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -347,7 +348,7 @@
 
     function validateTemplate() {
       const match = templateCode.match(
-        /^(BSC|PRM|EXC)-(0[1-9]|10)$/
+        /^(BSC|PRM|EXC)-(0[1-9]|[1-9][0-9])$/
       );
 
       if (!match) {
