@@ -1,8 +1,24 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- FIX EXC-07 Arina & Bagas SESUAI EDITOR BARU + PREVIEW TANPA DEMO FLASH (6 kolom): Title1+loveStory1, Title2+loveStory2, Title3+loveStory3. HERO+COVER+PENUTUP pakai galeri. -->
-<title>EXC-07 Timeless Snapshot - Arina &amp; Bagas - SAHDONG</title>
-<meta name="description" content="Undangan pernikahan Timeless Snapshot - Arina & Bagas. Template Exclusive SAHDONG.">
+<!-- EXC-07 — FIX (Timeless Snapshot)
+- FIX JUDUL/TAB: <title> + document.title dibersihkan dari nama template.
+  Tab browser sekarang "Nama Pasangan — Undangan Pernikahan | SAHDONG".
+- FIX PREVIEW: overlay loading sekarang juga aktif untuk ?id= (sebelumnya
+  hanya ?preview= / ?slug= / /u/, jadi preview via ?id= sempat kedip demo).
+- FIX ORANG TUA: "Putri ke-1 / Putra ke-2" dihapus — editor tidak punya
+  field urutan anak, jadi angka itu salah untuk kebanyakan pelanggan.
+  Sekarang "Putri dari Bpk. ... & Ibu ..." / "Putra dari Bpk. ... & Ibu ...".
+- FIX JAM: jam selesai Akad/Resepsi dihitung dari jam mulai (+2 jam Akad,
+  +4 jam Resepsi), bukan hardcoded 10:00 / 14:00.
+- FIX FOTO DEMO: undangan asli tanpa galeri/portrait TIDAK lagi menampilkan
+  foto demo — galeri disembunyikan, foto cerita & portrait disembunyikan,
+  cover/penutup pakai latar gelap polos.
+- FIX KADO: undangan asli tanpa nomor rekening tidak lagi menampilkan
+  rekening palsu — section Kado disembunyikan.
+- FIX DATA DEMO: demo pakai field editor loveStory1/2/3 (sebelumnya
+  loveStoryContent1/2/3). -->
+<title>Undangan Pernikahan | SAHDONG</title>
+<meta name="description" content="Undangan pernikahan digital SAHDONG.">
 <link rel="stylesheet" href="https://fonts.wevitation.com/laisha-webfontkit/stylesheet.css">
 <link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -211,7 +227,7 @@ html.exc07-loading #previewToolbar{visibility:hidden}
 .exc07-loading-sub{font-size:13px;color:#81796e;margin-top:8px;line-height:1.6}
 .exc07-loading-err{color:#a33225}
 </style>
-<script>try{if(/preview=|slug=/.test(location.search)||location.pathname.indexOf("/u/")===0){document.documentElement.classList.add("exc07-loading");}}catch(e){}</script>
+<script>try{var _q=new URLSearchParams(location.search);if(_q.has("preview")||_q.has("slug")||_q.has("id")||location.pathname.indexOf("/u/")===0){document.documentElement.classList.add("exc07-loading");}}catch(e){}</script>
 </head>
 <body>
 <div id="exc07Loading"><div class="exc07-loading-box"><div class="exc07-spinner"></div><div class="exc07-loading-title">Memuat undangan...</div><div class="exc07-loading-sub">Mohon tunggu, data pelanggan sedang dimuat.<br>Bukan undangan demo.</div></div></div>
@@ -256,13 +272,15 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}
 function fmtDate(d){try{return new Date(d+"T00:00:00").toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}catch{return d}}
+function addH(t,h){const parts=String(t||"").split(":");let hh=parseInt(parts[0]||"0",10),mm=parseInt(parts[1]||"0",10);hh=(hh+h)%24;return String(hh).padStart(2,"0")+":"+String(mm).padStart(2,"0")}
 function splitLocation(data,kind){const venue=String(data[kind+"Venue"]||"").trim();const address=String(data[kind+"Address"]||"").trim();if(venue||address)return{venue,address};const c=String(data[kind+"Location"]||"").trim();const lines=c.split(/\n/).map(s=>s.trim()).filter(Boolean);return{venue:lines[0]||"",address:lines.slice(1).join("\n")}}
 function validMapUrl(v){try{const u=new URL(v);return u.protocol==="https:"||u.protocol==="http:"}catch{return false}}
 const params=new URLSearchParams(location.search);const slugFromPath=location.pathname.startsWith("/u/")?decodeURIComponent(location.pathname.replace("/u/","").split("/")[0]||""):"";const slug=params.get("slug")||slugFromPath||"";const guest=params.get("to")||params.get("guest")||"";const previewId=params.get("preview")||params.get("id")||"";let previewMode=false;let rsvpAttendance="Hadir";let rsvpGuestCount=2;
 function renderGallery(urls,isDemo=false){
   const fallback=Array.from({length:20},(_,i)=>"https://media.sahdong.my.id/demo/gallery/foto-"+String(i+1).padStart(2,"0")+".jpg");
   const list=(urls&&urls.length?urls.slice(0,20):(isDemo?fallback:[]));
-  const main=$("galleryMain"),thumbs=$("galleryThumbs");if(!list.length){main.style.display="none";return}
+  const main=$("galleryMain"),thumbs=$("galleryThumbs");if(!list.length){main.style.display="none";const sec=$("gallery-section");if(sec)sec.style.display="none";return}
+  main.style.display="";const sec2=$("gallery-section");if(sec2)sec2.style.display="";
   main.src=list[0];thumbs.innerHTML="";list.forEach((u,i)=>{const im=document.createElement("img");im.src=u;im.className=i===0?"active":"";im.onclick=()=>{main.src=u;thumbs.querySelectorAll("img").forEach(x=>x.classList.remove("active"));im.classList.add("active")};thumbs.appendChild(im)});
 }
 function renderEntries(entries){const list=$("guestbookList");if(!entries||!entries.length){list.innerHTML='<div style="text-align:center;color:#666;padding:16px">Belum ada ucapan. Jadilah yang pertama.</div>';return}list.innerHTML="";entries.slice(0,50).forEach(en=>{const d=document.createElement("div");d.className="comment-item";d.innerHTML='<div class="comment-name">'+esc(en.guest_name||en.name||"Tamu")+'</div><div class="comment-time">'+esc(en.created_at||"")+'</div><div class="comment-wish">'+esc(en.message||"Terima kasih atas undangannya.")+'</div>';list.appendChild(d)})}
@@ -309,7 +327,7 @@ function parseLoveStoryEXC07(rawText){
   }
   return [{title:"Bab Pertama Kami", text:text}];
 }
-function applyLoveStoryEXC07(data){
+function applyLoveStoryEXC07(data,isDemo){
   const sec=$("lovestory"); if(!sec) return;
   // Editor BARU: loveStoryMode = template / custom / hidden. Hormati pilihan ini.
   if(data.loveStoryMode==="hidden"){ sec.style.display="none"; return; }
@@ -321,7 +339,7 @@ function applyLoveStoryEXC07(data){
     if(title||content){
       if(tEl) tEl.textContent=title||("Bab "+(i+1)+" Kami");
       if(cEl) cEl.textContent=content||"";
-      if(item){ item.style.display=""; const img=item.querySelector("img"); const gImg=realGallery[3+i]||realGallery[i]; if(img&&gImg) img.src=gImg; }
+      if(item){ item.style.display=""; const img=item.querySelector("img"); const gImg=realGallery[3+i]||realGallery[i]; if(img){ if(gImg){ img.src=gImg; img.style.display=""; } else if(!isDemo){ img.style.display="none"; } } }
       return true;
     }
     if(item) item.style.display="none";
@@ -362,7 +380,10 @@ function setCoverImagesEXC07(data,isDemo){
   let hero1="",hero2="",closing="";
   if(realGallery.length){ hero1=realGallery[0]; hero2=realGallery[1]||realGallery[0]; closing=realGallery[2]||realGallery[0]; }
   else if(pB||pG){ hero1=pB||pG; hero2=pG||pB; closing=hero1; }
-  else return;
+  else{
+    document.querySelectorAll("#modalInvitation .bg-slide, #cover .bg-slide, #closing .bg-slide").forEach(el=>{ el.style.backgroundImage="none"; el.style.background="#2E3A32"; });
+    return;
+  }
   const grad="linear-gradient(to bottom,rgba(0,0,0,.22) 0%,rgba(0,0,0,0) 32%,rgba(0,0,0,.38) 58%,rgba(0,0,0,.82) 100%)";
   const setBg=(sel,url)=>{ document.querySelectorAll(sel).forEach(el=>{ el.style.backgroundImage=grad+",url('"+url+"')"; el.style.backgroundSize="cover"; el.style.backgroundPosition="center"; }); };
   if(hero1){ setBg("#modalInvitation .bg-slide-1",hero1); setBg("#cover .bg-slide-1",hero1); }
@@ -372,17 +393,17 @@ function setCoverImagesEXC07(data,isDemo){
 function renderInvitation(invitation,data,groom,bride,isDemo=false){
   if(typeof data==="string"){ try{data=JSON.parse(data);}catch{data={};} }
   configureMusicEXC07(data);
-  const bShort=(data.brideNickname||bride||"").trim().split(" ")[0]||"Arina";const gShort=(data.groomNickname||groom||"").trim().split(" ")[0]||"Bagas";const names=bShort+" & "+gShort;document.title="EXC-07 Timeless Snapshot - "+names+" - SAHDONG";
+  const bShort=(data.brideNickname||bride||"").trim().split(" ")[0]||"Arina";const gShort=(data.groomNickname||groom||"").trim().split(" ")[0]||"Bagas";const names=bShort+" & "+gShort;document.title=names+" — Undangan Pernikahan | SAHDONG";
   const _tb=$("topbarNames");if(_tb)_tb.textContent=names;$("modalName1").textContent=bShort;$("modalName2").textContent=gShort;$("coverName1").textContent=bShort;$("coverName2").textContent=gShort;
   $("modalDate").innerHTML=fmtDate(data.akadDate||"2026-12-30").replace(", ","<br>");$("coverDate").innerHTML=fmtDate(data.akadDate||"2026-12-30").replace(", ","<br>");
   $("brideName").textContent=bride;$("groomName").textContent=groom;
-  $("brideParents").textContent="Putri ke-1 Bpk. "+(data.brideFather||"Sumarni")+" & Ibu "+(data.brideMother||"Maryati");
-  $("groomParents").textContent="Putra ke-2 Bpk. "+(data.groomFather||"Samuel")+" & Ibu "+(data.groomMother||"Masuya");
+  $("brideParents").textContent="Putri dari Bpk. "+(data.brideFather||"Sumarni")+" & Ibu "+(data.brideMother||"Maryati");
+  $("groomParents").textContent="Putra dari Bpk. "+(data.groomFather||"Samuel")+" & Ibu "+(data.groomMother||"Masuya");
   if(data.quote)$("quoteText").textContent=data.quote;
   const akadD=data.akadDate||"2026-12-30";
-  $("akadInfo").textContent=fmtDate(akadD);$("akadTime").textContent=(data.akadTime||"08:00")+" - 10:00 WIB";
+  $("akadInfo").textContent=fmtDate(akadD);$("akadTime").textContent=(data.akadTime||"08:00")+" - "+addH(data.akadTime||"08:00",2)+" WIB";
   const aL=splitLocation(data,"akad");const aV=aL.venue||"The Trans Luxury Hotel";const aA=aL.address||"Jl. Gatot Subroto No.289, Cibangkong, Kec. Batununggal, Kota Bandung, Jawa Barat 40273";$("akadVenue").textContent=aV;$("akadAddress").textContent=aA;
-  $("receptionInfo").textContent=fmtDate(data.receptionDate||akadD);$("receptionTime").textContent=(data.receptionTime||"10:00")+" - 14:00 WIB";
+  $("receptionInfo").textContent=fmtDate(data.receptionDate||akadD);$("receptionTime").textContent=(data.receptionTime||"10:00")+" - "+addH(data.receptionTime||"10:00",4)+" WIB";
   const rL=splitLocation(data,"reception");const rV=rL.venue||"The Trans Luxury Hotel";const rA=rL.address||"Jl. Gatot Subroto No.289, Cibangkong, Kec. Batununggal, Kota Bandung, Jawa Barat 40273";$("receptionVenue").textContent=rV;$("receptionAddress").textContent=rA;
   const mapsSearch=(v,a)=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent((v||"")+", "+(a||""));
   const aMaps=validMapUrl(data.akadMapsUrl)?data.akadMapsUrl:mapsSearch(aV,aA);const rMaps=validMapUrl(data.receptionMapsUrl)?data.receptionMapsUrl:mapsSearch(rV,rA);
@@ -390,22 +411,24 @@ function renderInvitation(invitation,data,groom,bride,isDemo=false){
   const mkCal=(title,loc,date,time)=>{const d=new Date(date+"T"+(time||"08:00")+":00");const end=new Date(d.getTime()+2*3600000);const f=x=>x.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";return "https://www.google.com/calendar/event?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+f(d)+"/"+f(end)+"&location="+encodeURIComponent(loc)};
   $("akadSaveButton").href=mkCal("Akad Nikah - "+names,aV+", "+aA,akadD,data.akadTime||"08:00");$("receptionSaveButton").href=mkCal("Resepsi - "+names,rV+", "+rA,data.receptionDate||akadD,data.receptionTime||"10:00");
   const _ls=$("liveStreamingButton");if(_ls&&data.liveStreamingUrl)_ls.href=data.liveStreamingUrl;
-  applyLoveStoryEXC07(data);
+  applyLoveStoryEXC07(data,isDemo);
   $("bankName").textContent=data.bankName||"Bank BCA";$("accountNumber").textContent=data.accountNumber||"123456";$("accountOwner").textContent=data.accountOwner||("a.n. "+bride);
+  const _gift=$("gift");if(_gift){ if(!isDemo&&!String(data.accountNumber||"").trim()) _gift.style.display="none"; else _gift.style.display=""; }
   $("closingText").textContent=data.closing||"Atas kehadiran saudara/(i) & Do'a restunya, kami ucapkan terimakasih";
   $("closingNames").textContent=names;
   const _ig=$("igNames");if(_ig)_ig.textContent=names;const _igd=$("igDate");if(_igd)_igd.textContent=new Date(akadD).toLocaleDateString("id-ID",{day:"2-digit",month:"2-digit",year:"numeric"}).replaceAll("/"," - ");
   const pg=$("portraitGroom"),pb=$("portraitBride");
   const gUrl=data.portraits&&data.portraits.groom&&data.portraits.groom.url,bUrl=data.portraits&&data.portraits.bride&&data.portraits.bride.url;
-  if(gUrl)pg.src=gUrl;if(bUrl)pb.src=bUrl;
+  if(pg){ if(gUrl){ pg.src=gUrl; pg.style.display=""; } else if(!isDemo){ pg.style.display="none"; } }
+  if(pb){ if(bUrl){ pb.src=bUrl; pb.style.display=""; } else if(!isDemo){ pb.style.display="none"; } }
   try{const target=new Date(akadD+"T"+(data.akadTime||"08:00")+":00").getTime();const tick=()=>{const diff=Math.max(0,target-Date.now());const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);$("countdown").innerHTML='<div><span class="label-countdown">'+d+'</span><br><small>Hari</small></div><div><span class="label-countdown">'+h+'</span><br><small>Jam</small></div><div><span class="label-countdown">'+m+'</span><br><small>Menit</small></div><div><span class="label-countdown">'+s+'</span><br><small>Detik</small></div>'};tick();setInterval(tick,1000)}catch{}
-  let g=[];if(Array.isArray(data.gallery)&&data.gallery.length){g=data.gallery.map(x=>typeof x==="string"?x:x.url).filter(Boolean)}else{g=["https://media.sahdong.my.id/demo/gallery/foto-05.jpg","https://media.sahdong.my.id/demo/gallery/foto-06.jpg","https://media.sahdong.my.id/demo/gallery/foto-07.jpg","https://media.sahdong.my.id/demo/gallery/foto-08.jpg"];for(let i=9;i<=20;i++){g.push("https://media.sahdong.my.id/demo/gallery/foto-"+String(i).padStart(2,"0")+".jpg")}}
+  let g=[];if(Array.isArray(data.gallery)&&data.gallery.length){g=data.gallery.map(x=>typeof x==="string"?x:x.url).filter(Boolean)}else if(isDemo){g=["https://media.sahdong.my.id/demo/gallery/foto-05.jpg","https://media.sahdong.my.id/demo/gallery/foto-06.jpg","https://media.sahdong.my.id/demo/gallery/foto-07.jpg","https://media.sahdong.my.id/demo/gallery/foto-08.jpg"];for(let i=9;i<=20;i++){g.push("https://media.sahdong.my.id/demo/gallery/foto-"+String(i).padStart(2,"0")+".jpg")}}
   setCoverImagesEXC07(data,isDemo);
   renderGallery(g,isDemo);
 }
 async function loadInvitation(){
   if(previewId){try{previewMode=true;const r=await fetch("/api/invitations?id="+encodeURIComponent(previewId),{credentials:"same-origin",cache:"no-store"});const res=await r.json();if(!r.ok||!res.success||!res.invitation)throw new Error("Undangan tidak dapat dimuat.");const inv=res.invitation;let data=inv.invitation_data||{};if(typeof data==="string"){try{data=JSON.parse(data);}catch{data={};}}const groom=String(data.groom||"").trim(),bride=String(data.bride||"").trim();if(!groom||!bride)throw new Error("Data mempelai belum lengkap.");$("previewToolbar").classList.add("show");$("backToEditor").href="/editor-undangan.html?id="+encodeURIComponent(previewId);renderInvitation(inv,data,groom,bride,false);document.documentElement.classList.remove("exc07-loading");loadGuestbook();return}catch(e){console.error(e);var el=document.getElementById("exc07Loading");if(el){el.innerHTML='<div class="exc07-loading-box"><div class="exc07-loading-title">Undangan tidak dapat dimuat.</div><div class="exc07-loading-sub exc07-loading-err">'+String((e&&e.message)||e)+'</div><div class="exc07-loading-sub">Tutup tab ini, lalu pencet Preview lagi dari editor.</div></div>';}toast(e.message);}}
-  if(!slug){const demo={groom:"Bagas Sadewa",bride:"Arina Febriana",brideNickname:"Arina",groomNickname:"Bagas",brideFather:"Sumarni",brideMother:"Maryati",groomFather:"Samuel",groomMother:"Masuya",akadDate:"2026-12-30",akadTime:"08:00",akadVenue:"The Trans Luxury Hotel",akadAddress:"Jl. Gatot Subroto No.289, Cibangkong, Kec. Batununggal, Kota Bandung, Jawa Barat 40273",akadMapsUrl:"https://maps.app.goo.gl/aAEqaPAFNVCK1gvaA",receptionDate:"2026-12-31",receptionTime:"10:00",receptionVenue:"The Trans Luxury Hotel",receptionAddress:"Jl. Gatot Subroto No.289, Cibangkong, Kec. Batununggal, Kota Bandung, Jawa Barat 40273",receptionMapsUrl:"https://maps.app.goo.gl/aAEqaPAFNVCK1gvaA",loveStoryTitle1:"Pertemuan Pertama",loveStoryContent1:"Kisah ini berawal ketika jumpa pandangan pertama di Kampus Perjuangan",loveStoryTitle2:"Lamaran",loveStoryContent2:"Tak disangka, cerita ini semakin erat untuk memperkokoh niat beribadah. Sehingga prosesi lamaran ini dilaksanakan",loveStoryTitle3:"Pernikahan",loveStoryContent3:"Dan kini, dengan restu kedua keluarga, kami melangkah ke babak yang paling dinantikan — mengikat janji suci dalam pernikahan, untuk saling menjaga dalam suka maupun duka.",bankName:"Bank BCA",accountNumber:"123456",accountOwner:"a.n. Arina Febriana",closing:"Atas kehadiran saudara/(i) & Do'a restunya, kami ucapkan terimakasih",liveStreamingUrl:"https://youtube.com"};
+  if(!slug){const demo={groom:"Bagas Sadewa",bride:"Arina Febriana",brideNickname:"Arina",groomNickname:"Bagas",brideFather:"Sumarni",brideMother:"Maryati",groomFather:"Samuel",groomMother:"Masuya",akadDate:"2026-12-30",akadTime:"08:00",akadVenue:"The Trans Luxury Hotel",akadAddress:"Jl. Gatot Subroto No.289, Cibangkong, Kec. Batununggal, Kota Bandung, Jawa Barat 40273",akadMapsUrl:"https://maps.app.goo.gl/aAEqaPAFNVCK1gvaA",receptionDate:"2026-12-31",receptionTime:"10:00",receptionVenue:"The Trans Luxury Hotel",receptionAddress:"Jl. Gatot Subroto No.289, Cibangkong, Kec. Batununggal, Kota Bandung, Jawa Barat 40273",receptionMapsUrl:"https://maps.app.goo.gl/aAEqaPAFNVCK1gvaA",loveStoryTitle1:"Pertemuan Pertama",loveStory1:"Kisah ini berawal ketika jumpa pandangan pertama di Kampus Perjuangan",loveStoryTitle2:"Lamaran",loveStory2:"Tak disangka, cerita ini semakin erat untuk memperkokoh niat beribadah. Sehingga prosesi lamaran ini dilaksanakan",loveStoryTitle3:"Pernikahan",loveStory3:"Dan kini, dengan restu kedua keluarga, kami melangkah ke babak yang paling dinantikan — mengikat janji suci dalam pernikahan, untuk saling menjaga dalam suka maupun duka.",bankName:"Bank BCA",accountNumber:"123456",accountOwner:"a.n. Arina Febriana",closing:"Atas kehadiran saudara/(i) & Do'a restunya, kami ucapkan terimakasih",liveStreamingUrl:"https://youtube.com"};
   document.documentElement.classList.remove("exc07-loading");renderInvitation(null,demo,demo.groom,demo.bride,true);loadGuestbook();return}
   try{const r=await fetch("/api/public-invitation?slug="+encodeURIComponent(slug),{cache:"no-store"});const j=await r.json();const inv=j.invitation||j.data;let data=(inv&&inv.invitation_data)||inv;if(typeof data==="string"){try{data=JSON.parse(data);}catch{data={};}}renderInvitation(inv,data,data.groom,data.bride,false);document.documentElement.classList.remove("exc07-loading");}catch(e){console.error(e);var el2=document.getElementById("exc07Loading");if(el2){el2.innerHTML='<div class="exc07-loading-box"><div class="exc07-loading-title">Undangan tidak dapat dimuat.</div><div class="exc07-loading-sub exc07-loading-err">Coba muat ulang halaman ini.</div></div>';document.documentElement.classList.add("exc07-loading");}toast("Undangan tidak dapat dimuat.")}
   loadGuestbook();
