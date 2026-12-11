@@ -1,6 +1,6 @@
 <!--
-EXC-05 — FIX (Taman Abadi / Scroll Baru)
-Perubahan hanya di JS + ID bab kisah + fallback script. CSS, struktur section,
+EXC-05 — FIX (Scroll Baru)
+Perubahan: JS + ID bab kisah + fallback script + label. CSS, struktur section,
 ornamen, teks default template, dan data demo (mode demo saja) TIDAK DIUBAH.
 - FIX MUSIK: mode 'link' kini didukung tapi DIBATASI ke
   https://media.sahdong.my.id/...mp3. Musik string editor dinormalisasi
@@ -29,6 +29,9 @@ ornamen, teks default template, dan data demo (mode demo saja) TIDAK DIUBAH.
   Tanggal kosong tampil "Tanggal menyusul", bukan blank.
 - FIX FALLBACK BUKA UNDANGAN: script terpisah. Kalau script utama gagal,
   tombol Buka Undangan tetap membuka sampul.
+- FIX LABEL: tanpa embel-embel nama template (nama template dihapus dari
+  meta/title/sampul/crown hero). Kicker bab jadi "Bab 1", "Bab 2", "Bab 3"
+  (sebelumnya label puitis per bab). Judul bab tetap.
 -->
 <!DOCTYPE html>
 <html lang="id">
@@ -36,8 +39,8 @@ ornamen, teks default template, dan data demo (mode demo saja) TIDAK DIUBAH.
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#7d9a7a">
-<meta name="description" content="Undangan pernikahan digital SAHDONG — EXC-05 Taman Abadi (Scroll Baru). Sebuah taman yang mekar karena kamu datang.">
-<title>Undangan Pernikahan | SAHDONG — EXC-05 Taman Abadi</title>
+<meta name="description" content="Undangan pernikahan digital SAHDONG — Sebuah taman yang mekar karena kamu datang.">
+<title>Undangan Pernikahan | SAHDONG</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
@@ -135,7 +138,7 @@ footer{padding:26px 12px 36px;text-align:center;font-size:11px;letter-spacing:.1
   <img class="env-photo" id="envelopePhoto" alt="" style="display:none">
   <div class="env-stage" id="envelope">
     <div style="text-align:center">
-      <div style="font-size:10px;letter-spacing:.38em;color:#4f6f4c;text-transform:uppercase;font-weight:600;text-shadow:0 2px 8px rgba(255,255,255,.9)">Taman Abadi · Wedding Invitation</div>
+      <div style="font-size:10px;letter-spacing:.38em;color:#4f6f4c;text-transform:uppercase;font-weight:600;text-shadow:0 2px 8px rgba(255,255,255,.9)">Wedding Invitation</div>
       <div class="cover-photo" id="coverPhotoWrap"><img id="coverPhotoImg" alt="Mempelai"></div>
       <div class="env-names" id="envelopeCouple">Mempelai &amp; Mempelai</div>
       <p class="env-date" id="envelopeDate"></p>
@@ -157,13 +160,13 @@ footer{padding:26px 12px 36px;text-align:center;font-size:11px;letter-spacing:.1
 <main id="invitationContent" hidden>
   <!-- HERO / BERANDA — SCROLL -->
   <section class="section sec-hero" id="beranda">
-    <div class="wrap"><div class="hero-mini reveal in"><div class="orn-divider"><span class="orn-line"></span><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/01-bunga-mawar.png" alt=""><img class="orn-kupu" src="https://media.sahdong.my.id/assets/EXC-05/ornamen/03-kupu-kupu.png" alt=""><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/01-bunga-mawar.png" alt=""><span class="orn-line"></span></div><div class="crown">✦ Taman Abadi ✦</div><h1 id="heroNames"></h1><p class="date" id="heroDate"></p><p style="font-family:var(--serif);font-size:20px;line-height:1.55;margin:18px 0 0;color:#4f6f4c">Sebuah taman yang mekar karena kamu datang.</p><div class="count"><div><b id="days">00</b><span>Hari</span></div><div><b id="hours">00</b><span>Jam</span></div><div><b id="minutes">00</b><span>Menit</span></div><div><b id="seconds">00</b><span>Detik</span></div></div><div class="scroll-hint">↓ Scroll ke bawah ↓</div></div>
+    <div class="wrap"><div class="hero-mini reveal in"><div class="orn-divider"><span class="orn-line"></span><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/01-bunga-mawar.png" alt=""><img class="orn-kupu" src="https://media.sahdong.my.id/assets/EXC-05/ornamen/03-kupu-kupu.png" alt=""><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/01-bunga-mawar.png" alt=""><span class="orn-line"></span></div><h1 id="heroNames"></h1><p class="date" id="heroDate"></p><p style="font-family:var(--serif);font-size:20px;line-height:1.55;margin:18px 0 0;color:#4f6f4c">Sebuah taman yang mekar karena kamu datang.</p><div class="count"><div><b id="days">00</b><span>Hari</span></div><div><b id="hours">00</b><span>Jam</span></div><div><b id="minutes">00</b><span>Menit</span></div><div><b id="seconds">00</b><span>Detik</span></div></div><div class="scroll-hint">↓ Scroll ke bawah ↓</div></div>
     <nav class="nav-scroll"><a href="#mempelai">Mempelai</a><a href="#acara">Acara</a><a href="#galeri">Galeri</a><a href="#rsvp">RSVP</a><a href="#hadiah">Hadiah</a><a href="#penutup">Penutup</a></nav>
     </div>
   </section>
   <!-- MEMPELAI -->
   <section class="section sec-mempelai" id="mempelai">
-    <div class="wrap"><div class="paper reveal"><div class="orn-divider"><span class="orn-line"></span><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/01-bunga-mawar.png" alt="Bunga"><img class="orn-kupu" src="https://media.sahdong.my.id/assets/EXC-05/ornamen/03-kupu-kupu.png" alt="Kupu"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/01-bunga-mawar.png" alt="Bunga"><span class="orn-line"></span></div><span class="eyebrow">Mempelai</span><h2 class="sec">Dua Bunga, Satu Taman</h2><p class="sec-sub">Dengan bahagia, kami yang berbunga-bunga</p><div class="couple-grid"><div class="couple-card" data-person="groom"><div class="portrait" id="portraitGroom"></div><h3 id="groomName"></h3><p class="parents" id="groomParents"></p></div><div class="couple-card" data-person="bride"><div class="portrait" id="portraitBride"></div><h3 id="brideName"></h3><p class="parents" id="brideParents"></p></div></div><p style="text-align:center;font-family:var(--script);font-size:40px;color:#c98a8a;margin:18px 0 0" id="introNames"></p><div style="margin-top:20px" id="storyWrap"><span class="eyebrow">Cerita Kami</span><h2 class="sec" style="font-size:30px">Kisah Cinta Kami</h2><div class="timeline"><div class="tl" id="storyChapter1"><div class="chapter">Benih · Pertemuan</div><h3 id="storyTitle1">Ditakdirkan Bertemu</h3><p id="storyText1">Dari ribuan kemungkinan di dunia ini, Tuhan memilih mempertemukan dua hati pada waktu yang paling tepat — bukan kebetulan, tapi takdir yang ditulis dengan indah.</p></div><div class="tl" id="storyChapter2"><div class="chapter">Tumbuh · Perjalanan</div><h3 id="storyTitle2">Cerita Yang Kami Tulis</h3><p id="loveStoryText"></p></div><div class="tl" id="storyChapter3"><div class="chapter">Mekar · Selamanya</div><h3 id="storyTitle3">Menuju Halal</h3><p id="storyText3">Dan kini, di hadapan keluarga dan sahabat tercinta, kami siap mengucapkan janji suci — untuk tumbuh bersama, dalam suka dan duka, sampai akhir hayat.</p></div></div><div class="story-sign" id="loveStorySign"></div></div></div></div>
+    <div class="wrap"><div class="paper reveal"><div class="orn-divider"><span class="orn-line"></span><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/01-bunga-mawar.png" alt="Bunga"><img class="orn-kupu" src="https://media.sahdong.my.id/assets/EXC-05/ornamen/03-kupu-kupu.png" alt="Kupu"><img src="https://media.sahdong.my.id/assets/EXC-05/ornamen/01-bunga-mawar.png" alt="Bunga"><span class="orn-line"></span></div><span class="eyebrow">Mempelai</span><h2 class="sec">Dua Bunga, Satu Taman</h2><p class="sec-sub">Dengan bahagia, kami yang berbunga-bunga</p><div class="couple-grid"><div class="couple-card" data-person="groom"><div class="portrait" id="portraitGroom"></div><h3 id="groomName"></h3><p class="parents" id="groomParents"></p></div><div class="couple-card" data-person="bride"><div class="portrait" id="portraitBride"></div><h3 id="brideName"></h3><p class="parents" id="brideParents"></p></div></div><p style="text-align:center;font-family:var(--script);font-size:40px;color:#c98a8a;margin:18px 0 0" id="introNames"></p><div style="margin-top:20px" id="storyWrap"><span class="eyebrow">Cerita Kami</span><h2 class="sec" style="font-size:30px">Kisah Cinta Kami</h2><div class="timeline"><div class="tl" id="storyChapter1"><div class="chapter">Bab 1</div><h3 id="storyTitle1">Ditakdirkan Bertemu</h3><p id="storyText1">Dari ribuan kemungkinan di dunia ini, Tuhan memilih mempertemukan dua hati pada waktu yang paling tepat — bukan kebetulan, tapi takdir yang ditulis dengan indah.</p></div><div class="tl" id="storyChapter2"><div class="chapter">Bab 2</div><h3 id="storyTitle2">Cerita Yang Kami Tulis</h3><p id="loveStoryText"></p></div><div class="tl" id="storyChapter3"><div class="chapter">Bab 3</div><h3 id="storyTitle3">Menuju Halal</h3><p id="storyText3">Dan kini, di hadapan keluarga dan sahabat tercinta, kami siap mengucapkan janji suci — untuk tumbuh bersama, dalam suka dan duka, sampai akhir hayat.</p></div></div><div class="story-sign" id="loveStorySign"></div></div></div></div>
   </section>
   <!-- ACARA -->
   <section class="section sec-acara" id="acara">
