@@ -1,11 +1,34 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<!-- EXC-08 — FIX (Samudra Cinta)
+- FIX JUDUL/TAB: <title> + meta description dibersihkan dari nama template.
+  Hero crown "Samudra Cinta" -> "The Wedding of".
+- FIX HERO: hapus <div class="amp"> duplikat — h1 sudah berisi "Nama & Nama",
+  jadi "&" kedua bikin hero nampilin "&" dua kali.
+- FIX TYPO: "Kepada Yth;" -> "Kepada Yth." di kartu tamu cover.
+- FIX PREVIEW: previewId sekarang baca ?preview= ATAU ?id= (sebelumnya
+  hanya ?preview=, jadi preview via ?id= jatuh ke demo).
+- FIX LOVE STORY: sekarang baca 6 kolom editor (loveStoryTitle1/2/3 +
+  loveStory1/2/3) dipetakan ke Bab I/II/III. Sebelumnya hanya baca 1 kolom
+  loveStory untuk Bab II, jadi Bab 1 & 3 yang diisi di editor tidak tampil.
+  Mode di-infer dari 6 kolom juga. Demo pakai 6 kolom.
+- FIX UCAPAN: urutan dibalik (terbaru dulu), konsisten dengan template EXC lain.
+- FIX SALIN REKENING: kalau rekening belum diisi, tombol Salin tidak lagi
+  menyalin teks placeholder "Informasi rekening belum tersedia".
+- FIX KEYBOARD: tombol panah kiri/kanan tidak lagi pindah halaman saat
+  sedang mengetik di input/textarea RSVP.
+- FIX BACKGROUND: sea-bg sekarang pakai foto galeri customer (foto pertama /
+  coverUrl) — sebelumnya selalu exc08/bg.jpg template, jadi background
+  ketinggalan. Kalau tidak ada foto customer, balik ke exc08/bg.jpg.
+  Foto customer digelapin (class has-photo) biar teks krem tetap kebaca.
+- CATATAN: kalau loveStoryMode = hidden, halaman Cerita jadi kosong tapi
+  tetap ada di swipe (9 halaman) — by design swipe, bukan bug data. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b2e3a">
-<meta name="description" content="Undangan pernikahan digital SAHDONG — EXC-08 Samudra Cinta. Sedalam laut, setulus janji — untuk hari paling indah dalam hidup Anda.">
-<title>Undangan Pernikahan | SAHDONG — EXC-08 Samudra Cinta</title>
+<meta name="description" content="Undangan pernikahan digital SAHDONG — Sedalam laut, setulus janji — untuk hari paling indah dalam hidup Anda.">
+<title>Undangan Pernikahan | SAHDONG</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&family=Great+Vibes&family=Marcellus&display=swap" rel="stylesheet">
@@ -16,6 +39,9 @@
 /* ===== BACKGROUND : exc08/bg.jpg + lapisan laut ===== */
 .sea-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--deep)}
 .sea-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;filter:brightness(.9) saturate(1.05)}
+/* FIX BACKGROUND: foto galeri customer digelapin biar teks krem tetap kebaca */
+.sea-bg.has-photo img{filter:brightness(.6) saturate(1.05)}
+.sea-bg.has-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,34,45,.5),rgba(7,34,45,.65))}
 main{position:relative;z-index:1}
 .glass{background:rgba(253,251,244,.78);backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.1);border:1px solid rgba(212,184,120,.6);border-radius:18px;padding:30px 22px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
 .eyebrow{display:inline-block;background:linear-gradient(90deg,#a9853c,#d4b878,#a9853c);color:#fff;font-size:10px;letter-spacing:.32em;text-transform:uppercase;padding:9px 20px;border-radius:100px;font-weight:500;font-family:var(--royal)}
@@ -215,7 +241,7 @@ option{color:#10222b}
     </div>
     <div>
       <div class="guest-card">
-        <div class="to">Kepada Yth;<br>Bapak/Ibu/Saudara/i</div>
+        <div class="to">Kepada Yth.<br>Bapak/Ibu/Saudara/i</div>
         <div class="guest" id="guestRecipient">Nama Tamu</div>
         <div class="to">Di Tempat</div>
       </div>
@@ -231,7 +257,7 @@ option{color:#10222b}
 <audio id="audioPlayer" loop preload="none"></audio>
 
 <main id="invitationContent" hidden><div class="swipe-viewport" id="swipeViewport"><div class="swipe-track" id="swipeTrack">
-  <section class="page hero-page" id="sec-home"><div class="hero"><img class="bg" id="coverPhoto" alt=""><div class="hero-frame"></div><div class="hero-inner"><div class="crown">✦ Samudra Cinta ✦</div><h1 id="heroNames"></h1><div class="amp">&amp;</div><p class="date" id="heroDate"></p><div class="scroll">SWIPE KE KIRI UNTUK LANJUT →</div></div></div></section>
+  <section class="page hero-page" id="sec-home"><div class="hero"><img class="bg" id="coverPhoto" alt=""><div class="hero-frame"></div><div class="hero-inner"><div class="crown">✦ The Wedding of ✦</div><h1 id="heroNames"></h1><p class="date" id="heroDate"></p><div class="scroll">SWIPE KE KIRI UNTUK LANJUT →</div></div></div></section>
 
   <section class="page" data-bg="1"><div class="wrap" style="text-align:center"><div class="glass">
     <span class="eyebrow">Dengan Penuh Syukur</span>
@@ -260,9 +286,9 @@ option{color:#10222b}
   <section class="page" id="sec-story" data-bg="4"><div class="wrap"><div class="glass">
     <div style="text-align:center"><span class="eyebrow">Cerita Kami</span><h2 class="sec">Arus yang Mempertemukan<span class="dot">.</span></h2><p class="sec-sub">Dari permukaan, sampai samudra</p></div>
     <div class="timeline">
-      <div class="tl"><div class="chapter">Bab I · Permukaan</div><h3>Pertama Kali Bertemu</h3><p>Dari ribuan kemungkinan di dunia ini, Tuhan memilih mempertemukan dua hati pada waktu yang paling tepat — bukan kebetulan, tapi takdir yang ditulis dengan indah.</p></div>
-      <div class="tl"><div class="chapter">Bab II · Arus</div><h3>Cerita Yang Kami Tulis</h3><p id="loveStoryText"></p></div>
-      <div class="tl"><div class="chapter">Bab III · Samudra</div><h3>Menuju Halal</h3><p>Dan kini, di hadapan keluarga dan sahabat tercinta, kami siap mengucapkan janji suci — untuk berjalan bersama, dalam suka dan duka, sampai akhir hayat.</p></div>
+      <div class="tl"><div class="chapter">Bab I · Permukaan</div><h3 id="loveStoryHeading1">Pertama Kali Bertemu</h3><p id="loveStoryContent1">Dari ribuan kemungkinan di dunia ini, Tuhan memilih mempertemukan dua hati pada waktu yang paling tepat — bukan kebetulan, tapi takdir yang ditulis dengan indah.</p></div>
+      <div class="tl"><div class="chapter">Bab II · Arus</div><h3 id="loveStoryHeading2">Cerita Yang Kami Tulis</h3><p id="loveStoryText"></p></div>
+      <div class="tl"><div class="chapter">Bab III · Samudra</div><h3 id="loveStoryHeading3">Menuju Halal</h3><p id="loveStoryContent3">Dan kini, di hadapan keluarga dan sahabat tercinta, kami siap mengucapkan janji suci — untuk berjalan bersama, dalam suka dan duka, sampai akhir hayat.</p></div>
     </div>
     <div class="story-sign" id="loveStorySign"></div>
   </div></div></section>
@@ -313,7 +339,7 @@ option{color:#10222b}
 (() => {
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
-const previewId = (params.get("preview") || "").trim();
+const previewId = (params.get("preview") || params.get("id") || "").trim();
 const slugFromPath = location.pathname.startsWith("/u/") ? decodeURIComponent(location.pathname.replace("/u/", "").split("/")[0] || "") : "";
 const slug = (params.get("slug") || slugFromPath || "").trim();
 const guest = params.get("to");
@@ -406,9 +432,22 @@ function renderInvitation(invitation, data, groom, bride, isDemo=false){
    text("receptionVenue", rec.venue); text("receptionAddress", rec.address);
    [["akadMapsButton", data.akadMapsUrl, akad],["receptionMapsButton", data.receptionMapsUrl, rec]].forEach(([id,url,loc])=>{ const el = $(id); if(!el) return; const q = [loc && loc.venue, loc && loc.address].filter(Boolean).join(", "); const fallback = q ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q) : ""; const finalUrl = validMapUrl(url) ? url : fallback; if(finalUrl){ el.href = finalUrl; el.hidden = false; } });
    const storySection = $("sec-story");
-   const mode = String(data.loveStoryMode || "").trim() || (data.loveStory ? "custom" : "template");
+   const has6Story = !!(data.loveStoryTitle1 || data.loveStory1 || data.loveStoryTitle2 || data.loveStory2 || data.loveStoryTitle3 || data.loveStory3);
+   const mode = String(data.loveStoryMode || "").trim() || (has6Story || data.loveStory ? "custom" : "template");
    if(mode === "hidden"){ if(storySection) storySection.hidden = true; }
-   else { if(storySection) storySection.hidden = false; const story = mode === "custom" ? String(data.loveStory || "").trim() : ""; text("loveStoryText", story || "Dari sebuah perkenalan yang sederhana, Tuhan menulis cerita yang indah. Hari ini, kami siap menulis bab berikutnya — bersama, selamanya."); }
+   else {
+     if(storySection) storySection.hidden = false;
+     const useCustom = mode === "custom";
+     const D1_T = "Pertama Kali Bertemu", D1_C = "Dari ribuan kemungkinan di dunia ini, Tuhan memilih mempertemukan dua hati pada waktu yang paling tepat — bukan kebetulan, tapi takdir yang ditulis dengan indah.";
+     const D2_T = "Cerita Yang Kami Tulis", D2_C = "Dari sebuah perkenalan yang sederhana, Tuhan menulis cerita yang indah. Hari ini, kami siap menulis bab berikutnya — bersama, selamanya.";
+     const D3_T = "Menuju Halal", D3_C = "Dan kini, di hadapan keluarga dan sahabat tercinta, kami siap mengucapkan janji suci — untuk berjalan bersama, dalam suka dan duka, sampai akhir hayat.";
+     text("loveStoryHeading1", useCustom ? (data.loveStoryTitle1 || D1_T) : D1_T);
+     text("loveStoryContent1", useCustom ? (data.loveStory1 || D1_C) : D1_C);
+     text("loveStoryHeading2", useCustom ? (data.loveStoryTitle2 || D2_T) : D2_T);
+     text("loveStoryText", useCustom ? (data.loveStory2 || data.loveStory || D2_C) : D2_C);
+     text("loveStoryHeading3", useCustom ? (data.loveStoryTitle3 || D3_T) : D3_T);
+     text("loveStoryContent3", useCustom ? (data.loveStory3 || D3_C) : D3_C);
+   }
    text("loveStorySign", first + " & " + second);
    const closingText = String(data.closing || "").trim();
    text("closingText", closingText || "Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.");
@@ -421,6 +460,10 @@ function renderInvitation(invitation, data, groom, bride, isDemo=false){
    const cover = $("coverPhoto");
    if(coverUrl){ cover.src = coverUrl; } else { cover.removeAttribute("src"); cover.style.background = "#07222d"; }
    const coverImg = $("coverImg"); if(coverImg && coverUrl) coverImg.src = coverUrl;
+   /* FIX BACKGROUND: sea-bg pakai foto galeri customer (coverUrl); kalau tidak ada foto, balik ke exc08/bg.jpg */
+   const seaBg = $("seaBg"); const seaImg = seaBg ? seaBg.querySelector("img") : null;
+   if(seaImg && coverUrl){ seaImg.src = coverUrl; seaBg.classList.add("has-photo"); }
+   else if(seaImg){ seaImg.src = "https://media.sahdong.my.id/exc08/bg.jpg"; seaBg.classList.remove("has-photo"); }
    [["portraitGroom", data?.portraits?.groom, "Mempelai Pria"],["portraitBride", data?.portraits?.bride, "Mempelai Wanita"]].forEach(([id, ph, label])=>{
      const box = $(id); box.replaceChildren(); const url = getPhotoUrl(ph);
      if(url){ const im = document.createElement("img"); im.src = url; im.alt = label; im.loading = "eager"; box.append(im); }
@@ -460,7 +503,7 @@ $("shareButton").addEventListener("click", async ()=>{
    catch{ try{ await navigator.clipboard.writeText(url); toast("Link undangan disalin."); }catch{ toast("Salin link dari address bar ya."); } }
 });
 $("copyAccount").addEventListener("click", async ()=>{
-   const num = $("accountNumber").textContent.trim(); if(!num){ toast("Nomor rekening belum diisi."); return; }
+   const num = $("accountNumber").textContent.trim(); if(!num || num === "Informasi rekening belum tersedia"){ toast("Nomor rekening belum diisi."); return; }
    try{ await navigator.clipboard.writeText(num); toast("Nomor rekening disalin."); }catch{ toast("Nomor: " + num); }
 });
 
@@ -473,7 +516,7 @@ if(guest) $("rsvpName").value = guest.replace(/[<>]/g,"").slice(0,80);
 function renderGuestbookEntries(entries){
    guestbookList.replaceChildren();
    if(!entries.length){ const e = document.createElement("div"); e.className = "guestbook-empty"; e.textContent = "Belum ada ucapan. Jadilah yang pertama memberikan doa."; guestbookList.append(e); return; }
-   entries.slice(0,50).forEach(en=>{ const it = document.createElement("article"); it.className = "guestbook-item";
+   entries.slice().reverse().slice(0,50).forEach(en=>{ const it = document.createElement("article"); it.className = "guestbook-item";
      const n = document.createElement("strong"); n.textContent = en.guest_name || en.name || "Tamu";
      const m = document.createElement("p"); m.textContent = en.message || (en.attendance==="Hadir" ? "InsyaAllah hadir." : "Terima kasih atas undangannya.");
      const meta = document.createElement("small"); const att = en.attendance || ""; const cnt = en.guest_count ?? en.count ?? 1; meta.textContent = att + (att==="Hadir" ? " · " + cnt + " orang" : "");
@@ -549,7 +592,7 @@ function goToPage(i, withFx=true){
 (function buildPageDots(){ const dots = $("pageDots"); pages.forEach((_, i) => { const d = document.createElement("button"); d.type = "button"; d.setAttribute("aria-label", "Ke halaman " + PAGE_NAMES[i]); d.addEventListener("click", () => goToPage(i)); dots.appendChild(d); }); })();
 $("pagePrev").addEventListener("click", () => goToPage(pageIndex-1));
 $("pageNext").addEventListener("click", () => goToPage(pageIndex+1));
-document.addEventListener("keydown", e => { if(e.key === "ArrowRight") goToPage(pageIndex+1); if(e.key === "ArrowLeft") goToPage(pageIndex-1); });
+document.addEventListener("keydown", e => { if(e.target && e.target.closest && e.target.closest("input,textarea,select,[contenteditable]")) return; if(e.key === "ArrowRight") goToPage(pageIndex+1); if(e.key === "ArrowLeft") goToPage(pageIndex-1); });
 (function pageSwipe(){
   const vp = $("swipeViewport"); let sx = 0, sy = 0, dragging = false, locked = false;
   function isInteractive(el){ return !!el.closest("input,textarea,select,button,a,.lightbox"); }
@@ -576,7 +619,7 @@ async function loadInvitation(){
      }catch(e){ console.error("PREVIEW ERROR:", e); showUnavailable(e.message || "Pratinjau undangan gagal dimuat."); return; }
    }
    if(!slug){
-     const demoData = {music:{mode:"catalog",key:"catalog/01-cinta-terakhir.mp3"}, groom:"Rizky Pratama", bride:"Aulia Putri", coupleOrder:"groom_first", groomFather:"Bapak Ahmad", groomMother:"Ibu Siti", brideFather:"Bapak Hendra", brideMother:"Ibu Rina", akadDate:"2027-06-20", akadTime:"08:00", akadVenue:"Masjid Agung Al-Ikhlas", akadAddress:"Jl. Melati No. 12, Bandung", akadMapsUrl:"", receptionDate:"2027-06-20", receptionTime:"11:00", receptionVenue:"Gedung Sasono Utomo", receptionAddress:"Jl. Kenanga No. 8, Bandung", receptionMapsUrl:"", loveStory:"Dari sebuah perkenalan yang sederhana, Tuhan menulis cerita yang indah. Hari ini, kami siap menulis bab berikutnya — bersama, selamanya.", bankName:"Bank BCA", accountNumber:"123 456 7890", accountOwner:"a.n. Rizky Pratama"};
+     const demoData = {music:{mode:"catalog",key:"catalog/01-cinta-terakhir.mp3"}, groom:"Rizky Pratama", bride:"Aulia Putri", coupleOrder:"groom_first", groomFather:"Bapak Ahmad", groomMother:"Ibu Siti", brideFather:"Bapak Hendra", brideMother:"Ibu Rina", akadDate:"2027-06-20", akadTime:"08:00", akadVenue:"Masjid Agung Al-Ikhlas", akadAddress:"Jl. Melati No. 12, Bandung", akadMapsUrl:"", receptionDate:"2027-06-20", receptionTime:"11:00", receptionVenue:"Gedung Sasono Utomo", receptionAddress:"Jl. Kenanga No. 8, Bandung", receptionMapsUrl:"", loveStoryTitle1:"Pertama Kali Bertemu", loveStory1:"Dari ribuan kemungkinan di dunia ini, Tuhan memilih mempertemukan dua hati pada waktu yang paling tepat — bukan kebetulan, tapi takdir yang ditulis dengan indah.", loveStoryTitle2:"Cerita Yang Kami Tulis", loveStory2:"Dari sebuah perkenalan yang sederhana, Tuhan menulis cerita yang indah. Hari ini, kami siap menulis bab berikutnya — bersama, selamanya.", loveStoryTitle3:"Menuju Halal", loveStory3:"Dan kini, di hadapan keluarga dan sahabat tercinta, kami siap mengucapkan janji suci — untuk berjalan bersama, dalam suka dan duka, sampai akhir hayat.", bankName:"Bank BCA", accountNumber:"123 456 7890", accountOwner:"a.n. Rizky Pratama"};
      demoData.gallery = Array.from({length: 20}, (_, i) => ({url:"https://media.sahdong.my.id/demo/gallery/foto-" + String(i+1).padStart(2,"0") + ".jpg"}));
      demoData.portraits = {groom:{url:"https://media.sahdong.my.id/demo/mempelai/pria.jpg"}, bride:{url:"https://media.sahdong.my.id/demo/mempelai/wanita.jpg"}};
      renderInvitation(null, demoData, demoData.groom, demoData.bride, true); renderGuestbook(); return;
