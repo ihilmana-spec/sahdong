@@ -22,6 +22,9 @@
   coverUrl) — sebelumnya selalu exc08/bg.jpg template, jadi background
   ketinggalan. Kalau tidak ada foto customer, balik ke exc08/bg.jpg.
   Foto customer digelapin (class has-photo) biar teks krem tetap kebaca.
+- FIX BACKGROUND SLIDESHOW: bg ganti-ganti foto galeri tiap 8 detik
+  (fade 1.2 detik, foto berikutnya di-preload dulu biar tidak kedip).
+  Kalau galeri < 2 foto, bg diam di foto pertama / bg.jpg.
 - CATATAN: kalau loveStoryMode = hidden, halaman Cerita jadi kosong tapi
   tetap ada di swipe (9 halaman) — by design swipe, bukan bug data. -->
 <meta charset="UTF-8">
@@ -38,7 +41,7 @@
 .wrap{max-width:520px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
 /* ===== BACKGROUND : exc08/bg.jpg + lapisan laut ===== */
 .sea-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--deep)}
-.sea-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;filter:brightness(.9) saturate(1.05)}
+.sea-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;filter:brightness(.9) saturate(1.05);transition:opacity 1.2s ease}
 /* FIX BACKGROUND: foto galeri customer digelapin biar teks krem tetap kebaca */
 .sea-bg.has-photo img{filter:brightness(.6) saturate(1.05)}
 .sea-bg.has-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,34,45,.5),rgba(7,34,45,.65))}
@@ -409,6 +412,26 @@ $("lightboxNext").addEventListener("click", e => { e.stopPropagation(); galleryL
 $("lightboxClose").addEventListener("click", closeLightbox);
 $("lightbox").addEventListener("click", e => { if(e.target === $("lightbox")) closeLightbox(); });
 
+/* FIX BACKGROUND SLIDESHOW: bg ganti-ganti foto galeri tiap 8 detik */
+let bgSlideTimer = null, bgSlideIndex = 0;
+function startBgSlideshow(){
+  if(bgSlideTimer){ clearInterval(bgSlideTimer); bgSlideTimer = null; }
+  bgSlideIndex = 0;
+  if(galleryPhotos.length < 2) return;
+  bgSlideTimer = setInterval(() => {
+    if(document.hidden) return;
+    const seaBg = $("seaBg"); const seaImg = seaBg ? seaBg.querySelector("img") : null;
+    if(!seaImg) return;
+    const next = (bgSlideIndex + 1) % galleryPhotos.length;
+    const pre = new Image(); pre.src = galleryPhotos[next];
+    pre.onload = () => {
+      bgSlideIndex = next;
+      seaImg.style.opacity = "0";
+      setTimeout(() => { seaImg.src = galleryPhotos[bgSlideIndex]; seaImg.style.opacity = ".9"; }, 1200);
+    };
+  }, 8000);
+}
+
 /* ---------- RENDER ---------- */
 function renderInvitation(invitation, data, groom, bride, isDemo=false){
    if(invitation && invitation.music && !data.music) data.music = invitation.music;
@@ -464,6 +487,7 @@ function renderInvitation(invitation, data, groom, bride, isDemo=false){
    const seaBg = $("seaBg"); const seaImg = seaBg ? seaBg.querySelector("img") : null;
    if(seaImg && coverUrl){ seaImg.src = coverUrl; seaBg.classList.add("has-photo"); }
    else if(seaImg){ seaImg.src = "https://media.sahdong.my.id/exc08/bg.jpg"; seaBg.classList.remove("has-photo"); }
+   startBgSlideshow();
    [["portraitGroom", data?.portraits?.groom, "Mempelai Pria"],["portraitBride", data?.portraits?.bride, "Mempelai Wanita"]].forEach(([id, ph, label])=>{
      const box = $(id); box.replaceChildren(); const url = getPhotoUrl(ph);
      if(url){ const im = document.createElement("img"); im.src = url; im.alt = label; im.loading = "eager"; box.append(im); }
