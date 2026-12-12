@@ -1,0 +1,587 @@
+<!-- PESAN EXC-74000 TANPA-CORET — FIX PRM-11/12: cuma regex validateTemplate yang diubah (01-10 -> 01-99). Harga EXC 74000 dipertahankan, sisanya byte-per-byte sama dengan versi 4 hari lalu. -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pemesanan Undangan - SAHDONG</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background: #f5f6fa;
+      color: #252525;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      margin: 40px auto;
+      padding: 28px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 5px 25px rgba(0,0,0,.06);
+    }
+
+    .brand {
+      text-align: center;
+      font-size: 27px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: #9b7653;
+    }
+
+    h1 {
+      margin: 12px 0 8px;
+      text-align: center;
+      font-size: 23px;
+    }
+
+    .subtitle {
+      margin: 0 0 25px;
+      text-align: center;
+      color: #777;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+.section {
+      padding: 20px;
+      background: #faf8f5;
+      border: 1px solid #eee5db;
+      border-radius: 12px;
+    }
+
+    .label {
+      display: block;
+      margin-bottom: 8px;
+      color: #777;
+      font-size: 13px;
+    }
+
+    .template-code {
+      font-size: 25px;
+      font-weight: bold;
+      color: #8b6849;
+    }
+
+    .package-name {
+      margin-top: 22px;
+      font-size: 19px;
+      font-weight: bold;
+    }
+
+    .price {
+      margin-top: 8px;
+      font-size: 29px;
+      font-weight: bold;
+      color: #292929;
+    }
+
+
+    .duration {
+      margin-top: 5px;
+      color: #777;
+      font-size: 14px;
+    }
+
+    .field {
+      margin-top: 20px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      color: #444;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ddd2c4;
+      border-radius: 9px;
+      font: inherit;
+      font-size: 15px;
+      background: #fff;
+    }
+
+    .field input:focus {
+      outline: 2px solid #e6d4b5;
+      border-color: #9b7653;
+    }
+
+    .field small {
+      display: block;
+      margin-top: 7px;
+      color: #888;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .notice {
+      margin: 20px 0;
+      padding: 13px;
+      border-radius: 9px;
+      background: #f4f5f7;
+      color: #666;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 9px;
+      background: #9b7653;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .message {
+      display: none;
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 9px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .error {
+      display: block;
+      background: #fff0f0;
+      color: #b42318;
+    }
+
+    .success {
+      display: block;
+      background: #edf8f0;
+      color: #216e39;
+    }
+
+    .success a {
+      display: inline-block;
+      margin-top: 10px;
+      color: #216e39;
+      font-weight: bold;
+    }
+
+    .pay-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border: 1px solid #cfe3d2;
+      border-radius: 12px;
+      background: #edf8f0;
+      text-align: center;
+    }
+
+    .pay-panel h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: #216e39;
+    }
+
+    .pay-panel p {
+      margin: 0 0 14px;
+      color: #3c5c47;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .pay-panel .pay-total {
+      font-size: 24px;
+      font-weight: bold;
+      color: #1c1c1c;
+    }
+
+    .back {
+      display: block;
+      margin-top: 22px;
+      text-align: center;
+      color: #777;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        margin: 10px auto;
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <div class="brand">SAHDONG</div>
+
+    <h1>Konfirmasi Pesanan</h1>
+
+    <p class="subtitle">
+      Periksa template dan paket undangan sebelum melanjutkan pemesanan.
+    </p>
+
+    <div class="section">
+      <span class="label">Template yang dipilih</span>
+      <div class="template-code" id="templateCode">Memuat...</div>
+
+      <div class="package-name" id="packageName">-</div>
+      <div class="price" id="packagePrice">-</div>
+      <div class="duration" id="packageDuration">-</div>
+    </div>
+
+    <div class="field">
+      <label for="invitationTitle">Judul Undangan</label>
+      <input
+        id="invitationTitle"
+        type="text"
+        maxlength="150"
+        placeholder="Contoh: Pernikahan Andi &amp; Sinta"
+        autocomplete="off"
+      >
+      <small>
+        Judul ini tampil di editor dan jadi nama undangan kamu.
+        Nanti tetap bisa diubah di editor sebelum diterbitkan.
+      </small>
+    </div>
+
+    <div class="notice">
+      Paket dan harga ditentukan otomatis berdasarkan template.
+      Masa aktif undangan baru dimulai ketika Anda menekan tombol
+      <strong>Terbitkan Undangan</strong> setelah pembayaran lunas
+      dan data undangan selesai diisi.
+    </div>
+
+    <button id="orderButton" disabled>
+      Memeriksa akun...
+    </button>
+
+    <div id="payPanel" class="pay-panel">
+      <h2>Pesanan Berhasil Dibuat</h2>
+      <p>
+        Nomor pesanan: <strong id="payOrderNumber">-</strong><br>
+        Total pembayaran: <span class="pay-total" id="payOrderAmount">-</span><br>
+        Selesaikan pembayaran untuk membuka editor undangan.
+      </p>
+      <p style="margin: 0; color: #3c5c47; font-size: 13px;">
+        Klik tombol hijau di atas untuk lanjut ke pembayaran.
+      </p>
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <a href="/template/" class="back">
+      ← Kembali ke katalog template
+    </a>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const templateCode = (params.get("template") || "").trim().toUpperCase();
+
+    const templateElement = document.getElementById("templateCode");
+    const packageNameElement = document.getElementById("packageName");
+    const packagePriceElement = document.getElementById("packagePrice");
+    const packageDurationElement = document.getElementById("packageDuration");
+    const orderButton = document.getElementById("orderButton");
+    const messageElement = document.getElementById("message");
+    const titleInput = document.getElementById("invitationTitle");
+    const payPanel = document.getElementById("payPanel");
+    const payOrderNumber = document.getElementById("payOrderNumber");
+    const payOrderAmount = document.getElementById("payOrderAmount");
+
+    const PACKAGES = {
+      BSC: {
+        name: "Paket Basic",
+        price: 25000,
+        duration: "3 bulan"
+      },
+      PRM: {
+        name: "Paket Premium",
+        price: 45000,
+        duration: "6 bulan"
+      },
+      EXC: {
+        name: "Paket Exclusive",
+        price: 74000,
+        duration: "12 bulan"
+      }
+    };
+
+    let selectedPackage = null;
+    let savedInvitationId = null;
+    let savedOrder = null;
+    let paymentUrl = "";
+    let isSubmitting = false;
+
+    function showMessage(message, type) {
+      messageElement.className = "message " + type;
+      messageElement.textContent = message;
+    }
+
+    function formatRupiah(amount) {
+      return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+      }).format(amount);
+    }
+
+    function getInvitationTitle() {
+      return (titleInput.value || "").trim();
+    }
+
+    function validateTemplate() {
+      const match = templateCode.match(
+        /^(BSC|PRM|EXC)-(0[1-9]|[1-9][0-9])$/
+      );
+
+      if (!match) {
+        templateElement.textContent = "Tidak valid";
+        packageNameElement.textContent = "Template tidak ditemukan";
+        packagePriceElement.textContent = "-";
+        packageDurationElement.textContent = "-";
+
+        showMessage(
+          "Kode template tidak valid. Silakan pilih template melalui katalog SAHDONG.",
+          "error"
+        );
+
+        orderButton.disabled = true;
+        return false;
+      }
+
+      selectedPackage = PACKAGES[match[1]];
+
+      templateElement.textContent = templateCode;
+      packageNameElement.textContent = selectedPackage.name;
+      packagePriceElement.textContent = formatRupiah(
+        selectedPackage.price
+      );
+      packageDurationElement.textContent =
+        "Masa aktif: " + selectedPackage.duration;
+
+      return true;
+    }
+
+    async function checkLogin() {
+      try {
+        const response = await fetch("/api/me", {
+          credentials: "same-origin"
+        });
+
+        if (!response.ok) {
+          const redirect = encodeURIComponent(
+            window.location.pathname + window.location.search
+          );
+
+          window.location.href =
+            "/login.html?redirect=" + redirect;
+
+          return false;
+        }
+
+        const data = await response.json();
+
+        if (data.success === false || !data.user) {
+          const redirect = encodeURIComponent(
+            window.location.pathname + window.location.search
+          );
+
+          window.location.href =
+            "/login.html?redirect=" + redirect;
+
+          return false;
+        }
+
+        return true;
+
+      } catch (error) {
+        showMessage(
+          "Tidak dapat memeriksa akun. Periksa koneksi internet Anda.",
+          "error"
+        );
+
+        return false;
+      }
+    }
+
+    function showPayment(order) {
+      // Cadangan judul asli: halaman detail baca ini kalau server
+      // ternyata nyimpen title = kode template.
+      try {
+        sessionStorage.setItem(
+          "sahdong_invitation_title",
+          getInvitationTitle()
+        );
+        sessionStorage.setItem("sahdong_template_code", templateCode);
+        sessionStorage.setItem("sahdong_order_id", String(order.id));
+      } catch (e) { /* abaikan kalau storage diblokir */ }
+      savedOrder = order;
+      paymentUrl =
+        "/detail-pesanan.html?id=" + encodeURIComponent(order.id) +
+        "&template=" + encodeURIComponent(templateCode);
+
+      payOrderNumber.textContent = order.order_number || "-";
+      payOrderAmount.textContent = formatRupiah(order.amount);
+      payPanel.style.display = "block";
+
+      // Tombol utama berubah jadi tombol pembayaran — pelanggan
+      // tidak perlu bingung cari link di teks kecil lagi.
+      orderButton.disabled = false;
+      orderButton.textContent = "Lanjut ke Pembayaran →";
+      orderButton.style.background = "#287a45";
+
+      payPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    async function createOrder() {
+      // Kalau pesanan sudah dibuat, tombol ini = tombol bayar.
+      if (paymentUrl) {
+        window.location.href = paymentUrl;
+        return;
+      }
+
+      if (isSubmitting) return;
+
+      // Judul undangan wajib — tanpa ini editor kebuka dengan judul kosong.
+      const invitationTitle = getInvitationTitle();
+      if (!invitationTitle) {
+        showMessage(
+          "Isi dulu Judul Undangan, contoh: Pernikahan Andi & Sinta.",
+          "error"
+        );
+        titleInput.focus();
+        return;
+      }
+
+      isSubmitting = true;
+      orderButton.disabled = true;
+      orderButton.textContent = "Memproses pesanan...";
+      messageElement.className = "message";
+      messageElement.textContent = "";
+
+      try {
+        // Buat draft undangan hanya sekali.
+        if (!savedInvitationId) {
+          const invitationResponse = await fetch(
+            "/api/invitations",
+            {
+              method: "POST",
+              credentials: "same-origin",
+              headers: {
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify({
+                template_code: templateCode,
+                title: invitationTitle
+              })
+            }
+          );
+
+          const invitationData = await invitationResponse.json();
+
+          if (!invitationResponse.ok || !invitationData.success) {
+            throw new Error(
+              invitationData.message ||
+              "Gagal membuat data undangan."
+            );
+          }
+
+          savedInvitationId =
+            invitationData.invitation?.id ||
+            invitationData.id;
+
+          // Simpan judul langsung setelah draft kebuat.
+          try {
+            sessionStorage.setItem(
+              "sahdong_invitation_title",
+              invitationTitle
+            );
+            sessionStorage.setItem("sahdong_template_code", templateCode);
+          } catch (e) { /* abaikan kalau storage diblokir */ }
+
+          if (!savedInvitationId) {
+            throw new Error(
+              "ID undangan tidak ditemukan dari server."
+            );
+          }
+        }
+
+        // Paket dan harga ditentukan oleh server dari template.
+        const orderResponse = await fetch("/api/orders", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            invitation_id: savedInvitationId
+          })
+        });
+
+        const orderData = await orderResponse.json();
+
+        if (!orderResponse.ok || !orderData.success) {
+          throw new Error(
+            orderData.message ||
+            "Gagal membuat pesanan."
+          );
+        }
+
+        const order = orderData.order || orderData.existing_order;
+
+        if (!order || !order.id) {
+          throw new Error("Data pesanan tidak ditemukan dari server.");
+        }
+
+        messageElement.className = "message success";
+        messageElement.textContent =
+          "Pesanan berhasil dibuat. Silakan lanjut ke pembayaran.";
+        showPayment(order);
+
+      } catch (error) {
+        showMessage(
+          error.message || "Terjadi kesalahan saat membuat pesanan.",
+          "error"
+        );
+
+        orderButton.disabled = false;
+        orderButton.textContent = "Coba Lagi";
+        isSubmitting = false;
+      }
+    }
+
+    async function initialize() {
+      if (!validateTemplate()) return;
+
+      const loggedIn = await checkLogin();
+
+      if (!loggedIn) return;
+
+      orderButton.disabled = false;
+      orderButton.textContent = "Buat Pesanan & Lanjut ke Pembayaran";
+
+      orderButton.addEventListener("click", createOrder);
+    }
+
+    initialize();
+  </script>
+
+</body>
+</html>
