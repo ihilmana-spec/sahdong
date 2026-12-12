@@ -478,7 +478,7 @@ footer a{color:#8a6d3b}
   <div class="catalog-cta-copy">
     <span class="catalog-kicker">KOLEKSI LENGKAP SAHDONG</span>
     <h3>Masih banyak desain cantik lainnya.</h3>
-    <p>Jelajahi 25 template undangan dari paket Basic hingga Exclusive. Pilih desain favoritmu dan mulai buat undangan sendiri.</p>
+    <p>Jelajahi 30 template undangan dari paket Basic hingga Exclusive. Pilih desain favoritmu dan mulai buat undangan sendiri.</p>
   </div>
   <a class="catalog-cta-btn" href="/template">Lihat Katalog Lengkap <span aria-hidden="true">→</span></a>
 </div>
@@ -495,7 +495,7 @@ footer a{color:#8a6d3b}
 <div class="plans">
 <div class="plan"><span class="promo-badge">PROMO</span><h4>Basic</h4><p class="price-old">awalnya Rp46.000</p><div class="price-new">Rp25.000</div><div class="dur">Per undangan &middot; aktif 3 bulan</div><ul><li>Template Basic (12 template)</li><li>Galeri 6 foto</li><li>RSVP tamu</li><li>Link tamu personal</li><li>Google Maps</li></ul><a class="btn-contoh" href="/register.html">Pilih Basic</a></div>
 <div class="plan hot"><span class="promo-badge">PROMO</span><h4>Premium</h4><p class="price-old">awalnya Rp82.000</p><div class="price-new">Rp45.000</div><div class="dur">Per undangan &middot; aktif 6 bulan</div><ul><li>Semua di Basic</li><li>Template Premium (10 template)</li><li>Galeri 12 foto</li><li>Musik latar</li><li>Love Story</li><li>Amplop digital</li></ul><a class="btn-contoh" href="/register.html">Pilih Premium</a></div>
-<div class="plan"><span class="promo-badge">PROMO</span><h4>Exclusive</h4><p class="price-old">awalnya Rp135.000</p><div class="price-new">Rp74.000</div><div class="dur">Per undangan &middot; aktif 12 bulan</div><ul><li>Semua di Premium</li><li>Template Exclusive (3 template)</li><li>Galeri 20 foto</li><li>Musik latar</li><li>Love Story</li><li>Amplop digital</li><li>Desain paling premium</li></ul><a class="btn-contoh" href="/register.html">Pilih Exclusive</a></div>
+<div class="plan"><span class="promo-badge">PROMO</span><h4>Exclusive</h4><p class="price-old">awalnya Rp135.000</p><div class="price-new">Rp74.000</div><div class="dur">Per undangan &middot; aktif 12 bulan</div><ul><li>Semua di Premium</li><li>Template Exclusive (8 template)</li><li>Galeri 20 foto</li><li>Musik latar</li><li>Love Story</li><li>Amplop digital</li><li>Desain paling premium</li></ul><a class="btn-contoh" href="/register.html">Pilih Exclusive</a></div>
 </div></section>
 <section id="tentang" class="about">
 <h2 class="sec-title">Tentang SAHDONG</h2><div class="sec-line"></div>
@@ -505,7 +505,7 @@ footer a{color:#8a6d3b}
 <p>Nggak perlu install aplikasi, nggak perlu cetak undangan. Tamu buka link-nya dari HP, langsung lihat undangan lengkap: jadwal akad &amp; resepsi, hitung mundur, lokasi Google Maps, RSVP, ucapan, amplop digital, dan musik latar.</p>
 <p>Setiap undangan dapat <strong>link pribadi per tamu</strong>, contohnya <code>sahdong.my.id/u/nama-tamu</code> — jadi nama tamu yang muncul di undangan otomatis sesuai yang diundang.</p>
 <ul>
-<li>25 pilihan template: Basic, Premium, dan Exclusive</li>
+<li>30 pilihan template: Basic, Premium, dan Exclusive</li>
 <li>Galeri foto: Basic 6 foto, Premium 12 foto, Exclusive 20 foto</li>
 <li>Masa aktif: Basic 3 bulan, Premium 6 bulan, Exclusive 12 bulan</li>
 <li>Musik latar: pilih dari katalog SAHDONG atau upload MP3 sendiri</li>
@@ -687,26 +687,29 @@ document.querySelectorAll('.sort').forEach(function(s){s.addEventListener('click
 <!-- RESELLER — tempel di DUA halaman, tepat sebelum </body>:
      1) homepage (GANTI snippet lama dengan yang ini)
      2) register.html (TEMPEL BARU — halaman ini selama ini enggak pernah baca ?ref=)
-     Snippet-nya sama persis di dua halaman. Yang mendarat langsung di register.html?ref=KODE
-     tetap kehitung 1 klik + ref-nya kesimpen sampai ke pesan.html. -->
+     Snippet-nya sama persis di dua halaman.
+     TANPA notice — notice dibatalin, info reseller cuma kelihatan di dashboard. -->
 <script>
-  // RESELLER: simpan kode dari ?ref= ke sessionStorage, biar kebawa sampai ke pesan.html
+  // RESELLER: simpan kode dari ?ref= ke sessionStorage, biar kebawa sampai ke register/pesan
   // + hitung 1 klik ke API track (1x per sesi browser — refresh enggak kehitung dobel).
   try {
-    const ref = new URLSearchParams(window.location.search).get("ref");
-    if (ref) {
-      const code = ref.trim().toUpperCase();
+    var params = new URLSearchParams(window.location.search);
+    var urlRef = (params.get("ref") || "").trim().toUpperCase();
+    // Kalau URL enggak bawa ?ref= tapi sesi ini udah pernah lewat referral,
+    // ref-nya tetap dipertahanin (biar kebawa dari homepage ke register).
+    var code = urlRef || (sessionStorage.getItem("sahdong_reseller_ref") || "").trim().toUpperCase();
+    if (code) {
       sessionStorage.setItem("sahdong_reseller_ref", code);
-      // Cegah dobel: kalau sesi ini udah kehitung, jangan panggil API lagi.
-      const countedKey = "sahdong_ref_counted_" + code;
-      if (!sessionStorage.getItem(countedKey)) {
-        sessionStorage.setItem(countedKey, "1");
-        // Fire-and-forget: gagal pun jangan ganggu halaman.
-        fetch("/api/reseller/track?code=" + encodeURIComponent(code), { credentials: "same-origin" }).catch(function () {});
+      // Klik cuma dihitung pas beneran datang lewat link ?ref=, bukan tiap pindah halaman.
+      if (urlRef) {
+        var countedKey = "sahdong_ref_counted_" + code;
+        if (!sessionStorage.getItem(countedKey)) {
+          sessionStorage.setItem(countedKey, "1");
+          // Fire-and-forget: gagal pun jangan ganggu halaman.
+          fetch("/api/reseller/track?code=" + encodeURIComponent(code), { credentials: "same-origin" }).catch(function () {});
+        }
       }
     }
   } catch (e) { /* abaikan kalau storage diblokir */ }
-
-
 </script>
 </body></html>
