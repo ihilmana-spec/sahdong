@@ -124,6 +124,16 @@
       </div>
     </div>
 
+    <h3 class="section-title">Pelanggan dari Link Kamu</h3>
+    <div class="card" style="padding:6px 14px">
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Nama</th><th>WhatsApp</th><th>Tanggal Daftar</th></tr></thead>
+          <tbody id="accountsBody"><tr><td colspan="3" class="empty">Belum ada pelanggan dari link kamu.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
     <h3 class="section-title">Ajukan Payout</h3>
     <div class="card">
       <div id="payoutAlert" class="alert info">Payout ditransfer manual oleh admin SAHDONG ke rekening kamu setelah pengajuan disetujui.</div>
@@ -202,6 +212,13 @@
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
     });
   }
+  // WA -> link wa.me biar reseller bisa chat langsung. 08... diubah jadi 62...
+  function waLink(wa){
+    var digits = String(wa || '').replace(/\D/g, '');
+    if(!digits) return '';
+    if(digits.charAt(0) === '0') digits = '62' + digits.slice(1);
+    return 'https://wa.me/' + digits;
+  }
   function badge(status){
     var s = String(status || '');
     var cls = 'gray';
@@ -253,6 +270,18 @@
       } else {
         ob.innerHTML = orders.map(function(o){
           return '<tr><td>' + esc(fmtDate(o.created_at)) + '</td><td>' + esc(o.customer) + '</td><td>' + esc(o.template) + '</td><td>' + esc(rupiah(o.price)) + '</td><td>' + esc(rupiah(o.commission)) + '</td><td>' + badge(o.status) + '</td></tr>';
+        }).join('');
+      }
+
+      var accounts = data.accounts || [];
+      var ab = document.getElementById('accountsBody');
+      if(!accounts.length){
+        ab.innerHTML = '<tr><td colspan="3" class="empty">Belum ada pelanggan dari link kamu.</td></tr>';
+      } else {
+        ab.innerHTML = accounts.map(function(a){
+          var link = waLink(a.wa);
+          var waCell = link ? '<a href="' + link + '" target="_blank" rel="noopener" style="color:var(--green);font-weight:600">' + esc(a.wa) + ' ↗</a>' : '—';
+          return '<tr><td>' + esc(a.name) + '</td><td>' + waCell + '</td><td>' + esc(fmtDate(a.created_at)) + '</td></tr>';
         }).join('');
       }
 
