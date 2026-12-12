@@ -116,6 +116,25 @@ export async function onRequestPost({ request, env }) {
       return jsonError("ID undangan wajib diisi.", 400);
     }
 
+    // --- RESELLER: baca kode reseller dari body, validasi ke tabel resellers ---
+    // Kode tidak valid / tidak ada = diabaikan (null), order tetap jalan.
+    let resellerCode = String(
+      body.reseller_code || ""
+    ).trim().toUpperCase();
+
+    if (resellerCode) {
+      const resellerCheck = await env.DB.prepare(`
+        SELECT code, active
+        FROM resellers
+        WHERE code = ?
+        LIMIT 1
+      `).bind(resellerCode).first();
+
+      if (!resellerCheck || resellerCheck.active !== 1) {
+        resellerCode = "";
+      }
+    }
+
     // Ambil template dari data undangan.
     // Paket tidak boleh ditentukan oleh input pelanggan.
     const invitation = await env.DB.prepare(`
@@ -240,16 +259,18 @@ export async function onRequestPost({ request, env }) {
         package_name,
         amount,
         status,
-        created_at
+        created_at,
+        reseller_code
       )
-      VALUES (?, ?, ?, ?, ?, ?, 'pending', CURRENT_TIMESTAMP)
+      VALUES (?, ?, ?, ?, ?, ?, 'pending', CURRENT_TIMESTAMP, ?)
     `).bind(
       orderId,
       auth.user.id,
       invitationId,
       orderNumber,
       selectedPackage.name,
-      selectedPackage.amount
+      selectedPackage.amount,
+      resellerCode || null
     );
 
     const paymentStatement = env.DB.prepare(`
