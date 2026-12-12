@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -465,6 +464,16 @@
           throw new Error(result.message || "Registrasi gagal.");
         }
 
+        // --- RESELLER AKUN: tempelin akun ini ke reseller (kalau daftar lewat link ?ref=) ---
+        // Nomor HP dari form dipakai sebagai WA biar reseller bisa follow-up bantuin.
+        // Gagal pun jangan ganggu — registrasi tetap sukses.
+        try {
+          var refCode = (new URLSearchParams(location.search).get("ref") || sessionStorage.getItem("sahdong_reseller_ref") || "").trim().toUpperCase();
+          if (refCode) {
+            fetch("/api/reseller/attribute", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: data.email, reseller_code: refCode, wa: data.phone }), keepalive: true }).catch(function(){});
+          }
+        } catch (e) { /* abaikan */ }
+
         message.className = "success";
         message.textContent =
           "Registrasi berhasil! Silakan masuk menggunakan akun kamu.";
@@ -486,27 +495,31 @@
 <!-- RESELLER — tempel di DUA halaman, tepat sebelum </body>:
      1) homepage (GANTI snippet lama dengan yang ini)
      2) register.html (TEMPEL BARU — halaman ini selama ini enggak pernah baca ?ref=)
-     Snippet-nya sama persis di dua halaman. Yang mendarat langsung di register.html?ref=KODE
-     tetap kehitung 1 klik + ref-nya kesimpen sampai ke pesan.html. -->
+     Snippet-nya sama persis di dua halaman.
+     TANPA notice — notice dibatalin, info reseller cuma kelihatan di dashboard. -->
 <script>
-  // RESELLER: simpan kode dari ?ref= ke sessionStorage, biar kebawa sampai ke pesan.html
+  // RESELLER: simpan kode dari ?ref= ke sessionStorage, biar kebawa sampai ke register/pesan
   // + hitung 1 klik ke API track (1x per sesi browser — refresh enggak kehitung dobel).
   try {
-    const ref = new URLSearchParams(window.location.search).get("ref");
-    if (ref) {
-      const code = ref.trim().toUpperCase();
+    var params = new URLSearchParams(window.location.search);
+    var urlRef = (params.get("ref") || "").trim().toUpperCase();
+    // Kalau URL enggak bawa ?ref= tapi sesi ini udah pernah lewat referral,
+    // ref-nya tetap dipertahanin (biar kebawa dari homepage ke register).
+    var code = urlRef || (sessionStorage.getItem("sahdong_reseller_ref") || "").trim().toUpperCase();
+    if (code) {
       sessionStorage.setItem("sahdong_reseller_ref", code);
-      // Cegah dobel: kalau sesi ini udah kehitung, jangan panggil API lagi.
-      const countedKey = "sahdong_ref_counted_" + code;
-      if (!sessionStorage.getItem(countedKey)) {
-        sessionStorage.setItem(countedKey, "1");
-        // Fire-and-forget: gagal pun jangan ganggu halaman.
-        fetch("/api/reseller/track?code=" + encodeURIComponent(code), { credentials: "same-origin" }).catch(function () {});
+      // Klik cuma dihitung pas beneran datang lewat link ?ref=, bukan tiap pindah halaman.
+      if (urlRef) {
+        var countedKey = "sahdong_ref_counted_" + code;
+        if (!sessionStorage.getItem(countedKey)) {
+          sessionStorage.setItem(countedKey, "1");
+          // Fire-and-forget: gagal pun jangan ganggu halaman.
+          fetch("/api/reseller/track?code=" + encodeURIComponent(code), { credentials: "same-origin" }).catch(function () {});
+        }
       }
     }
   } catch (e) { /* abaikan kalau storage diblokir */ }
 </script>
 
-  
 </body>
 </html>
