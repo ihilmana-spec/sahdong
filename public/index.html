@@ -249,6 +249,20 @@ footer a{color:#8a6d3b}
 .footer-bottom a:hover{color:#fff;text-decoration:underline}
 @media(max-width:760px){.footer-inner{grid-template-columns:1fr 1fr;gap:26px}.site-footer{padding:36px 0 16px}}
 @media(max-width:480px){.footer-inner{grid-template-columns:1fr}.footer-bottom{justify-content:center;text-align:center}}
+/* RESELLER — banner pendaftaran reseller di bawah (setelah Kontak). Jangan dipindah ke atas. */
+.reseller-banner{margin:10px 0 34px;padding:32px 28px;border-radius:24px;background:linear-gradient(120deg,#1F4E5F 0%,#2E6B7E 55%,#8a7149 150%);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:24px;box-shadow:0 18px 38px rgba(31,62,66,.14)}
+.reseller-kicker{font-size:11px;letter-spacing:2px;font-weight:700;color:#e5c98f}
+.reseller-banner h3{font-family:Georgia,serif;font-size:clamp(24px,3vw,32px);font-weight:normal;margin:8px 0}
+.reseller-banner p{max-width:620px;font-size:14px;line-height:1.8;color:rgba(255,255,255,.85)}
+.reseller-steps{list-style:none;margin:14px 0 0;padding:0;display:flex;gap:16px;flex-wrap:wrap}
+.reseller-steps li{font-size:13px;color:rgba(255,255,255,.9)}
+.reseller-steps b{color:#e5c98f}
+.reseller-cta{display:flex;flex-direction:column;gap:10px;flex-shrink:0;align-items:center}
+.reseller-btn{display:inline-flex;align-items:center;justify-content:center;background:#f6eddd;color:#314b48;padding:14px 24px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.13);transition:transform .2s}
+.reseller-btn:hover{transform:translateY(-2px)}
+.reseller-login{font-size:13px;color:rgba(255,255,255,.85);text-decoration:underline}
+.reseller-login:hover{color:#fff}
+@media(max-width:700px){.reseller-banner{padding:24px 20px;display:block;text-align:center}.reseller-banner p{margin:0 auto}.reseller-steps{justify-content:center}.reseller-cta{margin-top:20px}}
 </style><script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -526,6 +540,23 @@ footer a{color:#8a6d3b}
 <div class="logo-item"><a class="logo-btn logo-mail" href="mailto:cs@sahdong.my.id?subject=Tanya%20soal%20undangan%20SAHDONG" aria-label="Email SAHDONG">✉</a><div class="logo-label">Email</div></div>
 </div>
 </div></section>
+<!-- RESELLER — banner pendaftaran reseller, DI BAWAH (setelah Kontak, sebelum footer). Jangan dipindah ke atas. -->
+<section id="reseller" aria-labelledby="judul-reseller"><div class="reseller-banner">
+  <div>
+    <span class="reseller-kicker">PROGRAM RESELLER SAHDONG</span>
+    <h3 id="judul-reseller">Jadi Reseller, Dapet Komisi 20%</h3>
+    <p>Bagikan link reseller kamu ke calon mempelai. Setiap ada yang order lewat link kamu, kamu dapet komisi 20% dari harga order.</p>
+    <ul class="reseller-steps">
+      <li><b>1.</b> Daftar jadi reseller</li>
+      <li><b>2.</b> Bagikan link kamu</li>
+      <li><b>3.</b> Dapet komisi tiap order</li>
+    </ul>
+  </div>
+  <div class="reseller-cta">
+    <a class="reseller-btn" href="https://wa.me/6285946647625?text=Halo%20SAHDONG%2C%20saya%20mau%20daftar%20jadi%20reseller." target="_blank" rel="noopener">Daftar Jadi Reseller →</a>
+    <a class="reseller-login" href="/reseller.html">Sudah reseller? Login di sini</a>
+  </div>
+</div></section>
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
@@ -552,6 +583,8 @@ footer a{color:#8a6d3b}
         <li><a href="/login.html" id="footerLogin">Masuk</a></li>
         <li><a href="/register.html" id="footerRegister">Daftar</a></li>
         <li><a href="/dashboard.html" id="footerDashboard" style="display:none">Dashboard</a></li>
+        <!-- RESELLER — link login reseller, selalu tampil (tidak ikut logika login customer di script bawah) -->
+        <li><a href="/reseller.html">Login Reseller</a></li>
       </ul>
     </nav>
     <div class="footer-contact">
@@ -650,5 +683,14 @@ document.querySelectorAll('.sort').forEach(function(s){s.addEventListener('click
   },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
   revealItems.forEach(function(el){revealObserver.observe(el);});
 })();
+</script>
+<!-- RESELLER — Langkah 5: simpan kode dari ?ref= ke sessionStorage, biar kebawa sampai ke pesan.html -->
+<script>
+  try {
+    const ref = new URLSearchParams(window.location.search).get("ref");
+    if (ref) {
+      sessionStorage.setItem("sahdong_reseller_ref", ref.trim().toUpperCase());
+    }
+  } catch (e) { /* abaikan kalau storage diblokir */ }
 </script>
 </body></html>
