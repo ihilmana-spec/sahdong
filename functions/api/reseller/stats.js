@@ -74,13 +74,18 @@ export async function onRequestGet({ request, env }) {
       .bind(code)
       .all();
 
-    // RESELLER AKUN: akun yang daftar lewat link reseller ini — HITUNGAN aja, tanpa data pribadi.
-    // (WA pelanggan cuma ada di dashboard admin yang pakai sesi admin, bukan di sini.)
-    let registeredAccounts = 0;
+    // RESELLER AKUN: akun pelanggan yang daftar lewat link reseller ini.
+    // WA pelanggan DITAMPILIN di dashboard reseller — reseller yang follow-up referral-nya.
+    // (Sebelumnya cuma dihitung, datanya enggak dikirim — itu yang bikin dashboard reseller
+    // enggak pernah nampilin WA. Udah dibenerin.)
+    // try/catch: kalau kolom reseller_code / wa belum ditambahin, list-nya kosong — dashboard tetap kebuka.
+    let accounts = [];
     try {
-      const row = await env.DB.prepare("SELECT COUNT(*) AS c FROM users WHERE reseller_code = ?").bind(code).first();
-      registeredAccounts = Number(row && row.c ? row.c : 0);
+      accounts = (await env.DB.prepare(
+        "SELECT id, email, full_name, wa, created_at FROM users WHERE reseller_code = ? ORDER BY created_at DESC LIMIT 200"
+      ).bind(code).all()).results || [];
     } catch {}
+    const registeredAccounts = accounts.length;
 
     const orderList = orders?.results ?? [];
     const payoutList = payouts?.results ?? [];
@@ -112,6 +117,7 @@ export async function onRequestGet({ request, env }) {
         total_payout_cair: totalPayoutCair
       },
       orders: orderList,
+      accounts: accounts.map((a) => ({ id: a.id, name: a.full_name || a.email || "", email: a.email || "", wa: a.wa || "", created_at: a.created_at })),
       payouts: payoutList
     });
 
