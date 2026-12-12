@@ -201,6 +201,7 @@ export async function onRequestPost({ request, env }) {
         orders.order_number,
         orders.amount AS order_amount,
         orders.status AS order_status,
+        orders.reseller_code AS order_reseller_code,
 
         payments.id AS payment_id,
         payments.amount AS payment_amount,
@@ -335,6 +336,64 @@ export async function onRequestPost({ request, env }) {
     }
 
     console.log("SAHDONG PAYMENT SUCCESS:", invoiceNumber);
+
+    // --- HOOK RESELLER: catat komisi kalau order ini dari reseller ---
+    // Gagal catat komisi TIDAK boleh menggagalkan notifikasi DOKU,
+    // jadi dibungkus try/catch sendiri.
+    try {
+      const resellerCode = String(record.order_reseller_code || "").trim().toUpperCase();
+
+      if (resellerCode) {
+        const reseller = await env.DB.prepare(`
+          SELECT code, active
+          FROM resellers
+          WHERE code = ?
+          LIMIT 1
+        `).bind(resellerCode).first();
+
+        if (reseller && reseller.active === 1) {
+          const existingCommission = await env.DB.prepare(`
+            SELECT id
+            FROM reseller_orders
+            WHERE order_number = ?
+            LIMIT 1
+          `).bind(invoiceNumber).first();
+
+          if (!existingCommission) {
+            const resellerCommission = Math.round(amount * 20 / 100);
+
+            try {
+              // Jalur 1: ambil nama customer + template dari tabel orders.
+              // Sesuaikan orders.customer_name / orders.template_code kalau
+              // nama kolom di tabel orders lu beda.
+              await env.DB.prepare(`
+                INSERT INTO reseller_orders
+                  (reseller_code, order_number, customer, template, price, commission, status)
+                SELECT ?, ?, orders.customer_name, orders.template_code, ?, ?, 'Komisi Tersedia'
+                FROM orders
+                WHERE orders.order_number = ?
+                LIMIT 1
+              `).bind(resellerCode, invoiceNumber, amount, resellerCommission, invoiceNumber).run();
+            } catch {
+              // Jalur 2 (fallback): kalau nama kolom di atas beda,
+              // komisi tetap tercatat, customer/template diisi kosong dulu.
+              await env.DB.prepare(`
+                INSERT INTO reseller_orders
+                  (reseller_code, order_number, customer, template, price, commission, status)
+                VALUES (?, ?, '', '', ?, ?, 'Komisi Tersedia')
+              `).bind(resellerCode, invoiceNumber, amount, resellerCommission).run();
+            }
+
+            console.log("SAHDONG RESELLER COMMISSION:", invoiceNumber, resellerCode, resellerCommission);
+          }
+        }
+      }
+    } catch (commissionError) {
+      // Komisi gagal tercatat: jangan gagalkan notifikasi DOKU.
+      // Admin bisa catat ulang manual via POST /api/reseller/order.
+      console.error("SAHDONG RESELLER COMMISSION ERROR:", commissionError);
+    }
+    // --- AKHIR HOOK RESELLER ---
 
     return jsonResponse({
       success: true,
