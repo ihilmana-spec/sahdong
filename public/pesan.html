@@ -1,4 +1,4 @@
-<!-- PESAN EXC-74000 TANPA-CORET — FIX PRM-11/12: cuma regex validateTemplate yang diubah (01-10 -> 01-99). Harga EXC 74000 dipertahankan, sisanya byte-per-byte sama dengan versi 4 hari lalu. -->
+<!-- PESAN EXC-74000 TANPA-CORET — RESELLER: kirim reseller_code dari ?ref= / sessionStorage ke /api/orders. FIX PRM-11/12: regex 01-99. Harga EXC 74000 dipertahankan. -->
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -81,7 +81,6 @@
       font-weight: bold;
       color: #292929;
     }
-
 
     .duration {
       margin-top: 5px;
@@ -293,6 +292,39 @@
   <script>
     const params = new URLSearchParams(window.location.search);
     const templateCode = (params.get("template") || "").trim().toUpperCase();
+
+    // --- RESELLER: baca kode dari ?ref= atau sessionStorage ---
+    // Prioritas: ?ref= di URL, lalu sessionStorage (disimpan homepage).
+    let resellerCode = (params.get("ref") || "").trim().toUpperCase();
+    if (!resellerCode) {
+      try {
+        resellerCode = (sessionStorage.getItem("sahdong_reseller_ref") || "").trim().toUpperCase();
+      } catch (e) { /* abaikan kalau storage diblokir */ }
+    }
+    // Kalau datang dari link reseller, simpan biar kebawa kalau user pindah halaman dulu.
+    if (resellerCode) {
+      try {
+        sessionStorage.setItem("sahdong_reseller_ref", resellerCode);
+      } catch (e) { /* abaikan kalau storage diblokir */ }
+    }
+
+    // --- RESELLER: validasi kode ke server ---
+    // Hanya hapus kode kalau server bilang jelas-jelas tidak valid.
+    // Kalau gagal / format beda, biarin kode tetap dikirim — backend (Langkah 3) yang validasi ulang.
+    async function validateResellerCode() {
+      if (!resellerCode) return;
+      try {
+        const res = await fetch("/api/reseller/validate?code=" + encodeURIComponent(resellerCode), {
+          credentials: "same-origin"
+        });
+        const data = await res.json();
+        if (data && data.valid === false) {
+          resellerCode = "";
+        }
+      } catch (e) {
+        // Gagal validasi = biarin kode tetap dikirim, backend yang cek.
+      }
+    }
 
     const templateElement = document.getElementById("templateCode");
     const packageNameElement = document.getElementById("packageName");
@@ -531,7 +563,8 @@
             "Content-Type": "application/json"
           },
           body: JSON.stringify({
-            invitation_id: savedInvitationId
+            invitation_id: savedInvitationId,
+            reseller_code: resellerCode || null
           })
         });
 
@@ -573,6 +606,8 @@
       const loggedIn = await checkLogin();
 
       if (!loggedIn) return;
+
+      await validateResellerCode();
 
       orderButton.disabled = false;
       orderButton.textContent = "Buat Pesanan & Lanjut ke Pembayaran";
