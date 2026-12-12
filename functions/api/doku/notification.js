@@ -363,14 +363,14 @@ export async function onRequestPost({ request, env }) {
             const resellerCommission = Math.round(amount * 20 / 100);
 
             try {
-              // Jalur 1: ambil nama customer + template dari tabel orders.
-              // Sesuaikan orders.customer_name / orders.template_code kalau
-              // nama kolom di tabel orders lu beda.
+              // Jalur 1 (FIX): nama customer dari invitations.title, template dari
+              // invitations.template_code (orders tidak punya 2 kolom itu).
               await env.DB.prepare(`
                 INSERT INTO reseller_orders
                   (reseller_code, order_number, customer, template, price, commission, status)
-                SELECT ?, ?, orders.customer_name, orders.template_code, ?, ?, 'Komisi Tersedia'
+                SELECT ?, ?, invitations.title, invitations.template_code, ?, ?, 'Komisi Tersedia'
                 FROM orders
+                JOIN invitations ON invitations.id = orders.invitation_id
                 WHERE orders.order_number = ?
                 LIMIT 1
               `).bind(resellerCode, invoiceNumber, amount, resellerCommission, invoiceNumber).run();
