@@ -111,6 +111,7 @@
       <div class="stat"><div class="lbl">Total Komisi</div><div class="val" id="statTotal">Rp 0</div></div>
       <div class="stat"><div class="lbl">Komisi Tersedia</div><div class="val green" id="statAvailable">Rp 0</div></div>
       <div class="stat"><div class="lbl">Sudah Cair</div><div class="val" id="statPaid">Rp 0</div></div>
+      <div class="stat"><div class="lbl">Akun Terdaftar</div><div class="val" id="statAccounts">0</div></div>
     </div>
 
     <h3 class="section-title">Order Terbaru</h3>
@@ -243,6 +244,7 @@
       document.getElementById('statTotal').textContent = rupiah(sum.total_commission);
       document.getElementById('statAvailable').textContent = rupiah(sum.available_commission);
       document.getElementById('statPaid').textContent = rupiah(sum.total_payout_cair);
+      document.getElementById('statAccounts').textContent = sum.registered_accounts || 0;
 
       var orders = data.orders || [];
       var ob = document.getElementById('ordersBody');
