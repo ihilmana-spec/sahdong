@@ -97,6 +97,7 @@ code{background:#F0EAD9;padding:2px 6px;border-radius:6px;font-size:12px}
       <div class="card"><span>KOMISI TERSEDIA</span><b id="sTotalAvailable">—</b><small>Belum diajukan payout</small></div>
       <div class="card warn"><span>PAYOUT MENUNGGU</span><b id="sPending">—</b><small id="sPendingAmount"></small></div>
       <div class="card"><span>TOTAL PAYOUT CAIR</span><b id="sTotalCair">—</b><small>Sudah ditransfer</small></div>
+      <div class="card"><span>AKUN TERDAFTAR</span><b id="sTotalAccounts">—</b><small>Pelanggan daftar lewat link reseller</small></div>
     </div>
 
     <section id="secPayout">
@@ -107,7 +108,7 @@ code{background:#F0EAD9;padding:2px 6px;border-radius:6px;font-size:12px}
 
     <section id="secResellers">
       <h2>Daftar Reseller</h2>
-      <p class="note">Klik <b>Detail</b> buat lihat order + riwayat payout reseller itu.</p>
+      <p class="note">Klik <b>Detail</b> buat lihat akun terdaftar + order + riwayat payout reseller itu.</p>
       <div id="resellerList"></div>
       <div id="detailBox" style="display:none"></div>
     </section>
@@ -187,6 +188,7 @@ function render(){
   $("sPending").textContent = s.pending_payout_count + " pengajuan";
   $("sPendingAmount").textContent = "Total " + rp(s.pending_payout_amount);
   $("sTotalCair").textContent = rp(s.total_payout_cair);
+  $("sTotalAccounts").textContent = s.total_registered_accounts || 0;
   renderPayouts();
   renderResellers();
 }
@@ -210,11 +212,12 @@ function renderPayouts(){
 function renderResellers(){
   var list = DATA.resellers || [];
   if (!list.length) { $("resellerList").innerHTML = '<div class="empty">Belum ada reseller. Daftarin yang pertama di bawah.</div>'; return; }
-  var html = '<table><thead><tr><th>Reseller</th><th>WA</th><th>Klik</th><th>Order / Komisi</th><th>Payout</th><th>Status</th><th style="width:230px">Aksi</th></tr></thead><tbody>';
+  var html = '<table><thead><tr><th>Reseller</th><th>WA</th><th>Klik</th><th>Akun</th><th>Order / Komisi</th><th>Payout</th><th>Status</th><th style="width:230px">Aksi</th></tr></thead><tbody>';
   list.forEach(function(r){
     html += '<tr><td><b>' + esc(r.name) + '</b><br><small><code>' + esc(r.code) + '</code></small><br><small>Gabung ' + fmtDate(r.created_at) + '</small></td>' +
       '<td>' + esc(r.wa || "-") + '</td>' +
       '<td><b>' + (r.clicks || 0) + '</b></td>' +
+      '<td><b>' + (r.registered_accounts || 0) + '</b><br><small>akun daftar</small></td>' +
       '<td>' + r.total_orders + ' order<br><b>' + rp(r.total_commission) + '</b><br><small>Tersedia ' + rp(r.available_commission) + ' · Lunas ' + rp(r.paid_commission) + '</small></td>' +
       '<td><small>Menunggu ' + rp(r.pending_payout) + '<br>Cair ' + rp(r.total_payout_cair) + '</small></td>' +
       '<td>' + (Number(r.active) === 1 ? '<span class="badge badge-aktif">Aktif</span>' : '<span class="badge badge-nonaktif">Nonaktif</span>') + '</td>' +
@@ -231,9 +234,19 @@ function renderResellers(){
 function showDetail(code){
   var r = (DATA.resellers || []).find(function(x){ return x.code === code; });
   if (!r) return;
+  var accs = r.accounts || [];
   var html = '<div class="detail"><h3>Detail — ' + esc(r.name) + ' (' + esc(r.code) + ')</h3>' +
     '<p style="font-size:13px;color:#6B6257">Link jualan: <code>https://sahdong.my.id/?ref=' + esc(r.code) + '</code></p>' +
-    '<h4>Order (' + r.orders.length + ')</h4>';
+    '<h4>Akun Terdaftar (' + accs.length + ')</h4>';
+  if (!accs.length) html += '<div class="empty" style="padding:10px">Belum ada akun yang daftar lewat link ini.</div>';
+  else {
+    html += '<table><thead><tr><th>Nama</th><th>WA</th><th>Email</th><th>Daftar</th></tr></thead><tbody>';
+    accs.forEach(function(a){
+      html += '<tr><td><b>' + esc(a.name) + '</b></td><td>' + (a.wa ? '<a href="' + waLink(a.wa) + '" target="_blank" rel="noopener">' + esc(a.wa) + '</a>' : '-') + '</td><td><small>' + esc(a.email || '-') + '</small></td><td><small>' + fmtDate(a.created_at) + '</small></td></tr>';
+    });
+    html += '</tbody></table>';
+  }
+  html += '<h4>Order (' + r.orders.length + ')</h4>';
   if (!r.orders.length) html += '<div class="empty" style="padding:10px">Belum ada order.</div>';
   else {
     html += '<table><thead><tr><th>Order</th><th>Customer</th><th>Template</th><th>Harga</th><th>Komisi</th><th>Status</th><th>Tanggal</th></tr></thead><tbody>';
