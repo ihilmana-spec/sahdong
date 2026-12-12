@@ -72,6 +72,7 @@ export async function onRequest(context) {
 
       let totalCommission = 0, totalAvailable = 0, totalPayoutCair = 0;
       let pendingCount = 0, pendingAmount = 0;
+      let totalAccounts = 0;
       const out = [];
 
       for (const r of resellers) {
@@ -81,6 +82,15 @@ export async function onRequest(context) {
         const payouts = (await env.DB.prepare(
           "SELECT id, amount, bank, account, holder, status, created_at FROM reseller_payouts WHERE reseller_code = ? ORDER BY created_at DESC LIMIT 200"
         ).bind(r.code).all()).results || [];
+
+        // RESELLER AKUN: akun pelanggan yang daftar lewat link reseller ini (reseller_code di users).
+        // try/catch: kalau kolom reseller_code / wa belum ditambahin (akun-reseller.sql belum jalan), list-nya kosong — dashboard tetap kebuka.
+        let accounts = [];
+        try {
+          accounts = (await env.DB.prepare(
+            "SELECT id, email, full_name, wa, created_at FROM users WHERE reseller_code = ? ORDER BY created_at DESC LIMIT 200"
+          ).bind(r.code).all()).results || [];
+        } catch {}
 
         const sumOrders = orders.reduce((t, o) => t + Number(o.commission || 0), 0);
         const available = orders.filter(o => o.status === "Komisi Tersedia").reduce((t, o) => t + Number(o.commission || 0), 0);
@@ -93,10 +103,13 @@ export async function onRequest(context) {
         totalPayoutCair += cair;
         pendingCount += payouts.filter(p => p.status === "Diajukan").length;
         pendingAmount += pending;
+        totalAccounts += accounts.length;
 
         out.push({
           ...r,
           total_orders: orders.length,
+          registered_accounts: accounts.length,
+          accounts: accounts.map(a => ({ id: a.id, name: a.full_name || a.email || "", email: a.email || "", wa: a.wa || "", created_at: a.created_at })),
           total_commission: sumOrders,
           available_commission: available,
           paid_commission: paidOrders,
@@ -115,6 +128,7 @@ export async function onRequest(context) {
       return json({ success: true, data: {
         summary: {
           total_resellers: resellers.length,
+          total_registered_accounts: totalAccounts,
           active_resellers: resellers.filter(r => Number(r.active) === 1).length,
           total_commission: totalCommission,
           total_available: totalAvailable,
