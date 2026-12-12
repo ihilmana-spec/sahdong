@@ -147,7 +147,14 @@ async function api(action, method, body){
   var opts = { method: method || "GET", credentials: "same-origin", headers: { "Content-Type": "application/json" } };
   if (body) opts.body = JSON.stringify(body);
   var res = await fetch("/api/admin/reseller?action=" + encodeURIComponent(action), opts);
-  var data = await res.json().catch(function(){ return { success: false, message: "Respon server tidak valid" }; });
+  var text = await res.text();
+  var data;
+  try { data = JSON.parse(text); }
+  catch (e) {
+    // Respon bukan JSON = API-nya enggak jalan. Kasih tau penyebabnya langsung.
+    if (res.status === 404) throw new Error("API tidak ketemu (HTTP 404). File API belum ke-deploy / salah folder — harusnya di functions/api/admin/reseller.js (di DALAM folder admin, namanya reseller.js), BUKAN functions/api/admin-reseller.js.");
+    throw new Error("API error (HTTP " + res.status + "). Buka /api/admin/reseller?action=ping di browser buat cek. Isi respon: " + text.slice(0, 120));
+  }
   if (res.status === 401) throw new Error("UNAUTHORIZED");
   if (!data.success) throw new Error(data.message || "Gagal");
   return data;
