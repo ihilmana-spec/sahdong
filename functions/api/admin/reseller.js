@@ -42,12 +42,24 @@ function cleanCode(v) {
 
 export async function onRequest(context) {
   const { request, env } = context;
-  const admin = await requireAdmin(request, env);
-  if (!admin) return json({ success: false, message: "Unauthorized - admin only" }, 401);
-
   const url = new URL(request.url);
   const action = url.searchParams.get("action") || "overview";
   const method = request.method.toUpperCase();
+
+  // DIAGNOSTIK DEPLOY: buka /api/admin/reseller?action=ping di browser.
+  // Kalau balik JSON {ping:"ok"} = file fungsi udah ke-deploy.
+  // Kalau balik halaman HTML 404 = file salah folder / belum ke-deploy.
+  if (action === "ping") return json({ success: true, ping: "ok", time: new Date().toISOString() });
+
+  // Cek admin dibungkus try/catch: kalau cek sesi aja error, tetap balik JSON
+  // (bukan crash jadi halaman HTML 500 yang bikin dashboard bilang "Respon server tidak valid").
+  let admin = null;
+  try {
+    admin = await requireAdmin(request, env);
+  } catch (e) {
+    return json({ success: false, message: "Gagal cek sesi admin: " + e.message }, 500);
+  }
+  if (!admin) return json({ success: false, message: "Unauthorized - admin only" }, 401);
 
   try {
     // ---------- OVERVIEW ----------
