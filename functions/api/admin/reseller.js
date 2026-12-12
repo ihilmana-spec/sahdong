@@ -28,7 +28,9 @@ async function requireAdmin(request, env) {
   try { sess = await env.DB.prepare("SELECT user_id FROM sessions WHERE token_hash = ? LIMIT 1").bind(hash).first(); } catch {}
   if (!sess) { try { sess = await env.DB.prepare("SELECT user_id FROM user_sessions WHERE token_hash = ? LIMIT 1").bind(hash).first(); } catch {} }
   if (!sess) return null;
-  const user = await env.DB.prepare("SELECT id, email, full_name, name, role FROM users WHERE id = ? LIMIT 1").bind(sess.user_id).first();
+  // Skema tabel users di live: cuma id + role yang dijamin ada (sama kayak file bypass).
+  // Jangan SELECT full_name / name — kolom itu enggak ada, query-nya langsung error.
+  const user = await env.DB.prepare("SELECT id, role FROM users WHERE id = ? LIMIT 1").bind(sess.user_id).first();
   if (!user) return null;
   if (String(user.role || "").toLowerCase() !== "admin") return null;
   return user;
