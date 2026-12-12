@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Reseller — SAHDONG</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#FAF7F0;color:#2B2620;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px 40px}
+header{background:#1F4E5F;color:#fff;padding:14px 0;position:sticky;top:0;z-index:50}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1160px;margin:0 auto;padding:0 16px;flex-wrap:wrap}
+.logo{font-family:Georgia,serif;font-size:22px;letter-spacing:3px;font-weight:bold}
+.logo small{display:block;font-family:Arial,sans-serif;font-size:9px;letter-spacing:3px;color:#C6A15B;font-weight:normal}
+.head a.btn{color:#fff;border:1px solid rgba(255,255,255,.4);padding:8px 16px;border-radius:999px;font-size:13px;font-weight:bold}
+.head a.btn:hover{background:rgba(255,255,255,.12)}
+h1{font-family:Georgia,serif;font-size:28px;font-weight:normal;margin:26px 0 4px}
+.sub{color:#6B6257;font-size:14px;margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:26px}
+.card{background:#fff;border:1px solid #EDE6D6;border-radius:16px;padding:16px}
+.card span{font-size:11px;letter-spacing:1px;color:#8A8172;font-weight:bold}
+.card b{font-family:Georgia,serif;font-size:26px;display:block;margin-top:4px}
+.card small{font-size:12px;color:#6B6257}
+.card.warn{border-color:#C4554A}
+.card.warn b{color:#C4554A}
+section{background:#fff;border:1px solid #EDE6D6;border-radius:18px;padding:22px;margin-bottom:22px}
+section h2{font-family:Georgia,serif;font-size:20px;font-weight:normal;margin-bottom:4px}
+section p.note{font-size:13px;color:#6B6257;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:10px 8px;border-bottom:2px solid #EDE6D6;color:#8A8172;font-size:11px;letter-spacing:1px}
+td{padding:10px 8px;border-bottom:1px solid #F0EAD9;vertical-align:top}
+tr:last-child td{border-bottom:none}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700}
+.badge-ajukan{background:#FFF3CD;color:#856404}
+.badge-cair{background:#D4EDDA;color:#155724}
+.badge-tolak{background:#F8D7DA;color:#721C24}
+.badge-aktif{background:#D4EDDA;color:#155724}
+.badge-nonaktif{background:#E2E3E5;color:#383D41}
+.badge-tersedia{background:#D1ECF1;color:#0C5460}
+.badge-lunas{background:#D4EDDA;color:#155724}
+.btn{border:none;cursor:pointer;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;transition:.15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-acc{background:#2E7D32;color:#fff}
+.btn-tolak{background:#fff;color:#C4554A;border:1.5px solid #C4554A}
+.btn-ghost{background:#fff;color:#1F4E5F;border:1.5px solid #1F4E5F}
+.btn-gold{background:#C6A15B;color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.form-grid{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:end}
+label{font-size:12px;font-weight:700;color:#6B6257;display:block;margin-bottom:4px}
+input{width:100%;padding:11px 12px;border:1px solid #EDE6D6;border-radius:10px;font-size:14px;font-family:inherit}
+input:focus{outline:none;border-color:#1F4E5F;box-shadow:0 0 0 2px rgba(31,78,95,.15)}
+.empty{padding:22px;text-align:center;color:#8A8172;font-size:14px}
+.detail{background:#FAF7F0;border:1px solid #EDE6D6;border-radius:14px;padding:16px;margin-top:16px}
+.detail h3{font-size:15px;margin-bottom:10px}
+.detail h4{font-size:13px;color:#6B6257;margin:14px 0 6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2B2620;color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;z-index:99;box-shadow:0 10px 24px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+.toast.err{background:#C4554A}
+.gate{text-align:center;padding:60px 20px}
+.gate h2{font-family:Georgia,serif;font-weight:normal;font-size:26px;margin-bottom:10px}
+.gate p{color:#6B6257;margin-bottom:20px}
+.gate a{display:inline-block;background:#1F4E5F;color:#fff;padding:13px 26px;border-radius:999px;font-weight:bold}
+.loading{text-align:center;padding:50px;color:#8A8172}
+code{background:#F0EAD9;padding:2px 6px;border-radius:6px;font-size:12px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head">
+    <div class="logo">SAHDONG<small>ADMIN RESELLER</small></div>
+    <div style="display:flex;gap:8px">
+      <a class="btn" href="/dashboard-admin.html">← Dashboard Admin</a>
+      <a class="btn" href="/reseller.html" target="_blank" rel="noopener">Lihat Halaman Reseller</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="gate" class="gate" style="display:none">
+    <h2>Login admin dulu, lur.</h2>
+    <p>Halaman ini khusus admin. Login pakai akun admin SAHDONG, baru balik ke sini.</p>
+    <a href="/login.html">Login Admin</a>
+  </div>
+
+  <div id="loading" class="loading">Memuat data reseller…</div>
+
+  <div id="app" style="display:none">
+    <h1>Kelola Reseller</h1>
+    <p class="sub">Daftarin reseller, ACC payout, nonaktifin reseller — semua dari sini. Enggak usah buka D1 lagi.</p>
+
+    <div class="cards">
+      <div class="card"><span>TOTAL RESELLER</span><b id="sTotalReseller">—</b><small id="sActiveReseller"></small></div>
+      <div class="card"><span>TOTAL KOMISI</span><b id="sTotalKomisi">—</b><small>Dari semua order reseller</small></div>
+      <div class="card"><span>KOMISI TERSEDIA</span><b id="sTotalAvailable">—</b><small>Belum diajukan payout</small></div>
+      <div class="card warn"><span>PAYOUT MENUNGGU</span><b id="sPending">—</b><small id="sPendingAmount"></small></div>
+      <div class="card"><span>TOTAL PAYOUT CAIR</span><b id="sTotalCair">—</b><small>Sudah ditransfer</small></div>
+    </div>
+
+    <section id="secPayout">
+      <h2>Pengajuan Payout Menunggu</h2>
+      <p class="note">Cek rekeningnya, transfer manual, baru klik ACC. ACC = status jadi <b>Cair</b> + komisi order-nya terkunci jadi <b>Lunas</b>.</p>
+      <div id="payoutList"></div>
+    </section>
+
+    <section id="secResellers">
+      <h2>Daftar Reseller</h2>
+      <p class="note">Klik <b>Detail</b> buat lihat order + riwayat payout reseller itu.</p>
+      <div id="resellerList"></div>
+      <div id="detailBox" style="display:none"></div>
+    </section>
+
+    <section id="secAdd">
+      <h2>Tambah Reseller Baru</h2>
+      <p class="note">Kode diisi otomatis dari nama — boleh diedit. <b>Password awal = kode</b>. Link jualan: <code>sahdong.my.id/?ref=KODE</code></p>
+      <form id="addForm">
+        <div class="form-grid">
+          <div><label for="fName">Nama Reseller</label><input id="fName" type="text" placeholder="cth: Budi" required autocomplete="off"></div>
+          <div><label for="fWa">No WA</label><input id="fWa" type="text" placeholder="62812xxxxxxx" autocomplete="off"></div>
+          <div><label for="fCode">Kode Reseller</label><input id="fCode" type="text" placeholder="SAH-BUDI07" required autocomplete="off"></div>
+          <button type="submit" class="btn btn-gold" id="addBtn">+ Daftarkan</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>
+
+<script>
+var $ = function(id){ return document.getElementById(id); };
+var DATA = null;
+
+function rp(n){ return "Rp" + Number(n || 0).toLocaleString("id-ID"); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function fmtDate(s){ if(!s) return "-"; try{ return new Date(s.replace(" ", "T")).toLocaleString("id-ID", { day:"2-digit", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit" }); }catch(e){ return s; } }
+
+function toast(msg, isErr){
+  var t = document.createElement("div");
+  t.className = "toast" + (isErr ? " err" : "");
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(function(){ t.remove(); }, 3500);
+}
+
+async function api(action, method, body){
+  var opts = { method: method || "GET", credentials: "same-origin", headers: { "Content-Type": "application/json" } };
+  if (body) opts.body = JSON.stringify(body);
+  var res = await fetch("/api/admin/reseller?action=" + encodeURIComponent(action), opts);
+  var data = await res.json().catch(function(){ return { success: false, message: "Respon server tidak valid" }; });
+  if (res.status === 401) throw new Error("UNAUTHORIZED");
+  if (!data.success) throw new Error(data.message || "Gagal");
+  return data;
+}
+
+async function load(){
+  $("loading").style.display = "";
+  try {
+    var d = await api("overview", "GET");
+    DATA = d.data;
+    $("loading").style.display = "none";
+    $("gate").style.display = "none";
+    $("app").style.display = "";
+    render();
+  } catch (e) {
+    $("loading").style.display = "none";
+    if (String(e.message) === "UNAUTHORIZED") { $("gate").style.display = ""; return; }
+    toast(e.message, true);
+    $("loading").style.display = "";
+    $("loading").textContent = "Gagal memuat: " + e.message;
+  }
+}
+
+function render(){
+  var s = DATA.summary;
+  $("sTotalReseller").textContent = s.total_resellers;
+  $("sActiveReseller").textContent = s.active_resellers + " aktif";
+  $("sTotalKomisi").textContent = rp(s.total_commission);
+  $("sTotalAvailable").textContent = rp(s.total_available);
+  $("sPending").textContent = s.pending_payout_count + " pengajuan";
+  $("sPendingAmount").textContent = "Total " + rp(s.pending_payout_amount);
+  $("sTotalCair").textContent = rp(s.total_payout_cair);
+  renderPayouts();
+  renderResellers();
+}
+
+function renderPayouts(){
+  var list = DATA.pending_payouts || [];
+  if (!list.length) { $("payoutList").innerHTML = '<div class="empty">Tidak ada pengajuan payout yang menunggu. Santai, lur.</div>'; return; }
+  var html = '<table><thead><tr><th>Reseller</th><th>Nominal</th><th>Rekening</th><th>Diajukan</th><th style="width:190px">Aksi</th></tr></thead><tbody>';
+  list.forEach(function(p){
+    html += '<tr><td><b>' + esc(p.reseller_name || "-") + '</b><br><small>' + esc(p.reseller_code) + '</small></td>' +
+      '<td><b>' + rp(p.amount) + '</b></td>' +
+      '<td>' + esc(p.bank || "-") + '<br>' + esc(p.account || "-") + '<br><small>' + esc(p.holder || "-") + '</small></td>' +
+      '<td><small>' + fmtDate(p.created_at) + '</small></td>' +
+      '<td><button class="btn btn-acc" onclick="doPayout(' + p.id + ', \'Cair\')">ACC (Cair)</button> ' +
+      '<button class="btn btn-tolak" onclick="doPayout(' + p.id + ', \'Ditolak\')">Tolak</button></td></tr>';
+  });
+  html += '</tbody></table>';
+  $("payoutList").innerHTML = html;
+}
+
+function renderResellers(){
+  var list = DATA.resellers || [];
+  if (!list.length) { $("resellerList").innerHTML = '<div class="empty">Belum ada reseller. Daftarin yang pertama di bawah.</div>'; return; }
+  var html = '<table><thead><tr><th>Reseller</th><th>WA</th><th>Klik</th><th>Order / Komisi</th><th>Payout</th><th>Status</th><th style="width:230px">Aksi</th></tr></thead><tbody>';
+  list.forEach(function(r){
+    html += '<tr><td><b>' + esc(r.name) + '</b><br><small><code>' + esc(r.code) + '</code></small><br><small>Gabung ' + fmtDate(r.created_at) + '</small></td>' +
+      '<td>' + esc(r.wa || "-") + '</td>' +
+      '<td><b>' + (r.clicks || 0) + '</b></td>' +
+      '<td>' + r.total_orders + ' order<br><b>' + rp(r.total_commission) + '</b><br><small>Tersedia ' + rp(r.available_commission) + ' · Lunas ' + rp(r.paid_commission) + '</small></td>' +
+      '<td><small>Menunggu ' + rp(r.pending_payout) + '<br>Cair ' + rp(r.total_payout_cair) + '</small></td>' +
+      '<td>' + (Number(r.active) === 1 ? '<span class="badge badge-aktif">Aktif</span>' : '<span class="badge badge-nonaktif">Nonaktif</span>') + '</td>' +
+      '<td><button class="btn btn-ghost" onclick="showDetail(\'' + esc(r.code) + '\')">Detail</button> ' +
+      (Number(r.active) === 1
+        ? '<button class="btn btn-tolak" onclick="doToggle(\'' + esc(r.code) + '\', 0)">Nonaktifkan</button>'
+        : '<button class="btn btn-acc" onclick="doToggle(\'' + esc(r.code) + '\', 1)">Aktifkan</button>') + ' ' +
+      '<button class="btn btn-ghost" onclick="doPassword(\'' + esc(r.code) + '\')">Ganti Password</button></td></tr>';
+  });
+  html += '</tbody></table>';
+  $("resellerList").innerHTML = html;
+}
+
+function showDetail(code){
+  var r = (DATA.resellers || []).find(function(x){ return x.code === code; });
+  if (!r) return;
+  var html = '<div class="detail"><h3>Detail — ' + esc(r.name) + ' (' + esc(r.code) + ')</h3>' +
+    '<p style="font-size:13px;color:#6B6257">Link jualan: <code>https://sahdong.my.id/?ref=' + esc(r.code) + '</code></p>' +
+    '<h4>Order (' + r.orders.length + ')</h4>';
+  if (!r.orders.length) html += '<div class="empty" style="padding:10px">Belum ada order.</div>';
+  else {
+    html += '<table><thead><tr><th>Order</th><th>Customer</th><th>Template</th><th>Harga</th><th>Komisi</th><th>Status</th><th>Tanggal</th></tr></thead><tbody>';
+    r.orders.forEach(function(o){
+      html += '<tr><td><small>' + esc(o.order_number || ("#" + o.id)) + '</small></td><td>' + esc(o.customer) + '</td><td>' + esc(o.template) + '</td><td>' + rp(o.price) + '</td><td><b>' + rp(o.commission) + '</b></td>' +
+        '<td><span class="badge ' + (o.status === "Lunas" ? "badge-lunas" : "badge-tersedia") + '">' + esc(o.status) + '</span></td><td><small>' + fmtDate(o.created_at) + '</small></td></tr>';
+    });
+    html += '</tbody></table>';
+  }
+  html += '<h4>Riwayat Payout (' + r.payouts.length + ')</h4>';
+  if (!r.payouts.length) html += '<div class="empty" style="padding:10px">Belum pernah ajukan payout.</div>';
+  else {
+    html += '<table><thead><tr><th>Nominal</th><th>Rekening</th><th>Status</th><th>Tanggal</th></tr></thead><tbody>';
+    r.payouts.forEach(function(p){
+      var cls = p.status === "Cair" ? "badge-cair" : (p.status === "Ditolak" ? "badge-tolak" : "badge-ajukan");
+      html += '<tr><td><b>' + rp(p.amount) + '</b></td><td>' + esc(p.bank || "-") + ' ' + esc(p.account || "-") + '<br><small>' + esc(p.holder || "-") + '</small></td>' +
+        '<td><span class="badge ' + cls + '">' + esc(p.status) + '</span></td><td><small>' + fmtDate(p.created_at) + '</small></td></tr>';
+    });
+    html += '</tbody></table>';
+  }
+  html += '<p style="margin-top:14px"><button class="btn btn-ghost" onclick="hideDetail()">Tutup Detail</button></p></div>';
+  $("detailBox").innerHTML = html;
+  $("detailBox").style.display = "";
+  $("detailBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+function hideDetail(){ $("detailBox").style.display = "none"; $("detailBox").innerHTML = ""; }
+
+async function doPayout(id, decision){
+  var label = decision === "Cair" ? "ACC (Cair)" : "TOLAK";
+  if (!confirm("Yakin " + label + " payout ini?\n\n" + (decision === "Cair" ? "Pastikan lu UDAH TRANSFER manual ke rekening reseller." : "Reseller bisa ajukan ulang dengan data yang bener."))) return;
+  try {
+    var d = await api("payout", "POST", { id: id, decision: decision });
+    toast(d.message);
+    hideDetail();
+    await load();
+  } catch (e) { toast(e.message, true); }
+}
+
+async function doToggle(code, active){
+  if (!confirm((active ? "Aktifkan" : "Nonaktifkan") + " reseller " + code + "?")) return;
+  try {
+    var d = await api("toggle", "POST", { code: code, active: active });
+    toast(d.message);
+    await load();
+  } catch (e) { toast(e.message, true); }
+}
+
+async function doPassword(code){
+  var pw = prompt("Password baru untuk " + code + " (minimal 4 karakter):");
+  if (pw === null) return;
+  pw = pw.trim();
+  if (pw.length < 4) { toast("Password minimal 4 karakter", true); return; }
+  try {
+    var d = await api("password", "POST", { code: code, password: pw });
+    toast(d.message);
+  } catch (e) { toast(e.message, true); }
+}
+
+var codeEdited = false;
+$("fCode").addEventListener("input", function(){ codeEdited = true; });
+$("fName").addEventListener("input", function(){
+  if (codeEdited) return;
+  var clean = $("fName").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (!clean) { $("fCode").value = ""; return; }
+  $("fCode").value = "SAH-" + clean.slice(0, 12) + String(Math.floor(10 + Math.random() * 90));
+});
+
+$("addForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  var name = $("fName").value.trim();
+  var wa = $("fWa").value.trim();
+  var code = $("fCode").value.trim().toUpperCase();
+  if (!name || !code) { toast("Nama + kode wajib diisi", true); return; }
+  $("addBtn").disabled = true;
+  $("addBtn").textContent = "Mendaftarkan…";
+  try {
+    var d = await api("create", "POST", { name: name, wa: wa, code: code });
+    toast(d.message);
+    $("fName").value = ""; $("fWa").value = ""; $("fCode").value = "";
+    codeEdited = false;
+    hideDetail();
+    await load();
+  } catch (err) { toast(err.message, true); }
+  $("addBtn").disabled = false;
+  $("addBtn").textContent = "+ Daftarkan";
+});
+
+load();
+</script>
+</body>
+</html>
