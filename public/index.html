@@ -684,13 +684,29 @@ document.querySelectorAll('.sort').forEach(function(s){s.addEventListener('click
   revealItems.forEach(function(el){revealObserver.observe(el);});
 })();
 </script>
-<!-- RESELLER — Langkah 5: simpan kode dari ?ref= ke sessionStorage, biar kebawa sampai ke pesan.html -->
+<!-- RESELLER — tempel di DUA halaman, tepat sebelum </body>:
+     1) homepage (GANTI snippet lama dengan yang ini)
+     2) register.html (TEMPEL BARU — halaman ini selama ini enggak pernah baca ?ref=)
+     Snippet-nya sama persis di dua halaman. Yang mendarat langsung di register.html?ref=KODE
+     tetap kehitung 1 klik + ref-nya kesimpen sampai ke pesan.html. -->
 <script>
+  // RESELLER: simpan kode dari ?ref= ke sessionStorage, biar kebawa sampai ke pesan.html
+  // + hitung 1 klik ke API track (1x per sesi browser — refresh enggak kehitung dobel).
   try {
     const ref = new URLSearchParams(window.location.search).get("ref");
     if (ref) {
-      sessionStorage.setItem("sahdong_reseller_ref", ref.trim().toUpperCase());
+      const code = ref.trim().toUpperCase();
+      sessionStorage.setItem("sahdong_reseller_ref", code);
+      // Cegah dobel: kalau sesi ini udah kehitung, jangan panggil API lagi.
+      const countedKey = "sahdong_ref_counted_" + code;
+      if (!sessionStorage.getItem(countedKey)) {
+        sessionStorage.setItem(countedKey, "1");
+        // Fire-and-forget: gagal pun jangan ganggu halaman.
+        fetch("/api/reseller/track?code=" + encodeURIComponent(code), { credentials: "same-origin" }).catch(function () {});
+      }
     }
   } catch (e) { /* abaikan kalau storage diblokir */ }
+
+
 </script>
 </body></html>
