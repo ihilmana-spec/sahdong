@@ -1,3 +1,9 @@
+// functions/api/reseller/track.js
+// TRACK KLIK RESELLER — dipanggil homepage tiap ada yang buka link ?ref=KODE.
+// Deploy: salin file ini ke functions/api/reseller/track.js
+// Pola SAMA kayak api-reseller-validate.js (onRequestGet + jsonResponse).
+// GET /api/reseller/track?code=SAH-RINA12 -> clicks +1, balikin angka klik terbaru.
+
 function jsonResponse(data, status = 200) {
   return Response.json(data, { status });
 }
@@ -5,113 +11,38 @@ function jsonResponse(data, status = 200) {
 export async function onRequestGet({ request, env }) {
   try {
     if (!env.DB) {
-      return jsonResponse({
-        success: false,
-        message: "Database tidak tersedia."
-      }, 500);
+      return jsonResponse({ success: false, message: "Database tidak tersedia." }, 500);
     }
 
     const url = new URL(request.url);
-    const code = String(
-      url.searchParams.get("code") || ""
-    ).trim().toUpperCase();
+    const code = String(url.searchParams.get("code") || "").trim().toUpperCase();
 
     if (!code) {
-      return jsonResponse({
-        success: false,
-        message: "Kode reseller wajib diisi."
-      }, 400);
+      return jsonResponse({ success: false, message: "Kode reseller wajib diisi." }, 400);
     }
 
     const reseller = await env.DB.prepare(`
-      SELECT code, name, wa, clicks, active
+      SELECT code, name, clicks, active
       FROM resellers
       WHERE code = ?
       LIMIT 1
-    `)
-      .bind(code)
-      .first();
+    `).bind(code).first();
 
+    // Kode salah / reseller nonaktif -> jangan hitung, jangan error.
     if (!reseller || reseller.active !== 1) {
-      return jsonResponse({
-        success: false,
-        message: "Kode reseller tidak valid."
-      }, 404);
+      return jsonResponse({ success: false, valid: false, message: "Kode reseller tidak valid." }, 404);
     }
 
-    const orders = await env.DB.prepare(`
-      SELECT
-        id,
-        order_number,
-        customer,
-        template,
-        price,
-        commission,
-        status,
-        created_at
-      FROM reseller_orders
-      WHERE reseller_code = ?
-      ORDER BY created_at DESC
-      LIMIT 100
-    `)
-      .bind(code)
-      .all();
-
-    const payouts = await env.DB.prepare(`
-      SELECT
-        id,
-        amount,
-        bank,
-        account,
-        holder,
-        status,
-        created_at
-      FROM reseller_payouts
-      WHERE reseller_code = ?
-      ORDER BY created_at DESC
-      LIMIT 100
-    `)
-      .bind(code)
-      .all();
-
-    const orderList = orders?.results ?? [];
-    const payoutList = payouts?.results ?? [];
-
-    const sumBy = (list, status) => list
-      .filter((row) => row.status === status)
-      .reduce((total, row) => total + Number(row.commission || 0), 0);
-
-    const totalCommission = orderList
-      .reduce((total, row) => total + Number(row.commission || 0), 0);
-
-    const totalPayoutCair = payoutList
-      .filter((row) => row.status === "Cair")
-      .reduce((total, row) => total + Number(row.amount || 0), 0);
+    await env.DB.prepare(`
+      UPDATE resellers SET clicks = clicks + 1 WHERE code = ?
+    `).bind(code).run();
 
     return jsonResponse({
       success: true,
-      reseller: {
-        code: reseller.code,
-        name: reseller.name,
-        clicks: reseller.clicks ?? 0
-      },
-      summary: {
-        total_orders: orderList.length,
-        total_commission: totalCommission,
-        available_commission: sumBy(orderList, "Komisi Tersedia"),
-        paid_commission: sumBy(orderList, "Lunas"),
-        total_payout_cair: totalPayoutCair
-      },
-      orders: orderList,
-      payouts: payoutList
+      reseller: { code: reseller.code, name: reseller.name, clicks: Number(reseller.clicks || 0) + 1 }
     });
-
   } catch (error) {
-    console.error("RESELLER STATS ERROR:", error);
-
-    return jsonResponse({
-      success: false,
-      message: "Terjadi kesalahan saat mengambil data reseller."
-    }, 500);
+    console.error("RESELLER TRACK ERROR:", error);
+    return jsonResponse({ success: false, message: "Terjadi kesalahan saat mencatat klik." }, 500);
   }
 }
