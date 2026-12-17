@@ -16,7 +16,7 @@
   "icons": [
     {
       "src": "/assets/icons/icon-192.png",
-      "sizes": "520x520",
+      "sizes": "512x512",
       "type": "image/png"
     },
     {
